@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>길을 잃었어요 — 땅후니 &amp; 기유미</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&amp;family=Gowun+Batang:wght@700&amp;family=Noto+Sans+KR:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        var raw = localStorage.getItem("thgi.theme");
+        if (raw) theme = JSON.parse(raw);
+      } catch (e) { theme = null; }
+      if (theme !== "dark" && theme !== "light") {
+        try {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } catch (e) { theme = "light"; }
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <main class="error-page">
+    <div>
+      <p class="error-page__code">404</p>
+      <h1>여기에는 아무것도 없어요</h1>
+      <p>주소가 조금 틀렸거나, 페이지가 아직 만들어지지 않았나 봐요. 따뜻한 곳으로 안내할게요.</p>
+      <a class="btn" href="./">첫 화면으로 돌아가기 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</body>
+</html>

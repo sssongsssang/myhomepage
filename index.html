@@ -1,88 +1,481 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>땅후니 기유미 첫 홈페이지</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Pretendard', sans-serif;
-      background-color: #f3e9dc;
-      color: #222;
-      text-align: center;
-      line-height: 1.6;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
 
-    .hero {
-      position: relative;
-      height: 100vh;
-      background: url('https://cdn.pixabay.com/photo/2016/11/29/02/48/soap-1865631_1280.jpg') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    }
+  <title>땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫</title>
+  <meta name="description" content="땅후니와 기유미가 하루에 한 줄씩 채워 가는 작은 홈페이지. 오늘의 카드, 기분별 추천, 메뉴 결정 룰렛, 밸런스 게임, 방명록까지 놀다 가세요." />
+  <meta name="author" content="땅후니 &amp; 기유미" />
+  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://sssongsssang.github.io/myhomepage/" />
 
-    .overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.4);
-      z-index: 0;
-    }
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="땅후니 &amp; 기유미" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://sssongsssang.github.io/myhomepage/" />
+  <meta property="og:title" content="땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫" />
+  <meta property="og:description" content="오늘의 카드 한 장, 기분 한 스푼. 저녁 메뉴는 룰렛에게 물어보세요. 땅후니와 기유미의 작은 놀이터." />
+  <meta property="og:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="노을빛 옥상 테라스, 따뜻한 조명과 두 개의 머그컵" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫" />
+  <meta name="twitter:description" content="오늘의 카드 한 장, 기분 한 스푼. 저녁 메뉴는 룰렛에게 물어보세요." />
+  <meta name="twitter:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.jpg" />
 
-    .hero h1, .hero h2, .hero .banner {
-      z-index: 1;
-      position: relative;
-    }
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
 
-    .hero h1 {
-      font-size: 3rem;
-      margin: 0;
-      font-weight: 600;
-    }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
 
-    .hero h2 {
-      font-size: 2.2rem;
-      margin: 10px 0;
-    }
+  <link rel="stylesheet" href="assets/css/style.css" />
 
-    .hero .banner {
-      background-color: rgba(255, 255, 255, 0.8);
-      color: #3b3b3b;
-      padding: 10px 25px;
-      border-radius: 10px;
-      margin-top: 15px;
-      font-size: 1.2rem;
-      font-weight: 500;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
+  <!-- set theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        var raw = localStorage.getItem("thgi.theme");
+        if (raw) theme = JSON.parse(raw);
+      } catch (e) { theme = null; }
+      if (theme !== "dark" && theme !== "light") {
+        try {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        } catch (e) { theme = "light"; }
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 
-    footer {
-      padding: 30px 0;
-      font-size: 0.9rem;
-      color: #777;
-      background-color: #f5efe6;
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "땅후니 & 기유미",
+    "alternateName": "데일리 스페셜, 오늘의 시작",
+    "url": "https://sssongsssang.github.io/myhomepage/",
+    "inLanguage": "ko-KR",
+    "description": "오늘의 카드, 기분별 추천, 메뉴 결정 룰렛, 밸런스 게임, 방명록이 있는 작은 홈페이지."
+  }
+  </script>
 </head>
-<body>
 
-  <section class="hero">
-    <div class="overlay"></div>
-    <h1>땅후니 & 기유미</h1>
-    <h2>첫 홈페이지</h2>
-    <div class="banner">데일리 스페셜, 오늘의 시작 💫</div>
-  </section>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <footer>
-    © 2025. Made with ❤️ by 땅후니.
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="맨 위로">
+        <span class="brand__mark" aria-hidden="true">🌙</span>
+        <span>땅후니 <span class="brand__amp">&amp;</span> 기유미</span>
+      </a>
+
+      <div class="nav__links">
+        <a class="nav__link" href="#special">오늘의 스페셜</a>
+        <a class="nav__link" href="#story">우리 이야기</a>
+        <a class="nav__link" href="#play">놀이터</a>
+        <a class="nav__link" href="#guestbook">방명록</a>
+      </div>
+
+      <div class="nav__tools">
+        <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav__toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="nav__drawer" id="navDrawer">
+    <a href="#special">오늘의 스페셜</a>
+    <a href="#story">우리 이야기</a>
+    <a href="#play">놀이터</a>
+    <a href="#guestbook">방명록</a>
+  </div>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-label="환영합니다">
+      <div class="hero__media" aria-hidden="true"></div>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow">A little corner for two</p>
+        <h1 class="hero__title">
+          <span>데일리 스페셜,</span>
+          <span class="line-2">오늘의 시작 💫</span>
+        </h1>
+        <p class="hero__lede">
+          땅후니와 기유미가 하루에 한 줄씩 채워 가는 아주 사적인 홈페이지.
+          오늘의 카드를 뽑고, 저녁 메뉴를 정하고, 한마디 남기고 가세요.
+        </p>
+        <div class="hero__meta">
+          <span id="todayLabel">오늘</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="greeting">오늘도 반가워요</span>
+        </div>
+        <div class="hero__cta">
+          <a class="btn" href="#special">오늘의 카드 뽑기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#play">놀이터 구경하기</a>
+        </div>
+      </div>
+
+      <div class="hero__clock" aria-hidden="true">
+        <span>우리 집 시계</span>
+        <strong id="clock">--:--</strong>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>scroll</span>
+        <i></i>
+      </div>
+    </section>
+
+    <!-- ================= Marquee ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="marquee__item">든든한 비서</span>
+          <span class="marquee__item">소확행 수집가</span>
+          <span class="marquee__item">주말 브런치 원정대</span>
+          <span class="marquee__item">커피는 아이스</span>
+          <span class="marquee__item">계획 세우면 마음이 편함</span>
+          <span class="marquee__item">영화는 엔딩크레딧까지</span>
+          <span class="marquee__item">산책은 천천히</span>
+          <span class="marquee__item">디저트는 두 개</span>
+        </div>
+        <div class="marquee__group">
+          <span class="marquee__item">든든한 비서</span>
+          <span class="marquee__item">소확행 수집가</span>
+          <span class="marquee__item">주말 브런치 원정대</span>
+          <span class="marquee__item">커피는 아이스</span>
+          <span class="marquee__item">계획 세우면 마음이 편함</span>
+          <span class="marquee__item">영화는 엔딩크레딧까지</span>
+          <span class="marquee__item">산책은 천천히</span>
+          <span class="marquee__item">디저트는 두 개</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Daily special ================= -->
+    <section class="section" id="special">
+      <div class="blob blob--peach" style="top: 4%; left: -14%" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Daily Special</p>
+          <h2 class="section__title">오늘의 카드 한 장,<br /><em>기분 한 스푼</em></h2>
+          <p class="section__desc">
+            아침에 열어도 좋고, 잠들기 전에 열어도 좋아요.
+            카드는 자정이 지나면 조용히 새로 섞입니다. 급하지 않으니까, 마음이 가는 쪽부터 눌러 보세요.
+          </p>
+        </header>
+
+        <div class="daily">
+          <!-- fortune card -->
+          <div class="daily__col reveal">
+            <div class="fortune">
+              <div class="flip" id="fortuneCard" role="button" tabindex="0" aria-label="오늘의 카드 열기">
+                <div class="flip__inner">
+                  <div class="flip__face flip__front">
+                    <span class="flip__moon" aria-hidden="true">🌙</span>
+                    <p class="flip__kicker">Today&#39;s Card</p>
+                    <p class="flip__hint">눌러서 오늘의 카드를<br />열어 보세요</p>
+                    <span class="flip__seal">💫 카드 한 장</span>
+                  </div>
+                  <div class="flip__face flip__back">
+                    <p class="flip__label" id="fortuneLabel">오늘의 한 줄</p>
+                    <h3 class="flip__title" id="fortuneTitle">—</h3>
+                    <p class="flip__line" id="fortuneLine">—</p>
+                    <blockquote class="flip__quote">
+                      <span id="fortuneQuote">—</span>
+                      <cite id="fortuneAuthor">—</cite>
+                    </blockquote>
+                    <ul class="lucky" aria-label="오늘의 행운 아이템">
+                      <li><span>행운의 색</span><b id="luckyColor">—</b></li>
+                      <li><span>행운의 물건</span><b id="luckyItem">—</b></li>
+                      <li><span>행운의 시간</span><b id="luckyTime">—</b></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="fortune__actions">
+                <span class="fortune__note" id="fortuneNote">카드는 하루에 한 번, 자정에 새로 섞여요.</span>
+                <button class="btn btn--quiet btn--sm" id="redrawBtn" type="button">카드 다시 섞기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- mood picker -->
+          <div class="daily__col reveal" style="--d: .1s">
+            <div class="card mood">
+              <div class="mood__head">
+                <div>
+                  <h3 class="mood__q">지금 기분은 어때요?</h3>
+                  <p class="mood__sub">기분을 고르면 오늘 어울리는 커피·음악·소확행을 골라 드려요.</p>
+                </div>
+                <img class="mood__art" src="assets/img/still-life.webp" alt="" width="900" height="900" loading="lazy" />
+              </div>
+
+              <div class="mood__chips" id="moodChips" role="group" aria-label="기분 선택"></div>
+
+              <div class="mood__result" id="moodResult" aria-live="polite">
+                <div class="mood__row">
+                  <div class="mood__ico" aria-hidden="true">☕</div>
+                  <div>
+                    <p class="mood__k">Coffee</p>
+                    <p class="mood__v" id="moodCoffee">위에서 기분을 골라 주세요.</p>
+                  </div>
+                </div>
+                <div class="mood__row">
+                  <div class="mood__ico" aria-hidden="true">🎧</div>
+                  <div>
+                    <p class="mood__k">Music</p>
+                    <p class="mood__v" id="moodMusic">오늘의 배경음악이 여기에 나와요.</p>
+                  </div>
+                </div>
+                <div class="mood__row">
+                  <div class="mood__ico" aria-hidden="true">✨</div>
+                  <div>
+                    <p class="mood__k">Small joy</p>
+                    <p class="mood__v" id="moodSmall">아주 작고 확실한 행복 하나.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Story ================= -->
+    <section class="section" id="story">
+      <div class="blob blob--plum" style="top: 18%; right: -16%" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="story__top">
+          <figure class="frame reveal">
+            <img src="assets/img/two-of-us.webp" alt="나무 아래 벤치에 나란히 앉은 곰과 토끼 일러스트" width="900" height="900" loading="lazy" />
+            <figcaption class="frame__cap">우리, 이렇게 앉아 있는 걸 좋아해요</figcaption>
+          </figure>
+
+          <div class="story__copy reveal" style="--d: .08s">
+            <p class="eyebrow">Our Story</p>
+            <h2 class="section__title">한 사람은 계획을,<br />한 사람은 간식을.<br /><em>그래서 잘 굴러갑니다</em></h2>
+            <p class="section__desc">
+              땅후니는 해야 할 일을 미리 적어 두고, 기유미는 그 사이에 웃을 일을 끼워 넣습니다.
+              한 명이 지도를 펴면 다른 한 명이 간식을 챙기는 식이죠.
+              이 페이지도 그렇게, 둘이서 조금씩 고쳐 가는 중입니다.
+            </p>
+            <ul class="rules">
+              <li><b>01</b><span><strong>싸우면 30분 안에 화해하기.</strong> 길게 끌면 둘 다 손해니까요.</span></li>
+              <li><b>02</b><span><strong>디저트는 무조건 나눠 먹기.</strong> 한 입씩이 두 배로 맛있으니까.</span></li>
+              <li><b>03</b><span><strong>계획은 반만, 나머지는 즉흥으로.</strong> 그래야 여행이 여행 같아서.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wish__head reveal">
+          <h3 class="wish__title">우리 집 논쟁, 결론은 이렇습니다</h3>
+          <span class="section__desc" style="margin: 0; font-size: 13px;">세 번 싸우고 한 번 웃는 주제들</span>
+        </div>
+        <div class="chem" id="chemGrid"></div>
+
+        <div class="wish__head reveal">
+          <h3 class="wish__title">버킷리스트, 하나씩 지워 가는 중</h3>
+          <div class="wish__progress">
+            <div class="wish__bar" aria-hidden="true"><i id="wishBar"></i></div>
+            <span id="wishCount">0 / 0</span>
+          </div>
+        </div>
+        <div class="wish" id="wishGrid"></div>
+        <p class="fortune__note" style="margin-top: 12px;">체크 표시는 이 브라우저에만 저장돼요. 서버로는 아무것도 보내지 않습니다.</p>
+
+        <ol class="timeline reveal" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ================= Playground ================= -->
+    <section class="section play" id="play">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Playground</p>
+          <h2 class="section__title">놀다 가세요, <em>얼마든지</em></h2>
+          <p class="section__desc">
+            결정을 못 내릴 때, 심심할 때, 누군가와 의견이 갈릴 때.
+            셋 다 여기서 해결됩니다. (책임은 지지 않습니다.)
+          </p>
+        </header>
+
+        <div class="play__grid">
+          <!-- roulette -->
+          <div class="panel reveal">
+            <div class="panel__head">
+              <span class="panel__icon" aria-hidden="true">🎡</span>
+              <div>
+                <h3 class="panel__title">오늘 뭐 먹지?</h3>
+                <p class="panel__sub">결정 룰렛 · 항목은 직접 바꿀 수 있어요</p>
+              </div>
+            </div>
+            <p class="panel__desc">오늘의 고민을 넣고 돌려 보세요. 마음에 안 들면 한 번 더, 그게 인생입니다.</p>
+
+            <div class="wheel">
+              <span class="wheel__pointer" aria-hidden="true"></span>
+              <canvas class="wheel__canvas" id="wheelCanvas" width="720" height="720" role="img" aria-label="메뉴 결정 룰렛"></canvas>
+              <span class="wheel__hub" aria-hidden="true">🍽️</span>
+            </div>
+
+            <div class="wheel__result" id="wheelResult" aria-live="polite">돌리면 여기에 당첨 메뉴가 떠요</div>
+
+            <div class="wheel__actions">
+              <button class="btn" id="spinBtn" type="button">룰렛 돌리기</button>
+              <button class="btn btn--quiet btn--sm" id="resetWheel" type="button">기본 항목으로</button>
+            </div>
+
+            <div class="roulette-items" id="rouletteTags" aria-label="룰렛 항목"></div>
+            <form class="inline-form" id="rouletteForm">
+              <label class="sr-only" for="rouletteInput">룰렛에 추가할 메뉴</label>
+              <input class="field" id="rouletteInput" type="text" maxlength="14" placeholder="메뉴 추가 (예: 마라탕)" autocomplete="off" />
+              <button class="btn btn--sm" type="submit">추가</button>
+            </form>
+          </div>
+
+          <!-- balance game -->
+          <div class="panel reveal" style="--d: .1s">
+            <div class="panel__head">
+              <span class="panel__icon" aria-hidden="true">💬</span>
+              <div>
+                <h3 class="panel__title">밸런스 게임</h3>
+                <p class="panel__sub">둘 중 하나만 고른다면?</p>
+              </div>
+            </div>
+            <p class="panel__desc">정답은 없습니다. 다만 결과를 보고 웃을 준비는 하세요. <span style="opacity: .72">(퍼센트는 재미로 지어낸 우리 집 여론입니다.)</span></p>
+
+            <div class="balance__stage">
+              <p class="balance__idx" id="balanceIdx">ROUND 01</p>
+              <h4 class="balance__q" id="balanceQ">질문을 불러오는 중…</h4>
+
+              <div class="balance__opts">
+                <button class="opt" id="optA" type="button">
+                  <span class="opt__bar" aria-hidden="true"></span>
+                  <span class="opt__emoji" id="optAEmoji" aria-hidden="true">🍜</span>
+                  <span class="opt__text" id="optAText">A</span>
+                  <span class="opt__pct" id="optAPct"></span>
+                </button>
+                <span class="balance__vs" aria-hidden="true">vs</span>
+                <button class="opt" id="optB" type="button">
+                  <span class="opt__bar" aria-hidden="true"></span>
+                  <span class="opt__emoji" id="optBEmoji" aria-hidden="true">🍚</span>
+                  <span class="opt__text" id="optBText">B</span>
+                  <span class="opt__pct" id="optBPct"></span>
+                </button>
+              </div>
+
+              <p class="balance__comment" id="balanceComment" aria-live="polite"></p>
+
+              <div class="balance__foot">
+                <span class="balance__score" id="balanceScore">아직 고른 적 없음 · 0문제 참여</span>
+                <button class="btn btn--quiet btn--sm" id="nextBalance" type="button">다음 질문 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Guestbook ================= -->
+    <section class="section guest" id="guestbook">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Guestbook</p>
+          <h2 class="section__title">한 줄 남기고 <em>가세요</em></h2>
+          <p class="section__desc">
+            잘 다녀갔다는 인사, 오늘의 날씨, 갑자기 떠오른 생각까지.
+            짧아도 괜찮아요. 이 페이지에 남는 건 다 반가운 말이니까요.
+          </p>
+        </header>
+
+        <div class="guest__layout">
+          <div class="panel reveal">
+            <form class="guest-form" id="guestForm">
+              <div class="row">
+                <label class="sr-only" for="guestName">이름</label>
+                <input class="field" id="guestName" type="text" maxlength="12" placeholder="이름 (비우면 익명의 방문자)" autocomplete="nickname" />
+              </div>
+              <div class="row">
+                <label class="sr-only" for="guestMsg">한 줄 메모</label>
+                <textarea class="field" id="guestMsg" maxlength="140" placeholder="예: 오늘 저녁은 룰렛이 골라 줬어요. 고맙습니다 🌙" required></textarea>
+              </div>
+              <p class="counter"><span id="guestCountChars">0</span> / 140</p>
+              <button class="btn" type="submit">남기기 💫</button>
+              <p class="fortune__note">
+                남긴 글은 이 브라우저(localStorage)에만 저장됩니다. 서버로 전송되지 않고, 내 기기에서만 보여요.
+                미리 채워 둔 예시 글은 지울 수 없습니다.
+              </p>
+            </form>
+          </div>
+
+          <div class="reveal" style="--d: .1s">
+            <div class="guest__list" id="guestList" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <p class="footer__word">또 놀러 와요<span>.</span></p>
+          <p class="footer__note" style="margin-top: 14px;">
+            이 페이지는 땅후니와 기유미가 아주 조금씩 고쳐 가는 중입니다.
+            오늘 남긴 한마디가 내일의 이 페이지를 조금 더 따뜻하게 만들어요.
+          </p>
+        </div>
+        <div>
+          <nav class="footer__links" aria-label="바닥글 메뉴">
+            <a href="#special">오늘의 스페셜</a>
+            <a href="#story">우리 이야기</a>
+            <a href="#play">놀이터</a>
+            <a href="#guestbook">방명록</a>
+            <a href="#top">맨 위로 ↑</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2025</span> 땅후니 &amp; 기유미</span>
+        <span>Made with <span class="heart" aria-hidden="true">♥</span> and a lot of coffee</span>
+      </div>
+    </div>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
