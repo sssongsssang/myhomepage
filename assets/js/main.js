@@ -743,7 +743,7 @@
     }
     if (balanceComment) {
       balanceComment.textContent = "";
-      var prefix = choice === "a" ? "당신은 " + q.a.text + ". " : "당신은 " + q.b.text + ". ";
+      var prefix = choice === "a" ? "당신은 " + q.a.text + "." : "당신은 " + q.b.text + ".";
       balanceComment.appendChild(document.createTextNode("“" + prefix + "” "));
       var b = document.createElement("b");
       b.textContent = choice === "a" ? q.commentA : q.commentB;
