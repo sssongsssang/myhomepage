@@ -114,6 +114,26 @@ export class Globe {
     this.glow.addColorStop(0, "rgba(139,233,255,0.13)");
     this.glow.addColorStop(0.55, "rgba(139,233,255,0.05)");
     this.glow.addColorStop(1, "rgba(139,233,255,0)");
+
+    // pre-baked dot colours (avoids building thousands of strings per frame)
+    this.styles = [];
+    for (let i = 0; i < 12; i++) {
+      const k = i / 11;
+      this.styles.push(`rgba(230,249,255,${(0.12 + k * 0.86).toFixed(3)})`);
+      this.styles.push(`rgba(150,202,226,${(0.06 + k * 0.62).toFixed(3)})`);
+    }
+
+    // the atmosphere is drawn once per size, then blitted
+    this.glowSprite = document.createElement("canvas");
+    this.glowSprite.width = Math.max(1, Math.floor(this.w));
+    this.glowSprite.height = Math.max(1, Math.floor(this.h));
+    const gctx = this.glowSprite.getContext("2d");
+    const grad = gctx.createRadialGradient(this.cx, this.cy, this.R * 0.2, this.cx, this.cy, this.R * 1.55);
+    grad.addColorStop(0, "rgba(139,233,255,0.14)");
+    grad.addColorStop(0.55, "rgba(139,233,255,0.05)");
+    grad.addColorStop(1, "rgba(139,233,255,0)");
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, this.w, this.h);
   }
 
   buildDots() {
@@ -341,11 +361,8 @@ export class Globe {
     const { cx, cy, R } = this;
     ctx.clearRect(0, 0, this.w, this.h);
 
-    // atmosphere
-    if (this.glow) {
-      ctx.fillStyle = this.glow;
-      ctx.fillRect(0, 0, this.w, this.h);
-    }
+    // atmosphere (cached bitmap)
+    if (this.glowSprite) ctx.drawImage(this.glowSprite, 0, 0, this.w, this.h);
 
     // outer rings
     ctx.strokeStyle = "rgba(255,255,255,0.10)";
@@ -359,11 +376,13 @@ export class Globe {
     ctx.arc(cx, cy, R * 1.11, 0, TAU);
     ctx.stroke();
 
-    // dots: land bright, ocean barely there
+    // dots, bucketed by shade so the canvas changes state only a few times
     const cosY = Math.cos(this.rotY);
     const sinY = Math.sin(this.rotY);
     const cosX = Math.cos(this.rotX);
     const sinX = Math.sin(this.rotX);
+    const buckets = this.buckets || (this.buckets = Array.from({ length: 24 }, () => []));
+    for (let i = 0; i < buckets.length; i++) buckets[i].length = 0;
     for (let i = 0; i < this.dots.length; i++) {
       const d = this.dots[i];
       const xr = d.x * cosY + d.z * sinY;
@@ -374,30 +393,21 @@ export class Globe {
       const sx = cx + xr * R;
       const sy = cy - yr * R;
       const depth = (zr2 + 0.08) / 1.08;
-      // directional light from the upper left keeps the sphere three-dimensional
       const lambert = xr * -0.46 + yr * 0.58 + zr2 * 0.67;
-      const light = 0.45 + Math.max(0, lambert) * 0.95;
+      const light = 0.5 + Math.max(0, lambert) * 0.8;
+      const k = Math.max(0, Math.min(11, Math.round(depth * light * 11)));
+      const b = buckets[k * 2 + (depth > 0.5 ? 0 : 1)];
       const size = 0.75 + depth * 0.85;
-      if (depth > 0.55) {
-        ctx.fillStyle = `rgba(230,249,255,${Math.min(0.98, (0.3 + depth * 0.75) * light)})`;
-      } else {
-        ctx.fillStyle = `rgba(152,204,228,${Math.min(0.9, (0.14 + depth * 0.52) * light)})`;
-      }
-      ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+      b.push(sx - size / 2, sy - size / 2, size);
     }
-
-    // terminator shading
-    const shade = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    shade.addColorStop(0, "rgba(6,7,10,0)");
-    shade.addColorStop(0.72, "rgba(6,7,10,0.10)");
-    shade.addColorStop(1, "rgba(6,7,10,0.42)");
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, TAU);
-    ctx.clip();
-    ctx.fillStyle = shade;
-    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.restore();
+    for (let i = 0; i < buckets.length; i++) {
+      const b = buckets[i];
+      if (!b.length) continue;
+      ctx.fillStyle = this.styles[i];
+      for (let j = 0; j < b.length; j += 3) {
+        ctx.fillRect(b[j], b[j + 1], b[j + 2], b[j + 2]);
+      }
+    }
 
     // city pins
     this.pins = [];
