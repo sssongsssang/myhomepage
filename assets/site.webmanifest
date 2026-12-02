@@ -1,16 +1,17 @@
 {
-  "name": "땅후니 & 기유미 — 데일리 스페셜",
-  "short_name": "땅후니&기유미",
-  "description": "오늘의 카드, 기분별 추천, 메뉴 결정 룰렛, 밸런스 게임, 방명록이 있는 작은 홈페이지.",
-  "lang": "ko-KR",
+  "name": "TTANGHOONI & KIYUMI — A Small Universe for Two",
+  "short_name": "T&K",
+  "description": "A flow field, a spinning earth, a lo-fi deck and a playground that answers in music.",
+  "lang": "en",
   "start_url": "../",
   "scope": "../",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#fbf6ef",
-  "theme_color": "#d3673a",
+  "orientation": "any",
+  "background_color": "#06070a",
+  "theme_color": "#06070a",
   "icons": [
     { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

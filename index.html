@@ -1,481 +1,428 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-
-  <title>땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫</title>
-  <meta name="description" content="땅후니와 기유미가 하루에 한 줄씩 채워 가는 작은 홈페이지. 오늘의 카드, 기분별 추천, 메뉴 결정 룰렛, 밸런스 게임, 방명록까지 놀다 가세요." />
-  <meta name="author" content="땅후니 &amp; 기유미" />
-  <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>TTANGHOONI &amp; KIYUMI — A Small Universe for Two</title>
+  <meta name="description" content="Not a blog. A room you can touch: a particle field that follows your hand, an earth you can spin, rain you can mix, and a playground that answers in music." />
+  <meta name="author" content="TTANGHOONI &amp; KIYUMI" />
+  <meta name="theme-color" content="#06070a" />
   <link rel="canonical" href="https://sssongsssang.github.io/myhomepage/" />
 
-  <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="땅후니 &amp; 기유미" />
-  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="TTANGHOONI &amp; KIYUMI" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
   <meta property="og:url" content="https://sssongsssang.github.io/myhomepage/" />
-  <meta property="og:title" content="땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫" />
-  <meta property="og:description" content="오늘의 카드 한 장, 기분 한 스푼. 저녁 메뉴는 룰렛에게 물어보세요. 땅후니와 기유미의 작은 놀이터." />
-  <meta property="og:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.jpg" />
+  <meta property="og:title" content="TTANGHOONI &amp; KIYUMI — A Small Universe for Two" />
+  <meta property="og:description" content="A flow field, a spinning earth, a lo-fi deck and a playground that answers in music. No login. Just play." />
+  <meta property="og:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="노을빛 옥상 테라스, 따뜻한 조명과 두 개의 머그컵" />
+  <meta property="og:image:alt" content="Dark editorial cover reading A SMALL UNIVERSE FOR TWO" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="땅후니 &amp; 기유미 — 데일리 스페셜, 오늘의 시작 💫" />
-  <meta name="twitter:description" content="오늘의 카드 한 장, 기분 한 스푼. 저녁 메뉴는 룰렛에게 물어보세요." />
-  <meta name="twitter:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.jpg" />
+  <meta name="twitter:title" content="TTANGHOONI &amp; KIYUMI — A Small Universe for Two" />
+  <meta name="twitter:description" content="A flow field, a spinning earth, a lo-fi deck and a playground that answers in music." />
+  <meta name="twitter:image" content="https://sssongsssang.github.io/myhomepage/assets/img/og.png" />
 
-  <!-- Icons -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="assets/site.webmanifest" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
-
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
-
-  <!-- set theme before first paint to avoid a flash -->
-  <script>
-    (function () {
-      var theme = null;
-      try {
-        var raw = localStorage.getItem("thgi.theme");
-        if (raw) theme = JSON.parse(raw);
-      } catch (e) { theme = null; }
-      if (theme !== "dark" && theme !== "light") {
-        try {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        } catch (e) { theme = "light"; }
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "땅후니 & 기유미",
-    "alternateName": "데일리 스페셜, 오늘의 시작",
-    "url": "https://sssongsssang.github.io/myhomepage/",
-    "inLanguage": "ko-KR",
-    "description": "오늘의 카드, 기분별 추천, 메뉴 결정 룰렛, 밸런스 게임, 방명록이 있는 작은 홈페이지."
-  }
-  </script>
 </head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
 
-<body id="top">
-  <a class="skip-link" href="#main">본문으로 바로 가기</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- ================= Header ================= -->
-  <header class="site-header" id="siteHeader">
-    <nav class="nav" aria-label="주요 메뉴">
-      <a class="brand" href="#top" aria-label="맨 위로">
-        <span class="brand__mark" aria-hidden="true">🌙</span>
-        <span>땅후니 <span class="brand__amp">&amp;</span> 기유미</span>
-      </a>
-
-      <div class="nav__links">
-        <a class="nav__link" href="#special">오늘의 스페셜</a>
-        <a class="nav__link" href="#story">우리 이야기</a>
-        <a class="nav__link" href="#play">놀이터</a>
-        <a class="nav__link" href="#guestbook">방명록</a>
-      </div>
-
-      <div class="nav__tools">
-        <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2" />
-            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
-          </svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z" />
-          </svg>
-        </button>
-        <button class="icon-btn nav__toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <div class="nav__drawer" id="navDrawer">
-    <a href="#special">오늘의 스페셜</a>
-    <a href="#story">우리 이야기</a>
-    <a href="#play">놀이터</a>
-    <a href="#guestbook">방명록</a>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <span class="boot__mark">T<span class="boot__amp">&amp;</span>K</span>
+      <span class="boot__bar"><i></i></span>
+      <span class="boot__meta">TUNING THE ROOM — <span id="bootPct">00</span>%</span>
+    </div>
   </div>
 
-  <main id="main">
-    <!-- ================= Hero ================= -->
-    <section class="hero" aria-label="환영합니다">
-      <div class="hero__media" aria-hidden="true"></div>
-      <div class="hero__veil" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="grain" aria-hidden="true"></div>
 
-      <div class="hero__inner">
-        <p class="hero__eyebrow">A little corner for two</p>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="TTANGHOONI and KIYUMI — top">
+      <span class="nav__mark">T<i>&amp;</i>K</span>
+      <span class="nav__word">TTANGHOONI <em>&amp;</em> KIYUMI</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#index" data-i18n="nav.index">Index</a>
+      <a href="#earth" data-i18n="nav.earth">Earth</a>
+      <a href="#deck" data-i18n="nav.deck">Deck</a>
+      <a href="#play" data-i18n="nav.play">Play</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__clock" id="navClock" aria-hidden="true">SEOUL 00:00:00</span>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language to Korean" aria-pressed="false">
+        <span class="lang__opt is-on" data-lang-opt="en">EN</span>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <span class="lang__opt" data-lang-opt="ko">KO</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="flowCanvas" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__top">
+          <p class="eyebrow reveal">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">SEOUL · 37.49°N 127.11°E · OPEN 24/7</span>
+          </p>
+          <p class="hero__status reveal" aria-hidden="true">
+            <span id="fpsLabel">60</span> FPS · <span id="particleLabel">0</span> <span data-i18n="hero.particles">SIGNALS</span>
+          </p>
+        </div>
+
         <h1 class="hero__title">
-          <span>데일리 스페셜,</span>
-          <span class="line-2">오늘의 시작 <span class="hero__spark" aria-hidden="true">💫</span></span>
+          <span class="line reveal"><span data-i18n="hero.l1">A SMALL</span></span>
+          <span class="line line--accent reveal"><span data-i18n="hero.l2">UNIVERSE</span></span>
+          <span class="line reveal"><span data-i18n="hero.l3">FOR TWO.</span></span>
         </h1>
-        <p class="hero__lede">
-          땅후니와 기유미가 하루에 한 줄씩 채워 가는 아주 사적인 홈페이지.
-          오늘의 카드를 뽑고, 저녁 메뉴를 정하고, 한마디 남기고 가세요.
-        </p>
-        <div class="hero__meta">
-          <span id="todayLabel">오늘</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span id="greeting">오늘도 반가워요</span>
-        </div>
-        <div class="hero__cta">
-          <a class="btn" href="#special">오늘의 카드 뽑기 <span aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#play">놀이터 구경하기</a>
-        </div>
-      </div>
 
-      <div class="hero__clock" aria-hidden="true">
-        <span>우리 집 시계</span>
-        <strong id="clock">--:--</strong>
+        <div class="hero__foot">
+          <p class="hero__lede reveal" data-i18n="hero.lede">
+            Not a blog. A room you can touch — a flow field that follows your hand,
+            an earth you can spin, rain you can mix, and a playground that answers in music.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--solid magnetic" href="#index">
+              <span data-i18n="hero.cta1">Enter the room</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+            <button class="btn btn--ghost magnetic" type="button" data-go-deck>
+              <span data-i18n="hero.cta2">Listen first</span>
+              <span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="hero__scroll" aria-hidden="true">
-        <span>scroll</span>
-        <i></i>
+        <span data-i18n="hero.scroll">SCROLL TO EXPLORE</span>
+        <span class="hero__scrollLine"><i></i></span>
+      </div>
+      <div class="hero__coords" aria-hidden="true">37.4959 / 127.1169</div>
+    </section>
+
+    <!-- ============ MANIFESTO / INDEX ============ -->
+    <section class="section index" id="index">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="num">00</span> <span data-i18n="index.eyebrow">THE ROOM</span></p>
+        <h2 class="h2 reveal" data-i18n="index.title">Four things<br />to touch.</h2>
+        <p class="section__lede reveal" data-i18n="index.lede">
+          Everything here is drawn, synthesized and simulated in the browser.
+          No images, no accounts, nothing to sign up for. Drag, tap, listen.
+        </p>
+      </div>
+
+      <div class="bento">
+        <a class="card card--wide card--flow reveal" href="#earth" data-bento="earth">
+          <div class="card__top">
+            <span class="card__num">01</span>
+            <span class="card__tag" data-i18n="card.flow.tag">POINT &amp; DRAG</span>
+          </div>
+          <h3 class="card__title" data-i18n="card.flow.title">Flow field</h3>
+          <p class="card__text" data-i18n="card.flow.text">A living particle field that leans toward your hand.</p>
+          <canvas class="card__canvas" data-mini="flow" aria-hidden="true"></canvas>
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+
+        <div class="card card--manifesto reveal">
+          <div class="card__top">
+            <span class="card__tag" data-i18n="card.why.tag">WHY</span>
+            <span class="card__sig">T<span>&amp;</span>K</span>
+          </div>
+          <p class="card__quote" data-i18n="card.why.text">Because the internet got boring. Two people, one small page, made to be played with — no login, no cookies, no noise.</p>
+        </div>
+
+        <a class="card card--earth reveal" href="#earth" data-bento="earth">
+          <div class="card__top">
+            <span class="card__num">02</span>
+            <span class="card__tag" data-i18n="card.earth.tag">SPIN THE GLOBE</span>
+          </div>
+          <h3 class="card__title" data-i18n="card.earth.title">Earth</h3>
+          <p class="card__text" data-i18n="card.earth.text">Nine cities, their real local time, one line each.</p>
+          <canvas class="card__canvas" data-mini="earth" aria-hidden="true"></canvas>
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+
+        <a class="card card--deck reveal" href="#deck" data-bento="deck">
+          <div class="card__top">
+            <span class="card__num">03</span>
+            <span class="card__tag" data-i18n="card.deck.tag">MIX THE NIGHT</span>
+          </div>
+          <h3 class="card__title" data-i18n="card.deck.title">Deck</h3>
+          <p class="card__text" data-i18n="card.deck.text">Rain, deep synth, lo-fi beat, vinyl dust — synthesized live.</p>
+          <div class="card__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+
+        <a class="card card--wide card--play reveal" href="#play" data-bento="play">
+          <div class="card__top">
+            <span class="card__num">04</span>
+            <span class="card__tag" data-i18n="card.play.tag">MAKE IT SING</span>
+          </div>
+          <h3 class="card__title" data-i18n="card.play.title">Playground</h3>
+          <p class="card__text" data-i18n="card.play.text">Physics balls tuned to a pentatonic scale. You can't play a wrong note.</p>
+          <div class="card__notes" aria-hidden="true">
+            <span>A</span><span>C</span><span>D</span><span>E</span><span>G</span>
+          </div>
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" /></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>SEOUL <i>✦</i> TOKYO <i>✦</i> PARIS <i>✦</i> LONDON <i>✦</i> NEW YORK <i>✦</i> REYKJAVIK <i>✦</i> CAIRO <i>✦</i> SÃO PAULO <i>✦</i> SYDNEY <i>✦</i></span>
+          <span>SEOUL <i>✦</i> TOKYO <i>✦</i> PARIS <i>✦</i> LONDON <i>✦</i> NEW YORK <i>✦</i> REYKJAVIK <i>✦</i> CAIRO <i>✦</i> SÃO PAULO <i>✦</i> SYDNEY <i>✦</i></span>
+        </div>
       </div>
     </section>
 
-    <!-- ================= Marquee ================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span class="marquee__item">든든한 비서</span>
-          <span class="marquee__item">소확행 수집가</span>
-          <span class="marquee__item">주말 브런치 원정대</span>
-          <span class="marquee__item">커피는 아이스</span>
-          <span class="marquee__item">계획 세우면 마음이 편함</span>
-          <span class="marquee__item">영화는 엔딩크레딧까지</span>
-          <span class="marquee__item">산책은 천천히</span>
-          <span class="marquee__item">디저트는 두 개</span>
-        </div>
-        <div class="marquee__group">
-          <span class="marquee__item">든든한 비서</span>
-          <span class="marquee__item">소확행 수집가</span>
-          <span class="marquee__item">주말 브런치 원정대</span>
-          <span class="marquee__item">커피는 아이스</span>
-          <span class="marquee__item">계획 세우면 마음이 편함</span>
-          <span class="marquee__item">영화는 엔딩크레딧까지</span>
-          <span class="marquee__item">산책은 천천히</span>
-          <span class="marquee__item">디저트는 두 개</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= Daily special ================= -->
-    <section class="section" id="special">
-      <div class="blob blob--peach" style="top: 4%; left: -14%" aria-hidden="true"></div>
-      <div class="wrap">
-        <header class="section__head reveal">
-          <p class="eyebrow">Daily Special</p>
-          <h2 class="section__title">오늘의 카드 한 장,<br /><em>기분 한 스푼</em></h2>
-          <p class="section__desc">
-            아침에 열어도 좋고, 잠들기 전에 열어도 좋아요.
-            카드는 자정이 지나면 조용히 새로 섞입니다. 급하지 않으니까, 마음이 가는 쪽부터 눌러 보세요.
+    <!-- ============ EARTH ============ -->
+    <section class="section earth" id="earth">
+      <div class="earth__layout">
+        <div class="earth__copy">
+          <p class="eyebrow reveal"><span class="num">02</span> <span data-i18n="earth.eyebrow">EARTH</span></p>
+          <h2 class="h2 reveal" data-i18n="earth.title">It's already<br />tomorrow<br />somewhere.</h2>
+          <p class="section__lede reveal" data-i18n="earth.lede">
+            Drag the sphere. Every dot is a direction, every pin a place we'd go tonight.
+            Tap a city for its clock, its mood, and how far it is from here.
           </p>
-        </header>
 
-        <div class="daily">
-          <!-- fortune card -->
-          <div class="daily__col reveal">
-            <div class="fortune">
-              <div class="flip" id="fortuneCard" role="button" tabindex="0" aria-label="오늘의 카드 열기">
-                <div class="flip__inner">
-                  <div class="flip__face flip__front">
-                    <span class="flip__moon" aria-hidden="true">🌙</span>
-                    <p class="flip__kicker">Today&#39;s Card</p>
-                    <p class="flip__hint">눌러서 오늘의 카드를<br />열어 보세요</p>
-                    <span class="flip__seal">💫 카드 한 장</span>
-                  </div>
-                  <div class="flip__face flip__back">
-                    <p class="flip__label" id="fortuneLabel">오늘의 한 줄</p>
-                    <h3 class="flip__title" id="fortuneTitle">—</h3>
-                    <p class="flip__line" id="fortuneLine">—</p>
-                    <blockquote class="flip__quote">
-                      <span id="fortuneQuote">—</span>
-                      <cite id="fortuneAuthor">—</cite>
-                    </blockquote>
-                    <ul class="lucky" aria-label="오늘의 행운 아이템">
-                      <li><span>행운의 색</span><b id="luckyColor">—</b></li>
-                      <li><span>행운의 물건</span><b id="luckyItem">—</b></li>
-                      <li><span>행운의 시간</span><b id="luckyTime">—</b></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="fortune__actions">
-                <span class="fortune__note" id="fortuneNote">카드는 하루에 한 번, 자정에 새로 섞여요.</span>
-                <button class="btn btn--quiet btn--sm" id="redrawBtn" type="button">카드 다시 섞기</button>
-              </div>
+          <div class="citypanel reveal" id="cityPanel" aria-live="polite">
+            <div class="citypanel__head">
+              <h3 class="citypanel__name" id="cityName">Seoul</h3>
+              <span class="citypanel__code" id="cityCode">KST · UTC+9</span>
+            </div>
+            <p class="citypanel__time" id="cityTime">00:00:00</p>
+            <p class="citypanel__line" id="cityLine">Neon and late-night noodles. Home.</p>
+            <div class="citypanel__meta">
+              <span id="cityCoord">37.57°N 126.98°E</span>
+              <span id="cityDist">0 km from Seoul</span>
             </div>
           </div>
 
-          <!-- mood picker -->
-          <div class="daily__col reveal" style="--d: .1s">
-            <div class="card mood">
-              <div class="mood__head">
-                <div>
-                  <h3 class="mood__q">지금 기분은 어때요?</h3>
-                  <p class="mood__sub">기분을 고르면 오늘 어울리는 커피·음악·소확행을 골라 드려요.</p>
-                </div>
-                <img class="mood__art" src="assets/img/still-life.webp" alt="" width="900" height="900" loading="lazy" />
-              </div>
+          <div class="chips reveal" id="cityChips" role="group" aria-label="Cities"></div>
+        </div>
 
-              <div class="mood__chips" id="moodChips" role="group" aria-label="기분 선택"></div>
-
-              <div class="mood__result" id="moodResult" aria-live="polite">
-                <div class="mood__row">
-                  <div class="mood__ico" aria-hidden="true">☕</div>
-                  <div>
-                    <p class="mood__k">Coffee</p>
-                    <p class="mood__v" id="moodCoffee">위에서 기분을 골라 주세요.</p>
-                  </div>
-                </div>
-                <div class="mood__row">
-                  <div class="mood__ico" aria-hidden="true">🎧</div>
-                  <div>
-                    <p class="mood__k">Music</p>
-                    <p class="mood__v" id="moodMusic">오늘의 배경음악이 여기에 나와요.</p>
-                  </div>
-                </div>
-                <div class="mood__row">
-                  <div class="mood__ico" aria-hidden="true">✨</div>
-                  <div>
-                    <p class="mood__k">Small joy</p>
-                    <p class="mood__v" id="moodSmall">아주 작고 확실한 행복 하나.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="earth__stage reveal">
+          <canvas id="globeCanvas" class="globe" aria-label="Interactive dot-matrix globe. Drag to rotate, tap a city pin for local time." role="img"></canvas>
+          <div class="globe__hint" id="globeHint">
+            <span data-i18n="earth.hint">DRAG TO SPIN · TAP A CITY</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>
+          </div>
+          <div class="globe__hud" aria-hidden="true">
+            <span id="globeLon">LON 126.98°</span>
+            <span id="globeLat">LAT 37.57°</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= Story ================= -->
-    <section class="section" id="story">
-      <div class="blob blob--plum" style="top: 18%; right: -16%" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="story__top">
-          <figure class="frame reveal">
-            <img src="assets/img/two-of-us.webp" alt="나무 아래 벤치에 나란히 앉은 곰과 토끼 일러스트" width="900" height="900" loading="lazy" />
-            <figcaption class="frame__cap">우리, 이렇게 앉아 있는 걸 좋아해요</figcaption>
-          </figure>
+    <!-- ============ DECK ============ -->
+    <section class="section deck" id="deck">
+      <div class="section__head">
+        <p class="eyebrow reveal"><span class="num">03</span> <span data-i18n="deck.eyebrow">THE DECK</span></p>
+        <h2 class="h2 reveal" data-i18n="deck.title">Four channels.<br />One night.</h2>
+        <p class="section__lede reveal" data-i18n="deck.lede">
+          No files, no streams — every sound is generated in your browser right now.
+          Slide a fader, leave it running, and let the room fill up.
+        </p>
+      </div>
 
-          <div class="story__copy reveal" style="--d: .08s">
-            <p class="eyebrow">Our Story</p>
-            <h2 class="section__title">한 사람은 계획을,<br />한 사람은 간식을.<br /><em>그래서 잘 굴러갑니다</em></h2>
-            <p class="section__desc">
-              땅후니는 해야 할 일을 미리 적어 두고, 기유미는 그 사이에 웃을 일을 끼워 넣습니다.
-              한 명이 지도를 펴면 다른 한 명이 간식을 챙기는 식이죠.
-              이 페이지도 그렇게, 둘이서 조금씩 고쳐 가는 중입니다.
-            </p>
-            <ul class="rules">
-              <li><b>01</b><span><strong>싸우면 30분 안에 화해하기.</strong> 길게 끌면 둘 다 손해니까요.</span></li>
-              <li><b>02</b><span><strong>디저트는 무조건 나눠 먹기.</strong> 한 입씩이 두 배로 맛있으니까.</span></li>
-              <li><b>03</b><span><strong>계획은 반만, 나머지는 즉흥으로.</strong> 그래야 여행이 여행 같아서.</span></li>
-            </ul>
+      <div class="console reveal" id="console">
+        <div class="console__bar">
+          <div class="console__brand">
+            <span class="console__logo">T&amp;K</span>
+            <span class="console__model">TH—01<br /><em>NIGHT MIXER</em></span>
+          </div>
+          <div class="console__state">
+            <span class="led" id="powerLed" aria-hidden="true"></span>
+            <span class="console__onair" id="onairLabel" data-i18n="deck.standby">STANDBY</span>
+            <span class="console__bpm" id="bpmLabel">72 BPM · A MIN</span>
+          </div>
+          <button class="power" id="powerBtn" type="button" aria-pressed="false" aria-label="Power on the audio deck">
+            <span class="power__icon" aria-hidden="true"></span>
+            <span data-i18n="deck.power">POWER</span>
+          </button>
+        </div>
+
+        <div class="console__body">
+          <div class="channels">
+            <div class="ch" data-ch="rain">
+              <div class="ch__head">
+                <button class="ch__pad" type="button" data-ch-toggle="rain" aria-pressed="false" aria-label="Toggle rain channel">
+                  <span class="ch__padLed" aria-hidden="true"></span>
+                </button>
+                <div class="ch__id">
+                  <span class="ch__num">CH 1</span>
+                  <span class="ch__name" data-i18n="deck.ch.rain">RAIN</span>
+                </div>
+                <span class="ch__val" data-ch-val="rain">0</span>
+              </div>
+              <input class="fader" type="range" min="0" max="100" value="0" data-ch-slider="rain" aria-label="Rain volume" />
+              <span class="ch__note" data-i18n="deck.ch.rainNote">Seoul, 2 a.m. — window open</span>
+            </div>
+
+            <div class="ch" data-ch="synth">
+              <div class="ch__head">
+                <button class="ch__pad" type="button" data-ch-toggle="synth" aria-pressed="false" aria-label="Toggle deep synth channel">
+                  <span class="ch__padLed" aria-hidden="true"></span>
+                </button>
+                <div class="ch__id">
+                  <span class="ch__num">CH 2</span>
+                  <span class="ch__name" data-i18n="deck.ch.synth">DEEP SYNTH</span>
+                </div>
+                <span class="ch__val" data-ch-val="synth">0</span>
+              </div>
+              <input class="fader" type="range" min="0" max="100" value="0" data-ch-slider="synth" aria-label="Deep synth volume" />
+              <span class="ch__note" data-i18n="deck.ch.synthNote">Slow pad, low tide, no hurry</span>
+            </div>
+
+            <div class="ch" data-ch="beat">
+              <div class="ch__head">
+                <button class="ch__pad" type="button" data-ch-toggle="beat" aria-pressed="false" aria-label="Toggle lo-fi beat channel">
+                  <span class="ch__padLed" aria-hidden="true"></span>
+                </button>
+                <div class="ch__id">
+                  <span class="ch__num">CH 3</span>
+                  <span class="ch__name" data-i18n="deck.ch.beat">LO-FI BEAT</span>
+                </div>
+                <span class="ch__val" data-ch-val="beat">0</span>
+              </div>
+              <input class="fader" type="range" min="0" max="100" value="0" data-ch-slider="beat" aria-label="Lo-fi beat volume" />
+              <span class="ch__note" data-i18n="deck.ch.beatNote">72 bpm, brushed snare, tape hiss</span>
+            </div>
+
+            <div class="ch" data-ch="vinyl">
+              <div class="ch__head">
+                <button class="ch__pad" type="button" data-ch-toggle="vinyl" aria-pressed="false" aria-label="Toggle vinyl crackle channel">
+                  <span class="ch__padLed" aria-hidden="true"></span>
+                </button>
+                <div class="ch__id">
+                  <span class="ch__num">CH 4</span>
+                  <span class="ch__name" data-i18n="deck.ch.vinyl">VINYL</span>
+                </div>
+                <span class="ch__val" data-ch-val="vinyl">0</span>
+              </div>
+              <input class="fader" type="range" min="0" max="100" value="0" data-ch-slider="vinyl" aria-label="Vinyl crackle volume" />
+              <span class="ch__note" data-i18n="deck.ch.vinylNote">Dust, pops, the good kind of wear</span>
+            </div>
+          </div>
+
+          <div class="scope">
+            <canvas id="scopeCanvas" aria-hidden="true"></canvas>
+            <div class="scope__grid" aria-hidden="true"></div>
+            <div class="scope__labels" aria-hidden="true"><span>L</span><span>R</span></div>
+          </div>
+
+          <div class="master">
+            <div class="master__top">
+              <span data-i18n="deck.master">MASTER</span>
+              <span class="master__val" id="masterVal">70</span>
+            </div>
+            <input class="fader fader--master" type="range" min="0" max="100" value="70" id="masterSlider" aria-label="Master volume" />
+            <div class="knob" aria-hidden="true"><i id="knobDial"></i></div>
+            <p class="master__hint" data-i18n="deck.hint">Headphones recommended. Tap POWER, then a channel.</p>
           </div>
         </div>
 
-        <div class="wish__head reveal">
-          <h3 class="wish__title">우리 집 논쟁, 결론은 이렇습니다</h3>
-          <span class="section__desc" style="margin: 0; font-size: 13px;">세 번 싸우고 한 번 웃는 주제들</span>
+        <div class="console__foot" aria-hidden="true">
+          <span>WEB AUDIO API</span>
+          <span class="screw"></span>
+          <span>NO SAMPLES · NO STREAMS</span>
+          <span class="screw"></span>
+          <span id="sampleRateLabel">48 kHz</span>
         </div>
-        <div class="chem" id="chemGrid"></div>
-
-        <div class="wish__head reveal">
-          <h3 class="wish__title">버킷리스트, 하나씩 지워 가는 중</h3>
-          <div class="wish__progress">
-            <div class="wish__bar" aria-hidden="true"><i id="wishBar"></i></div>
-            <span id="wishCount">0 / 0</span>
-          </div>
-        </div>
-        <div class="wish" id="wishGrid"></div>
-        <p class="fortune__note" style="margin-top: 12px;">체크 표시는 이 브라우저에만 저장돼요. 서버로는 아무것도 보내지 않습니다.</p>
-
-        <ol class="timeline reveal" id="timeline"></ol>
       </div>
     </section>
 
-    <!-- ================= Playground ================= -->
+    <!-- ============ PLAY ============ -->
     <section class="section play" id="play">
-      <div class="wrap">
-        <header class="section__head reveal">
-          <p class="eyebrow">Playground</p>
-          <h2 class="section__title">놀다 가세요, <em>얼마든지</em></h2>
-          <p class="section__desc">
-            결정을 못 내릴 때, 심심할 때, 누군가와 의견이 갈릴 때.
-            셋 다 여기서 해결됩니다. (책임은 지지 않습니다.)
-          </p>
-        </header>
+      <div class="play__head">
+        <p class="eyebrow reveal"><span class="num">04</span> <span data-i18n="play.eyebrow">PLAYGROUND</span></p>
+        <h2 class="h2 reveal" data-i18n="play.title">Drop a note.<br />Literally.</h2>
+        <p class="section__lede reveal" data-i18n="play.lede">
+          Tap or drag anywhere in the dark. Each sphere is tuned to a pentatonic scale —
+          collisions and bounces make harmony, never a mistake.
+        </p>
+      </div>
 
-        <div class="play__grid">
-          <!-- roulette -->
-          <div class="panel reveal">
-            <div class="panel__head">
-              <span class="panel__icon" aria-hidden="true">🎡</span>
-              <div>
-                <h3 class="panel__title">오늘 뭐 먹지?</h3>
-                <p class="panel__sub">결정 룰렛 · 항목은 직접 바꿀 수 있어요</p>
-              </div>
-            </div>
-            <p class="panel__desc">오늘의 고민을 넣고 돌려 보세요. 마음에 안 들면 한 번 더, 그게 인생입니다.</p>
-
-            <div class="wheel">
-              <span class="wheel__pointer" aria-hidden="true"></span>
-              <canvas class="wheel__canvas" id="wheelCanvas" width="720" height="720" role="img" aria-label="메뉴 결정 룰렛"></canvas>
-              <span class="wheel__hub" aria-hidden="true">🍽️</span>
-            </div>
-
-            <div class="wheel__result" id="wheelResult" aria-live="polite">돌리면 여기에 당첨 메뉴가 떠요</div>
-
-            <div class="wheel__actions">
-              <button class="btn" id="spinBtn" type="button">룰렛 돌리기</button>
-              <button class="btn btn--quiet btn--sm" id="resetWheel" type="button">기본 항목으로</button>
-            </div>
-
-            <div class="roulette-items" id="rouletteTags" aria-label="룰렛 항목"></div>
-            <form class="inline-form" id="rouletteForm">
-              <label class="sr-only" for="rouletteInput">룰렛에 추가할 메뉴</label>
-              <input class="field" id="rouletteInput" type="text" maxlength="14" placeholder="메뉴 추가 (예: 마라탕)" autocomplete="off" />
-              <button class="btn btn--sm" type="submit">추가</button>
-            </form>
-          </div>
-
-          <!-- balance game -->
-          <div class="panel reveal" style="--d: .1s">
-            <div class="panel__head">
-              <span class="panel__icon" aria-hidden="true">💬</span>
-              <div>
-                <h3 class="panel__title">밸런스 게임</h3>
-                <p class="panel__sub">둘 중 하나만 고른다면?</p>
-              </div>
-            </div>
-            <p class="panel__desc">정답은 없습니다. 다만 결과를 보고 웃을 준비는 하세요. <span style="opacity: .72">(퍼센트는 재미로 지어낸 우리 집 여론입니다.)</span></p>
-
-            <div class="balance__stage">
-              <p class="balance__idx" id="balanceIdx">ROUND 01</p>
-              <h4 class="balance__q" id="balanceQ">질문을 불러오는 중…</h4>
-
-              <div class="balance__opts">
-                <button class="opt" id="optA" type="button">
-                  <span class="opt__bar" aria-hidden="true"></span>
-                  <span class="opt__emoji" id="optAEmoji" aria-hidden="true">🍜</span>
-                  <span class="opt__text" id="optAText">A</span>
-                  <span class="opt__pct" id="optAPct"></span>
-                </button>
-                <span class="balance__vs" aria-hidden="true">vs</span>
-                <button class="opt" id="optB" type="button">
-                  <span class="opt__bar" aria-hidden="true"></span>
-                  <span class="opt__emoji" id="optBEmoji" aria-hidden="true">🍚</span>
-                  <span class="opt__text" id="optBText">B</span>
-                  <span class="opt__pct" id="optBPct"></span>
-                </button>
-              </div>
-
-              <p class="balance__comment" id="balanceComment" aria-live="polite"></p>
-
-              <div class="balance__foot">
-                <span class="balance__score" id="balanceScore">아직 고른 적 없음 · 0문제 참여</span>
-                <button class="btn btn--quiet btn--sm" id="nextBalance" type="button">다음 질문 →</button>
-              </div>
-            </div>
-          </div>
+      <div class="play__stage reveal" id="playStage">
+        <canvas id="playCanvas" aria-label="Interactive physics playground. Tap to drop illuminated spheres that chime." role="img"></canvas>
+        <div class="play__hud">
+          <span class="play__count" id="playCount"></span>
+          <span class="play__note" id="noteReadout">A —</span>
         </div>
+        <div class="play__controls">
+          <button class="btn btn--chip" type="button" id="btnClear" data-i18n="play.clear">CLEAR</button>
+          <button class="btn btn--chip is-on" type="button" id="btnGravity" aria-pressed="true" data-i18n="play.gravity">GRAVITY ON</button>
+          <button class="btn btn--chip" type="button" id="btnBurst" data-i18n="play.burst">BURST</button>
+          <button class="btn btn--chip btn--sound" type="button" id="btnSound" aria-pressed="true" aria-label="Toggle playground sound">
+            <span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span data-i18n="play.sound">SOUND</span>
+          </button>
+        </div>
+        <p class="play__hint" id="playHint" data-i18n="play.hint">TAP ANYWHERE TO BEGIN</p>
       </div>
     </section>
 
-    <!-- ================= Guestbook ================= -->
-    <section class="section guest" id="guestbook">
-      <div class="wrap">
-        <header class="section__head reveal">
-          <p class="eyebrow">Guestbook</p>
-          <h2 class="section__title">한 줄 남기고 <em>가세요</em></h2>
-          <p class="section__desc">
-            잘 다녀갔다는 인사, 오늘의 날씨, 갑자기 떠오른 생각까지.
-            짧아도 괜찮아요. 이 페이지에 남는 건 다 반가운 말이니까요.
-          </p>
-        </header>
-
-        <div class="guest__layout">
-          <div class="panel reveal">
-            <form class="guest-form" id="guestForm">
-              <div class="row">
-                <label class="sr-only" for="guestName">이름</label>
-                <input class="field" id="guestName" type="text" maxlength="12" placeholder="이름 (비우면 익명의 방문자)" autocomplete="nickname" />
-              </div>
-              <div class="row">
-                <label class="sr-only" for="guestMsg">한 줄 메모</label>
-                <textarea class="field" id="guestMsg" maxlength="140" placeholder="예: 오늘 저녁은 룰렛이 골라 줬어요. 고맙습니다 🌙" required></textarea>
-              </div>
-              <p class="counter"><span id="guestCountChars">0</span> / 140</p>
-              <button class="btn" type="submit">남기기 💫</button>
-              <p class="fortune__note">
-                남긴 글은 이 브라우저(localStorage)에만 저장됩니다. 서버로 전송되지 않고, 내 기기에서만 보여요.
-                미리 채워 둔 예시 글은 지울 수 없습니다.
-              </p>
-            </form>
-          </div>
-
-          <div class="reveal" style="--d: .1s">
-            <div class="guest__list" id="guestList" aria-live="polite"></div>
-          </div>
+    <!-- ============ OUTRO ============ -->
+    <footer class="outro" id="outro">
+      <div class="outro__glow" aria-hidden="true"></div>
+      <p class="eyebrow reveal"><span data-i18n="outro.eyebrow">END OF THE ROOM</span></p>
+      <h2 class="outro__title reveal" data-i18n="outro.title">Stay<br /><em>a while.</em></h2>
+      <div class="outro__row">
+        <p class="outro__note reveal" data-i18n="outro.note">
+          Built by hand in Seoul — canvas, Web Audio, and a little affection.
+          Open to everyone. Nothing to sign up for.
+        </p>
+        <div class="outro__clock reveal">
+          <span class="outro__clockLabel" data-i18n="outro.seoul">SEOUL, RIGHT NOW</span>
+          <span class="outro__clockTime" id="outroClock">00:00:00</span>
+          <span class="outro__clockDate" id="outroDate">—</span>
         </div>
       </div>
-    </section>
+      <div class="outro__base">
+        <span class="outro__sig">TTANGHOONI <i>&amp;</i> KIYUMI</span>
+        <span data-i18n="outro.copy">© 2026 · MADE FOR TWO, OPEN TO EVERYONE</span>
+        <button class="outro__top" type="button" id="topBtn"><span data-i18n="outro.top">BACK TO TOP</span> ↑</button>
+      </div>
+    </footer>
   </main>
 
-  <!-- ================= Footer ================= -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer__top">
-        <div>
-          <p class="footer__word">또 놀러 와요<span>.</span></p>
-          <p class="footer__note" style="margin-top: 14px;">
-            이 페이지는 땅후니와 기유미가 아주 조금씩 고쳐 가는 중입니다.
-            오늘 남긴 한마디가 내일의 이 페이지를 조금 더 따뜻하게 만들어요.
-          </p>
-        </div>
-        <div>
-          <nav class="footer__links" aria-label="바닥글 메뉴">
-            <a href="#special">오늘의 스페셜</a>
-            <a href="#story">우리 이야기</a>
-            <a href="#play">놀이터</a>
-            <a href="#guestbook">방명록</a>
-            <a href="#top">맨 위로 ↑</a>
-          </nav>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span>© <span id="year">2025</span> 땅후니 &amp; 기유미</span>
-        <span>Made with <span class="heart" aria-hidden="true">♥</span> and a lot of coffee</span>
-      </div>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

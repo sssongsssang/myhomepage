@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sssongsssang.github.io/myhomepage/sitemap.xml

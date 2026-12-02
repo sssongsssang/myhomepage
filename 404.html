@@ -1,39 +1,94 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>길을 잃었어요 — 땅후니 &amp; 기유미</title>
+  <title>404 — Room not found · TTANGHOONI &amp; KIYUMI</title>
+  <meta name="theme-color" content="#06070a" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&amp;family=Gowun+Batang:wght@700&amp;family=Noto+Sans+KR:wght@400;500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <script>
-    (function () {
-      var theme = null;
-      try {
-        var raw = localStorage.getItem("thgi.theme");
-        if (raw) theme = JSON.parse(raw);
-      } catch (e) { theme = null; }
-      if (theme !== "dark" && theme !== "light") {
-        try {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        } catch (e) { theme = "light"; }
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background:
+        radial-gradient(80% 60% at 75% 0%, rgba(139,233,255,.10), transparent 60%),
+        radial-gradient(70% 60% at 10% 100%, rgba(255,92,61,.10), transparent 60%),
+        #06070a;
+      color: #f4f5f7;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    .wrap { max-width: 760px; }
+    .mark {
+      display: inline-block;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 15px;
+      margin-bottom: 34px;
+    }
+    .mark i { color: #ff5c3d; font-style: normal; }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(5rem, 26vw, 15rem);
+      line-height: .8;
+      letter-spacing: -0.06em;
+      margin: 0;
+      background: linear-gradient(100deg, #8be9ff, #d9ff5b 55%, #ff5c3d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p { color: #8b919d; font-weight: 300; margin: 26px 0 34px; font-size: 1rem; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: #f4f5f7;
+      color: #06070a;
+      text-decoration: none;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: background .25s, transform .25s;
+    }
+    a:hover { background: #d9ff5b; transform: translateY(-2px); }
+    .foot {
+      position: fixed;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .2em;
+      color: #4c525d;
+    }
+  </style>
 </head>
 <body>
-  <main class="error-page">
-    <div>
-      <p class="error-page__code">404</p>
-      <h1>여기에는 아무것도 없어요</h1>
-      <p>주소가 조금 틀렸거나, 페이지가 아직 만들어지지 않았나 봐요. 따뜻한 곳으로 안내할게요.</p>
-      <a class="btn" href="./">첫 화면으로 돌아가기 <span aria-hidden="true">→</span></a>
-    </div>
-  </main>
+  <div class="wrap">
+    <span class="mark">T<i>&amp;</i>K</span>
+    <h1>404</h1>
+    <p>This room doesn't exist. The door you were looking for may have moved.</p>
+    <a href="./">Back to the universe <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="foot">TTANGHOONI &amp; KIYUMI · SEOUL</p>
 </body>
 </html>
