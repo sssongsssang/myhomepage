@@ -1,0 +1,24 @@
+{
+  "name": "ATTESA F950",
+  "short_name": "ATTESA F950",
+  "description": "Citizen Attesa CC4000-59E (F950) Live Watch & Guide",
+  "start_url": "/myhomepage/f950/",
+  "scope": "/myhomepage/f950/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
