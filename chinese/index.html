@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="중국어 리포트">
+<meta name="description" content="매일 아침 쌓이는 중국어 회화 리포트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>중국어 리포트</title>
+<script>
+/* 저장된 글씨 크기를 첫 페인트 전에 적용 */
+try{
+  var _f = localStorage.getItem('zh_brief_font_size');
+  if (_f === 'sm' || _f === 'lg' || _f === 'xl') document.documentElement.setAttribute('data-fs', _f);
+}catch(e){}
+</script>
+<style>
+  :root{
+    --bg:#fbfaf7;
+    --fg:#1a1a1a;
+    --fg2:#5b5b5b;
+    --fg3:#9a9a9a;
+    --line:#e7e4dd;
+    --accent:#b23a2e;
+    --chip:#f1efe9;
+    --card:#ffffff;
+    --shadow:0 1px 2px rgba(0,0,0,.04);
+    --sans:system-ui,-apple-system,'Roboto','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+    --han:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --mono:system-ui,-apple-system,'Roboto','Noto Sans KR',sans-serif;
+    --fs:1;
+  }
+  /* 본문 글씨 크기: 작게(0.88) · 보통(1) · 크게(1.12) · 아주 크게(1.26) */
+  html[data-fs="sm"]{--fs:0.88}
+  html[data-fs="lg"]{--fs:1.12}
+  html[data-fs="xl"]{--fs:1.26}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#151514;
+      --fg:#efeeea;
+      --fg2:#b6b3ac;
+      --fg3:#85827b;
+      --line:#2e2d2a;
+      --accent:#e0897a;
+      --chip:#232220;
+      --card:#1d1c1a;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{background:var(--bg)}
+  body{
+    font-family:var(--sans);
+    color:var(--fg);
+    background:var(--bg);
+    line-height:1.65;
+    overflow-x:clip;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* ── header ── */
+  header{padding:calc(18px + env(safe-area-inset-top)) 0 0}
+  .hrow{display:flex;align-items:center;gap:10px}
+  h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0}
+  .fs-btn{
+    margin-left:auto;flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:5px;
+    border:0;border-radius:999px;background:var(--chip);color:var(--fg);
+    font:inherit;padding:6px 11px 6px 9px;cursor:pointer
+  }
+  .fs-btn:active{transform:scale(.96)}
+  .fs-btn .g{font-size:12px;font-weight:700;line-height:1;letter-spacing:0}
+  .fs-btn .nm{font-size:11.5px;font-weight:600;color:var(--fg2);line-height:1;white-space:nowrap}
+  html[data-fs="sm"] .fs-btn .g{font-size:10.5px}
+  html[data-fs="lg"] .fs-btn .g{font-size:15px}
+  html[data-fs="xl"] .fs-btn .g{font-size:18px}
+  .seal{
+    width:25px;height:25px;flex:none;border-radius:7px;background:var(--accent);color:#fff8f4;
+    display:grid;place-items:center;font-family:var(--han);font-size:14px;font-weight:600
+  }
+  .when{margin:6px 0 0;font-size:12.5px;color:var(--fg2);word-break:keep-all}
+  .when b{font-weight:600;color:var(--fg)}
+
+  .dates{display:flex;gap:7px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+  .dates::-webkit-scrollbar{display:none}
+  .d{
+    flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg2);font-size:12.5px;font-weight:600;
+    font-family:var(--mono);letter-spacing:-.02em;cursor:pointer;
+  }
+  .d.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+  /* ── sections ── */
+  section{padding:26px 0 4px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{
+    display:flex;align-items:center;gap:9px;margin:0 0 14px;
+    font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--fg)
+  }
+  h2 .n{
+    flex:none;width:20px;height:20px;border-radius:50%;background:var(--chip);color:var(--fg2);
+    display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600
+  }
+  h2 .all{
+    margin-left:auto;font-size:11.5px;font-weight:600;color:var(--fg3);
+    border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card)
+  }
+  h2 .all:active{background:var(--chip)}
+
+  /* 대화 */
+  .line{display:flex;align-items:flex-start;gap:10px;padding:9px 0}
+  .line + .line{border-top:1px dashed var(--line)}
+  .sp{
+    flex:none;width:20px;font-family:var(--mono);font-size:calc(11px * var(--fs));font-weight:600;
+    color:var(--accent);padding-top:5px
+  }
+  .zh{flex:1;min-width:0;margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:1.7;letter-spacing:.01em;word-break:break-word}
+  .pb{
+    flex:none;width:30px;height:30px;margin-top:1px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--fg2);
+    display:grid;place-items:center;cursor:pointer
+  }
+  .pb svg{width:11px;height:11px;fill:currentColor}
+  .pb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* 병음 */
+  .row{display:flex;gap:10px;padding:7px 0}
+  .row + .row{border-top:1px dashed var(--line)}
+  .row .sp{color:var(--fg3)}
+  .py{margin:0;font-family:var(--mono);font-size:calc(12px * var(--fs));line-height:1.85;color:var(--fg2);word-break:break-word}
+
+  /* 해석 */
+  .ko{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.75;color:var(--fg)}
+
+  /* 단어 */
+  table{width:100%;border-collapse:collapse;font-size:calc(14px * var(--fs))}
+  th{
+    text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--fg3);
+    padding:0 0 7px;border-bottom:1px solid var(--line)
+  }
+  td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{width:38%;padding-right:12px}
+  .w{font-family:var(--han);font-size:calc(15px * var(--fs));font-weight:500;word-break:break-word}
+  .p{display:block;font-family:var(--mono);font-size:calc(10.5px * var(--fs));line-height:1.5;color:var(--fg3);margin-top:1px;word-break:break-word}
+  .m{color:var(--fg2);font-size:calc(13.5px * var(--fs));line-height:1.6}
+
+  /* 부연 */
+  .note + .note{margin-top:18px}
+  .note h3{margin:0 0 5px;font-size:calc(13.5px * var(--fs));font-weight:700;letter-spacing:-.01em}
+  .note p{margin:0;font-size:calc(13.5px * var(--fs));line-height:1.8;color:var(--fg2);word-break:keep-all}
+  .note p.li{padding-left:.82em;text-indent:-.82em}
+  .note p + p{margin-top:6px}
+  .note strong{color:var(--fg);font-weight:600}
+
+  .msg{padding:60px 0;text-align:center;color:var(--fg3);font-size:13px}
+  footer{padding:26px 0 0;font-size:11px;color:var(--fg3);text-align:center}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+    background:var(--fg);color:var(--bg);font-size:12px;padding:9px 15px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:86vw;text-align:center
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:1100px){
+    .wrap{max-width:840px;padding:0 32px}
+    .zh{font-size:calc(18.5px * var(--fs))}
+    .ko{font-size:calc(15px * var(--fs))}
+    .note p{font-size:calc(14px * var(--fs))}
+    td:first-child{width:34%}
+  }
+  @media (min-width:900px){
+    .wrap{max-width:780px;padding:0 28px}
+    .dates{margin:16px 0 0;padding:0 0 12px}
+    .zh{font-size:calc(18px * var(--fs))}
+    td:first-child{width:36%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow">
+    <h1><svg class="seal-flag" width="26" height="18" viewBox="0 0 30 20" aria-hidden="true" style="border-radius:4px;flex-shrink:0;box-shadow:0 0 0 1px rgba(128,128,128,.22)"><rect width="30" height="20" fill="#DE2910"/><polygon points="5,2.4 5.7,4.5 7.9,4.5 6.1,5.8 6.8,7.9 5,6.6 3.2,7.9 3.9,5.8 2.1,4.5 4.3,4.5" fill="#FFDE00"/><circle cx="10" cy="2.2" r="0.7" fill="#FFDE00"/><circle cx="12" cy="4.2" r="0.7" fill="#FFDE00"/><circle cx="12" cy="6.8" r="0.7" fill="#FFDE00"/><circle cx="10" cy="8.8" r="0.7" fill="#FFDE00"/></svg>중국어 리포트</h1>
+    <button class="fs-btn" id="fsBtn" type="button" aria-label="글씨 크기 보통 · 누르면 크게"><span class="g" aria-hidden="true">가</span><span class="nm">보통</span></button>
+    </div>
+    <p class="when" id="when">불러오는 중…</p>
+    <div class="dates" id="dates"></div>
+  </header>
+
+  <main id="body">
+    <div class="msg" id="msg">불러오는 중…</div>
+
+    <section id="s1" hidden>
+      <h2><span class="n">1</span>대화 <button class="all" id="playAll">전체 듣기</button></h2>
+      <div id="dialogue"></div>
+    </section>
+
+    <section id="s2" hidden>
+      <h2><span class="n">2</span>병음</h2>
+      <div id="phonetics"></div>
+    </section>
+
+    <section id="s3" hidden>
+      <h2><span class="n">3</span>해석</h2>
+      <div id="translation"></div>
+    </section>
+
+    <section id="s4" hidden>
+      <h2><span class="n">4</span>모든 단어</h2>
+      <table>
+        <thead><tr><th>단어</th><th>뜻</th></tr></thead>
+        <tbody id="vocab"></tbody>
+      </table>
+    </section>
+
+    <section id="s5" hidden>
+      <h2><span class="n">5</span>부연 설명</h2>
+      <div id="notes"></div>
+    </section>
+
+    <footer id="foot"></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="au" preload="none"></audio>
+
+<script src="voice.js"></script>
+<script>
+(function(){
+  var D = window.initialData || null;
+  var issue = null;
+  var cur = "";
+  var latest = "";
+  var audio = window.createDeviceSpeaker('zh-CN');
+  var queue = [], queueBtn = null, playing = null, slowTimer = null;
+  var toastT = null, fallbackTried = false;
+
+  /* ── 글씨 크기 ── */
+  var FS_KEY = 'zh_brief_font_size';
+  var FS_VALS = ['sm', 'md', 'lg', 'xl'];
+  var FS_NAMES = ['작게', '보통', '크게', '아주 크게'];
+  var fsIdx = FS_VALS.indexOf(document.documentElement.getAttribute('data-fs') || 'md');
+  if (fsIdx < 0) fsIdx = 0;
+  function applyFS(idx){
+    fsIdx = Math.max(0, Math.min(FS_VALS.length - 1, idx));
+    var v = FS_VALS[fsIdx];
+    if (v === 'md') document.documentElement.removeAttribute('data-fs');
+    else document.documentElement.setAttribute('data-fs', v);
+    var b = $('fsBtn');
+    if (!b) return;
+    var nm = b.querySelector('.nm');
+    if (nm) nm.textContent = FS_NAMES[fsIdx];
+    b.setAttribute('aria-label', '글씨 크기 ' + FS_NAMES[fsIdx]
+      + ' · 누르면 ' + FS_NAMES[(fsIdx + 1) % FS_VALS.length]);
+  }
+  function initFS(){
+    applyFS(fsIdx);
+    var b = $('fsBtn');
+    if (!b) return;
+    b.addEventListener('click', function(){
+      applyFS((fsIdx + 1) % FS_VALS.length);
+      try { localStorage.setItem(FS_KEY, FS_VALS[fsIdx]); } catch (e) {}
+    });
+  }
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  }); }
+  function rich(s){
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+  function toast(t){
+    var el = $('toast');
+    el.textContent = t;
+    el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('on'); }, 2600);
+  }
+  function ymd(d){
+    var y = d.getFullYear(), m = ('0'+(d.getMonth()+1)).slice(-2), dd = ('0'+d.getDate()).slice(-2);
+    return y+'-'+m+'-'+dd;
+  }
+  function fmtDate(s){
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return s;
+    var d = new Date(+p[0], +p[1]-1, +p[2]);
+    var wk = ['일','월','화','수','목','금','토'][d.getDay()];
+    return p[0]+'년 '+(+p[1])+'월 '+(+p[2])+'일 ('+wk+')';
+  }
+  function chipDate(s){
+    var p = String(s || '').split('-');
+    return p.length === 3 ? (+p[1]) + '.' + p[2] : s;
+  }
+
+  /* ── 날짜 칩 ── */
+  function drawDates(dates){
+    var box = $('dates');
+    box.innerHTML = '';
+    (dates = dates || []).forEach(function(d){
+      var b = document.createElement('button');
+      b.className = 'd' + (d.date === cur ? ' on' : '');
+      b.type = 'button';
+      b.textContent = chipDate(d.date);
+      b.title = d.title || '';
+      b.onclick = function(){ if (d.date !== cur) pick(d.date); };
+      box.appendChild(b);
+    });
+    box.style.display = dates.length ? 'flex' : 'none';
+  }
+
+  /* ── 렌더 ── */
+  function draw(iss){
+    issue = iss;
+    cur = iss.date || cur;
+    $('when').innerHTML = fmtDate(cur) + (iss.title ? ' · <b>' + esc(iss.title) + '</b>' : '');
+    $('msg').hidden = true;
+
+    var dlg = iss.dialogue || [], ph = iss.phonetics || [], tr = iss.translation || [];
+    var vb = iss.vocab || [], nt = iss.notes || [];
+
+    /* 1 대화 */
+    var h = '';
+    dlg.forEach(function(l, i){
+      h += '<div class="line">'
+         + '<span class="sp">' + esc(l.speaker || '') + '</span>'
+         + '<p class="zh">' + esc(l.text) + '</p>'
+         + '<button class="pb" type="button" data-i="' + i + '" aria-label="듣기">'
+         + '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'
+         + '</div>';
+    });
+    $('dialogue').innerHTML = h;
+    $('s1').hidden = !dlg.length;
+    Array.prototype.forEach.call($('dialogue').querySelectorAll('.pb'), function(b){
+      b.onclick = function(){ playLine(+b.dataset.i, b); };
+    });
+    $('playAll').onclick = playAll;
+
+    /* 2 병음 */
+    h = '';
+    ph.forEach(function(l){
+      h += '<div class="row"><span class="sp">' + esc(l.speaker || '') + '</span>'
+         + '<p class="py">' + esc(l.text) + '</p></div>';
+    });
+    $('phonetics').innerHTML = h;
+    $('s2').hidden = !ph.length;
+
+    /* 3 해석 */
+    h = '';
+    tr.forEach(function(l){
+      h += '<div class="row"><span class="sp">' + esc(l.speaker || '') + '</span>'
+         + '<p class="ko">' + esc(l.text) + '</p></div>';
+    });
+    $('translation').innerHTML = h;
+    $('s3').hidden = !tr.length;
+
+    /* 4 단어 */
+    h = '';
+    vb.forEach(function(w){
+      h += '<tr><td><span class="w">' + esc(w.word) + '</span>'
+         + (w.pinyin ? '<span class="p">' + esc(w.pinyin) + '</span>' : '')
+         + '</td><td><span class="m">' + esc(w.meaning) + '</span></td></tr>';
+    });
+    $('vocab').innerHTML = h;
+    $('s4').hidden = !vb.length;
+
+    /* 5 부연 */
+    h = '';
+    nt.forEach(function(n){
+      var body = String(n.body || '').split(/\n+/).filter(function(x){ return x.trim(); })
+        .map(function(p){
+          p = p.trim();
+          var li = /^[-·•]\s*/.test(p);
+          return '<p' + (li ? ' class="li"' : '') + '>' + (li ? '· ' : '')
+               + rich(p.replace(/^[-·•]\s*/, '')) + '</p>';
+        }).join('');
+      h += '<div class="note">'
+         + (n.title ? '<h3>' + esc(n.title) + '</h3>' : '')
+         + body + '</div>';
+    });
+    $('notes').innerHTML = h;
+    $('s5').hidden = !nt.length;
+
+    $('foot').textContent = '매일 아침 새 리포트가 쌓여요';
+    drawDates((D && D.dates) || [{date: cur}]);
+  }
+
+  /* ── 오디오 ── */
+  function setBtn(btn, on){
+    if (!btn || !btn.classList || !btn.classList.contains('pb')) return;
+    btn.classList.toggle('on', !!on);
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="'
+      + (on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z') + '"/></svg>';
+  }
+  function stop(stopQueue){
+    try { audio.pause(); } catch (e) {}
+    audio.removeAttribute('src');
+    setBtn(playing, false);
+    playing = null;
+    if (stopQueue){ queue = []; queueBtn = null; }
+  }
+  function speakDevice(text){
+    if (!('speechSynthesis' in window)) return false;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.95;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function playText(text, btn, then){
+    if (!text) { then && then(); return; }
+    if (playing === btn && !audio.paused && btn){
+      stop(false); return;
+    }
+    stop(false);
+    playing = btn;
+    setBtn(btn, true);
+    audio.src = 'voice:?text=' + encodeURIComponent(text);
+    var done = function(){
+      setBtn(btn, false);
+      if (playing === btn) playing = null;
+      then && then();
+    };
+    audio.onended = done;
+    audio.onerror = function(){
+      if (!fallbackTried && speakDevice(text)) { fallbackTried = true; }
+      else toast('발음을 재생하지 못했어요.');
+      done();
+    };
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){ /* onerror 가 처리 */ });
+  }
+  function playLine(i, btn){
+    var l = (issue && issue.dialogue || [])[i];
+    if (!l) return;
+    if (queue.length || queueBtn){
+      queue = [];
+      if (queueBtn){ queueBtn.textContent = '전체 듣기'; queueBtn = null; }
+    }
+    playText(l.text, btn);
+  }
+  function playAll(){
+    var lines = (issue && issue.dialogue) || [];
+    if (!lines.length) return;
+    var btn = $('playAll');
+    if (queue.length || queueBtn){
+      queue = [];
+      queueBtn = null;
+      btn.textContent = '전체 듣기';
+      stop(false);
+      return;
+    }
+    queue = lines.map(function(l){ return l.text; });
+    queueBtn = btn;
+    btn.textContent = '멈춤';
+    next();
+  }
+  function next(){
+    if (!queue.length){
+      var b = queueBtn;
+      queueBtn = null;
+      if (b) b.textContent = '전체 듣기';
+      return;
+    }
+    playText(queue.shift(), null, next);
+  }
+
+  /* ── 데이터 ── */
+  function use(data){
+    if (!data || !data.latest) {
+      $('msg').textContent = '아직 리포트가 없어요.';
+      return;
+    }
+    latest = data.today || data.latest.date;
+    var saved = '';
+    try { saved = sessionStorage.getItem('cb.date') || ''; } catch (e) {}
+    var has = (data.dates || []).some(function(d){ return d.date === saved; });
+    var start = !has ? data.latest : null;
+    if (start){ draw(start); }
+    else { pick(saved); }
+    setTimeout(function(){ drawDates(data.dates); }, 0);
+  }
+  function pick(date){
+    try { sessionStorage.setItem('cb.date', date); } catch (e) {}
+    fetch('data/issues/' + encodeURIComponent(date) + '.json')
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.issue) { draw(j.issue); window.scrollTo({top: 0, behavior: 'smooth'}); }
+        else toast('리포트를 불러오지 못했어요.');
+      })
+      .catch(function(){ toast('리포트를 불러오지 못했어요.'); });
+  }
+
+  initFS();
+
+  function refreshLatest(){
+    fetch('data/index.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.latest) return;
+      var wasLatest = (cur === latest);
+      D = j;
+      latest = j.today || j.latest.date;
+      drawDates(j.dates);
+      if ((wasLatest || cur !== latest) && j.latest.date === latest && cur !== latest){
+        draw(j.latest);
+        try { sessionStorage.setItem('cb.date', latest); } catch (e) {}
+      }
+    }).catch(function(){});
+  }
+
+  if (D && D.latest){
+    use(D);
+    setTimeout(refreshLatest, 0);
+  } else {
+    fetch('data/index.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(use)
+      .catch(function(){ $('msg').textContent = '리포트를 불러오지 못했어요.'; });
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') refreshLatest();
+  });
+  window.addEventListener('pageshow', refreshLatest);
+})();
+</script>
+<script>window.__LANG_STATIC__ = true;if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
