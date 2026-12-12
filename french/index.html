@@ -151,6 +151,66 @@
     background:var(--accent);color:var(--chip-on-fg);
     box-shadow:8px 0 10px -8px rgba(0,0,0,.28);
   }
+  .chip .chk{color:var(--accent);font-weight:800;font-size:11.5px;margin-right:3px}
+  .chip[aria-current="true"] .chk{color:#7ee08f}
+
+  .bar-tools{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 0 2px
+  }
+  .tool-btn{
+    display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--bg);color:var(--muted);
+    font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap
+  }
+  .tool-btn:active{transform:scale(.97)}
+  .done-btn.on{background:#1d7a46;border-color:#1d7a46;color:#fff}
+
+  .lvl-row{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+  .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
+  .lvl-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:12px}
+  .lvl-bars i{display:block;width:3.5px;border-radius:1.5px;background:var(--line)}
+  .lvl-bars i:nth-child(1){height:5px}
+  .lvl-bars i:nth-child(2){height:7.5px}
+  .lvl-bars i:nth-child(3){height:10px}
+  .lvl-bars i:nth-child(4){height:12px}
+  .lvl-bars i.on{background:var(--accent)}
+  .lvl-name{line-height:1}
+
+  .cal-back{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;
+    display:grid;place-items:center;padding:18px
+  }
+  .cal-back[hidden]{display:none}
+  .cal-box{
+    width:100%;max-width:380px;background:var(--bg);color:var(--fg);
+    border-radius:16px;padding:16px;border:1px solid var(--line);
+    box-shadow:0 16px 40px rgba(0,0,0,.22)
+  }
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .cal-title{font-size:15px;font-weight:700}
+  .cal-nav{display:flex;align-items:center;gap:6px}
+  .cal-ic{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    background:var(--bg-soft);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;
+    display:grid;place-items:center
+  }
+  .cal-sub{font-size:12px;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .cal-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-cell{
+    position:relative;aspect-ratio:1/1;border-radius:10px;border:1px solid transparent;
+    background:transparent;color:var(--fg);font:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0
+  }
+  .cal-cell.avail{background:var(--chip)}
+  .cal-cell.cur{background:var(--chip-on);color:var(--chip-on-fg)}
+  .cal-cell.done:not(.cur){border-color:#1d7a46}
+  .cal-cell .cd{font-size:9.5px;line-height:1;color:#1d7a46;font-weight:800;margin-top:1px}
+  .cal-cell.cur .cd{color:#7ee08f}
+  .cal-cell:disabled{color:var(--muted);opacity:.38;cursor:default}
+
+  #issueView{will-change:transform}
 
   main{padding-top:26px}
   .notice{
@@ -372,6 +432,10 @@
     </div>
     <p class="meta" id="meta">불러오는 중…</p>
     <nav class="dates" id="dates" aria-label="날짜 선택"></nav>
+    <div class="bar-tools">
+      <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
+      <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
+    </div>
   </div>
 </header>
 
@@ -384,6 +448,7 @@
   </div>
 
   <div class="cols" id="issueView">
+    <div class="lvl-row" id="lvlRow" hidden style="grid-column:1/-1"></div>
     <div>
       <section id="sec-dialogue">
         <h2><span class="n">1</span>대화
@@ -420,6 +485,21 @@
 
   <footer id="footer"></footer>
 </main>
+<div class="cal-back" id="calModal" hidden>
+  <div class="cal-box" role="dialog" aria-modal="true" aria-label="날짜 달력">
+    <div class="cal-head">
+      <div class="cal-nav">
+        <button class="cal-ic" id="calPrev" type="button" aria-label="이전 달">‹</button>
+        <span class="cal-title" id="calTitle"></span>
+        <button class="cal-ic" id="calNext" type="button" aria-label="다음 달">›</button>
+      </div>
+      <button class="cal-ic" id="calClose" type="button" aria-label="달력 닫기">✕</button>
+    </div>
+    <p class="cal-sub" id="calSub"></p>
+    <div class="cal-wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+</div>
 
 <script src="voice.js"></script>
 <script>
@@ -694,6 +774,47 @@
 
   /* ---------- render ---------- */
 
+  var DONE_KEY = "frb.done.v1";
+  var doneMap = {};
+  try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch (e) { doneMap = {}; }
+  var issueCache = {};
+  var calYM = null;
+
+  function saveDone(){
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+  }
+  function parseLevel(lv){
+    var s = String(lv || "");
+    if (/고급|C1|C2/i.test(s)) return { tier: 4, label: "고급" };
+    if (/중상급|B2/i.test(s)) return { tier: 3, label: "중상급" };
+    if (/중급|B1/i.test(s)) return { tier: 2, label: "중급" };
+    if (/초급|A1|A2|입문/i.test(s)) return { tier: 1, label: "초급" };
+    return { tier: 2, label: "중급" };
+  }
+  function chipDate(s){
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return s;
+    var d = new Date(+p[0], +p[1]-1, +p[2]);
+    var wk = ["일","월","화","수","목","금","토"][d.getDay()];
+    return (+p[1]) + "/" + (+p[2]) + " (" + wk + ")";
+  }
+  function alignActiveDate(){
+    var box = $("dates");
+    var act = box && box.querySelector('.chip:not(.basic-chip)[aria-current="true"]');
+    var bc = box && box.querySelector('.basic-chip');
+    if (!box || !act) return;
+    var leftOffset = bc ? (bc.offsetWidth + 10) : 20;
+    box.scrollLeft = Math.max(0, act.offsetLeft - leftOffset - 20);
+  }
+  function renderDoneBtn(){
+    var b = $("doneBtn");
+    if (!b) return;
+    b.hidden = (mode === "basics");
+    var isDone = !!(state.date && doneMap[state.date]);
+    b.classList.toggle("on", isDone);
+    b.textContent = isDone ? "✓ 연습 완료" : "연습 완료";
+  }
+
   function renderDates(){
     var box = $("dates");
     box.innerHTML = "";
@@ -712,17 +833,88 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
-      b.textContent = d.short;
+      b.innerHTML = (doneMap[d.date] ? '<span class="chk">✓</span>' : '') + esc(chipDate(d.date));
       b.setAttribute("aria-label", d.label + " · " + d.title);
       if (mode !== "basics" && d.date === state.date) b.setAttribute("aria-current","true");
-      b.addEventListener("click", function(){ openDate(d.date); });
+      b.addEventListener("click", function(){ openDate(d.date, true); });
       box.appendChild(b);
     });
+    if (mode !== "basics") alignActiveDate();
+  }
+
+  function availSet(){
+    var m = {};
+    (state.dates || []).forEach(function(d){ m[d.date] = true; });
+    return m;
+  }
+  function renderCal(){
+    var modal = $("calModal");
+    if (!modal || modal.hidden) return;
+    var nowD = new Date();
+    var defYM = nowD.getFullYear() + "-" + ("0" + (nowD.getMonth() + 1)).slice(-2);
+    var p = (calYM || state.date || defYM).split("-");
+    var yr = +p[0], mo = +p[1];
+    $("calTitle").textContent = yr + "년 " + mo + "월";
+    var prefix = yr + "-" + ("0" + mo).slice(-2) + "-";
+    var avail = availSet();
+    var totalCnt = 0, doneCnt = 0;
+    Object.keys(avail).forEach(function(dt){
+      if (dt.indexOf(prefix) === 0){
+        totalCnt++;
+        if (doneMap[dt]) doneCnt++;
+      }
+    });
+    $("calSub").textContent = "자료 " + totalCnt + "일 · 완료 " + doneCnt + "일";
+    var firstDay = new Date(yr, mo - 1, 1).getDay();
+    var lastDate = new Date(yr, mo, 0).getDate();
+    var grid = $("calGrid");
+    grid.innerHTML = "";
+    for (var i = 0; i < firstDay; i++){
+      grid.appendChild(document.createElement("span"));
+    }
+    for (var day = 1; day <= lastDate; day++){
+      var dtStr = prefix + ("0" + day).slice(-2);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var has = !!avail[dtStr];
+      var isDone = !!doneMap[dtStr];
+      var isCur = (mode !== "basics" && dtStr === state.date);
+      btn.className = "cal-cell" + (has ? " avail" : "") + (isCur ? " cur" : "") + (isDone ? " done" : "");
+      btn.disabled = !has;
+      btn.innerHTML = "<span>" + day + "</span>" + (isDone ? '<span class="cd">✓</span>' : "");
+      if (has){
+        (function(target){
+          btn.addEventListener("click", function(){
+            $("calModal").hidden = true;
+            if (mode === "basics" || target !== state.date) openDate(target, true);
+            else alignActiveDate();
+          });
+        })(dtStr);
+      }
+      grid.appendChild(btn);
+    }
+  }
+  function openCal(){
+    var nowD = new Date();
+    var defYM = nowD.getFullYear() + "-" + ("0" + (nowD.getMonth() + 1)).slice(-2);
+    var base = state.date || (state.dates[0] && state.dates[0].date) || defYM;
+    calYM = base.slice(0, 7);
+    $("calModal").hidden = false;
+    renderCal();
+  }
+  function shiftCal(delta){
+    var nowD = new Date();
+    var defYM = nowD.getFullYear() + "-" + ("0" + (nowD.getMonth() + 1)).slice(-2);
+    var p = (calYM || defYM).split("-");
+    var d = new Date(+p[0], +p[1] - 1 + delta, 1);
+    calYM = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
+    renderCal();
   }
 
   function renderIssue(issue){
     state.issue = issue;
     state.date = issue.date;
+    if (issue.date) issueCache[issue.date] = issue;
     mode = "issue";
     $("basicsView").hidden = true;
     $("issueView").hidden = false;
@@ -730,7 +922,14 @@
     pauseBasics();
     stopAll(true);
 
-    $("meta").textContent = issue.dateLabel + " · " + issue.level + (issue.title ? " · " + issue.title : "");
+    var lv = parseLevel(issue.level);
+    var bars = "";
+    for (var bi = 1; bi <= 4; bi++) bars += "<i" + (bi <= lv.tier ? ' class="on"' : "") + "></i>";
+    $("lvlRow").innerHTML = '<span class="lvl-badge"><span class="lvl-bars" aria-hidden="true">' + bars + '</span><span class="lvl-name">' + esc(lv.label) + '</span></span>';
+    $("lvlRow").hidden = false;
+
+    $("meta").textContent = issue.dateLabel + " · " + lv.label + (issue.title ? " · " + issue.title : "");
+    renderDoneBtn();
 
     var notice = $("notice");
     if (issue.partial){
@@ -817,9 +1016,10 @@
     $("footer").hidden = true;
     $("basicsView").hidden = false;
     $("meta").textContent = "기초 정리 · 날짜와 상관없는 자료";
+    renderDoneBtn();
     renderDates();
     loadBasics();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function showIssue(){
@@ -830,11 +1030,13 @@
     $("issueView").hidden = false;
     $("footer").hidden = false;
     if (state.issue){
-      $("meta").textContent = issueMeta(state.issue);
+      var lv = parseLevel(state.issue.level);
+      $("meta").textContent = state.issue.dateLabel + " · " + lv.label + (state.issue.title ? " · " + state.issue.title : "");
       $("notice").hidden = !state.issue.partial;
     }
+    renderDoneBtn();
     renderDates();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function loadBasics(){
@@ -1092,10 +1294,16 @@
     }
   }
 
-  function openDate(date){
+  function openDate(date, noSmooth){
     if (!date) return;
     if (date === state.date && state.issue){
       if (mode === "basics") showIssue();
+      return;
+    }
+    if (issueCache[date]){
+      renderIssue(issueCache[date]);
+      try { sessionStorage.setItem("frb.date", date); } catch (e) {}
+      if (!noSmooth) window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
     fetch("data/issues/" + encodeURIComponent(date) + ".json")
@@ -1104,15 +1312,88 @@
         if (!j || !j.issue) throw new Error("issue");
         renderIssue(j.issue);
         try { sessionStorage.setItem("frb.date", j.issue.date); } catch (e) {}
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       })
       .catch(function(){});
+  }
+
+  function initExtras(){
+    if ($("calBtn")) $("calBtn").addEventListener("click", openCal);
+    if ($("calClose")) $("calClose").addEventListener("click", function(){ $("calModal").hidden = true; });
+    if ($("calModal")) $("calModal").addEventListener("click", function(e){ if (e.target === $("calModal")) $("calModal").hidden = true; });
+    if ($("calPrev")) $("calPrev").addEventListener("click", function(){ shiftCal(-1); });
+    if ($("calNext")) $("calNext").addEventListener("click", function(){ shiftCal(1); });
+    if ($("doneBtn")) $("doneBtn").addEventListener("click", function(){
+      if (!state.date || mode === "basics") return;
+      if (doneMap[state.date]) delete doneMap[state.date];
+      else doneMap[state.date] = true;
+      saveDone();
+      renderDoneBtn();
+      renderDates();
+      renderCal();
+    });
+
+    var viewEl = $("issueView");
+    if (!viewEl) return;
+    var sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
+    function canSwipeTarget(el){
+      while (el && el !== viewEl){
+        var tag = (el.tagName || "").toLowerCase();
+        if (tag === "button" || tag === "a" || tag === "input" || tag === "table" || el.classList.contains("tablewrap")) return false;
+        if (el.scrollWidth > el.clientWidth + 4) return false;
+        el = el.parentElement;
+      }
+      return true;
+    }
+    viewEl.addEventListener("touchstart", function(e){
+      if (mode === "basics" || e.touches.length !== 1 || !canSwipeTarget(e.target)) { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      dx = 0; tracking = true; locked = false;
+      viewEl.style.transition = "none";
+    }, { passive: true });
+    viewEl.addEventListener("touchmove", function(e){
+      if (!tracking || e.touches.length !== 1) return;
+      var cx = e.touches[0].clientX - sx;
+      var cy = e.touches[0].clientY - sy;
+      if (!locked){
+        if (Math.abs(cy) > 12 && Math.abs(cy) > Math.abs(cx)) { tracking = false; return; }
+        if (Math.abs(cx) > 14 && Math.abs(cx) > Math.abs(cy) * 1.4) locked = true;
+        else return;
+      }
+      dx = cx;
+      var shift = Math.max(-90, Math.min(90, dx * 0.35));
+      viewEl.style.transform = "translateX(" + shift + "px)";
+    }, { passive: true });
+    function endSwipe(){
+      if (!tracking) return;
+      tracking = false;
+      viewEl.style.transition = "transform .18s ease-out";
+      if (locked && Math.abs(dx) > 58 && state.dates && state.dates.length){
+        var idx = state.dates.findIndex(function(d){ return d.date === state.date; });
+        var nextIdx = dx < 0 ? idx + 1 : idx - 1;
+        if (idx >= 0 && nextIdx >= 0 && nextIdx < state.dates.length){
+          var targetDate = state.dates[nextIdx].date;
+          viewEl.style.transform = "translateX(" + (dx < 0 ? -48 : 48) + "px)";
+          setTimeout(function(){
+            viewEl.style.transition = "none";
+            viewEl.style.transform = "translateX(0)";
+            openDate(targetDate, true);
+          }, 120);
+          return;
+        }
+      }
+      viewEl.style.transform = "translateX(0)";
+    }
+    viewEl.addEventListener("touchend", endSwipe, { passive: true });
+    viewEl.addEventListener("touchcancel", endSwipe, { passive: true });
   }
 
   /* start */
   initFs();
   initRate();
   initGap();
+  initExtras();
   var userPickedPast = false;
   function refreshLatest(){
     fetch("data/index.json", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(data){
