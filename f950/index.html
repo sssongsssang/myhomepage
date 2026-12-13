@@ -4,19 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>CITIZEN ATTESA F950</title>
+  <meta name="theme-color" content="#050608">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ATTESA F950">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root {
       --bg: #050608;
       --surface: #0e1015;
       --surface-2: #14171f;
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f4f6f9;
       --text-sub: #a3aab8;
-      --text-dim: #687080;
+      --text-dim: #6e7687;
       --green: #4ade80;
       --cyan: #38bdf8;
       --amber: #fbbf24;
+      --rose: #fb7185;
       --radius: 14px;
     }
 
@@ -27,101 +35,93 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background-color: var(--bg);
       color: var(--text);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: calc(env(safe-area-inset-bottom) + 68px);
     }
 
-    /* 상단 헤더 */
+    body {
+      min-height: 100dvh;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 60px);
+    }
+
+    /* 상단 헤더 (컴팩트) */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: linear-gradient(180deg, rgba(5, 6, 8, 0.96) 0%, rgba(5, 6, 8, 0.84) 100%);
+      background: rgba(5, 6, 8, 0.92);
       backdrop-filter: blur(12px);
-      padding: 10px 16px 8px;
+      padding: calc(env(safe-area-inset-top) + 6px) 14px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
-    .hdr-menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: #d1d5db;
+    .hdr-left {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .hdr-menu-btn:active { background: rgba(255, 255, 255, 0.12); }
-
-    .hdr-brand {
-      text-align: center;
-      line-height: 1.1;
-      user-select: none;
-    }
-    .hdr-brand .b1 {
-      font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      color: #ffffff;
-    }
-    .hdr-brand .b2 {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 3.4px;
-      color: #d4d8e0;
-      margin-top: 2px;
-    }
-    .hdr-brand .b3 {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .hdr-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      gap: 8px;
     }
     .hdr-avatar {
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
       overflow: hidden;
       background: #0a0c10;
-      cursor: pointer;
+      flex-shrink: 0;
     }
     .hdr-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 61% 45%;
-      transform: scale(1.72);
+      transform: scale(1.75);
     }
-    .hdr-status {
-      font-size: 9.5px;
-      color: var(--text-sub);
+    .hdr-brand {
+      line-height: 1.08;
+      user-select: none;
+    }
+    .hdr-brand .b1 {
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #ffffff;
+    }
+    .hdr-brand .b2 {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .hdr-right {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
+    }
+    .hdr-clock-pill {
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .dot-green {
-      width: 5.5px;
-      height: 5.5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 6px var(--green);
@@ -129,14 +129,13 @@
     .dot-green.syncing {
       background: var(--amber);
       box-shadow: 0 0 8px var(--amber);
-      animation: pulse 0.5s infinite alternate;
+      animation: pulse 0.45s infinite alternate;
     }
     @keyframes pulse {
       from { opacity: 0.35; }
       to { opacity: 1; }
     }
 
-    /* 메인 */
     main {
       max-width: 480px;
       margin: 0 auto;
@@ -145,7 +144,7 @@
 
     .tab-pane {
       display: none;
-      animation: fadeIn 0.18s ease-out;
+      animation: fadeIn 0.16s ease-out;
     }
     .tab-pane.active { display: block; }
     @keyframes fadeIn {
@@ -153,25 +152,34 @@
       to { opacity: 1; }
     }
 
-    /* 히어로 섹션: 1054x1492 정밀 비율 캔버스 위에 시계 바늘 1:1 오버레이 */
+    /* ── 시계 히어로: 정원 비율 보장 & 여백 정돈 ── */
     .hero-section {
       position: relative;
       width: 100%;
-      height: 368px;
+      height: 316px;
       overflow: hidden;
       background: #050608;
     }
 
-    /* 시계 이미지 + 바늘 SVG를 항상 1054:1492 비율로 정확히 묶는 스테이지 */
+    /*
+      hero-clean.png = 1054 x 1492
+      메인 다이얼 중심 = (643, 646), 베젤 반지름 ≈ 262px
+      시계 본체가 정원으로 온전하게 들어오도록 균일 스케일(1:1 aspect-ratio) 유지
+    */
     .watch-stage {
       position: absolute;
-      left: 50%;
+      right: -12px;
       top: 50%;
-      width: 104%;
-      max-width: 460px;
+      width: 348px;
       aspect-ratio: 1054 / 1492;
-      transform: translate(-50%, -44%);
+      transform: translateY(-43.2%);
       pointer-events: none;
+    }
+    @media (min-width: 420px) {
+      .watch-stage {
+        right: 2px;
+        width: 364px;
+      }
     }
 
     .watch-stage img {
@@ -190,15 +198,37 @@
       pointer-events: none;
     }
 
-    /* 시계 바늘 부드러운 전환 (GPS 수신 등 큰 이동 시) */
     .hand-anim {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hand-fast {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hand-tick {
-      transition: transform 0.12s cubic-bezier(0.3, 1.4, 0.5, 1);
+      transition: transform 0.1s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+    .hand-instant {
+      transition: none !important;
     }
 
-    /* 인터랙티브 A/B/용두 핫스팟 */
+    /* 용두/버튼 시각화 애니메이션 */
+    .hw-ind {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s;
+    }
+    .hw-glow {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .hw-glow.on {
+      opacity: 1;
+      animation: ringPulse 0.9s infinite alternate;
+    }
+    @keyframes ringPulse {
+      from { stroke-opacity: 0.45; transform: scale(0.94); }
+      to { stroke-opacity: 1; transform: scale(1.08); }
+    }
+
+    /* 시계 위 A / 용두 / B 터치 핫스팟 */
     .watch-hotspots {
       position: absolute;
       inset: 0;
@@ -206,356 +236,332 @@
     }
     .hw-btn {
       position: absolute;
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
       border: 1.2px solid rgba(56, 189, 248, 0.55);
       color: #e0f2fe;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       backdrop-filter: blur(2px);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
-      transition: transform 0.12s, background 0.15s;
+      transition: transform 0.12s, background 0.15s, box-shadow 0.2s;
     }
-    .hw-btn:active {
-      transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(56, 189, 248, 0.35);
+    .hw-btn:active, .hw-btn.lit {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
     }
     .hw-btn.crown {
       border-color: rgba(251, 191, 36, 0.65);
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(251, 191, 36, 0.14);
       color: #fef3c7;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+      width: 30px;
+      height: 30px;
+      font-size: 8.5px;
+    }
+    .hw-btn.crown.lit, .hw-btn.crown:active {
+      background: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
     }
 
     .hero-fade {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(5,6,8,0.92) 0%, rgba(5,6,8,0.58) 36%, rgba(5,6,8,0.0) 64%),
-        linear-gradient(180deg, rgba(5,6,8,0.55) 0%, rgba(5,6,8,0) 14%, rgba(5,6,8,0) 76%, rgba(5,6,8,1) 100%);
+        linear-gradient(90deg, rgba(5,6,8,0.94) 0%, rgba(5,6,8,0.68) 28%, rgba(5,6,8,0) 48%),
+        linear-gradient(180deg, rgba(5,6,8,0.45) 0%, rgba(5,6,8,0) 14%, rgba(5,6,8,0) 84%, rgba(5,6,8,1) 100%);
       pointer-events: none;
     }
 
+    /* 좌측 미니멀 상태 정보 */
     .hero-info {
       position: relative;
       z-index: 5;
-      padding: 28px 18px 16px;
-      width: 45%;
+      padding: 16px 12px 10px 14px;
+      width: 39%;
       pointer-events: none;
     }
-
-    .hero-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      color: #f3f5f8;
+    .hero-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-bottom: 6px;
     }
-    .hero-model {
-      font-size: 12.5px;
-      font-weight: 400;
+    .hero-time-big {
+      font-variant-numeric: tabular-nums;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .hero-time-sub {
+      font-size: 10px;
       color: var(--text-sub);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .hero-divider {
-      width: 24px;
+      width: 20px;
       height: 1px;
-      background: rgba(255, 255, 255, 0.25);
-      margin: 12px 0;
+      background: rgba(255,255,255,0.2);
+      margin: 8px 0;
     }
-    .hero-meta {
-      font-size: 10.5px;
+    .hero-stat-line {
+      font-size: 10px;
       color: var(--text-sub);
       line-height: 1.45;
     }
-    .hero-meta-dim {
-      font-size: 10.5px;
-      color: var(--text-dim);
-      margin-top: 2px;
-      line-height: 1.35;
+    .hero-stat-line strong {
+      color: #fff;
+      font-weight: 600;
     }
-    .hero-battery {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 18px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #f3f5f8;
-    }
-    .bat-icon {
+    .crown-pill {
       display: inline-flex;
       align-items: center;
-      border: 1.4px solid var(--green);
-      border-radius: 3px;
-      padding: 1.5px;
-      gap: 1.5px;
-      position: relative;
-    }
-    .bat-icon::after {
-      content: '';
-      position: absolute;
-      right: -3.5px;
-      top: 3px;
-      width: 2px;
-      height: 5px;
-      background: var(--green);
-      border-radius: 0 1px 1px 0;
-    }
-    .bat-bar {
-      width: 3px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 0.5px;
-    }
-
-    /* 콘텐츠 영역 */
-    .content-pad {
-      padding: 0 14px 16px;
-    }
-
-    /* 버튼 조작 상태 바 (시계 버튼 누르면 바로 설명) */
-    .live-hint {
-      background: rgba(18, 22, 30, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .live-hint strong { color: #38bdf8; font-weight: 600; }
-    .ab-combo-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-strong);
-      color: #ffffff;
-      font-size: 10.5px;
+      gap: 4px;
+      margin-top: 7px;
+      font-size: 9.5px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .ab-combo-btn:active { background: rgba(255, 255, 255, 0.2); }
-
-    /* 3열 퀵 바 */
-    .quick-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: linear-gradient(180deg, rgba(20, 23, 30, 0.92) 0%, rgba(13, 15, 20, 0.96) 100%);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 10px;
+      color: var(--amber);
     }
-    .quick-cell {
-      padding: 11px 6px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      justify-content: space-between;
-      min-height: 80px;
-      border-right: 1px solid var(--border);
-    }
-    .quick-cell:last-child { border-right: none; }
-    .quick-cell:active { background: rgba(255, 255, 255, 0.06); }
-    .quick-top {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 500;
-      color: #e5e7eb;
-      white-space: nowrap;
-    }
-    .quick-top svg { width: 14px; height: 14px; stroke: #9ca3af; flex-shrink: 0; }
-    .quick-bottom { margin-top: 8px; font-size: 10px; color: var(--text-dim); line-height: 1.35; }
-    .quick-bottom strong { display: block; color: var(--text-sub); font-weight: 400; }
 
-    /* Time & Calendar 카드 */
-    .panel-card {
-      background: linear-gradient(180deg, rgba(18, 21, 28, 0.92) 0%, rgba(12, 14, 19, 0.96) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 10px;
+    /* ── 시연 자막 & 제어 바 ── */
+    .pad {
+      padding: 0 12px;
     }
-    .time-cal-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+
+    .demo-banner {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
     }
-    .time-cal-left {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .time-cal-label { font-size: 12px; color: var(--text-sub); align-self: flex-start; }
-    .dual-dial-svg { width: 94px; height: 94px; }
-    .time-cal-right { flex: 1; text-align: left; padding-left: 6px; }
-    .digital-row { display: flex; align-items: flex-start; gap: 8px; }
-    .digital-hm {
-      font-size: 40px;
-      font-weight: 200;
-      letter-spacing: -1px;
-      font-variant-numeric: tabular-nums;
-      color: #f9fafb;
-      line-height: 0.95;
-    }
-    .digital-ampm {
-      display: flex;
-      flex-direction: column;
-      font-size: 11px;
-      color: var(--text-sub);
-      line-height: 1.3;
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-    .digital-date { font-size: 11.5px; color: var(--text-sub); margin-top: 9px; }
-    .digital-zone {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 3px;
+    .demo-banner-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      margin-bottom: 4px;
     }
-    .swap-mini-btn {
-      font-size: 10px;
-      color: var(--text-sub);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 3px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .swap-mini-btn:active { background: rgba(255, 255, 255, 0.14); }
-
-    /* 하단 원형 게이지 3개 */
-    .gauges-box {
-      background: linear-gradient(180deg, rgba(16, 19, 25, 0.92) 0%, rgba(10, 12, 16, 0.98) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 8px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    .gauge-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .gauge-svg { width: 100%; max-width: 102px; height: auto; }
-
-    /* 토스트 */
-    .toast-bar {
-      position: fixed;
-      left: 50%;
-      bottom: calc(env(safe-area-inset-bottom) + 68px);
-      transform: translateX(-50%) translateY(16px);
-      background: rgba(22, 26, 35, 0.96);
-      border: 1px solid var(--border-strong);
-      color: #f3f5f8;
-      padding: 8px 14px;
-      border-radius: 20px;
+    .demo-title {
       font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan);
       white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 120;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .demo-step-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: rgba(255,255,255,0.07);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .demo-caption {
+      font-size: 11.5px;
+      color: var(--text);
+      line-height: 1.42;
+      min-height: 32px;
+    }
 
-    /* 다른 탭 */
-    .sec-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 12px;
+    /* 제어 컨트롤 + 속도 */
+    .ctrl-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .pill-tag {
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.05);
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .c-btn {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 5px 10px;
-      border-radius: 20px;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
     }
-    .pill-tag.active {
-      border-color: var(--green);
+    .c-btn:active { background: rgba(255,255,255,0.12); }
+    .c-btn.primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+    .c-btn.reset {
       color: var(--green);
+      border-color: rgba(74, 222, 128, 0.35);
       background: rgba(74, 222, 128, 0.08);
     }
 
-    /* 상황별 직관 가이드 카드 */
-    .scenario-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.03);
+    .speed-group {
+      display: inline-flex;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sp-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
       cursor: pointer;
+    }
+    .sp-btn.active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    /* ── 카테고리 알약 칩 3개 ── */
+    .cat-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .cat-chip.active {
+      background: #f4f6f9;
+      color: #050608;
+      border-color: #f4f6f9;
+    }
+
+    /* 기능 버튼 그리드 (스크롤 없이 3~4개 깔끔 수용) */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .feat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 66px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .feat-btn:active { background: rgba(255,255,255,0.08); }
+    .feat-btn.running {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .feat-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      color: var(--text);
+      gap: 4px;
+      margin-bottom: 4px;
     }
-    .scenario-btn:active { background: rgba(255, 255, 255, 0.08); }
-    .sc-left h4 { font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
-    .sc-left p { font-size: 11px; color: var(--text-sub); line-height: 1.4; }
-    .sc-badge {
-      font-size: 10.5px;
+    .feat-name {
+      font-size: 12px;
       font-weight: 700;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .feat-key {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .feat-desc {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      line-height: 1.3;
     }
 
-    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .spec-table tr { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    .spec-table tr:last-child { border-bottom: none; }
-    .spec-table td { padding: 10px 4px; }
-    .spec-table td:first-child { color: var(--text-dim); width: 38%; }
-    .spec-table td:last-child { color: var(--text); text-align: right; font-weight: 500; }
-
+    /* ── 내 시계 관리 탭 ── */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .warn-box {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      color: #fde68a;
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
     .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
-      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 11px;
+      background: rgba(255,255,255,0.03);
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       cursor: pointer;
     }
+    .check-row:last-child { margin-bottom: 0; }
     .check-row.done { border-color: rgba(74, 222, 128, 0.35); }
     .check-box {
       width: 18px;
@@ -575,31 +581,41 @@
       color: #000;
       font-weight: 800;
     }
-
-    .warn-box {
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 11.5px;
-      color: #fde68a;
-      line-height: 1.5;
-      margin-bottom: 10px;
+    .pill-tag {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
     }
+    .pill-tag.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+      font-weight: 600;
+    }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .spec-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .spec-table tr:last-child { border-bottom: none; }
+    .spec-table td { padding: 8px 3px; }
+    .spec-table td:first-child { color: var(--text-dim); width: 36%; }
+    .spec-table td:last-child { color: var(--text); text-align: right; font-weight: 500; }
 
-    /* 하단 4탭 */
+    /* 하단 2탭 */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: calc(env(safe-area-inset-bottom) + 58px);
+      height: calc(env(safe-area-inset-bottom) + 54px);
       padding-bottom: env(safe-area-inset-bottom);
       background: rgba(8, 10, 14, 0.96);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       z-index: 100;
     }
     .nav-item {
@@ -607,64 +623,45 @@
       border: none;
       color: var(--text-dim);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 10px;
-      font-weight: 500;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .nav-item svg { width: 19px; height: 19px; stroke: currentColor; }
+    .nav-item svg { width: 18px; height: 18px; stroke: currentColor; }
     .nav-item.active { color: #ffffff; }
   </style>
-  <meta name="theme-color" content="#050608">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ATTESA F950">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
   <header>
-    <button class="hdr-menu-btn" onclick="switchTab('guide')" aria-label="Menu">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <line x1="4" y1="7" x2="20" y2="7"/>
-        <line x1="4" y1="12" x2="20" y2="12"/>
-        <line x1="4" y1="17" x2="20" y2="17"/>
-      </svg>
-    </button>
-
-    <div class="hdr-brand">
-      <div class="b1">CITIZEN</div>
-      <div class="b2">ATTESA</div>
-      <div class="b3">F950</div>
-    </div>
-
-    <div class="hdr-right">
-      <div class="hdr-avatar" onclick="switchTab('home')">
-        <img src="hero-clean.png" alt="CC4000-59E">
+    <div class="hdr-left">
+      <div class="hdr-avatar"><img src="hero-clean.png" alt="CC4000-59E"></div>
+      <div class="hdr-brand">
+        <div class="b1">CITIZEN ATTESA</div>
+        <div class="b2">Cal. F950 · CC4000-59E</div>
       </div>
-      <div class="hdr-status">
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-clock-pill">
         <span class="dot-green" id="hdrDot"></span>
-        <span id="hdrSyncState">Connected</span>
+        <span id="hdrLiveTime">00:00:00</span>
       </div>
     </div>
   </header>
 
   <main>
 
-    <!-- 1. Home 탭 -->
-    <div id="tab-home" class="tab-pane active">
+    <!-- 1. 기능 시연 탭 -->
+    <div id="tab-demo" class="tab-pane active">
 
       <section class="hero-section">
-        <!-- 1054x1492 정밀 스테이지: 클린 시계 이미지 + 실시간 움직이는 SVG 바늘 -->
         <div class="watch-stage">
           <img src="hero-clean.png" alt="Citizen Attesa CC4000-59E">
 
-          <!-- 실시간 시계 바늘 SVG (중심 643, 646) -->
+          <!-- 정밀 1054x1492 오버레이 SVG: 메인 3침 + 9시/6시/3시 서브다이얼 + 우측 A/용두/B -->
           <svg class="watch-overlay-svg" viewBox="0 0 1054 1492">
             <defs>
               <linearGradient id="metalHand" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -674,271 +671,181 @@
                 <stop offset="100%" stop-color="#d1d5db"/>
               </linearGradient>
               <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.75"/>
+                <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.78"/>
               </filter>
             </defs>
 
-            <!-- 시침 (CC4000-59E 도핀/야광 핸즈 스타일, 반지름 ~128) -->
+            <!-- 우측 하드웨어 버튼 A / 용두(0·1·2단) / B 시각화 인디케이터 -->
+            <!-- A버튼 (상단 푸셔) -->
+            <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
+              <circle id="hwGlowA" class="hw-glow" cx="870" cy="510" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            </g>
+            <!-- 용두 (0/1/2단 인출 바 시각화) -->
+            <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
+              <rect id="crownStem" x="900" y="638" width="14" height="18" rx="3" fill="#fbbf24" opacity="0"/>
+              <circle id="hwGlowCrown" class="hw-glow" cx="916" cy="647" r="26" fill="none" stroke="#fbbf24" stroke-width="3"/>
+            </g>
+            <!-- B버튼 (하단 푸셔) -->
+            <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
+              <circle id="hwGlowB" class="hw-glow" cx="870" cy="782" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            </g>
+
+            <!-- 9시 서브다이얼 (544.5, 647.5): 기능 / LLI / 배터리 / DST / 크로노 분침 -->
+            <g id="sub9Hand" class="hand-fast" transform="rotate(0 544.5 647.5)" filter="url(#handShadow)">
+              <polygon points="544.5,606 547.5,620 546.5,655 542.5,655 541.5,620" fill="#e5e7eb" stroke="#111827" stroke-width="0.8"/>
+              <circle cx="544.5" cy="647.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            </g>
+
+            <!-- 6시 서브다이얼 (642.5, 747.5): 듀얼타임 시·분침 (또는 알람 시각) -->
+            <g id="sub6HourHand" class="hand-anim" transform="rotate(0 642.5 747.5)" filter="url(#handShadow)">
+              <polygon points="642.5,717 645.5,726 644.5,753 640.5,753 639.5,726" fill="#f3f4f6" stroke="#111827" stroke-width="0.8"/>
+            </g>
+            <g id="sub6MinHand" class="hand-anim" transform="rotate(0 642.5 747.5)" filter="url(#handShadow)">
+              <polygon points="642.5,705 644.5,715 644,754 641,754 640.5,715" fill="#38bdf8" stroke="#111827" stroke-width="0.7"/>
+              <circle cx="642.5" cy="747.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            </g>
+
+            <!-- 3시 서브다이얼 (740.5, 647.5): 모드 바늘 (TME / LLI / CHR / ALM / 24h) -->
+            <g id="sub3Hand" class="hand-fast" transform="rotate(0 740.5 647.5)" filter="url(#handShadow)">
+              <polygon points="740.5,606 743.5,620 742.5,655 738.5,655 737.5,620" fill="#fbbf24" stroke="#111827" stroke-width="0.8"/>
+              <circle cx="740.5" cy="647.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            </g>
+
+            <!-- 메인 시침 (643, 646) -->
             <g id="mainHourHand" class="hand-anim" transform="rotate(0 643 646)" filter="url(#handShadow)">
               <polygon points="643,514 653,536 651,664 635,664 633,536" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
               <rect x="640.5" y="534" width="5" height="72" rx="2" fill="#f8fafc"/>
             </g>
 
-            <!-- 분침 (반지름 ~186) -->
+            <!-- 메인 분침 (643, 646) -->
             <g id="mainMinHand" class="hand-anim" transform="rotate(0 643 646)" filter="url(#handShadow)">
               <polygon points="643,454 650,478 648,668 638,668 636,478" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
               <rect x="641" y="476" width="4" height="106" rx="1.5" fill="#f8fafc"/>
             </g>
 
-            <!-- 초침 (반지름 ~204 + 카운터웨이트) -->
+            <!-- 메인 초침 (643, 646) -->
             <g id="mainSecHand" class="hand-tick" transform="rotate(0 643 646)" filter="url(#handShadow)">
               <line x1="643" y1="696" x2="643" y2="442" stroke="#e5e7eb" stroke-width="2.6" stroke-linecap="round"/>
               <polygon points="643,682 647,704 639,704" fill="#d1d5db"/>
             </g>
 
             <!-- 센터 피니언 캡 -->
-            <circle cx="643" cy="646" r="11" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
-            <circle cx="643" cy="646" r="4.5" fill="#374151"/>
+            <circle cx="643" cy="646" r="10.5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+            <circle cx="643" cy="646" r="4.2" fill="#374151"/>
           </svg>
 
-          <!-- 시계 실제 A / 용두 / B 버튼 터치 영역 -->
+          <!-- 직접 터치 가능한 A / 용두 / B 버튼 -->
           <div class="watch-hotspots">
-            <button class="hw-btn" style="left:82.5%; top:34.2%;" onclick="pressButtonA()" title="A버튼">A</button>
-            <button class="hw-btn crown" style="left:86.8%; top:43.3%;" onclick="pullCrown()" title="용두">용두</button>
-            <button class="hw-btn" style="left:82.5%; top:52.4%;" onclick="pressButtonB()" title="B버튼">B</button>
+            <button id="hotA" class="hw-btn" style="left:82.5%; top:34.2%;" onclick="manualPressA()" title="A버튼">A</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:86.8%; top:43.3%;" onclick="manualPullCrown()" title="용두">용두</button>
+            <button id="hotB" class="hw-btn" style="left:82.5%; top:52.4%;" onclick="manualPressB()" title="B버튼">B</button>
           </div>
         </div>
 
         <div class="hero-fade"></div>
 
         <div class="hero-info">
-          <div class="hero-title">ATTESA F950</div>
-          <div class="hero-model">CC4000-59E</div>
+          <div class="hero-badge" id="modeBadge">MODE · TME</div>
+          <div class="hero-time-big" id="digHM">00:00</div>
+          <div class="hero-time-sub" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
           <div class="hero-divider"></div>
-
-          <div class="hero-meta">Satellite Wave GPS</div>
-          <div class="hero-meta-dim">Last synced</div>
-          <div class="hero-meta-dim" id="lastSyncText">Today, 10:42 PM</div>
-
-          <div class="hero-battery">
-            <span class="bat-icon">
-              <span class="bat-bar"></span>
-              <span class="bat-bar"></span>
-              <span class="bat-bar"></span>
-              <span class="bat-bar"></span>
-            </span>
-            <span>85%</span>
-          </div>
-          <div class="hero-meta-dim">Last full charge</div>
-          <div class="hero-meta-dim">2 days ago</div>
+          <div class="hero-stat-line">6시 로컬: <strong id="localSummary">뉴욕 10:00</strong></div>
+          <div class="hero-stat-line">알람: <strong id="almSummary">OFF</strong> · DST: <strong id="dstSummary">OFF</strong></div>
+          <div class="hero-stat-line">배터리: <strong style="color:var(--green);">85% (Lv.4)</strong></div>
+          <div class="crown-pill" id="crownStatePill">👑 용두 0단 (기본)</div>
         </div>
       </section>
 
-      <div class="content-pad">
-        <!-- 직관적인 시계 버튼 체험 바 -->
-        <div class="live-hint">
-          <span id="hintLabel">시계 오른쪽 <strong>A · 용두 · B</strong>를 직접 눌러보세요!</span>
-          <button class="ab-combo-btn" onclick="swapHomeLocal()">A+B 시차교체</button>
+      <div class="pad">
+        <!-- 단계별 자막 배너 -->
+        <div class="demo-banner">
+          <div class="demo-banner-top">
+            <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
+            <span class="demo-step-pill" id="demoStepPill">LIVE</span>
+          </div>
+          <div class="demo-caption" id="demoCaption">아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.</div>
         </div>
 
-        <!-- 3열 퀵 바 -->
-        <div class="quick-bar">
-          <div class="quick-cell" onclick="switchTab('activity')">
-            <div class="quick-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
-              <span>World Time</span>
-            </div>
-            <div class="quick-bottom">
-              <strong id="quickLocalCity">New York</strong>
-              <span id="quickLocalTime">08:42 AM</span>
-            </div>
+        <!-- 시연 제어 바 + 속도 옵션 -->
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="c-btn primary" id="playPauseBtn" onclick="togglePlayPause()">⏸ 일시정지</button>
+            <button class="c-btn" onclick="stepDemo(-1)">◀ 이전</button>
+            <button class="c-btn" onclick="stepDemo(1)">다음 ▶</button>
+            <button class="c-btn reset" onclick="resetToLive()">↺ 복귀</button>
           </div>
-
-          <div class="quick-cell" onclick="switchTab('guide')">
-            <div class="quick-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>Watch Settings</span>
-            </div>
-            <div class="quick-bottom">
-              <span>쉬운 버튼 가이드</span>
-            </div>
-          </div>
-
-          <div class="quick-cell" onclick="runGpsSync('RX-GPS')">
-            <div class="quick-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-              <span>GPS Sync</span>
-            </div>
-            <div class="quick-bottom">
-              <strong>Last seen</strong>
-              <span id="quickSyncTime">Today, 10:42 PM</span>
-            </div>
+          <div class="speed-group" aria-label="시연 속도">
+            <button class="sp-btn" onclick="setSpeed(1.6, this)">느림</button>
+            <button class="sp-btn active" onclick="setSpeed(1.0, this)">보통</button>
+            <button class="sp-btn" onclick="setSpeed(0.5, this)">빠름</button>
           </div>
         </div>
 
-        <!-- Time & Calendar 카드 -->
-        <div class="panel-card">
-          <div class="time-cal-wrap">
-            <div class="time-cal-left">
-              <div class="time-cal-label">Time & Calendar</div>
-              <svg class="dual-dial-svg" viewBox="0 0 100 100">
-                <defs>
-                  <radialGradient id="dialGrad" cx="50%" cy="40%" r="60%">
-                    <stop offset="0%" stop-color="#1a1e28"/>
-                    <stop offset="100%" stop-color="#090b0f"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="50" cy="50" r="46" fill="url(#dialGrad)" stroke="#384050" stroke-width="1.4"/>
-                <circle cx="50" cy="50" r="41" fill="none" stroke="#1e2430" stroke-width="0.7"/>
-                <text x="50" y="21" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="500">24</text>
-                <text x="82" y="53" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="500">6</text>
-                <text x="50" y="85" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="500">12</text>
-                <text x="18" y="53" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="500">18</text>
-                <line id="dialHourHand" x1="50" y1="50" x2="50" y2="25" stroke="#f3f4f6" stroke-width="2.2" stroke-linecap="round"/>
-                <line id="dialMinHand" x1="50" y1="50" x2="50" y2="15" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="50" cy="50" r="3" fill="#e5e7eb"/>
-              </svg>
-            </div>
-
-            <div class="time-cal-right">
-              <div class="digital-row">
-                <div class="digital-hm" id="digHM">10:42</div>
-                <div class="digital-ampm">
-                  <span id="digAMPM">PM</span>
-                  <span id="digSec">00</span>
-                </div>
-              </div>
-              <div class="digital-date" id="digDate">Thursday, Dec 10, 2026</div>
-              <div class="digital-zone">
-                <span id="digZone">UTC +9h | Osaka · Seoul</span>
-                <button class="swap-mini-btn" onclick="swapHomeLocal()">⇄ 스왑</button>
-              </div>
-            </div>
-          </div>
+        <!-- 카테고리 알약 칩 3개 -->
+        <div class="cat-chips">
+          <button class="cat-chip active" onclick="selectCat('time', this)">시간 · GPS</button>
+          <button class="cat-chip" onclick="selectCat('measure', this)">계측 · 알림</button>
+          <button class="cat-chip" onclick="selectCat('status', this)">상태 · 보정</button>
         </div>
 
-        <!-- 하단 원형 게이지 3개 -->
-        <div class="gauges-box">
-          <div class="gauge-item" onclick="switchTab('activity')">
-            <svg class="gauge-svg" viewBox="0 0 110 110">
-              <circle cx="55" cy="55" r="50" fill="#090b0f" stroke="#2d3442" stroke-width="1.4"/>
-              <circle cx="55" cy="55" r="43" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="1.4 3.1"/>
-              <circle cx="55" cy="55" r="37" fill="none" stroke="#1e2430" stroke-width="0.7"/>
-              <text x="55" y="37" text-anchor="middle" fill="#8b95a5" font-size="7.5" font-weight="500">BATTERY</text>
-              <text x="55" y="59" text-anchor="middle" fill="#f3f4f6" font-size="17" font-weight="400">85%</text>
-              <text x="55" y="73" text-anchor="middle" fill="#a0a8b8" font-size="8.5">Full</text>
-              <rect x="46" y="79" width="18" height="8" rx="1.5" fill="none" stroke="#9ca3af" stroke-width="1"/>
-              <rect x="64" y="81.5" width="1.8" height="3" rx="0.5" fill="#9ca3af"/>
-              <rect x="48" y="81" width="12" height="4" fill="#4ade80"/>
-            </svg>
-          </div>
-
-          <div class="gauge-item" onclick="runGpsSync('RX-GPS')">
-            <svg class="gauge-svg" viewBox="0 0 110 110">
-              <circle cx="55" cy="55" r="50" fill="#090b0f" stroke="#2d3442" stroke-width="1.4"/>
-              <circle cx="55" cy="55" r="43" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="1.4 3.1"/>
-              <circle cx="55" cy="55" r="37" fill="none" stroke="#1e2430" stroke-width="0.7"/>
-              <text x="55" y="37" text-anchor="middle" fill="#8b95a5" font-size="7.5" font-weight="500">SIGNAL</text>
-              <text id="signalVal" x="55" y="59" text-anchor="middle" fill="#f3f4f6" font-size="13.5" font-weight="500">STRONG</text>
-              <rect x="45" y="76" width="3" height="5" rx="0.5" fill="#e5e7eb"/>
-              <rect x="50" y="73" width="3" height="8" rx="0.5" fill="#e5e7eb"/>
-              <rect x="55" y="70" width="3" height="11" rx="0.5" fill="#e5e7eb"/>
-              <rect x="60" y="67" width="3" height="14" rx="0.5" fill="#e5e7eb"/>
-            </svg>
-          </div>
-
-          <div class="gauge-item" onclick="runGpsSync('RX-TME')">
-            <svg class="gauge-svg" viewBox="0 0 110 110">
-              <circle cx="55" cy="55" r="50" fill="#090b0f" stroke="#2d3442" stroke-width="1.4"/>
-              <circle cx="55" cy="55" r="43" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="1.4 3.1"/>
-              <circle cx="55" cy="55" r="37" fill="none" stroke="#1e2430" stroke-width="0.7"/>
-              <text x="55" y="37" text-anchor="middle" fill="#8b95a5" font-size="7" font-weight="500">SYNC STATUS</text>
-              <text id="syncStateTxt" x="55" y="58" text-anchor="middle" fill="#f3f4f6" font-size="13.5" font-weight="500">SYNCED</text>
-              <text x="55" y="72" text-anchor="middle" fill="#a0a8b8" font-size="8">Today</text>
-              <text id="syncClockTxt" x="55" y="83" text-anchor="middle" fill="#d1d5db" font-size="8.5" font-weight="500">10:42 PM</text>
-            </svg>
-          </div>
-        </div>
+        <!-- 선택된 카테고리의 기능 버튼 (3~4개, 스크롤 없이 한 화면 수용) -->
+        <div class="feat-grid" id="featGrid"></div>
       </div>
     </div>
 
-    <!-- 2. Activity 탭 -->
-    <div id="tab-activity" class="tab-pane">
-      <div class="content-pad" style="padding-top:16px;">
+    <!-- 2. 내 시계 관리 탭 -->
+    <div id="tab-care" class="tab-pane">
+      <div class="pad" style="padding-top:14px;">
+        <div class="warn-box">
+          <strong>⚠️ 온천·사우나 입욕 시 착용 금지</strong><br>
+          10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.
+        </div>
+
         <div class="panel-card">
           <div class="sec-title">
-            <span>🌍 6시 작은 시계 (로컬 타임) 도시 바꾸기</span>
-            <button class="swap-mini-btn" onclick="swapHomeLocal()">⇄ 스왑</button>
+            <span>🌍 6시 로컬 타임 도시</span>
+            <span style="font-size:10.5px; color:var(--text-dim);">시연에도 반영됨</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button class="pill-tag active" onclick="setLocalCity(this, 'New York', -5)">🇺🇸 뉴욕 UTC-5</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'London', 0)">🇬🇧 런던 UTC+0</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'Paris', 1)">🇫🇷 파리 UTC+1</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'Bangkok', 7)">🇹🇭 방콕 UTC+7</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'Los Angeles', -8)">🇺🇸 LA UTC-8</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'Honolulu', -10)">🌺 하와이 UTC-10</button>
+            <button class="pill-tag active" onclick="setLocalCity(this, '뉴욕', -5)">🇺🇸 뉴욕 UTC-5</button>
+            <button class="pill-tag" onclick="setLocalCity(this, '런던', 0)">🇬🇧 런던 UTC+0</button>
+            <button class="pill-tag" onclick="setLocalCity(this, '파리', 1)">🇫🇷 파리 UTC+1</button>
+            <button class="pill-tag" onclick="setLocalCity(this, '방콕', 7)">🇹🇭 방콕 UTC+7</button>
+            <button class="pill-tag" onclick="setLocalCity(this, 'LA', -8)">🇺🇸 LA UTC-8</button>
+            <button class="pill-tag" onclick="setLocalCity(this, '하와이', -10)">🌺 하와이 UTC-10</button>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="sec-title">
-            <span>☀️ 빛 충전량 확인법 (LLI 7단계)</span>
-            <span style="color:var(--green); font-size:11px;">현재 Lv.4 (충분)</span>
+            <span>🛡️ 관리 체크리스트</span>
+            <span style="font-size:10.5px; color:var(--text-dim);">자동 저장</span>
           </div>
-          <p style="font-size:12px; color:var(--text-sub); line-height:1.55; margin-bottom:10px;">
-            용두를 1칸 빼서 <strong>[LLI]</strong>에 맞추고 다시 누른 뒤 <strong>B버튼</strong>을 누르면, 초침이 지금 빛으로 얼마나 충전되는지(Lv.0~6) 가리킵니다.
-          </p>
-          <table class="spec-table">
-            <tr><td>야외 햇빛</td><td>Lv.6 · 최고 속도 충전</td></tr>
-            <tr><td>구름 낀 야외</td><td>Lv.4 · 넉넉한 충전</td></tr>
-            <tr><td>실내 형광등</td><td>Lv.2 · 방전 방지 유지</td></tr>
-            <tr><td>초침 2초씩 뛸 때</td><td>배터리 부족! 창가 햇빛 5시간</td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Guide 탭 (누르면 바로 시계로 시연!) -->
-    <div id="tab-guide" class="tab-pane">
-      <div class="content-pad" style="padding-top:16px;">
-        <div class="panel-card">
-          <div class="sec-title">🎯 이럴 땐 이렇게 누르세요 (누르면 홈 시계로 시연)</div>
-
-          <button class="scenario-btn" onclick="demoAction('swap')">
-            <div class="sc-left">
-              <h4>✈️ 해외 도착! 한국⇄현지 시간 한 번에 바꾸기</h4>
-              <p>메인 시계와 6시 작은 시계 시간이 1초 만에 서로 바뀝니다.</p>
+          <div class="check-row done" onclick="toggleCareCheck(this, 'sun')">
+            <div>
+              <div style="font-size:12px; font-weight:600;">이달의 햇빛 일광욕 완충 (월 2회)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">창가 직사광선 5~6시간</div>
             </div>
-            <span class="sc-badge">A+B 1초</span>
-          </button>
-
-          <button class="scenario-btn" onclick="demoAction('gps')">
-            <div class="sc-left">
-              <h4>🛰️ 지금 있는 나라 시간+위치 자동 맞추기</h4>
-              <p>하늘 보이는 야외에서 누르면 초침이 12시(RX-GPS)로 가며 수신합니다.</p>
+            <div class="check-box">✓</div>
+          </div>
+          <div class="check-row done" onclick="toggleCareCheck(this, 'gps')">
+            <div>
+              <div style="font-size:12px; font-weight:600;">GPS 위성 시간·위치 정합</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">오사카·고베 현지 수신 완료</div>
             </div>
-            <span class="sc-badge">B 2초</span>
-          </button>
-
-          <button class="scenario-btn" onclick="demoAction('time')">
-            <div class="sc-left">
-              <h4>⚡ 3초 만에 정확한 시간만 빠르게 맞추기</h4>
-              <p>초침이 11시(RX-TIME)로 가며 위성에서 초 단위까지 바로 맞춥니다.</p>
+            <div class="check-box">✓</div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'clean')">
+            <div>
+              <div style="font-size:12px; font-weight:600;">티타늄 밴드 미온수 세척</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">땀/먼지 헹구고 마른 천 건조</div>
             </div>
-            <span class="sc-badge">A 2초</span>
-          </button>
-
-          <button class="scenario-btn" onclick="demoAction('crown')">
-            <div class="sc-left">
-              <h4>🎛️ 스톱워치·알람·도시 수동으로 바꾸기</h4>
-              <p>용두 1칸: 모드 변경 / 용두 2칸: 39개 도시(TME) 직접 돌려서 선택.</p>
-            </div>
-            <span class="sc-badge">용두 1·2단</span>
-          </button>
+            <div class="check-box">✓</div>
+          </div>
         </div>
 
         <div class="panel-card">
-          <div class="sec-title">⌚ CC4000-59E (F950) 핵심 스펙</div>
+          <div class="sec-title"><span>⌚ CC4000-59E (Cal. F950) 스펙</span></div>
           <table class="spec-table">
             <tr><td>무브먼트</td><td>Cal. F950 (비수신 시 월 ±5초)</td></tr>
             <tr><td>구동 시간</td><td>완충 1.5년 (절전 모드 5년)</td></tr>
@@ -949,273 +856,500 @@
       </div>
     </div>
 
-    <!-- 4. Support 탭 -->
-    <div id="tab-support" class="tab-pane">
-      <div class="content-pad" style="padding-top:16px;">
-        <div class="warn-box">
-          <strong>⚠️ 온천·사우나 입욕 시 착용 금지</strong><br>
-          10기압 방수 시계지만 유황 성분과 뜨거운 김은 방수 고무를 상하게 합니다. 탕에 들어가실 땐 꼭 풀어 두세요!
-        </div>
-
-        <div class="panel-card">
-          <div class="sec-title">
-            <span>🛡️ 내 시계 관리 체크리스트</span>
-            <span style="font-size:10px; color:var(--text-dim);">자동 저장</span>
-          </div>
-
-          <div class="check-row done" onclick="toggleCareCheck(this, 'sun')">
-            <div>
-              <div style="font-size:12.5px; font-weight:600;">이달의 햇빛 일광욕 완충 (월 2회)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">창가 직사광선 5~6시간</div>
-            </div>
-            <div class="check-box">✓</div>
-          </div>
-
-          <div class="check-row done" onclick="toggleCareCheck(this, 'gps')">
-            <div>
-              <div style="font-size:12.5px; font-weight:600;">GPS 위성 시간·위치 정합</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">오사카·고베 현지 수신 완료</div>
-            </div>
-            <div class="check-box">✓</div>
-          </div>
-
-          <div class="check-row" onclick="toggleCareCheck(this, 'clean')">
-            <div>
-              <div style="font-size:12.5px; font-weight:600;">티타늄 밴드 미온수 세척</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">땀/먼지 헹구고 마른 천 건조</div>
-            </div>
-            <div class="check-box">✓</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </main>
 
-  <div class="toast-bar" id="toastBar"></div>
-
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('home')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-      <span>Home</span>
+    <button class="nav-item active" onclick="switchTab('demo', 0)">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>기능 시연</span>
     </button>
-    <button class="nav-item" onclick="switchTab('activity')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
-      <span>Activity</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('guide')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Guide</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('support')">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      <span>Support</span>
+    <button class="nav-item" onclick="switchTab('care', 1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>내 시계 관리</span>
     </button>
   </nav>
 
   <script>
+    /* ── 상태 변수 ── */
     let homeOffset = 9;
     let localOffset = -5;
-    let homeName = 'Osaka · Seoul';
-    let localName = 'New York';
-    let crownStep = 0;
-    let isSyncMode = false;
+    let homeName = '서울/도쿄';
+    let localName = '뉴욕';
+    let crownStep = 0; // 0, 1, 2
+    let alarmOn = false;
+    let dstOn = false;
+    let speedMul = 1.0; // 1.6 느림, 1.0 보통, 0.5 빠름
+
+    // 시연 엔진 상태
+    let activeCat = 'time';
+    let activeDemoId = null;
+    let demoSteps = [];
+    let demoIndex = -1;
+    let demoPaused = false;
+    let demoTimer = null;
+    let chronoTimer = null;
+    let chronoSec = 0;
+    let overrideHands = false;
 
     const mainHourHand = document.getElementById('mainHourHand');
     const mainMinHand = document.getElementById('mainMinHand');
     const mainSecHand = document.getElementById('mainSecHand');
-    const dialHourHand = document.getElementById('dialHourHand');
-    const dialMinHand = document.getElementById('dialMinHand');
+    const sub9Hand = document.getElementById('sub9Hand');
+    const sub6HourHand = document.getElementById('sub6HourHand');
+    const sub6MinHand = document.getElementById('sub6MinHand');
+    const sub3Hand = document.getElementById('sub3Hand');
 
+    const hotA = document.getElementById('hotA');
+    const hotCrown = document.getElementById('hotCrown');
+    const hotB = document.getElementById('hotB');
+    const hwGlowA = document.getElementById('hwGlowA');
+    const hwGlowCrown = document.getElementById('hwGlowCrown');
+    const hwGlowB = document.getElementById('hwGlowB');
+    const crownStem = document.getElementById('crownStem');
+
+    const hdrDot = document.getElementById('hdrDot');
+    const hdrLiveTime = document.getElementById('hdrLiveTime');
     const digHM = document.getElementById('digHM');
-    const digAMPM = document.getElementById('digAMPM');
-    const digSec = document.getElementById('digSec');
-    const digDate = document.getElementById('digDate');
     const digZone = document.getElementById('digZone');
-    const quickLocalCity = document.getElementById('quickLocalCity');
-    const quickLocalTime = document.getElementById('quickLocalTime');
-    const toastBar = document.getElementById('toastBar');
-    const hintLabel = document.getElementById('hintLabel');
+    const localSummary = document.getElementById('localSummary');
+    const almSummary = document.getElementById('almSummary');
+    const dstSummary = document.getElementById('dstSummary');
+    const modeBadge = document.getElementById('modeBadge');
+    const crownStatePill = document.getElementById('crownStatePill');
+    const demoTitle = document.getElementById('demoTitle');
+    const demoStepPill = document.getElementById('demoStepPill');
+    const demoCaption = document.getElementById('demoCaption');
+    const playPauseBtn = document.getElementById('playPauseBtn');
 
-    const daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function pad2(n) { return String(n).padStart(2, '0'); }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      toastBar.textContent = msg;
-      toastBar.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastBar.classList.remove('show'), 2800);
+    function setHand(el, deg, cx, cy) {
+      el.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`);
     }
 
-    function fmt12(dateObj) {
-      const h24 = dateObj.getHours();
-      const m = dateObj.getMinutes();
-      const ap = h24 >= 12 ? 'PM' : 'AM';
-      const h12 = h24 % 12 || 12;
-      return { hm: `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')}`, ap };
+    function setCrownVisual(step) {
+      crownStep = step;
+      if (step === 0) {
+        crownStem.setAttribute('opacity', '0');
+        crownStem.setAttribute('width', '14');
+        crownStatePill.textContent = '👑 용두 0단 (기본)';
+        hotCrown.style.left = '86.8%';
+      } else if (step === 1) {
+        crownStem.setAttribute('opacity', '0.9');
+        crownStem.setAttribute('width', '18');
+        crownStatePill.textContent = '👑 용두 1단 (모드)';
+        hotCrown.style.left = '88.6%';
+      } else {
+        crownStem.setAttribute('opacity', '1');
+        crownStem.setAttribute('width', '26');
+        crownStatePill.textContent = '👑 용두 2단 (도시)';
+        hotCrown.style.left = '90.4%';
+      }
     }
 
-    function updateClocks() {
+    function lightHardware(which) {
+      [hotA, hotCrown, hotB].forEach(b => b.classList.remove('lit'));
+      [hwGlowA, hwGlowCrown, hwGlowB].forEach(g => g.classList.remove('on'));
+      if (which === 'A' || which === 'AB') { hotA.classList.add('lit'); hwGlowA.classList.add('on'); }
+      if (which === 'B' || which === 'AB') { hotB.classList.add('lit'); hwGlowB.classList.add('on'); }
+      if (which === 'C') { hotCrown.classList.add('lit'); hwGlowCrown.classList.add('on'); }
+    }
+
+    function updateLiveClocks() {
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const hOff = homeOffset + (dstOn ? 1 : 0);
+      const hDate = new Date(utc + hOff * 3600000);
+      const lDate = new Date(utc + localOffset * 3600000);
 
-      // Home Time (메인 시계 바늘 + 디지털)
-      const hDate = new Date(utc + homeOffset * 3600000);
-      const hh = hDate.getHours();
-      const mm = hDate.getMinutes();
-      const ss = hDate.getSeconds();
-      const hFmt = fmt12(hDate);
+      hdrLiveTime.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}:${pad2(hDate.getSeconds())}`;
+      digHM.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}`;
+      digZone.textContent = `홈: ${homeName} (UTC${hOff >= 0 ? '+' + hOff : hOff})`;
+      localSummary.textContent = `${localName} ${pad2(lDate.getHours())}:${pad2(lDate.getMinutes())}`;
+      almSummary.textContent = alarmOn ? 'ON (07:00)' : 'OFF';
+      dstSummary.textContent = dstOn ? 'ON (+1h)' : 'OFF';
 
-      const hourDeg = ((hh % 12) + mm / 60) * 30;
-      const minDeg = mm * 6 + ss * 0.1;
-      const secDeg = ss * 6;
+      if (overrideHands) return;
 
-      mainHourHand.setAttribute('transform', `rotate(${hourDeg} 643 646)`);
-      mainMinHand.setAttribute('transform', `rotate(${minDeg} 643 646)`);
-      if (!isSyncMode) {
-        mainSecHand.setAttribute('transform', `rotate(${secDeg} 643 646)`);
+      const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
+      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 643, 646);
+      setHand(mainMinHand, mm * 6 + ss * 0.1, 643, 646);
+      setHand(mainSecHand, ss * 6, 643, 646);
+
+      // 6시 서브다이얼: 로컬 타임
+      setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 642.5, 747.5);
+      setHand(sub6MinHand, lDate.getMinutes() * 6, 642.5, 747.5);
+
+      // 9시 서브다이얼: 기본 TME 시 배터리 레벨(85% -> ~310도)
+      setHand(sub9Hand, 310, 544.5, 647.5);
+      // 3시 서브다이얼: 기본 TME 위치 (12시 방향 0도)
+      setHand(sub3Hand, 0, 740.5, 647.5);
+    }
+
+    setInterval(updateLiveClocks, 1000);
+    updateLiveClocks();
+
+    /* ── F950 전체 11개 기능 카탈로그 (3개 카테고리) ── */
+    const FEATURES = {
+      time: [
+        {
+          id: 'gps',
+          name: '🛰️ GPS 위치+시간',
+          key: 'B 2초',
+          desc: '현재 위치 타임존 + 시각 자동 수신',
+          steps: [
+            { hw: 'B', crown: 0, mode: 'RX-GPS', sec: 0, s9: 310, s3: 0, dur: 1400,
+              cap: '1단계: 하늘이 보이는 야외에서 B버튼을 2초 누르면 초침이 12시(RX-GPS)로 이동합니다.' },
+            { hw: 'B', crown: 0, mode: 'SYNCING', sec: 12, s9: 330, s3: 30, dur: 1700,
+              cap: '2단계: GPS 위성 4기에서 위치(경·위도)와 UTC 원자시계 신호를 수신 중입니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: 90, s9: 310, s3: 0, dur: 1800,
+              cap: '3단계: 초침이 OK(18초)를 가리킨 뒤 현지 타임존과 시각으로 자동 맞춰집니다!' }
+          ]
+        },
+        {
+          id: 'rxtime',
+          name: '⚡ 초고속 시간 수신',
+          key: 'A 2초',
+          desc: '3초 만에 초 단위 시간만 빠르게 동기화',
+          steps: [
+            { hw: 'A', crown: 0, mode: 'RX-TIME', sec: 330, s9: 310, s3: 0, dur: 1400,
+              cap: '1단계: A버튼을 2초 누르면 초침이 11시(RX-TIME)로 가며 고속 수신을 시작합니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: 90, s9: 310, s3: 0, dur: 1800,
+              cap: '2단계: 약 3초 만에 위성 시각 수신 완료! 시·분·초 오차가 0초로 정렬됩니다.' }
+          ]
+        },
+        {
+          id: 'swap',
+          name: '⇄ 홈·로컬 교체',
+          key: 'A+B 1초',
+          desc: '메인 시계 ↔ 6시 작은 시계 1초 스왑',
+          steps: [
+            { hw: 'AB', crown: 0, mode: 'SWAP', sec: 0, s9: 270, s3: 180, dur: 1400,
+              cap: '1단계: 해외 도착 직후 A+B 버튼을 동시에 1초 누릅니다.' },
+            { hw: null, crown: 0, mode: 'TME', action: 'swap', dur: 2200,
+              cap: '2단계: 메인 시·분침과 6시 서브다이얼이 교차 회전하며 한국⇄현지 시간이 교체됩니다!' }
+          ]
+        },
+        {
+          id: 'world',
+          name: '🌍 39도시 수동 변경',
+          key: '용두 2단',
+          desc: '베젤 도시 코드로 타임존 직접 선택',
+          steps: [
+            { hw: 'C', crown: 2, mode: 'CITY SET', sec: 48, s9: 310, s3: 0, dur: 1500,
+              cap: '1단계: 용두를 2단까지 끝까지 빼면 초침이 현재 도시 코드(TYO/SEL)를 가리킵니다.' },
+            { hw: 'C', crown: 2, mode: 'LON (0h)', sec: 0, s6h: 0, s6m: 0, dur: 1600,
+              cap: '2단계: 용두를 돌려 런던(LON)이나 뉴욕(NYC) 등 원하는 베젤 도시 코드에 맞춥니다.' },
+            { hw: null, crown: 0, mode: 'TME', dur: 1600,
+              cap: '3단계: 용두를 0단으로 밀어 넣으면 선택한 도시 시각이 즉시 적용됩니다.' }
+          ]
+        }
+      ],
+      measure: [
+        {
+          id: 'chrono',
+          name: '⏱️ 스톱워치 (CHR)',
+          key: '용두1단→CHR',
+          desc: '1/20초 계측 · A 시작/정지 · B 리셋',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'CHR 준비', s3: 180, s9: 0, sec: 0, dur: 1400,
+              cap: '1단계: 용두를 1단 빼서 3시 모드 바늘을 CHR(6시 방향)에 맞춘 뒤 0단으로 넣습니다.' },
+            { hw: 'A', crown: 0, mode: 'CHR 계측', s3: 180, chronoRun: true, dur: 2600,
+              cap: '2단계: A버튼을 누르면 메인 초침과 9시 분계(60분)가 실시간으로 계측을 시작합니다!' },
+            { hw: 'B', crown: 0, mode: 'CHR 리셋', s3: 180, chronoStop: true, sec: 0, s9: 0, dur: 1500,
+              cap: '3단계: A로 멈춘 뒤 B버튼을 누르면 모든 크로노 바늘이 0으로 복귀합니다.' }
+          ]
+        },
+        {
+          id: 'alarm',
+          name: '⏰ 알람 설정·ON/OFF',
+          key: '용두1단→ALM',
+          desc: '6시 다이얼 알람 시각 · A로 켜기/끄기',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'ALM', s3: 240, s6h: 210, s6m: 0, sec: 180, dur: 1500,
+              cap: '1단계: 용두 1단으로 3시 바늘을 ALM에 맞추면 6시 다이얼이 알람 시각(07:00)을 표시합니다.' },
+            { hw: 'A', crown: 1, mode: 'ALM ON', s3: 240, s6h: 210, s6m: 0, sec: 60, action: 'almOn', dur: 1700,
+              cap: '2단계: A버튼을 누르면 초침이 ON(10초)으로 이동해 매일 알람이 활성화됩니다!' },
+            { hw: null, crown: 0, mode: 'TME', dur: 1400,
+              cap: '3단계: 용두를 0단으로 넣으면 다시 현재 시각 모드로 돌아갑니다.' }
+          ]
+        },
+        {
+          id: 'dst',
+          name: '☀️ 서머타임 (DST)',
+          key: '용두2단+A',
+          desc: '9시 바늘 SMT ON/OFF · 시침 ±1시간',
+          steps: [
+            { hw: 'C', crown: 2, mode: 'DST 확인', s9: 210, sec: 0, dur: 1400,
+              cap: '1단계: 용두 2단 상태에서 9시 기능 바늘이 현재 서머타임(SMT ON/OFF) 상태를 보여줍니다.' },
+            { hw: 'A', crown: 2, mode: 'DST ON', s9: 150, action: 'dstToggle', dur: 1800,
+              cap: '2단계: A버튼을 누르면 SMT ON ↔ OFF가 전환되며 시침이 자동으로 ±1시간 움직입니다.' },
+            { hw: null, crown: 0, mode: 'TME', dur: 1400,
+              cap: '3단계: 용두를 0단으로 넣으면 서머타임 설정이 완료됩니다.' }
+          ]
+        }
+      ],
+      status: [
+        {
+          id: 'battery',
+          name: '🔋 배터리 잔량 확인',
+          key: 'B 1회',
+          desc: '9시 바늘이 4단계 충전량 표시',
+          steps: [
+            { hw: 'B', crown: 0, mode: 'PWR CHECK', s9: 325, s3: 0, dur: 1800,
+              cap: '1단계: TME 모드에서 B버튼을 짧게 1번 누르면 9시 바늘이 배터리 잔량(Lv.4 Full)을 가리킵니다.' },
+            { hw: null, crown: 0, mode: 'TME', s9: 310, dur: 1400,
+              cap: '2단계: 완충 시 빛이 없어도 1.5년(절전 모드 5년) 구동됩니다.' }
+          ]
+        },
+        {
+          id: 'lli',
+          name: '🌞 빛 발전량 (LLI)',
+          key: '용두1단→LLI',
+          desc: '초침이 현재 주변 빛 충전 세기 Lv.0~6 표시',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'LLI', s3: 60, sec: 0, dur: 1400,
+              cap: '1단계: 용두를 1단 빼서 3시 모드 바늘을 LLI(2시 방향)에 맞춘 뒤 0단으로 넣습니다.' },
+            { hw: 'B', crown: 0, mode: 'LLI Lv.5', s3: 60, sec: 260, dur: 1900,
+              cap: '2단계: B버튼을 누르면 초침이 현재 주변 빛의 발전 강도(Lv.0~6)를 실시간 측정해 가리킵니다!' }
+          ]
+        },
+        {
+          id: 'rxres',
+          name: '📡 수신 결과 확인',
+          key: 'A 1회',
+          desc: '초침이 직전 GPS 수신 성공(OK)/실패(NO) 표시',
+          steps: [
+            { hw: 'A', crown: 0, mode: 'RX RESULT', sec: 90, s9: 310, dur: 1800,
+              cap: '1단계: TME 모드에서 A버튼을 짧게 1번 누르면 초침이 OK(18초) 또는 NO(36초)를 가리킵니다.' },
+            { hw: null, crown: 0, mode: 'TME', dur: 1300,
+              cap: '2단계: 마지막 위성 수신이 정상 성공했음을 바로 확인할 수 있습니다.' }
+          ]
+        },
+        {
+          id: 'refpos',
+          name: '🧭 기준 위치 보정',
+          key: '용두2단→보정',
+          desc: '모든 바늘 12시(0시) 영점 정렬 검증',
+          steps: [
+            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 0, dur: 2200,
+              cap: '1단계: 강한 자성·충격 후 용두 2단에서 기준 위치를 호출하면 모든 바늘이 12시 정각(0시)으로 모입니다!' },
+            { hw: null, crown: 0, mode: 'TME · 복귀', dur: 1500,
+              cap: '2단계: 모든 바늘이 12시에 정확히 정렬된 것을 확인한 뒤 용두를 넣으면 현재 시각으로 복귀합니다.' }
+          ]
+        }
+      ]
+    };
+
+    function renderFeatGrid() {
+      const list = FEATURES[activeCat] || [];
+      const grid = document.getElementById('featGrid');
+      grid.innerHTML = list.map(f => `
+        <button class="feat-btn ${activeDemoId === f.id ? 'running' : ''}" onclick="startDemo('${f.id}')">
+          <div class="feat-top">
+            <span class="feat-name">${f.name}</span>
+            <span class="feat-key">${f.key}</span>
+          </div>
+          <div class="feat-desc">${f.desc}</div>
+        </button>
+      `).join('');
+    }
+    renderFeatGrid();
+
+    function selectCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderFeatGrid();
+    }
+
+    function applyStep(st) {
+      overrideHands = true;
+      lightHardware(st.hw || null);
+      setCrownVisual(st.crown || 0);
+      modeBadge.textContent = `MODE · ${st.mode || 'TME'}`;
+
+      if (st.mode && (st.mode.includes('SYNC') || st.mode.includes('RX-'))) hdrDot.classList.add('syncing');
+      else hdrDot.classList.remove('syncing');
+
+      if (st.action === 'swap') {
+        const tO = homeOffset; homeOffset = localOffset; localOffset = tO;
+        const tN = homeName; homeName = localName; localName = tN;
+        overrideHands = false;
+        updateLiveClocks();
+        overrideHands = true;
+      } else if (st.action === 'almOn') {
+        alarmOn = true;
+        updateLiveClocks();
+      } else if (st.action === 'dstToggle') {
+        dstOn = !dstOn;
+        overrideHands = false;
+        updateLiveClocks();
+        overrideHands = true;
       }
 
-      digHM.textContent = hFmt.hm;
-      digAMPM.textContent = hFmt.ap;
-      digSec.textContent = String(ss).padStart(2, '0');
-      digDate.textContent = `${daysEn[hDate.getDay()]}, ${monthsEn[hDate.getMonth()]} ${hDate.getDate()}, ${hDate.getFullYear()}`;
-      digZone.textContent = `UTC ${homeOffset >= 0 ? '+' + homeOffset : homeOffset}h | ${homeName}`;
+      if (typeof st.mh === 'number') setHand(mainHourHand, st.mh, 643, 646);
+      if (typeof st.mm === 'number') setHand(mainMinHand, st.mm, 643, 646);
+      if (typeof st.sec === 'number') {
+        mainSecHand.classList.remove('hand-tick');
+        mainSecHand.classList.add('hand-anim');
+        setHand(mainSecHand, st.sec, 643, 646);
+      }
+      if (typeof st.s9 === 'number') setHand(sub9Hand, st.s9, 544.5, 647.5);
+      if (typeof st.s6h === 'number') setHand(sub6HourHand, st.s6h, 642.5, 747.5);
+      if (typeof st.s6m === 'number') setHand(sub6MinHand, st.s6m, 642.5, 747.5);
+      if (typeof st.s3 === 'number') setHand(sub3Hand, st.s3, 740.5, 647.5);
 
-      // Local Time (24시계 다이얼 + 퀵바)
-      const lDate = new Date(utc + localOffset * 3600000);
-      const lFmt = fmt12(lDate);
-      const lhh = lDate.getHours();
-      const lmm = lDate.getMinutes();
-
-      dialMinHand.setAttribute('transform', `rotate(${lmm * 6} 50 50)`);
-      dialHourHand.setAttribute('transform', `rotate(${(lhh + lmm / 60) * 15} 50 50)`);
-
-      quickLocalCity.textContent = localName;
-      quickLocalTime.textContent = `${lFmt.hm} ${lFmt.ap}`;
+      if (st.chronoRun) {
+        clearInterval(chronoTimer);
+        chronoSec = 0;
+        chronoTimer = setInterval(() => {
+          chronoSec += 1;
+          setHand(mainSecHand, (chronoSec % 60) * 6, 643, 646);
+          setHand(sub9Hand, Math.floor(chronoSec / 60) * 6, 544.5, 647.5);
+        }, 120 * speedMul);
+      }
+      if (st.chronoStop) {
+        clearInterval(chronoTimer);
+      }
     }
 
-    function initSyncTexts() {
-      const t = fmt12(new Date());
-      const txt = `Today, ${t.hm} ${t.ap}`;
-      document.getElementById('lastSyncText').textContent = txt;
-      document.getElementById('quickSyncTime').textContent = txt;
-      document.getElementById('syncClockTxt').textContent = `${t.hm} ${t.ap}`;
+    function scheduleNextStep() {
+      clearTimeout(demoTimer);
+      if (demoPaused || demoIndex < 0 || demoIndex >= demoSteps.length) return;
+      const st = demoSteps[demoIndex];
+      demoTimer = setTimeout(() => {
+        if (demoIndex + 1 < demoSteps.length) {
+          demoIndex += 1;
+          showCurrentStep();
+          scheduleNextStep();
+        } else {
+          // 시연 완료 후 1.4초 뒤 실시간 시계 복귀
+          demoStepPill.textContent = '완료';
+          setTimeout(() => {
+            if (demoIndex === demoSteps.length - 1 && !demoPaused) resetToLive();
+          }, 1200 * speedMul);
+        }
+      }, (st.dur || 1600) * speedMul);
     }
 
-    setInterval(updateClocks, 1000);
-    updateClocks();
-    initSyncTexts();
+    function showCurrentStep() {
+      const st = demoSteps[demoIndex];
+      demoStepPill.textContent = `${demoIndex + 1} / ${demoSteps.length}`;
+      demoCaption.textContent = st.cap;
+      applyStep(st);
+    }
 
-    function switchTab(id) {
+    function startDemo(id) {
+      let found = null;
+      Object.values(FEATURES).forEach(arr => {
+        const hit = arr.find(x => x.id === id);
+        if (hit) found = hit;
+      });
+      if (!found) return;
+
+      clearTimeout(demoTimer);
+      clearInterval(chronoTimer);
+      activeDemoId = found.id;
+      demoSteps = found.steps;
+      demoIndex = 0;
+      demoPaused = false;
+      playPauseBtn.textContent = '⏸ 일시정지';
+      demoTitle.textContent = `${found.name} (${found.key})`;
+      renderFeatGrid();
+      showCurrentStep();
+      scheduleNextStep();
+    }
+
+    function togglePlayPause() {
+      if (!activeDemoId) return;
+      demoPaused = !demoPaused;
+      playPauseBtn.textContent = demoPaused ? '▶ 계속 재생' : '⏸ 일시정지';
+      if (demoPaused) {
+        clearTimeout(demoTimer);
+        clearInterval(chronoTimer);
+      } else {
+        scheduleNextStep();
+      }
+    }
+
+    function stepDemo(delta) {
+      if (!activeDemoId || !demoSteps.length) return;
+      clearTimeout(demoTimer);
+      clearInterval(chronoTimer);
+      demoPaused = true;
+      playPauseBtn.textContent = '▶ 계속 재생';
+      demoIndex = Math.max(0, Math.min(demoSteps.length - 1, demoIndex + delta));
+      showCurrentStep();
+    }
+
+    function setSpeed(mul, btn) {
+      speedMul = mul;
+      document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (activeDemoId && !demoPaused) scheduleNextStep();
+    }
+
+    function resetToLive() {
+      clearTimeout(demoTimer);
+      clearInterval(chronoTimer);
+      activeDemoId = null;
+      demoSteps = [];
+      demoIndex = -1;
+      demoPaused = false;
+      overrideHands = false;
+      playPauseBtn.textContent = '⏸ 일시정지';
+      lightHardware(null);
+      setCrownVisual(0);
+      hdrDot.classList.remove('syncing');
+      mainSecHand.classList.remove('hand-anim');
+      mainSecHand.classList.add('hand-tick');
+      modeBadge.textContent = 'MODE · TME';
+      demoTitle.textContent = '실시간 시계 작동 중';
+      demoStepPill.textContent = 'LIVE';
+      demoCaption.textContent = '아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.';
+      renderFeatGrid();
+      updateLiveClocks();
+    }
+
+    /* 직접 시계 위 A / 용두 / B 터치 시 */
+    function manualPressA() { startDemo('rxtime'); }
+    function manualPressB() { startDemo('gps'); }
+    function manualPullCrown() { startDemo('world'); }
+
+    function switchTab(id, idx) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
-      const idx = { home: 0, activity: 1, guide: 2, support: 3 }[id];
       document.querySelectorAll('.nav-item')[idx].classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function swapHomeLocal() {
-      const tOff = homeOffset; homeOffset = localOffset; localOffset = tOff;
-      const tName = homeName; homeName = localName; localName = tName;
-      updateClocks();
-      hintLabel.innerHTML = `<strong>A+B</strong> 홈(${homeName}) ⇄ 로컬(${localName}) 즉시 교체!`;
-      showToast(`⇄ A+B 스왑: 메인 시계 → ${homeName}`);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     function setLocalCity(btn, name, off) {
-      document.querySelectorAll('#tab-activity .pill-tag').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#tab-care .pill-tag').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       localName = name;
       localOffset = off;
-      updateClocks();
-      showToast(`🌍 로컬 타임 → ${name}`);
-    }
-
-    function runGpsSync(mode) {
-      isSyncMode = true;
-      const dot = document.getElementById('hdrDot');
-      const hdrSync = document.getElementById('hdrSyncState');
-      const syncTxt = document.getElementById('syncStateTxt');
-      dot.classList.add('syncing');
-      hdrSync.textContent = 'Syncing...';
-      syncTxt.textContent = mode;
-
-      // RX-GPS = 12시(0도), RX-TME = 11시(330도)
-      const targetAngle = mode === 'RX-GPS' ? 0 : 330;
-      mainSecHand.classList.remove('hand-tick');
-      mainSecHand.classList.add('hand-anim');
-      mainSecHand.setAttribute('transform', `rotate(${targetAngle} 643 646)`);
-
-      hintLabel.innerHTML = mode === 'RX-GPS'
-        ? `<strong>B 2초</strong> 초침이 12시(RX-GPS)로 이동해 위치+시간 수신 중`
-        : `<strong>A 2초</strong> 초침이 11시(RX-TIME)로 이동해 3초 고속 수신 중`;
-      showToast(mode === 'RX-GPS' ? '🛰️ B버튼 2초: 위성 GPS+시간 수신 중...' : '⚡ A버튼 2초: 3초 고속 시간 수신 중...');
-
-      setTimeout(() => {
-        isSyncMode = false;
-        mainSecHand.classList.remove('hand-anim');
-        mainSecHand.classList.add('hand-tick');
-        dot.classList.remove('syncing');
-        hdrSync.textContent = 'Connected';
-        syncTxt.textContent = 'SYNCED';
-        initSyncTexts();
-        updateClocks();
-        showToast('✅ 위성 동기화 완료! 현재 시각 반영됨');
-      }, 1800);
-    }
-
-    function pressButtonA() {
-      runGpsSync('RX-TME');
-    }
-
-    function pressButtonB() {
-      runGpsSync('RX-GPS');
-    }
-
-    function pullCrown() {
-      crownStep = (crownStep + 1) % 3;
-      if (crownStep === 1) {
-        hintLabel.innerHTML = `<strong>용두 1단</strong> 돌려서 모드 변경 (TME·LLI·UTC·CHR·ALM)`;
-        showToast('👑 용두 1단: 모드(TME/LLI/CHR/ALM) 선택 상태');
-      } else if (crownStep === 2) {
-        hintLabel.innerHTML = `<strong>용두 2단</strong> 돌려서 39개 도시(베젤 코드) 직접 선택`;
-        showToast('👑 용두 2단: 베젤 39개 타임존 수동 설정 상태');
-      } else {
-        hintLabel.innerHTML = `<strong>용두 0단</strong> 기본 착용 상태 (A/B 버튼 사용 가능)`;
-        showToast('👑 용두 0단: 잠금 완료 (기본 상태)');
-      }
-    }
-
-    function demoAction(type) {
-      switchTab('home');
-      setTimeout(() => {
-        if (type === 'swap') swapHomeLocal();
-        else if (type === 'gps') runGpsSync('RX-GPS');
-        else if (type === 'time') runGpsSync('RX-TME');
-        else if (type === 'crown') pullCrown();
-      }, 220);
+      updateLiveClocks();
     }
 
     function toggleCareCheck(el, key) {
       el.classList.toggle('done');
       try { localStorage.setItem('f950_care_' + key, el.classList.contains('done') ? '1' : '0'); } catch(e) {}
     }
-
     ['sun', 'gps', 'clean'].forEach((k, i) => {
       try {
         const v = localStorage.getItem('f950_care_' + k);
         if (v !== null) {
-          const rows = document.querySelectorAll('#tab-support .check-row');
+          const rows = document.querySelectorAll('#tab-care .check-row');
           if (rows[i]) rows[i].classList.toggle('done', v === '1');
         }
       } catch(e) {}
     });
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
