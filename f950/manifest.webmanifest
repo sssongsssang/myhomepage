@@ -1,6 +1,6 @@
 {
-  "name": "ATTESA F950",
-  "short_name": "ATTESA F950",
+  "name": "My Watches",
+  "short_name": "My Watches",
   "description": "Citizen Attesa CC4000-59E (F950) Live Watch & Guide",
   "start_url": "/myhomepage/f950/",
   "scope": "/myhomepage/f950/",
@@ -9,13 +9,13 @@
   "theme_color": "#050608",
   "icons": [
     {
-      "src": "icon-rolex-v2-192.png",
+      "src": "icon-rolex-v3-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-rolex-v2-512.png",
+      "src": "icon-rolex-v3-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
