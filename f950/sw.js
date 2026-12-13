@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v2';
+const CACHE_NAME = 'attesa-f950-v3';
 const ASSETS = [
   './',
   './index.html',
