@@ -158,6 +158,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     padding:8px 0 2px
   }
+  .bar-left{display:flex;align-items:center;gap:6px}
   .tool-btn{
     display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--bg);color:var(--muted);
@@ -166,14 +167,10 @@
   .tool-btn:active{transform:scale(.97)}
   .done-btn.on{background:#1d7a46;border-color:#1d7a46;color:#fff}
 
-  .lvl-row{display:flex;align-items:center;gap:8px;margin:0 0 16px}
-  .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
-  .lvl-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:12px}
-  .lvl-bars i{display:block;width:3.5px;border-radius:1.5px;background:var(--line)}
-  .lvl-bars i:nth-child(1){height:5px}
-  .lvl-bars i:nth-child(2){height:7.5px}
-  .lvl-bars i:nth-child(3){height:10px}
-  .lvl-bars i:nth-child(4){height:12px}
+  .lvl-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px}
+  .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
+  .lvl-bars{display:inline-flex;align-items:center;gap:3px;height:12px}
+  .lvl-bars i{display:block;width:11px;height:3px;border-radius:2px;background:var(--line)}
   .lvl-bars i.on{background:var(--accent)}
   .lvl-name{line-height:1}
 
@@ -241,7 +238,11 @@
     flex:0 0 16px;font-size:12px;font-weight:700;color:var(--muted);
     font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;padding-top:6px;
   }
-  .fr{flex:1 1 auto;font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .line-txt{flex:1 1 auto;min-width:0}
+  .fr{display:block;font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .line-ipa{display:block;margin-top:4px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:calc(13.5px * var(--fs));line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+  .line-ipa[hidden]{display:none}
+  .link.on{color:var(--fg);font-weight:700}
   .play{
     flex:0 0 34px;width:34px;height:34px;border:0;border-radius:50%;
     background:var(--play);color:var(--play-fg);display:grid;place-items:center;
@@ -433,9 +434,13 @@
     <p class="meta" id="meta">불러오는 중…</p>
     <nav class="dates" id="dates" aria-label="날짜 선택"></nav>
     <div class="bar-tools">
-      <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
+      <div class="bar-left">
+        <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
+        <button class="tool-btn" id="todayBtn" type="button">오늘</button>
+      </div>
       <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
     </div>
+    <div class="lvl-row" id="lvlRow" hidden></div>
   </div>
 </header>
 
@@ -448,16 +453,15 @@
   </div>
 
   <div class="cols" id="issueView">
-    <div class="lvl-row" id="lvlRow" hidden style="grid-column:1/-1"></div>
     <div>
       <section id="sec-dialogue">
         <h2><span class="n">1</span>대화
-          <span class="tools"><button class="link" id="playAll" type="button">전체 듣기</button></span>
+          <span class="tools"><button class="link" id="toggleIpa" type="button">발음 보기</button><button class="link" id="playAll" type="button">전체 듣기</button></span>
         </h2>
         <div class="section-body" id="dialogue"></div>
       </section>
 
-      <section id="sec-ipa">
+      <section id="sec-ipa" hidden>
         <h2><span class="n">2</span>발음 (IPA)</h2>
         <div class="section-body" id="ipa"></div>
       </section>
@@ -465,19 +469,19 @@
 
     <div>
       <section id="sec-ko">
-        <h2><span class="n">3</span>해석
+        <h2><span class="n">2</span>해석
           <span class="tools"><button class="link" id="toggleKo" type="button">접기</button></span>
         </h2>
         <div class="section-body" id="ko"></div>
       </section>
 
       <section id="sec-words">
-        <h2><span class="n">4</span>모든 단어 설명</h2>
+        <h2><span class="n">3</span>모든 단어 설명</h2>
         <div class="section-body" id="words"></div>
       </section>
 
       <section id="sec-notes">
-        <h2><span class="n">5</span>핵심 문법 · 표현 노트</h2>
+        <h2><span class="n">4</span>핵심 문법 · 표현 노트</h2>
         <div class="section-body" id="notes"></div>
       </section>
     </div>
@@ -783,13 +787,25 @@
   function saveDone(){
     try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
   }
+  var showIpa = false;
+  function applyIpaVis(){
+    var b = $("toggleIpa");
+    if (b){
+      b.classList.toggle("on", showIpa);
+      b.textContent = showIpa ? "발음 접기" : "발음 보기";
+    }
+    Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ipa"), function(el){
+      el.hidden = !showIpa;
+    });
+  }
   function parseLevel(lv){
     var s = String(lv || "");
-    if (/고급|C1|C2/i.test(s)) return { tier: 4, label: "고급" };
-    if (/중상급|B2/i.test(s)) return { tier: 3, label: "중상급" };
-    if (/중급|B1/i.test(s)) return { tier: 2, label: "중급" };
-    if (/초급|A1|A2|입문/i.test(s)) return { tier: 1, label: "초급" };
-    return { tier: 2, label: "중급" };
+    if (/고급|C1|C2/i.test(s)) return { tier: 5, label: "고급" };
+    if (/중상급|B2/i.test(s)) return { tier: 4, label: "중상급" };
+    if (/중급|B1/i.test(s)) return { tier: 3, label: "중급" };
+    if (/초중급|초급\+|A2/i.test(s)) return { tier: 2, label: "초중급" };
+    if (/초급|A1|입문/i.test(s)) return { tier: 1, label: "초급" };
+    return { tier: 3, label: "중급" };
   }
   function chipDate(s){
     var p = String(s || "").split("-");
@@ -924,7 +940,7 @@
 
     var lv = parseLevel(issue.level);
     var bars = "";
-    for (var bi = 1; bi <= 4; bi++) bars += "<i" + (bi <= lv.tier ? ' class="on"' : "") + "></i>";
+    for (var bi = 1; bi <= 5; bi++) bars += "<i" + (bi <= lv.tier ? ' class="on"' : "") + "></i>";
     $("lvlRow").innerHTML = '<span class="lvl-badge"><span class="lvl-bars" aria-hidden="true">' + bars + '</span><span class="lvl-name">' + esc(lv.label) + '</span></span>';
     $("lvlRow").hidden = false;
 
@@ -939,25 +955,25 @@
       notice.hidden = true;
     }
 
-    /* 1. 대화 */
+    /* 1. 대화 (+ 문장 아래 발음) */
     var dlg = $("dialogue");
     dlg.innerHTML = issue.dialogue.map(function(l, i){
       return '<div class="line" data-line="' + i + '">'
         + '<span class="who">' + esc(l.who) + '</span>'
+        + '<div class="line-txt">'
         + '<span class="fr">' + esc(l.fr) + '</span>'
+        + (l.ipa ? '<span class="line-ipa"' + (showIpa ? '' : ' hidden') + '>' + esc(l.ipa) + '</span>' : '')
+        + '</div>'
         + '<button class="play" type="button" data-play="' + i + '" aria-label="' + i + '번째 대사 듣기">'
         + '<svg class="tri" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.4v9.2L10.4 6z" fill="currentColor"/></svg>'
         + '<svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg>'
         + '</button></div>';
     }).join("");
+    if ($("toggleIpa")) $("toggleIpa").onclick = function(){ showIpa = !showIpa; applyIpaVis(); };
+    applyIpaVis();
 
-    /* 2. 발음 */
-    var ipaRows = issue.dialogue.filter(function(l){ return l.ipa; });
-    $("sec-ipa").hidden = ipaRows.length === 0;
-    $("ipa").innerHTML = ipaRows.map(function(l){
-      return '<div class="ipa-row"><span class="who">' + esc(l.who) + '</span>'
-        + '<span class="ipa">' + esc(l.ipa) + '</span></div>';
-    }).join("");
+    /* 2. 발음(하단 별도 섹션은 숨기고 문장 아래로 통합) */
+    $("sec-ipa").hidden = true;
 
     /* 3. 해석 */
     var koRows = issue.dialogue.filter(function(l){ return l.ko; });
@@ -1319,6 +1335,10 @@
 
   function initExtras(){
     if ($("calBtn")) $("calBtn").addEventListener("click", openCal);
+    if ($("todayBtn")) $("todayBtn").addEventListener("click", function(){
+      var target = (state.dates && state.dates[0] && state.dates[0].date) || "";
+      if (target) openDate(target, true);
+    });
     if ($("calClose")) $("calClose").addEventListener("click", function(){ $("calModal").hidden = true; });
     if ($("calModal")) $("calModal").addEventListener("click", function(e){ if (e.target === $("calModal")) $("calModal").hidden = true; });
     if ($("calPrev")) $("calPrev").addEventListener("click", function(){ shiftCal(-1); });

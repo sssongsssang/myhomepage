@@ -14,10 +14,12 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>중국어 리포트</title>
 <script>
-/* 저장된 글씨 크기를 첫 페인트 전에 적용 */
+/* 저장된 글씨 크기·문장 간격을 첫 페인트 전에 적용 */
 try{
   var _f = localStorage.getItem('zh_brief_font_size');
   if (_f === 'sm' || _f === 'lg' || _f === 'xl') document.documentElement.setAttribute('data-fs', _f);
+  var _g = localStorage.getItem('zhb.gap');
+  if (_g === 'tight' || _g === 'xtight') document.documentElement.setAttribute('data-gap', _g);
 }catch(e){}
 </script>
 <style>
@@ -35,11 +37,17 @@ try{
     --han:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
     --mono:system-ui,-apple-system,'Roboto','Noto Sans KR',sans-serif;
     --fs:1;
+    --row-pad:9px;
+    --row-pad-sm:7px;
+    --lh:1.7;
+    --lh-ko:1.65;
   }
   /* 본문 글씨 크기: 작게(0.88) · 보통(1) · 크게(1.12) · 아주 크게(1.26) */
   html[data-fs="sm"]{--fs:0.88}
   html[data-fs="lg"]{--fs:1.12}
   html[data-fs="xl"]{--fs:1.26}
+  html[data-gap="tight"]{--row-pad:6px;--row-pad-sm:4px;--lh:1.5;--lh-ko:1.48}
+  html[data-gap="xtight"]{--row-pad:4px;--row-pad-sm:3px;--lh:1.35;--lh-ko:1.35}
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#151514;
@@ -68,11 +76,22 @@ try{
   .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 
   /* ── header ── */
-  header{padding:calc(18px + env(safe-area-inset-top)) 0 0}
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(251,250,247,.94);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:calc(16px + env(safe-area-inset-top)) 0 10px
+  }
+  @media (prefers-color-scheme: dark){
+    header{background:rgba(21,21,20,.94)}
+  }
   .hrow{display:flex;align-items:center;gap:10px}
   h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0}
+  .ctrls{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
   .fs-btn{
-    margin-left:auto;flex:0 0 auto;
+    flex:0 0 auto;
     display:inline-flex;align-items:center;gap:5px;
     border:0;border-radius:999px;background:var(--chip);color:var(--fg);
     font:inherit;padding:6px 11px 6px 9px;cursor:pointer
@@ -103,8 +122,9 @@ try{
 
   .bar-tools{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:4px 0 12px;border-bottom:1px solid var(--line)
+    padding:4px 0 4px
   }
+  .bar-left{display:flex;align-items:center;gap:6px}
   .tool-btn{
     display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
@@ -113,14 +133,10 @@ try{
   .tool-btn:active{transform:scale(.97)}
   .done-btn.on{background:#1d7a46;border-color:#1d7a46;color:#fff}
 
-  .lvl-row{display:flex;align-items:center;gap:8px;padding:16px 0 0}
-  .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
-  .lvl-bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:12px}
-  .lvl-bars i{display:block;width:3.5px;border-radius:1.5px;background:var(--line)}
-  .lvl-bars i:nth-child(1){height:5px}
-  .lvl-bars i:nth-child(2){height:7.5px}
-  .lvl-bars i:nth-child(3){height:10px}
-  .lvl-bars i:nth-child(4){height:12px}
+  .lvl-row{display:flex;align-items:center;gap:8px;padding:6px 0 0}
+  .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
+  .lvl-bars{display:inline-flex;align-items:center;gap:3px;height:12px}
+  .lvl-bars i{display:block;width:11px;height:3px;border-radius:2px;background:var(--line)}
   .lvl-bars i.on{background:var(--accent)}
   .lvl-name{line-height:1}
 
@@ -144,14 +160,14 @@ try{
   h2 .all:active{background:var(--chip)}
 
   /* 대화 */
-  .line{display:flex;align-items:flex-start;gap:10px;padding:9px 0}
+  .line{display:flex;align-items:flex-start;gap:10px;padding:var(--row-pad) 0}
   .line + .line{border-top:1px dashed var(--line)}
   .sp{
     flex:none;width:20px;font-family:var(--mono);font-size:calc(11px * var(--fs));font-weight:600;
     color:var(--accent);padding-top:5px
   }
   .line-txt{flex:1;min-width:0}
-  .zh{margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:1.7;letter-spacing:.01em;word-break:break-word}
+  .zh{margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:.01em;word-break:break-word}
   .line-py{margin:4px 0 0;font-family:var(--mono);font-size:calc(14px * var(--fs));line-height:1.55;color:var(--fg2);word-break:break-word}
   .pb{
     flex:none;width:30px;height:30px;margin-top:1px;border-radius:50%;
@@ -162,7 +178,8 @@ try{
   .pb.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
   /* 해석 */
-  .row{display:flex;gap:10px;padding:7px 0}
+  .row{display:flex;gap:10px;padding:var(--row-pad-sm) 0}
+  .ko{margin:0;flex:1;font-size:calc(15px * var(--fs));line-height:var(--lh-ko);word-break:keep-all}
   .row + .row{border-top:1px dashed var(--line)}
   .row .sp{color:var(--fg3)}
 
@@ -255,19 +272,25 @@ try{
   <header>
     <div class="hrow">
     <h1><svg class="seal-flag" width="26" height="18" viewBox="0 0 30 20" aria-hidden="true" style="border-radius:4px;flex-shrink:0;box-shadow:0 0 0 1px rgba(128,128,128,.22)"><rect width="30" height="20" fill="#DE2910"/><polygon points="5,2.4 5.7,4.5 7.9,4.5 6.1,5.8 6.8,7.9 5,6.6 3.2,7.9 3.9,5.8 2.1,4.5 4.3,4.5" fill="#FFDE00"/><circle cx="10" cy="2.2" r="0.7" fill="#FFDE00"/><circle cx="12" cy="4.2" r="0.7" fill="#FFDE00"/><circle cx="12" cy="6.8" r="0.7" fill="#FFDE00"/><circle cx="10" cy="8.8" r="0.7" fill="#FFDE00"/></svg>중국어 리포트</h1>
-    <button class="fs-btn" id="fsBtn" type="button" aria-label="글씨 크기 보통 · 누르면 크게"><span class="g" aria-hidden="true">가</span><span class="nm">보통</span></button>
+    <div class="ctrls">
+      <button class="fs-btn gap-btn" id="gapBtn" type="button" aria-label="문장 간격 보통"><span class="g" aria-hidden="true">↕</span><span class="nm">보통</span></button>
+      <button class="fs-btn" id="fsBtn" type="button" aria-label="글씨 크기 보통 · 누르면 크게"><span class="g" aria-hidden="true">가</span><span class="nm">보통</span></button>
+    </div>
     </div>
     <p class="when" id="when">불러오는 중…</p>
     <div class="dates" id="dates"></div>
     <div class="bar-tools">
-      <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
+      <div class="bar-left">
+        <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
+        <button class="tool-btn" id="todayBtn" type="button">오늘</button>
+      </div>
       <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
     </div>
+    <div class="lvl-row" id="lvlRow" hidden></div>
   </header>
 
   <main id="body">
     <div class="msg" id="msg">불러오는 중…</div>
-    <div class="lvl-row" id="lvlRow" hidden></div>
 
     <section id="s1" hidden>
       <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
@@ -389,11 +412,12 @@ try{
   }
   function parseLevel(lv){
     var s = String(lv || '');
-    if (/고급|C1|C2/i.test(s)) return { tier: 4, label: '고급' };
-    if (/중상급|B2/i.test(s)) return { tier: 3, label: '중상급' };
-    if (/중급|B1/i.test(s)) return { tier: 2, label: '중급' };
-    if (/초급|A1|A2|입문/i.test(s)) return { tier: 1, label: '초급' };
-    return { tier: 2, label: '중급' };
+    if (/고급|C1|C2/i.test(s)) return { tier: 5, label: '고급' };
+    if (/중상급|B2/i.test(s)) return { tier: 4, label: '중상급' };
+    if (/중급|B1/i.test(s)) return { tier: 3, label: '중급' };
+    if (/초중급|초급\+|A2/i.test(s)) return { tier: 2, label: '초중급' };
+    if (/초급|A1|입문/i.test(s)) return { tier: 1, label: '초급' };
+    return { tier: 3, label: '중급' };
   }
   function chipDate(s){
     var p = String(s || '').split('-');
@@ -520,7 +544,7 @@ try{
 
     var lv = parseLevel(iss.level);
     var bars = '';
-    for (var bi = 1; bi <= 4; bi++) bars += '<i' + (bi <= lv.tier ? ' class="on"' : '') + '></i>';
+    for (var bi = 1; bi <= 5; bi++) bars += '<i' + (bi <= lv.tier ? ' class="on"' : '') + '></i>';
     $('lvlRow').innerHTML = '<span class="lvl-badge"><span class="lvl-bars" aria-hidden="true">' + bars + '</span><span class="lvl-name">' + esc(lv.label) + '</span></span>';
     $('lvlRow').hidden = false;
 
@@ -706,8 +730,36 @@ try{
   }
 
   /* ── 스와이프 · 달력 · 완료 이벤트 ── */
+  var GAP_KEY = 'zhb.gap';
+  var GAP_ORDER = ['normal', 'tight', 'xtight'];
+  var GAP_NAMES = { normal: '보통', tight: '좁게', xtight: '아주 좁게' };
+  var gap = document.documentElement.getAttribute('data-gap');
+  if (GAP_ORDER.indexOf(gap) < 0) gap = 'normal';
+  function renderGap(){
+    var btn = $('gapBtn');
+    if (!btn) return;
+    var nm = btn.querySelector('.nm');
+    if (nm) nm.textContent = GAP_NAMES[gap];
+  }
+  function initGap(){
+    renderGap();
+    var btn = $('gapBtn');
+    if (!btn) return;
+    btn.onclick = function(){
+      gap = GAP_ORDER[(GAP_ORDER.indexOf(gap) + 1) % GAP_ORDER.length];
+      if (gap === 'normal') document.documentElement.removeAttribute('data-gap');
+      else document.documentElement.setAttribute('data-gap', gap);
+      try { localStorage.setItem(GAP_KEY, gap); } catch (e) {}
+      renderGap();
+    };
+  }
+
   function initExtras(){
     if ($('calBtn')) $('calBtn').onclick = openCal;
+    if ($('todayBtn')) $('todayBtn').onclick = function(){
+      var target = (D && D.dates && D.dates[0] && D.dates[0].date) || latest;
+      if (target) pick(target, true);
+    };
     if ($('calClose')) $('calClose').onclick = function(){ $('calModal').hidden = true; };
     if ($('calModal')) $('calModal').onclick = function(e){ if (e.target === $('calModal')) $('calModal').hidden = true; };
     if ($('calPrev')) $('calPrev').onclick = function(){ shiftCal(-1); };
@@ -779,6 +831,7 @@ try{
   }
 
   initFS();
+  initGap();
   initExtras();
 
   function refreshLatest(){
