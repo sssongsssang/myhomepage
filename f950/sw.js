@@ -1,12 +1,12 @@
-const CACHE_NAME = 'attesa-f950-v8';
+const CACHE_NAME = 'attesa-f950-v9';
 const ASSETS = [
   './',
   './index.html',
   './hero-clean.png',
-  './icon-rolex-v4-192.png',
-  './icon-rolex-v4-512.png',
-  './icon-rolex-v4-1024.png',
-  './manifest.webmanifest?v=8'
+  './icon-rolex-v5-192.png',
+  './icon-rolex-v5-512.png',
+  './icon-rolex-v5-1024.png',
+  './manifest.webmanifest?v=9'
 ];
 
 self.addEventListener('install', (e) => {
