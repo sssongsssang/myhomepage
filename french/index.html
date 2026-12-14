@@ -232,21 +232,21 @@
   }
 
   /* dialogue */
-  .line{display:flex;gap:12px;align-items:flex-start;padding:var(--row-pad) 0;border-top:1px solid var(--line)}
+  .line{display:flex;gap:12px;align-items:baseline;padding:var(--row-pad) 0;border-top:1px solid var(--line)}
   .line:first-of-type{border-top:0;padding-top:2px}
   .who{
     flex:0 0 16px;font-size:12px;font-weight:700;color:var(--muted);
-    font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;padding-top:6px;
+    font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;line-height:1;
   }
   .line-txt{flex:1 1 auto;min-width:0}
   .fr{display:block;font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
-  .line-ipa{display:block;margin-top:4px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:calc(13.5px * var(--fs));line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+  .line-ipa{display:block;margin-top:5px;font-family:var(--sans);font-size:calc(15px * var(--fs));line-height:1.5;color:var(--fg);opacity:.88;overflow-wrap:anywhere}
   .line-ipa[hidden]{display:none}
   .link.on{color:var(--fg);font-weight:700}
   .play{
     flex:0 0 34px;width:34px;height:34px;border:0;border-radius:50%;
     background:var(--play);color:var(--play-fg);display:grid;place-items:center;
-    cursor:pointer;margin-top:1px;padding:0;
+    cursor:pointer;align-self:flex-start;margin-top:1px;padding:0;
   }
   .play:active{transform:scale(.94)}
   .play svg{width:11px;height:11px;display:block}
@@ -265,10 +265,15 @@
   }
 
   /* translation */
-  .ko-row{display:flex;gap:12px;padding:var(--row-pad-sm) 0;border-top:1px solid var(--line)}
-  .ko-row:first-of-type{border-top:0;padding-top:2px}
+  .en-block{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+  .en-block[hidden]{display:none}
+  .en-row,.ko-row{display:flex;gap:12px;align-items:baseline;padding:var(--row-pad-sm) 0;border-top:1px solid var(--line)}
+  .en-row:first-of-type,.ko-row:first-of-type{border-top:0;padding-top:2px}
+  .en-txt{flex:1 1 auto;font-size:calc(15px * var(--fs));line-height:var(--lh);color:var(--muted);overflow-wrap:anywhere}
   .ko{flex:1 1 auto;font-size:calc(15.5px * var(--fs));line-height:var(--lh);color:var(--fg);word-break:keep-all}
   .section-body.collapsed{display:none}
+  .meta-ex{display:block;margin-top:3px;font-size:calc(12.5px * var(--fs));line-height:1.45;color:var(--muted)}
+  #issueView{overflow-anchor:none;will-change:transform}
 
   /* words table */
   .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -470,8 +475,12 @@
     <div>
       <section id="sec-ko">
         <h2><span class="n">2</span>해석
-          <span class="tools"><button class="link" id="toggleKo" type="button">접기</button></span>
+          <span class="tools">
+            <button class="link" id="toggleEn" type="button" hidden>영문 접기</button>
+            <button class="link" id="toggleKo" type="button">한글 접기</button>
+          </span>
         </h2>
+        <div class="en-block" id="en" hidden></div>
         <div class="section-body" id="ko"></div>
       </section>
 
@@ -524,6 +533,7 @@
   var playing = null;      // index of the line being played
   var queue = null;        // indexes for 전체 듣기
   var qi = 0;
+  var enOpen = true;
   var koOpen = true;
 
   var audio = window.createDeviceSpeaker("fr-FR");
@@ -736,13 +746,26 @@
     return "<li>" + title + noteBodyHtml(n.body) + "</li>";
   }
 
-  /* 설명 칸: 뜻 아래에 품사 · 문법 설명 · EN을 종류별 줄로 (문장은 쪼개지 않는다) */
+  /* 설명 칸: 뜻 아래에 품사 · 문법 설명 · EN · 예문을 종류별 줄로 */
   function descMetaHtml(w){
     var html = "";
     if (w.pos) html += '<span class="meta meta-pos">' + esc(w.pos) + '</span>';
     if (w.grammar) html += '<span class="meta meta-gram">' + esc(w.grammar) + '</span>';
     if (w.en) html += '<span class="meta meta-en">EN: ' + esc(w.en) + '</span>';
+    if (w.examples && w.examples.length){
+      w.examples.forEach(function(ex){
+        var txt = typeof ex === "string" ? ex : ((ex.fr || "") + (ex.ko ? " — " + ex.ko : ""));
+        if (txt) html += '<span class="meta meta-ex">예: ' + esc(txt) + '</span>';
+      });
+    }
     return html;
+  }
+  function formatIpa(s){
+    var t = String(s || "").trim();
+    if (!t) return "";
+    if (t.charAt(0) === "[" && t.charAt(t.length - 1) === "]") t = t.slice(1, -1).trim();
+    if (t.charAt(0) === "/" && t.charAt(t.length - 1) === "/") return t;
+    return "/ " + t + " /";
   }
 
   /* ---------- 글씨 크기 ---------- */
@@ -962,7 +985,7 @@
         + '<span class="who">' + esc(l.who) + '</span>'
         + '<div class="line-txt">'
         + '<span class="fr">' + esc(l.fr) + '</span>'
-        + (l.ipa ? '<span class="line-ipa"' + (showIpa ? '' : ' hidden') + '>' + esc(l.ipa) + '</span>' : '')
+        + (l.ipa ? '<span class="line-ipa"' + (showIpa ? '' : ' hidden') + '>' + esc(formatIpa(l.ipa)) + '</span>' : '')
         + '</div>'
         + '<button class="play" type="button" data-play="' + i + '" aria-label="' + i + '번째 대사 듣기">'
         + '<svg class="tri" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.4v9.2L10.4 6z" fill="currentColor"/></svg>'
@@ -975,9 +998,16 @@
     /* 2. 발음(하단 별도 섹션은 숨기고 문장 아래로 통합) */
     $("sec-ipa").hidden = true;
 
-    /* 3. 해석 */
+    /* 3. 해석 (영문 번역 위 + 한글 해석 아래) */
+    var enRows = issue.dialogue.filter(function(l){ return l.en; });
     var koRows = issue.dialogue.filter(function(l){ return l.ko; });
-    $("sec-ko").hidden = koRows.length === 0;
+    $("sec-ko").hidden = (enRows.length === 0 && koRows.length === 0);
+    if ($("toggleEn")) $("toggleEn").hidden = enRows.length === 0;
+    $("en").innerHTML = enRows.map(function(l){
+      return '<div class="en-row"><span class="who">' + esc(l.who) + '</span>'
+        + '<span class="en-txt">' + esc(l.en) + '</span></div>';
+    }).join("");
+    setEnOpen(enRows.length > 0);
     $("ko").innerHTML = koRows.map(function(l){
       return '<div class="ko-row"><span class="who">' + esc(l.who) + '</span>'
         + '<span class="ko">' + esc(l.ko) + '</span></div>';
@@ -1010,10 +1040,18 @@
     renderDates();
   }
 
+  function setEnOpen(open){
+    enOpen = open;
+    var el = $("en");
+    if (!el) return;
+    el.hidden = !open || !el.innerHTML;
+    if ($("toggleEn")) $("toggleEn").textContent = open ? "영문 접기" : "영문 펼치기";
+  }
+
   function setKoOpen(open){
     koOpen = open;
     $("ko").classList.toggle("collapsed", !open);
-    $("toggleKo").textContent = open ? "접기" : "펼치기";
+    $("toggleKo").textContent = open ? "한글 접기" : "한글 펼치기";
   }
 
   /* ---------- 기초 정리 (날짜와 무관) ---------- */
@@ -1298,6 +1336,7 @@
     nextInQueue();
   });
 
+  if ($("toggleEn")) $("toggleEn").addEventListener("click", function(){ setEnOpen(!enOpen); });
   $("toggleKo").addEventListener("click", function(){ setKoOpen(!koOpen); });
 
   function applyLoad(data){
@@ -1355,7 +1394,7 @@
 
     var viewEl = $("issueView");
     if (!viewEl) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
+    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false;
     function canSwipeTarget(el){
       while (el && el !== viewEl){
         var tag = (el.tagName || "").toLowerCase();
@@ -1369,6 +1408,7 @@
       if (mode === "basics" || e.touches.length !== 1 || !canSwipeTarget(e.target)) { tracking = false; return; }
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
+      stTime = Date.now();
       dx = 0; tracking = true; locked = false;
       viewEl.style.transition = "none";
     }, { passive: true });
@@ -1377,33 +1417,46 @@
       var cx = e.touches[0].clientX - sx;
       var cy = e.touches[0].clientY - sy;
       if (!locked){
-        if (Math.abs(cy) > 12 && Math.abs(cy) > Math.abs(cx)) { tracking = false; return; }
-        if (Math.abs(cx) > 14 && Math.abs(cx) > Math.abs(cy) * 1.4) locked = true;
+        if (Math.abs(cy) > 10 && Math.abs(cy) > Math.abs(cx) * 0.9) { tracking = false; return; }
+        if (Math.abs(cx) > 10 && Math.abs(cx) > Math.abs(cy) * 1.25) locked = true;
         else return;
       }
       dx = cx;
-      var shift = Math.max(-90, Math.min(90, dx * 0.35));
-      viewEl.style.transform = "translateX(" + shift + "px)";
+      var idx = state.dates ? state.dates.findIndex(function(d){ return d.date === state.date; }) : -1;
+      var atEdge = (dx > 0 && idx <= 0) || (dx < 0 && idx >= (state.dates ? state.dates.length - 1 : 0));
+      var factor = atEdge ? 0.2 : 0.65;
+      var shift = Math.max(-160, Math.min(160, dx * factor));
+      viewEl.style.transform = "translate3d(" + shift + "px,0,0)";
     }, { passive: true });
     function endSwipe(){
       if (!tracking) return;
       tracking = false;
-      viewEl.style.transition = "transform .18s ease-out";
-      if (locked && Math.abs(dx) > 58 && state.dates && state.dates.length){
+      var dt = Math.max(1, Date.now() - stTime);
+      var vel = Math.abs(dx) / dt;
+      viewEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease";
+      if (locked && (Math.abs(dx) > 48 || (Math.abs(dx) > 24 && vel > 0.35)) && state.dates && state.dates.length){
         var idx = state.dates.findIndex(function(d){ return d.date === state.date; });
         var nextIdx = dx < 0 ? idx + 1 : idx - 1;
         if (idx >= 0 && nextIdx >= 0 && nextIdx < state.dates.length){
           var targetDate = state.dates[nextIdx].date;
-          viewEl.style.transform = "translateX(" + (dx < 0 ? -48 : 48) + "px)";
+          var exitX = dx < 0 ? -120 : 120;
+          viewEl.style.opacity = "0";
+          viewEl.style.transform = "translate3d(" + exitX + "px,0,0)";
           setTimeout(function(){
             viewEl.style.transition = "none";
-            viewEl.style.transform = "translateX(0)";
+            viewEl.style.transform = "translate3d(" + (-exitX * 0.35) + "px,0,0)";
             openDate(targetDate, true);
-          }, 120);
+            requestAnimationFrame(function(){
+              viewEl.style.transition = "transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease";
+              viewEl.style.opacity = "1";
+              viewEl.style.transform = "translate3d(0,0,0)";
+            });
+          }, 130);
           return;
         }
       }
-      viewEl.style.transform = "translateX(0)";
+      viewEl.style.opacity = "1";
+      viewEl.style.transform = "translate3d(0,0,0)";
     }
     viewEl.addEventListener("touchend", endSwipe, { passive: true });
     viewEl.addEventListener("touchcancel", endSwipe, { passive: true });

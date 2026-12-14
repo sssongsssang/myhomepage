@@ -160,17 +160,17 @@ try{
   h2 .all:active{background:var(--chip)}
 
   /* 대화 */
-  .line{display:flex;align-items:flex-start;gap:10px;padding:var(--row-pad) 0}
+  .line{display:flex;align-items:baseline;gap:10px;padding:var(--row-pad) 0}
   .line + .line{border-top:1px dashed var(--line)}
   .sp{
     flex:none;width:20px;font-family:var(--mono);font-size:calc(11px * var(--fs));font-weight:600;
-    color:var(--accent);padding-top:5px
+    color:var(--accent);line-height:1
   }
   .line-txt{flex:1;min-width:0}
   .zh{margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:.01em;word-break:break-word}
   .line-py{margin:4px 0 0;font-family:var(--mono);font-size:calc(14px * var(--fs));line-height:1.55;color:var(--fg2);word-break:break-word}
   .pb{
-    flex:none;width:30px;height:30px;margin-top:1px;border-radius:50%;
+    flex:none;width:30px;height:30px;align-self:flex-start;margin-top:1px;border-radius:50%;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
     display:grid;place-items:center;cursor:pointer
   }
@@ -178,10 +178,11 @@ try{
   .pb.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
   /* 해석 */
-  .row{display:flex;gap:10px;padding:var(--row-pad-sm) 0}
+  .row{display:flex;align-items:baseline;gap:10px;padding:var(--row-pad-sm) 0}
   .ko{margin:0;flex:1;font-size:calc(15px * var(--fs));line-height:var(--lh-ko);word-break:keep-all}
   .row + .row{border-top:1px dashed var(--line)}
   .row .sp{color:var(--fg3)}
+  #body{overflow-anchor:none;will-change:transform}
 
   /* 달력 모달 */
   .cal-back{
@@ -776,7 +777,7 @@ try{
 
     var bodyEl = $('body');
     if (!bodyEl) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
+    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false;
     function canSwipeTarget(el){
       while (el && el !== bodyEl){
         var tag = (el.tagName || '').toLowerCase();
@@ -790,6 +791,7 @@ try{
       if (e.touches.length !== 1 || !canSwipeTarget(e.target)) { tracking = false; return; }
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
+      stTime = Date.now();
       dx = 0; tracking = true; locked = false;
       bodyEl.style.transition = 'none';
     }, { passive: true });
@@ -798,33 +800,46 @@ try{
       var cx = e.touches[0].clientX - sx;
       var cy = e.touches[0].clientY - sy;
       if (!locked){
-        if (Math.abs(cy) > 12 && Math.abs(cy) > Math.abs(cx)) { tracking = false; return; }
-        if (Math.abs(cx) > 14 && Math.abs(cx) > Math.abs(cy) * 1.4) locked = true;
+        if (Math.abs(cy) > 10 && Math.abs(cy) > Math.abs(cx) * 0.9) { tracking = false; return; }
+        if (Math.abs(cx) > 10 && Math.abs(cx) > Math.abs(cy) * 1.25) locked = true;
         else return;
       }
       dx = cx;
-      var shift = Math.max(-90, Math.min(90, dx * 0.35));
-      bodyEl.style.transform = 'translateX(' + shift + 'px)';
+      var idx = (D && D.dates) ? D.dates.findIndex(function(d){ return d.date === cur; }) : -1;
+      var atEdge = (dx > 0 && idx <= 0) || (dx < 0 && idx >= (D && D.dates ? D.dates.length - 1 : 0));
+      var factor = atEdge ? 0.2 : 0.65;
+      var shift = Math.max(-160, Math.min(160, dx * factor));
+      bodyEl.style.transform = 'translate3d(' + shift + 'px,0,0)';
     }, { passive: true });
     function endSwipe(){
       if (!tracking) return;
       tracking = false;
-      bodyEl.style.transition = 'transform .18s ease-out';
-      if (locked && Math.abs(dx) > 58 && D && D.dates && D.dates.length){
+      var dt = Math.max(1, Date.now() - stTime);
+      var vel = Math.abs(dx) / dt;
+      bodyEl.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease';
+      if (locked && (Math.abs(dx) > 48 || (Math.abs(dx) > 24 && vel > 0.35)) && D && D.dates && D.dates.length){
         var idx = D.dates.findIndex(function(d){ return d.date === cur; });
         var nextIdx = dx < 0 ? idx + 1 : idx - 1;
         if (idx >= 0 && nextIdx >= 0 && nextIdx < D.dates.length){
           var targetDate = D.dates[nextIdx].date;
-          bodyEl.style.transform = 'translateX(' + (dx < 0 ? -48 : 48) + 'px)';
+          var exitX = dx < 0 ? -120 : 120;
+          bodyEl.style.opacity = '0';
+          bodyEl.style.transform = 'translate3d(' + exitX + 'px,0,0)';
           setTimeout(function(){
             bodyEl.style.transition = 'none';
-            bodyEl.style.transform = 'translateX(0)';
+            bodyEl.style.transform = 'translate3d(' + (-exitX * 0.35) + 'px,0,0)';
             pick(targetDate, true);
-          }, 120);
+            requestAnimationFrame(function(){
+              bodyEl.style.transition = 'transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease';
+              bodyEl.style.opacity = '1';
+              bodyEl.style.transform = 'translate3d(0,0,0)';
+            });
+          }, 130);
           return;
         }
       }
-      bodyEl.style.transform = 'translateX(0)';
+      bodyEl.style.opacity = '1';
+      bodyEl.style.transform = 'translate3d(0,0,0)';
     }
     bodyEl.addEventListener('touchend', endSwipe, { passive: true });
     bodyEl.addEventListener('touchcancel', endSwipe, { passive: true });

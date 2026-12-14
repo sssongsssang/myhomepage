@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Watch Box</title>
+  <title>CITIZEN ATTESA F950</title>
   <meta name="theme-color" content="#050608">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=11">
-  <link rel="icon" type="image/png" href="icon-rolex-v7-512.png">
-  <link rel="apple-touch-icon" href="icon-rolex-v7-1024.png">
+  <link rel="manifest" href="manifest.webmanifest?v=12">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root {
       --bg: #050608;
@@ -352,6 +352,11 @@
       border-radius: 12px;
       padding: 9px 11px;
       margin-bottom: 8px;
+      height: 76px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
     .demo-banner-top {
       display: flex;
@@ -359,6 +364,7 @@
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 4px;
+      flex-shrink: 0;
     }
     .demo-title {
       font-size: 11.5px;
@@ -378,10 +384,58 @@
       flex-shrink: 0;
     }
     .demo-caption {
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: var(--text);
-      line-height: 1.42;
-      min-height: 32px;
+      line-height: 1.38;
+      height: 32px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* 시계 확대 컨트롤 */
+    .zoom-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(14, 16, 21, 0.86);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 8px;
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .zoom-pill button {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .zoom-pill button.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+    .watch-zoom-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 61% 43.3%;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
+    }
+    .watch-zoom-wrap.zoomed {
+      touch-action: none;
+      cursor: grab;
     }
 
     /* 제어 컨트롤 + 속도 */
@@ -446,23 +500,24 @@
       color: #fff;
     }
 
-    /* ── 카테고리 알약 칩 3개 ── */
+    /* ── 카테고리 알약 칩 4개 ── */
     .cat-chips {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       margin-bottom: 8px;
     }
     .cat-chip {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-sub);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 7px 4px;
       border-radius: 999px;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .cat-chip.active {
@@ -471,24 +526,24 @@
       border-color: #f4f6f9;
     }
 
-    /* 기능 버튼 그리드 (스크롤 없이 3~4개 깔끔 수용) */
+    /* 기능 버튼 그리드 (스크롤 없이 3~5개 깔끔 수용) */
     .feat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
     .feat-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 10px;
+      border-radius: 11px;
+      padding: 8px 9px;
       text-align: left;
       cursor: pointer;
       color: var(--text);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 66px;
+      min-height: 58px;
       transition: border-color 0.15s, background 0.15s;
     }
     .feat-btn:active { background: rgba(255,255,255,0.08); }
@@ -658,10 +713,11 @@
     <div id="tab-demo" class="tab-pane active">
 
       <section class="hero-section">
+        <div class="watch-zoom-wrap" id="watchZoomWrap">
         <div class="watch-stage">
           <img src="hero-clean.png" alt="Citizen Attesa CC4000-59E">
 
-          <!-- 정밀 1054x1492 오버레이 SVG: 메인 3침 + 9시/6시/3시 서브다이얼 + 우측 A/용두/B -->
+          <!-- 정밀 1054x1492 오버레이 SVG: 메인 3침 + 9시/6시/3시 서브다이얼 + 우측 B/용두/A -->
           <svg class="watch-overlay-svg" viewBox="0 0 1054 1492">
             <defs>
               <linearGradient id="metalHand" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -675,19 +731,19 @@
               </filter>
             </defs>
 
-            <!-- 우측 하드웨어 버튼 A / 용두(0·1·2단) / B 시각화 인디케이터 -->
-            <!-- A버튼 (상단 푸셔) -->
-            <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowA" class="hw-glow" cx="870" cy="510" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <!-- 우측 하드웨어 버튼 B(상단 2시) / 용두(0·1·2단) / A(하단 4시) 시각화 인디케이터 -->
+            <!-- B버튼 (상단 푸셔, 2시 방향) -->
+            <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
+              <circle id="hwGlowB" class="hw-glow" cx="870" cy="510" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
             </g>
             <!-- 용두 (0/1/2단 인출 바 시각화) -->
             <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
               <rect id="crownStem" x="900" y="638" width="14" height="18" rx="3" fill="#fbbf24" opacity="0"/>
               <circle id="hwGlowCrown" class="hw-glow" cx="916" cy="647" r="26" fill="none" stroke="#fbbf24" stroke-width="3"/>
             </g>
-            <!-- B버튼 (하단 푸셔) -->
-            <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowB" class="hw-glow" cx="870" cy="782" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <!-- A버튼 (하단 푸셔, 4시 방향) -->
+            <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
+              <circle id="hwGlowA" class="hw-glow" cx="870" cy="782" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
             </g>
 
             <!-- 9시 서브다이얼 (544.5, 647.5): 기능 / LLI / 배터리 / DST / 크로노 분침 -->
@@ -734,12 +790,20 @@
             <circle cx="643" cy="646" r="4.2" fill="#374151"/>
           </svg>
 
-          <!-- 직접 터치 가능한 A / 용두 / B 버튼 -->
+          <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
           <div class="watch-hotspots">
-            <button id="hotA" class="hw-btn" style="left:82.5%; top:34.2%;" onclick="manualPressA()" title="A버튼">A</button>
+            <button id="hotB" class="hw-btn" style="left:82.5%; top:34.2%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
             <button id="hotCrown" class="hw-btn crown" style="left:86.8%; top:43.3%;" onclick="manualPullCrown()" title="용두">용두</button>
-            <button id="hotB" class="hw-btn" style="left:82.5%; top:52.4%;" onclick="manualPressB()" title="B버튼">B</button>
+            <button id="hotA" class="hw-btn" style="left:82.5%; top:52.4%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
           </div>
+        </div>
+        </div>
+
+        <div class="zoom-pill" aria-label="시계 확대">
+          <span>🔍</span>
+          <button class="active" onclick="setWatchZoom(1, this)">1x</button>
+          <button onclick="setWatchZoom(1.6, this)">1.6x</button>
+          <button onclick="setWatchZoom(2.2, this)">2.2x</button>
         </div>
 
         <div class="hero-fade"></div>
@@ -781,11 +845,12 @@
           </div>
         </div>
 
-        <!-- 카테고리 알약 칩 3개 -->
+        <!-- 카테고리 알약 칩 4개 -->
         <div class="cat-chips">
-          <button class="cat-chip active" onclick="selectCat('time', this)">시간 · GPS</button>
-          <button class="cat-chip" onclick="selectCat('measure', this)">계측 · 알림</button>
-          <button class="cat-chip" onclick="selectCat('status', this)">상태 · 보정</button>
+          <button class="cat-chip active" onclick="selectCat('sat', this)">위성·시간</button>
+          <button class="cat-chip" onclick="selectCat('set', this)">시계·설정</button>
+          <button class="cat-chip" onclick="selectCat('measure', this)">계측·알림</button>
+          <button class="cat-chip" onclick="selectCat('status', this)">상태·점검</button>
         </div>
 
         <!-- 선택된 카테고리의 기능 버튼 (3~4개, 스크롤 없이 한 화면 수용) -->
@@ -881,7 +946,7 @@
     let speedMul = 1.0; // 1.6 느림, 1.0 보통, 0.5 빠름
 
     // 시연 엔진 상태
-    let activeCat = 'time';
+    let activeCat = 'sat';
     let activeDemoId = null;
     let demoSteps = [];
     let demoIndex = -1;
@@ -980,8 +1045,8 @@
       setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 642.5, 747.5);
       setHand(sub6MinHand, lDate.getMinutes() * 6, 642.5, 747.5);
 
-      // 9시 서브다이얼: 기본 TME 시 배터리 레벨(85% -> ~310도)
-      setHand(sub9Hand, 310, 544.5, 647.5);
+      // 9시 서브다이얼: 기본 TME 시 배터리 레벨(Lv.4 완충 = 12시 정각 0도)
+      setHand(sub9Hand, 0, 544.5, 647.5);
       // 3시 서브다이얼: 기본 TME 위치 (12시 방향 0도)
       setHand(sub3Hand, 0, 740.5, 647.5);
     }
@@ -989,89 +1054,89 @@
     setInterval(updateLiveClocks, 1000);
     updateLiveClocks();
 
-    /* ── F950 전체 11개 기능 카탈로그 (3개 카테고리) ── */
+    /* ── F950 공식 매뉴얼 117p 전체 15개 기능 카탈로그 (4개 카테고리) ── */
     const FEATURES = {
-      time: [
+      sat: [
         {
           id: 'gps',
           name: '🛰️ GPS 위치+시간',
           key: 'B 2초',
           desc: '현재 위치 타임존 + 시각 자동 수신',
           steps: [
-            { hw: 'B', crown: 0, mode: 'RX-GPS', sec: 0, s9: 310, s3: 0, dur: 1400,
-              cap: '1단계: 하늘이 보이는 야외에서 B버튼을 2초 누르면 초침이 12시(RX-GPS)로 이동합니다.' },
-            { hw: 'B', crown: 0, mode: 'SYNCING', sec: 12, s9: 330, s3: 30, dur: 1700,
-              cap: '2단계: GPS 위성 4기에서 위치(경·위도)와 UTC 원자시계 신호를 수신 중입니다.' },
-            { hw: null, crown: 0, mode: 'TME · OK', sec: 90, s9: 310, s3: 0, dur: 1800,
-              cap: '3단계: 초침이 OK(18초)를 가리킨 뒤 현지 타임존과 시각으로 자동 맞춰집니다!' }
+            { hw: 'B', crown: 0, mode: 'RX-GPS', sec: 45, s9: 0, s3: 0, dur: 1400,
+              cap: '1단계: 야외에서 B버튼(2시)을 2초 누르면 초침이 RX-GPS(1~2시, +45°)로 이동합니다.' },
+            { hw: null, crown: 0, mode: 'SYNCING', sec: 45, s9: 30, s3: 0, dur: 1700,
+              cap: '2단계: GPS 위성 4기에서 위치(경·위도)와 원자시계 시각을 30초~2분간 수신합니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: 15, s9: 0, s3: 0, dur: 1800,
+              cap: '3단계: 초침이 OK(12시 바로 오른쪽, +15°)를 가리킨 뒤 현지 타임존과 시각으로 자동 맞춰집니다!' }
           ]
         },
         {
           id: 'rxtime',
           name: '⚡ 초고속 시간 수신',
           key: 'A 2초',
-          desc: '3초 만에 초 단위 시간만 빠르게 동기화',
+          desc: '3~30초 만에 시간만 빠르게 동기화',
           steps: [
-            { hw: 'A', crown: 0, mode: 'RX-TIME', sec: 330, s9: 310, s3: 0, dur: 1400,
-              cap: '1단계: A버튼을 2초 누르면 초침이 11시(RX-TIME)로 가며 고속 수신을 시작합니다.' },
-            { hw: null, crown: 0, mode: 'TME · OK', sec: 90, s9: 310, s3: 0, dur: 1800,
-              cap: '2단계: 약 3초 만에 위성 시각 수신 완료! 시·분·초 오차가 0초로 정렬됩니다.' }
+            { hw: 'A', crown: 0, mode: 'RX-TME', sec: 318, s9: 0, s3: 0, dur: 1400,
+              cap: '1단계: A버튼(4시)을 2초 누르면 초침이 RX-TME(10~11시, -42°)로 가며 고속 수신을 시작합니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: 15, s9: 0, s3: 0, dur: 1800,
+              cap: '2단계: 초침이 OK(+15°)를 가리키며 위성 시각 수신 완료! 시·분·초가 0초 오차로 정렬됩니다.' }
+          ]
+        },
+        {
+          id: 'leap',
+          name: '🌐 윤초(Leap Second) 수신',
+          key: 'A 7초',
+          desc: '윤초 데이터 포함 강제 위성 수신',
+          steps: [
+            { hw: 'A', crown: 0, mode: 'LEAP CHECK', sec: 360, s9: 0, s3: 0, dur: 1400,
+              cap: '1단계: A버튼(4시)을 7초 이상 꾹 누르면 초침이 한 바퀴 회전하며 윤초 수신 모드로 진입합니다.' },
+            { hw: null, crown: 0, mode: 'RX-TME', sec: 318, s9: 0, s3: 0, dur: 1600,
+              cap: '2단계: 초침이 RX-TME(-42°)를 가리키며 최신 윤초 보정 데이터를 수신합니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: 15, s9: 0, s3: 0, dur: 1600,
+              cap: '3단계: OK(+15°) 표시 후 윤초가 반영된 정확한 시각으로 복귀합니다.' }
           ]
         },
         {
           id: 'swap',
           name: '⇄ 홈·로컬 교체',
-          key: 'A+B 1초',
-          desc: '메인 시계 ↔ 6시 작은 시계 1초 스왑',
+          key: 'A+B 1회',
+          desc: '메인 시계 ↔ 6시 작은 시계 즉시 스왑',
           steps: [
-            { hw: 'AB', crown: 0, mode: 'SWAP', sec: 0, s9: 270, s3: 180, dur: 1400,
-              cap: '1단계: 해외 도착 직후 A+B 버튼을 동시에 1초 누릅니다.' },
-            { hw: null, crown: 0, mode: 'TME', action: 'swap', dur: 2200,
-              cap: '2단계: 메인 시·분침과 6시 서브다이얼이 교차 회전하며 한국⇄현지 시간이 교체됩니다!' }
+            { hw: 'AB', crown: 0, mode: 'SWAP', sec: 0, s9: 0, s3: 0, dur: 1300,
+              cap: '1단계: 해외 도착 직후 A·B 버튼을 동시에 짧게 한 번 누릅니다.' },
+            { hw: null, crown: 0, mode: 'TME', action: 'swap', dur: 2100,
+              cap: '2단계: 메인 시·분침과 6시 서브다이얼이 교차 회전하며 한국⇄현지 시각이 바뀝니다!' }
           ]
-        },
+        }
+      ],
+      set: [
         {
           id: 'world',
           name: '🌍 39도시 수동 변경',
           key: '용두 2단',
-          desc: '베젤 도시 코드로 타임존 직접 선택',
+          desc: 'TME/LLI 용두 2단 회전으로 타임존 선택',
           steps: [
-            { hw: 'C', crown: 2, mode: 'CITY SET', sec: 48, s9: 310, s3: 0, dur: 1500,
-              cap: '1단계: 용두를 2단까지 끝까지 빼면 초침이 현재 도시 코드(TYO/SEL)를 가리킵니다.' },
+            { hw: 'C', crown: 2, mode: 'CITY SET', sec: 48, s9: 0, s3: 0, dur: 1400,
+              cap: '1단계: TME(또는 LLI) 모드에서 용두를 2단까지 빼면 초침이 현재 도시 코드(TYO/SEL)를 가리킵니다.' },
             { hw: 'C', crown: 2, mode: 'LON (0h)', sec: 0, s6h: 0, s6m: 0, dur: 1600,
-              cap: '2단계: 용두를 돌려 런던(LON)이나 뉴욕(NYC) 등 원하는 베젤 도시 코드에 맞춥니다.' },
-            { hw: null, crown: 0, mode: 'TME', dur: 1600,
+              cap: '2단계: 용두를 돌려 런던(LON)·파리(PAR) 등 원하는 베젤 도시 코드에 맞춥니다.' },
+            { hw: null, crown: 0, mode: 'TME', dur: 1500,
               cap: '3단계: 용두를 0단으로 밀어 넣으면 선택한 도시 시각이 즉시 적용됩니다.' }
-          ]
-        }
-      ],
-      measure: [
-        {
-          id: 'chrono',
-          name: '⏱️ 스톱워치 (CHR)',
-          key: '용두1단→CHR',
-          desc: '1/20초 계측 · A 시작/정지 · B 리셋',
-          steps: [
-            { hw: 'C', crown: 1, mode: 'CHR 준비', s3: 180, s9: 0, sec: 0, dur: 1400,
-              cap: '1단계: 용두를 1단 빼서 3시 모드 바늘을 CHR(6시 방향)에 맞춘 뒤 0단으로 넣습니다.' },
-            { hw: 'A', crown: 0, mode: 'CHR 계측', s3: 180, chronoRun: true, dur: 2600,
-              cap: '2단계: A버튼을 누르면 메인 초침과 9시 분계(60분)가 실시간으로 계측을 시작합니다!' },
-            { hw: 'B', crown: 0, mode: 'CHR 리셋', s3: 180, chronoStop: true, sec: 0, s9: 0, dur: 1500,
-              cap: '3단계: A로 멈춘 뒤 B버튼을 누르면 모든 크로노 바늘이 0으로 복귀합니다.' }
           ]
         },
         {
-          id: 'alarm',
-          name: '⏰ 알람 설정·ON/OFF',
-          key: '용두1단→ALM',
-          desc: '6시 다이얼 알람 시각 · A로 켜기/끄기',
+          id: 'setmode',
+          name: '📅 수동 시각·달력',
+          key: 'SET+용두2단',
+          desc: '시/분/일/월/윤년 직접 맞추기',
           steps: [
-            { hw: 'C', crown: 1, mode: 'ALM', s3: 240, s6h: 210, s6m: 0, sec: 180, dur: 1500,
-              cap: '1단계: 용두 1단으로 3시 바늘을 ALM에 맞추면 6시 다이얼이 알람 시각(07:00)을 표시합니다.' },
-            { hw: 'A', crown: 1, mode: 'ALM ON', s3: 240, s6h: 210, s6m: 0, sec: 60, action: 'almOn', dur: 1700,
-              cap: '2단계: A버튼을 누르면 초침이 ON(10초)으로 이동해 매일 알람이 활성화됩니다!' },
-            { hw: null, crown: 0, mode: 'TME', dur: 1400,
-              cap: '3단계: 용두를 0단으로 넣으면 다시 현재 시각 모드로 돌아갑니다.' }
+            { hw: 'C', crown: 1, mode: 'SET 준비', s3: 300, sec: 0, dur: 1400,
+              cap: '1단계: 용두 1단으로 3시 모드 바늘을 SET에 맞춘 뒤 용두를 2단까지 뺍니다.' },
+            { hw: 'A', crown: 2, mode: 'SET 시·분·달력', s3: 300, s9: 90, mh: 300, mm: 60, dur: 1700,
+              cap: '2단계: A버튼(4시)으로 분→시→일→월/윤년 순서를 넘기며 용두를 돌려 수동 설정합니다.' },
+            { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1400,
+              cap: '3단계: 용두를 0단으로 넣으면 퍼페추얼 캘린더와 시각이 저장됩니다.' }
           ]
         },
         {
@@ -1081,11 +1146,55 @@
           desc: '9시 바늘 SMT ON/OFF · 시침 ±1시간',
           steps: [
             { hw: 'C', crown: 2, mode: 'DST 확인', s9: 210, sec: 0, dur: 1400,
-              cap: '1단계: 용두 2단 상태에서 9시 기능 바늘이 현재 서머타임(SMT ON/OFF) 상태를 보여줍니다.' },
-            { hw: 'A', crown: 2, mode: 'DST ON', s9: 150, action: 'dstToggle', dur: 1800,
-              cap: '2단계: A버튼을 누르면 SMT ON ↔ OFF가 전환되며 시침이 자동으로 ±1시간 움직입니다.' },
+              cap: '1단계: TME/LLI 용두 2단 상태에서 9시 기능 바늘이 현재 서머타임(SMT ON/OFF)을 보여줍니다.' },
+            { hw: 'A', crown: 2, mode: 'DST 전환', s9: 150, action: 'dstToggle', dur: 1700,
+              cap: '2단계: A버튼(4시)을 누르면 SMT ON ↔ OFF가 전환되며 시침이 ±1시간 움직입니다.' },
             { hw: null, crown: 0, mode: 'TME', dur: 1400,
               cap: '3단계: 용두를 0단으로 넣으면 서머타임 설정이 완료됩니다.' }
+          ]
+        }
+      ],
+      measure: [
+        {
+          id: 'chrono',
+          name: '⏱️ 스톱워치 (CHR)',
+          key: 'CHR+B/A',
+          desc: 'B 시작/정지 · A 리셋 · 9시 1/20초 · 6시 시·분계',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'CHR 준비', s3: 180, s9: 0, s6h: 0, s6m: 0, sec: 0, dur: 1400,
+              cap: '1단계: 용두 1단으로 3시 바늘을 CHR에 맞추고 0단으로 넣습니다. 9시=1/20초, 6시=시·분계.' },
+            { hw: 'B', crown: 0, mode: 'CHR 계측', s3: 180, chronoRun: true, dur: 2600,
+              cap: '2단계: B버튼(2시)으로 시작/정지! 메인 초침과 9시(1/20초)·6시(분계)가 함께 움직입니다.' },
+            { hw: 'A', crown: 0, mode: 'CHR 리셋', s3: 180, chronoStop: true, sec: 0, s9: 0, s6h: 0, s6m: 0, dur: 1500,
+              cap: '3단계: 정지 후 A버튼(4시)을 누르면 모든 크로노 바늘이 0으로 복귀합니다.' }
+          ]
+        },
+        {
+          id: 'alarm',
+          name: '⏰ 알람 확인·설정',
+          key: 'ALM+A/용두2단',
+          desc: 'A로 ON(228°)/OFF(210°) · 용두2단 시각 설정',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'ALM 확인', s3: 240, s6h: 210, s6m: 0, sec: 210, dur: 1500,
+              cap: '1단계: 용두 1단으로 3시 바늘을 ALM에 맞추면 6시 다이얼이 알람 시각(07:00)을 보여줍니다.' },
+            { hw: 'A', crown: 0, mode: 'ALM ON', s3: 240, s6h: 210, s6m: 0, sec: 228, action: 'almOn', dur: 1700,
+              cap: '2단계: 용두 0단에서 A버튼(4시)을 누르면 초침이 ALM ON(38초, 228°)으로 켜집니다!' },
+            { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1400,
+              cap: '3단계: 용두를 2단 빼면 알람 시각 변경 가능, TME 복귀 시 현재 시각이 표시됩니다.' }
+          ]
+        },
+        {
+          id: 'almtest',
+          name: '🔊 알람 소리 테스트',
+          key: 'ALM+B 2초',
+          desc: '모니터 기능으로 실제 알람 소리 미리 듣기',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'ALM 모드', s3: 240, s6h: 210, s6m: 0, sec: 228, dur: 1300,
+              cap: '1단계: 3시 모드 바늘을 ALM에 맞추고 용두를 0단으로 넣습니다.' },
+            { hw: 'B', crown: 0, mode: '🔔 BEEP!', s3: 240, sec: 228, dur: 2000,
+              cap: '2단계: B버튼(2시)을 2초 누르면 알람 모니터음이 울려 벨소리를 바로 확인할 수 있습니다!' },
+            { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1300,
+              cap: '3단계: 테스트가 끝나면 TME 모드로 복귀합니다.' }
           ]
         }
       ],
@@ -1093,49 +1202,61 @@
         {
           id: 'battery',
           name: '🔋 배터리 잔량 확인',
-          key: 'B 1회',
-          desc: '9시 바늘이 4단계 충전량 표시',
+          key: 'TME+B 1회',
+          desc: '9시 바늘 12시 정각(0°)=Lv.4 완충',
           steps: [
-            { hw: 'B', crown: 0, mode: 'PWR CHECK', s9: 325, s3: 0, dur: 1800,
-              cap: '1단계: TME 모드에서 B버튼을 짧게 1번 누르면 9시 바늘이 배터리 잔량(Lv.4 Full)을 가리킵니다.' },
-            { hw: null, crown: 0, mode: 'TME', s9: 310, dur: 1400,
-              cap: '2단계: 완충 시 빛이 없어도 1.5년(절전 모드 5년) 구동됩니다.' }
+            { hw: 'B', crown: 0, mode: 'PWR CHECK', s9: 0, s3: 0, sec: 48, dur: 1800,
+              cap: '1단계: TME 모드에서 B버튼(2시)을 짧게 1번 누르면 9시 바늘이 12시 정각(0°, Lv.4)을, 초침은 홈도시를 가리킵니다.' },
+            { hw: null, crown: 0, mode: 'TME', s9: 0, dur: 1400,
+              cap: '2단계: Lv.4=0°(12시), Lv.3=30°(1시), Lv.2=60°(2시), Lv.1=90°(3시)로 잔량을 구분합니다.' }
           ]
         },
         {
           id: 'lli',
           name: '🌞 빛 발전량 (LLI)',
-          key: '용두1단→LLI',
-          desc: '초침이 현재 주변 빛 충전 세기 Lv.0~6 표시',
+          key: 'LLI+B 1회',
+          desc: '초침이 12시~6시(Lv.0~6) 빛 충전량 표시',
           steps: [
             { hw: 'C', crown: 1, mode: 'LLI', s3: 60, sec: 0, dur: 1400,
-              cap: '1단계: 용두를 1단 빼서 3시 모드 바늘을 LLI(2시 방향)에 맞춘 뒤 0단으로 넣습니다.' },
-            { hw: 'B', crown: 0, mode: 'LLI Lv.5', s3: 60, sec: 260, dur: 1900,
-              cap: '2단계: B버튼을 누르면 초침이 현재 주변 빛의 발전 강도(Lv.0~6)를 실시간 측정해 가리킵니다!' }
+              cap: '1단계: 용두 1단으로 3시 바늘을 LLI에 맞춘 뒤 0단으로 넣습니다.' },
+            { hw: 'B', crown: 0, mode: 'LLI Lv.5', s3: 60, sec: 150, dur: 1900,
+              cap: '2단계: B버튼(2시)을 누르면 초침이 5시 방향(150°, Lv.5)으로 이동해 빛 발전량을 표시합니다!' }
           ]
         },
         {
           id: 'rxres',
           name: '📡 수신 결과 확인',
-          key: 'A 1회',
+          key: 'TME+A 1회',
           desc: '초침이 직전 GPS 수신 성공(OK)/실패(NO) 표시',
           steps: [
-            { hw: 'A', crown: 0, mode: 'RX RESULT', sec: 90, s9: 310, dur: 1800,
-              cap: '1단계: TME 모드에서 A버튼을 짧게 1번 누르면 초침이 OK(18초) 또는 NO(36초)를 가리킵니다.' },
+            { hw: 'A', crown: 0, mode: 'RX RESULT', sec: 15, s9: 0, dur: 1800,
+              cap: '1단계: TME 모드에서 A버튼(4시)을 1번 누르면 초침이 OK(+15°) 또는 NO(-15°)를 가리킵니다.' },
             { hw: null, crown: 0, mode: 'TME', dur: 1300,
-              cap: '2단계: 마지막 위성 수신이 정상 성공했음을 바로 확인할 수 있습니다.' }
+              cap: '2단계: 마지막 위성 수신이 정상 성공(OK)했음을 바로 확인할 수 있습니다.' }
           ]
         },
         {
           id: 'refpos',
-          name: '🧭 기준 위치 보정',
-          key: '용두2단→보정',
+          name: '🧭 기준 위치 점검·보정',
+          key: 'CHR+용두2단+A',
           desc: '모든 바늘 12시(0시) 영점 정렬 검증',
           steps: [
-            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 0, dur: 2200,
-              cap: '1단계: 강한 자성·충격 후 용두 2단에서 기준 위치를 호출하면 모든 바늘이 12시 정각(0시)으로 모입니다!' },
-            { hw: null, crown: 0, mode: 'TME · 복귀', dur: 1500,
-              cap: '2단계: 모든 바늘이 12시에 정확히 정렬된 것을 확인한 뒤 용두를 넣으면 현재 시각으로 복귀합니다.' }
+            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 180, dur: 2200,
+              cap: '1단계: CHR 모드에서 용두 2단을 빼고 A버튼(4시)을 누르면 모든 바늘이 12시 정각(0시)으로 모입니다!' },
+            { hw: null, crown: 0, mode: 'TME · 복귀', s3: 0, dur: 1500,
+              cap: '2단계: 영점 정렬 확인·보정 후 용두를 넣으면 현재 시각으로 복귀합니다.' }
+          ]
+        },
+        {
+          id: 'allreset',
+          name: '⚡ 전체 공장초기화',
+          key: 'CHR+용두2단+AB',
+          desc: '모든 설정 초기화 및 기준 위치 재정렬',
+          steps: [
+            { hw: 'AB', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 180, dur: 1800,
+              cap: '1단계: CHR 모드 용두 2단에서 A·B 버튼을 동시에 4초 이상 꾹 누릅니다.' },
+            { hw: null, crown: 0, mode: 'RESET 완료', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 0, dur: 1700,
+              cap: '2단계: 모든 바늘이 12시 기준 위치로 초기화된 뒤, 용두를 넣고 0단에서 기준 위치 보정을 진행합니다.' }
           ]
         }
       ]
@@ -1206,7 +1327,8 @@
         chronoTimer = setInterval(() => {
           chronoSec += 1;
           setHand(mainSecHand, (chronoSec % 60) * 6, 643, 646);
-          setHand(sub9Hand, Math.floor(chronoSec / 60) * 6, 544.5, 647.5);
+          setHand(sub9Hand, (chronoSec * 18) % 360, 544.5, 647.5);
+          setHand(sub6MinHand, Math.floor(chronoSec / 60) * 6, 642.5, 747.5);
         }, 120 * speedMul);
       }
       if (st.chronoStop) {
@@ -1312,10 +1434,50 @@
       updateLiveClocks();
     }
 
-    /* 직접 시계 위 A / 용두 / B 터치 시 */
+    /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) 터치 시 */
     function manualPressA() { startDemo('rxtime'); }
     function manualPressB() { startDemo('gps'); }
     function manualPullCrown() { startDemo('world'); }
+
+    /* 시계 확대 및 팬(드래그) */
+    let watchZoom = 1, panX = 0, panY = 0;
+    const watchZoomWrap = document.getElementById('watchZoomWrap');
+    function applyZoomTransform() {
+      watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${watchZoom})`;
+      watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
+    }
+    function setWatchZoom(scale, btn) {
+      watchZoom = scale;
+      if (scale === 1) { panX = 0; panY = 0; }
+      document.querySelectorAll('.zoom-pill button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyZoomTransform();
+    }
+    (function initZoomPan() {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      watchZoomWrap.addEventListener('touchstart', e => {
+        if (watchZoom <= 1 || e.touches.length !== 1) return;
+        dragging = true;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        ox = panX; oy = panY;
+        watchZoomWrap.style.transition = 'none';
+      }, { passive: true });
+      watchZoomWrap.addEventListener('touchmove', e => {
+        if (!dragging || e.touches.length !== 1) return;
+        const maxPan = 95 * (watchZoom - 1);
+        panX = Math.max(-maxPan, Math.min(maxPan, ox + (e.touches[0].clientX - sx)));
+        panY = Math.max(-maxPan, Math.min(maxPan, oy + (e.touches[0].clientY - sy)));
+        applyZoomTransform();
+      }, { passive: true });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        watchZoomWrap.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+      };
+      watchZoomWrap.addEventListener('touchend', endDrag, { passive: true });
+      watchZoomWrap.addEventListener('touchcancel', endDrag, { passive: true });
+    })();
 
     function switchTab(id, idx) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));

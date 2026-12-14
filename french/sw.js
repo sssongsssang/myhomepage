@@ -1,5 +1,5 @@
 /* 프랑스어 리포트 — 오프라인에서도 어제까지의 리포트를 보여 준다 */
-const CACHE = 'french-v1';
+const CACHE = 'french-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './voice.js',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './data/index.json', './audio/map.json'];
 
