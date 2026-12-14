@@ -1,11 +1,11 @@
-const CACHE_NAME = 'osaka-trip-v1';
+const CACHE_NAME = 'osaka-trip-v2';
 const ASSETS = [
   './',
   './index.html',
   './icon-192.png',
   './icon-512.png',
   './icon-1024.png',
-  './manifest.webmanifest?v=1'
+  './manifest.webmanifest?v=2'
 ];
 
 self.addEventListener('install', (e) => {
