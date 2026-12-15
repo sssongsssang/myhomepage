@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hero paint test</title>
+<style>
+  body { background:#111; color:#eee; font:12px sans-serif; margin:0; padding:8px; }
+  .hero { position:relative; width:480px; height:288px; overflow:hidden; background:#050608; margin:8px 0 28px; }
+  .stage { position:absolute; right:6px; top:50%; width:206px; aspect-ratio:1060/1484; transform:translateY(-50%); }
+  .stage img { width:100%; height:100%; display:block; }
+  .fade { position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(90deg, rgba(5,6,8,0.94) 0%, rgba(5,6,8,0.68) 28%, rgba(5,6,8,0) 48%),
+                linear-gradient(180deg, rgba(5,6,8,0.45) 0%, rgba(5,6,8,0) 14%, rgba(5,6,8,0) 84%, rgba(5,6,8,1) 100%); }
+  .pill { position:absolute; right:10px; bottom:8px; background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+          border-radius:999px; padding:4px 9px; backdrop-filter: blur(8px); font-weight:700; }
+  h3 { margin:4px 0; font-size:12px; color:#8fd; }
+</style>
+</head>
+<body>
+<h3>A · img only</h3>
+<div class="hero"><div class="stage"><img src="hero-clean.webp" alt=""></div></div>
+
+<h3>B · img + fade</h3>
+<div class="hero"><div class="stage"><img src="hero-clean.webp" alt=""></div><div class="fade"></div></div>
+
+<h3>C · img + backdrop-filter pill</h3>
+<div class="hero"><div class="stage"><img src="hero-clean.webp" alt=""></div><div class="pill">1x</div></div>
+
+<h3>D · img + fade + pill</h3>
+<div class="hero"><div class="stage"><img src="hero-clean.webp" alt=""></div><div class="fade"></div><div class="pill">1x</div></div>
+
+<h3>E · img, no transform on stage</h3>
+<div class="hero"><div class="stage" style="transform:none;top:4px"><img src="hero-clean.webp" alt=""></div></div>
+</body>
+</html>
