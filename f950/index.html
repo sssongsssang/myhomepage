@@ -814,10 +814,10 @@
 
             <!-- 4~5시 날짜창 (중심 693,888 · 창 기울기 -46°): 사진의 인쇄 숫자를 지운 자리에 오늘 날짜 -->
             <g transform="translate(693 888) rotate(45)">
-              <text id="dateNum" x="0" y="0" text-anchor="middle" dominant-baseline="central"
-                    fill="#f6f9fc" font-size="46" font-weight="800" letter-spacing="-2.5"
+              <text id="dateNum" x="0" y="2" text-anchor="middle" dominant-baseline="central"
+                    fill="#f6f9fc" font-size="50" font-weight="800" letter-spacing="-2.5"
                     font-family="Helvetica, Arial, sans-serif"
-                    style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.2px;">16</text>
+                    style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.4px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;">16</text>
             </g>
 
             <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
@@ -864,30 +864,33 @@
 
             <!-- 메인 시침 (485,678): 실버 베벨드 + 화이트 야광 -->
             <g id="mainHourHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 464 L498.6 510 L504.6 566 L501.8 620 L493.4 650 L490.4 684 L479.6 684 L476.6 650 L468.2 620 L465.4 566 L471.4 510 Z"
-                    fill="url(#metalHand)" stroke="#101318" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M485 502 L492.8 540 L493.4 592 L487.6 636 L482.4 636 L476.6 592 L477.2 540 Z"
-                    fill="url(#lumeGrad)" opacity="0.97"/>
+              <path d="M485 460 L500.4 506 L507.4 564 L503.6 622 L494.6 652 L491.2 684 L478.8 684 L475.4 652 L466.4 622 L462.6 564 L469.6 506 Z"
+                    fill="url(#metalHand)" stroke="#0f1217" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M485 498 L495.0 540 L495.6 596 L487.8 640 L482.2 640 L474.4 596 L475.0 540 Z"
+                    fill="url(#lumeGrad)" opacity="0.98"/>
+              <path d="M485 486 L485 648" stroke="rgba(120,130,142,0.35)" stroke-width="1.2"/>
             </g>
 
             <!-- 메인 분침 (485,678): 롱 소드형 실버 베벨드 + 화이트 야광 -->
             <g id="mainMinHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 364 L496.8 412 L502.2 482 L502.2 594 L494.6 632 L490.8 682 L479.2 682 L475.4 632 L467.8 594 L467.8 482 L473.2 412 Z"
-                    fill="url(#metalHand)" stroke="#101318" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M485 424 L492.6 476 L493.2 566 L487.4 618 L482.6 618 L476.8 566 L477.4 476 Z"
-                    fill="url(#lumeGrad)" opacity="0.97"/>
+              <path d="M485 358 L499.0 410 L506.6 480 L506.6 594 L497.2 634 L492.2 682 L477.8 682 L472.8 634 L463.4 594 L463.4 480 L471.0 410 Z"
+                    fill="url(#metalHand)" stroke="#0f1217" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M485 418 L494.2 474 L494.8 568 L487.6 622 L482.4 622 L475.2 568 L475.8 474 Z"
+                    fill="url(#lumeGrad)" opacity="0.98"/>
+              <path d="M485 404 L485 650" stroke="rgba(120,130,142,0.32)" stroke-width="1.2"/>
             </g>
 
             <!-- 메인 초침 (485,678): 주황 니들 + 평형추 -->
             <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <line x1="485" y1="716" x2="485" y2="336" stroke="#f97316" stroke-width="4.4" stroke-linecap="round"/>
-              <polygon points="485,330 489.4,356 480.6,356" fill="#fb8c2a"/>
-              <circle cx="485" cy="702" r="9.6" fill="#f97316" opacity="0.95"/>
+              <line x1="485" y1="724" x2="485" y2="340" stroke="#f97316" stroke-width="3.6" stroke-linecap="round"/>
+              <polygon points="485,330 488.4,354 481.6,354" fill="#fb8c2a"/>
+              <circle cx="485" cy="708" r="7.4" fill="#f97316" opacity="0.95"/>
             </g>
 
             <!-- 센터 캡 -->
-            <circle cx="485" cy="678" r="14.5" fill="url(#capGrad)" stroke="#0e1116" stroke-width="1.8"/>
-            <circle cx="485" cy="678" r="4.8" fill="#2a3039"/>
+            <circle cx="485" cy="678" r="16.5" fill="url(#capGrad)" stroke="#0e1116" stroke-width="2"/>
+            <circle cx="485" cy="678" r="5.2" fill="#2a3039"/>
+            <ellipse cx="480" cy="671" rx="5.4" ry="3.2" fill="#ffffff" opacity="0.5"/>
           </svg>
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
