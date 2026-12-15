@@ -179,30 +179,31 @@
     }
 
     /*
-      hero-clean.png (CC4000-59E) = 1060 x 1484
-      메인 (458, 678) · 9시 (278, 678) · 6시 (458, 854) · 3시 (638, 678)
+      hero-clean.png (CC4000-59E) = 1060 x 1484 (실측 피벗)
+      메인 (485, 678) · 9시 (296, 690) · 6시 (485, 876) · 3시 (676, 683) · 날짜창 (693, 888)
+      1x 기본: 시계 전체 높이 280px ≤ 히어로 288px → 위아래 잘림 없이 한눈에 들어옴
     */
     .watch-stage {
       position: absolute;
-      right: -12px;
+      right: 2px;
       top: 50%;
-      width: 318px;
+      width: 200px;
       aspect-ratio: 1060 / 1484;
-      transform: translateY(-45.5%);
+      transform: translateY(-50%);
       pointer-events: none;
       transition: left 0.22s ease, right 0.22s ease, transform 0.22s ease;
     }
     @media (min-width: 420px) {
       .watch-stage {
-        right: 4px;
-        width: 332px;
+        right: 6px;
+        width: 206px;
       }
     }
     .hero-section.is-zoomed .watch-stage {
       right: auto;
       left: 50%;
-      width: 340px;
-      transform: translate(-50%, -45.5%);
+      width: 212px;
+      transform: translate(-50%, -50%);
     }
 
     .watch-stage img {
@@ -376,14 +377,17 @@
       overflow: hidden;
     }
 
+    /* 자막 배너: 문구·단계가 바뀌어도 높이·아래 컨트롤 위치가 1px도 움직이지 않도록 고정 */
     .demo-banner {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 8px 11px;
       margin-bottom: 7px;
-      height: 74px;
-      flex-shrink: 0;
+      height: 84px;
+      min-height: 84px;
+      max-height: 84px;
+      flex: 0 0 84px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -395,11 +399,14 @@
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 4px;
-      flex-shrink: 0;
+      flex: 0 0 18px;
+      height: 18px;
+      overflow: hidden;
     }
     .demo-title {
       font-size: 11.5px;
       font-weight: 700;
+      line-height: 18px;
       color: var(--cyan);
       white-space: nowrap;
       overflow: hidden;
@@ -417,11 +424,13 @@
     .demo-caption {
       font-size: 11.2px;
       color: var(--text);
-      line-height: 1.38;
-      height: 32px;
+      line-height: 15px;
+      height: 45px;
+      max-height: 45px;
+      flex: 0 0 45px;
       overflow: hidden;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
     }
 
@@ -769,83 +778,123 @@
           <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
             <defs>
               <linearGradient id="metalHand" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#9ca3af"/>
-                <stop offset="48%" stop-color="#f3f4f6"/>
-                <stop offset="52%" stop-color="#6b7280"/>
-                <stop offset="100%" stop-color="#d1d5db"/>
+                <stop offset="0%" stop-color="#7e8792"/>
+                <stop offset="16%" stop-color="#e2e8ef"/>
+                <stop offset="48%" stop-color="#fbfdff"/>
+                <stop offset="76%" stop-color="#bcc4ce"/>
+                <stop offset="100%" stop-color="#68707c"/>
               </linearGradient>
-              <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.78"/>
+              <linearGradient id="metalHandV" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fdfefe"/>
+                <stop offset="55%" stop-color="#dfe5ec"/>
+                <stop offset="100%" stop-color="#8d95a0"/>
+              </linearGradient>
+              <linearGradient id="lumeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d3d9e1"/>
+                <stop offset="45%" stop-color="#fdfefe"/>
+                <stop offset="100%" stop-color="#c2c9d3"/>
+              </linearGradient>
+              <radialGradient id="capGrad" cx="36%" cy="30%" r="82%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="52%" stop-color="#cfd6df"/>
+                <stop offset="100%" stop-color="#767e89"/>
+              </radialGradient>
+              <radialGradient id="subHub" cx="36%" cy="30%" r="82%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="58%" stop-color="#dfe5ec"/>
+                <stop offset="100%" stop-color="#98a0ab"/>
+              </radialGradient>
+              <filter id="handShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="2" dy="3.5" stdDeviation="3" flood-color="#000" flood-opacity="0.7"/>
+              </filter>
+              <filter id="subHandShadow" x="-60%" y="-60%" width="220%" height="220%">
+                <feDropShadow dx="1" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity="0.65"/>
               </filter>
             </defs>
 
-            <!-- 4~5시 날짜창 실시간 날짜 -->
-            <g transform="translate(666, 868) rotate(-45)">
-              <rect x="-23" y="-17" width="46" height="34" rx="4" fill="#10141a" stroke="#374151" stroke-width="1.4"/>
-              <text id="dateNum" x="0" y="8" text-anchor="middle" fill="#f8fafc" font-size="23" font-weight="800" font-family="Inter, sans-serif">16</text>
+            <!-- 4~5시 날짜창 (중심 693,888 · 창 기울기 -46°): 사진의 인쇄 숫자를 지운 자리에 오늘 날짜 -->
+            <g transform="translate(693 888) rotate(45)">
+              <text id="dateNum" x="0" y="0" text-anchor="middle" dominant-baseline="central"
+                    fill="#f6f9fc" font-size="46" font-weight="800" letter-spacing="-2.5"
+                    font-family="Helvetica, Arial, sans-serif"
+                    style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.2px;">16</text>
             </g>
 
-            <!-- 우측 하드웨어 버튼 B(상단 2시) / 용두(0·1·2단) / A(하단 4시) 시각화 인디케이터 -->
+            <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowB" class="hw-glow" cx="925" cy="430" r="28" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+              <circle id="hwGlowB" class="hw-glow" cx="932" cy="380" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
             </g>
             <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
-              <rect id="crownStem" x="965" y="668" width="14" height="20" rx="3" fill="#fbbf24" opacity="0"/>
-              <circle id="hwGlowCrown" class="hw-glow" cx="995" cy="678" r="30" fill="none" stroke="#fbbf24" stroke-width="3.2"/>
+              <rect id="crownStem" x="956" y="641" width="12" height="18" rx="3" fill="#fbbf24" opacity="0"/>
+              <circle id="hwGlowCrown" class="hw-glow" cx="995" cy="650" r="34" fill="none" stroke="#fbbf24" stroke-width="3.4"/>
             </g>
             <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowA" class="hw-glow" cx="925" cy="926" r="28" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+              <circle id="hwGlowA" class="hw-glow" cx="936" cy="878" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
             </g>
 
-            <!-- 9시 서브다이얼 (278, 678): 요일 S·M·T·W·T·F·S / ON·OFF / 0.0~0.5 -->
-            <g id="sub9Hand" class="hand-fast" transform="rotate(-30 278 678)" filter="url(#handShadow)">
-              <polygon points="278,616 281.5,634 280.5,688 275.5,688 274.5,634" fill="#e5e7eb" stroke="#111827" stroke-width="0.9"/>
-              <circle cx="278" cy="678" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            <!-- 9시 서브다이얼 (296,690): 실버 요일·모드 바늘 -->
+            <circle cx="296" cy="690" r="7.5" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
+            <g id="sub9Hand" class="hand-fast" transform="rotate(-30 296 690)" filter="url(#subHandShadow)">
+              <path d="M296 626 L300.0 646 L298.6 694 L293.4 694 L292.0 646 Z"
+                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="296" cy="690" r="5.2" fill="#e8edf3" stroke="#11141a" stroke-width="1.1"/>
             </g>
 
-            <!-- 6시 서브다이얼 (458, 854): 듀얼타임 시·분침 (60·10·20·30·40·50 / 24·12) -->
-            <g id="sub6HourHand" class="hand-anim" transform="rotate(0 458 854)" filter="url(#handShadow)">
-              <polygon points="458,808 461.5,822 460.5,862 455.5,862 454.5,822" fill="#f3f4f6" stroke="#111827" stroke-width="0.9"/>
+            <!-- 6시 서브다이얼 (485,876): 실버 듀얼타임 시·분 바늘 -->
+            <circle cx="485" cy="876" r="20" fill="url(#subHub)" stroke="#12151a" stroke-width="1.6" opacity="0.95"/>
+            <circle cx="485" cy="876" r="7" fill="#2b313a" opacity="0.55"/>
+            <g id="sub6HourHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
+              <path d="M485 822 L490.2 846 L488.8 884 L481.2 884 L479.8 846 Z"
+                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
             </g>
-            <g id="sub6MinHand" class="hand-anim" transform="rotate(0 458 854)" filter="url(#handShadow)">
-              <polygon points="458,790 460.5,806 460,864 456,864 455.5,806" fill="#38bdf8" stroke="#111827" stroke-width="0.8"/>
-              <circle cx="458" cy="854" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            <g id="sub6MinHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
+              <path d="M485 804 L489.6 830 L488.4 884 L481.6 884 L480.4 830 Z"
+                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
+            <circle cx="485" cy="876" r="6.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+
+            <!-- 3시 서브다이얼 (676,683): 앰버 포인트 모드 바늘 -->
+            <circle cx="676" cy="683" r="8" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
+            <g id="sub3Hand" class="hand-fast" transform="rotate(0 676 683)" filter="url(#subHandShadow)">
+              <path d="M676 619 L680.6 641 L679.0 687 L673.0 687 L671.4 641 Z"
+                    fill="#f7b52b" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M676 624 L678.4 643 L677.6 685 L674.4 685 L673.6 643 Z" fill="#ffd76a" opacity="0.75"/>
+              <circle cx="676" cy="683" r="5.4" fill="#ffc244" stroke="#11141a" stroke-width="1.1"/>
             </g>
 
-            <!-- 3시 서브다이얼 (638, 678): 모드 바늘 TME(0°)·CHR(60°)·ALM(120°)·LLI(180°)·SET(240°)·UTC(300°) -->
-            <g id="sub3Hand" class="hand-fast" transform="rotate(0 638 678)" filter="url(#handShadow)">
-              <polygon points="638,616 641.5,634 640.5,688 635.5,688 634.5,634" fill="#fbbf24" stroke="#111827" stroke-width="0.9"/>
-              <circle cx="638" cy="678" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            <!-- 메인 시침 (485,678): 실버 베벨드 + 화이트 야광 -->
+            <g id="mainHourHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
+              <path d="M485 464 L498.6 510 L504.6 566 L501.8 620 L493.4 650 L490.4 684 L479.6 684 L476.6 650 L468.2 620 L465.4 566 L471.4 510 Z"
+                    fill="url(#metalHand)" stroke="#101318" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M485 502 L492.8 540 L493.4 592 L487.6 636 L482.4 636 L476.6 592 L477.2 540 Z"
+                    fill="url(#lumeGrad)" opacity="0.97"/>
             </g>
 
-            <!-- 메인 시침 (458, 678) -->
-            <g id="mainHourHand" class="hand-anim" transform="rotate(0 458 678)" filter="url(#handShadow)">
-              <polygon points="458,526 469,554 467,698 449,698 447,554" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
-              <rect x="455.5" y="550" width="5" height="82" rx="2" fill="#f8fafc"/>
+            <!-- 메인 분침 (485,678): 롱 소드형 실버 베벨드 + 화이트 야광 -->
+            <g id="mainMinHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
+              <path d="M485 364 L496.8 412 L502.2 482 L502.2 594 L494.6 632 L490.8 682 L479.2 682 L475.4 632 L467.8 594 L467.8 482 L473.2 412 Z"
+                    fill="url(#metalHand)" stroke="#101318" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M485 424 L492.6 476 L493.2 566 L487.4 618 L482.6 618 L476.8 566 L477.4 476 Z"
+                    fill="url(#lumeGrad)" opacity="0.97"/>
             </g>
 
-            <!-- 메인 분침 (458, 678) -->
-            <g id="mainMinHand" class="hand-anim" transform="rotate(0 458 678)" filter="url(#handShadow)">
-              <polygon points="458,452 465,480 463,704 453,704 451,480" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
-              <rect x="456" y="478" width="4" height="122" rx="1.5" fill="#f8fafc"/>
+            <!-- 메인 초침 (485,678): 주황 니들 + 평형추 -->
+            <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#handShadow)">
+              <line x1="485" y1="716" x2="485" y2="336" stroke="#f97316" stroke-width="4.4" stroke-linecap="round"/>
+              <polygon points="485,330 489.4,356 480.6,356" fill="#fb8c2a"/>
+              <circle cx="485" cy="702" r="9.6" fill="#f97316" opacity="0.95"/>
             </g>
 
-            <!-- 메인 초침 (458, 678) - CC4000-59E 실물 주황색 초침 -->
-            <g id="mainSecHand" class="hand-tick" transform="rotate(0 458 678)" filter="url(#handShadow)">
-              <line x1="458" y1="734" x2="458" y2="438" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
-              <polygon points="458,718 462.5,742 453.5,742" fill="#f97316"/>
-            </g>
-
-            <!-- 센터 피니언 캡 -->
-            <circle cx="458" cy="678" r="11" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
-            <circle cx="458" cy="678" r="4.4" fill="#374151"/>
+            <!-- 센터 캡 -->
+            <circle cx="485" cy="678" r="14.5" fill="url(#capGrad)" stroke="#0e1116" stroke-width="1.8"/>
+            <circle cx="485" cy="678" r="4.8" fill="#2a3039"/>
           </svg>
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
           <div class="watch-hotspots">
-            <button id="hotB" class="hw-btn" style="left:87.3%; top:29.0%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
-            <button id="hotCrown" class="hw-btn crown" style="left:93.8%; top:45.7%;" onclick="manualPullCrown()" title="용두">용두</button>
-            <button id="hotA" class="hw-btn" style="left:87.3%; top:62.4%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
+            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" onclick="manualPullCrown()" title="용두">용두</button>
+            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
           </div>
         </div>
         </div>
@@ -1051,17 +1100,17 @@
         crownStem.setAttribute('opacity', '0');
         crownStem.setAttribute('width', '14');
         crownStatePill.textContent = '👑 용두 0단 (기본)';
-        hotCrown.style.left = '93.8%';
+        hotCrown.style.left = '93.9%';
       } else if (step === 1) {
         crownStem.setAttribute('opacity', '0.9');
         crownStem.setAttribute('width', '20');
         crownStatePill.textContent = '👑 용두 1단 (모드)';
-        hotCrown.style.left = '95.4%';
+        hotCrown.style.left = '95.5%';
       } else {
         crownStem.setAttribute('opacity', '1');
         crownStem.setAttribute('width', '28');
         crownStatePill.textContent = '👑 용두 2단 (도시)';
-        hotCrown.style.left = '97.0%';
+        hotCrown.style.left = '97.1%';
       }
     }
 
@@ -1093,19 +1142,19 @@
       if (overrideHands) return;
 
       const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
-      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 458, 678);
-      setHand(mainMinHand, mm * 6 + ss * 0.1, 458, 678);
-      setHand(mainSecHand, ss * 6, 458, 678);
+      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 485, 678);
+      setHand(mainMinHand, mm * 6 + ss * 0.1, 485, 678);
+      setHand(mainSecHand, ss * 6, 485, 678);
 
-      // 6시 서브다이얼: 로컬 타임 (458, 854)
-      setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 458, 854);
-      setHand(sub6MinHand, lDate.getMinutes() * 6, 458, 854);
+      // 6시 서브다이얼: 로컬 타임 (485, 876)
+      setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 485, 876);
+      setHand(sub6MinHand, lDate.getMinutes() * 6, 485, 876);
 
-      // 9시 서브다이얼 (278, 678): 기본 TME 시 오늘 요일(S·M·T·W·T·F·S)
-      const WEEKDAY_ANGLES = [-82, -66, -48, -30, -12, 6, 24];
-      setHand(sub9Hand, WEEKDAY_ANGLES[hDate.getDay()] || -30, 278, 678);
-      // 3시 서브다이얼 (638, 678): 기본 TME 위치 (12시 방향 0도)
-      setHand(sub3Hand, 0, 638, 678);
+      // 9시 서브다이얼 (296, 690): 기본 TME 시 오늘 요일(S·M·T·W·T·F·S)
+      const WEEKDAY_ANGLES = [234.6, 255.7, 270.6, 288.7, 306.9, 324.5, 343.1];
+      setHand(sub9Hand, WEEKDAY_ANGLES[hDate.getDay()] || -30, 296, 690);
+      // 3시 서브다이얼 (676, 683): 기본 TME 위치 (12시 방향 0도)
+      setHand(sub3Hand, 0, 676, 683);
     }
 
     setInterval(updateLiveClocks, 1000);
@@ -1188,9 +1237,9 @@
           key: 'SET+용두2단',
           desc: '시/분/일/월/윤년 직접 맞추기',
           steps: [
-            { hw: 'C', crown: 1, mode: 'SET 준비', s3: 300, sec: 0, dur: 1400,
+            { hw: 'C', crown: 1, mode: 'SET 준비', s3: 240, sec: 0, dur: 1400,
               cap: '1단계: 용두 1단으로 3시 모드 바늘을 SET에 맞춘 뒤 용두를 2단까지 뺍니다.' },
-            { hw: 'A', crown: 2, mode: 'SET 시·분·달력', s3: 300, s9: 90, mh: 300, mm: 60, dur: 1700,
+            { hw: 'A', crown: 2, mode: 'SET 시·분·달력', s3: 240, s9: 90, mh: 300, mm: 60, dur: 1700,
               cap: '2단계: A버튼(4시)으로 분→시→일→월/윤년 순서를 넘기며 용두를 돌려 수동 설정합니다.' },
             { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1400,
               cap: '3단계: 용두를 0단으로 넣으면 퍼페추얼 캘린더와 시각이 저장됩니다.' }
@@ -1218,11 +1267,11 @@
           key: 'CHR+B/A',
           desc: 'B 시작/정지 · A 리셋 · 9시 1/20초 · 6시 시·분계',
           steps: [
-            { hw: 'C', crown: 1, mode: 'CHR 준비', s3: 180, s9: 0, s6h: 0, s6m: 0, sec: 0, dur: 1400,
+            { hw: 'C', crown: 1, mode: 'CHR 준비', s3: 60, s9: 0, s6h: 0, s6m: 0, sec: 0, dur: 1400,
               cap: '1단계: 용두 1단으로 3시 바늘을 CHR에 맞추고 0단으로 넣습니다. 9시=1/20초, 6시=시·분계.' },
-            { hw: 'B', crown: 0, mode: 'CHR 계측', s3: 180, chronoRun: true, dur: 2600,
+            { hw: 'B', crown: 0, mode: 'CHR 계측', s3: 60, chronoRun: true, dur: 2600,
               cap: '2단계: B버튼(2시)으로 시작/정지! 메인 초침과 9시(1/20초)·6시(분계)가 함께 움직입니다.' },
-            { hw: 'A', crown: 0, mode: 'CHR 리셋', s3: 180, chronoStop: true, sec: 0, s9: 0, s6h: 0, s6m: 0, dur: 1500,
+            { hw: 'A', crown: 0, mode: 'CHR 리셋', s3: 60, chronoStop: true, sec: 0, s9: 0, s6h: 0, s6m: 0, dur: 1500,
               cap: '3단계: 정지 후 A버튼(4시)을 누르면 모든 크로노 바늘이 0으로 복귀합니다.' }
           ]
         },
@@ -1232,9 +1281,9 @@
           key: 'ALM+A/용두2단',
           desc: 'A로 ON(228°)/OFF(210°) · 용두2단 시각 설정',
           steps: [
-            { hw: 'C', crown: 1, mode: 'ALM 확인', s3: 240, s6h: 210, s6m: 0, sec: 210, dur: 1500,
+            { hw: 'C', crown: 1, mode: 'ALM 확인', s3: 110, s6h: 210, s6m: 0, sec: 210, dur: 1500,
               cap: '1단계: 용두 1단으로 3시 바늘을 ALM에 맞추면 6시 다이얼이 알람 시각(07:00)을 보여줍니다.' },
-            { hw: 'A', crown: 0, mode: 'ALM ON', s3: 240, s6h: 210, s6m: 0, sec: 228, action: 'almOn', dur: 1700,
+            { hw: 'A', crown: 0, mode: 'ALM ON', s3: 110, s6h: 210, s6m: 0, sec: 228, action: 'almOn', dur: 1700,
               cap: '2단계: 용두 0단에서 A버튼(4시)을 누르면 초침이 ALM ON(38초, 228°)으로 켜집니다!' },
             { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1400,
               cap: '3단계: 용두를 2단 빼면 알람 시각 변경 가능, TME 복귀 시 현재 시각이 표시됩니다.' }
@@ -1246,9 +1295,9 @@
           key: 'ALM+B 2초',
           desc: '모니터 기능으로 실제 알람 소리 미리 듣기',
           steps: [
-            { hw: 'C', crown: 1, mode: 'ALM 모드', s3: 240, s6h: 210, s6m: 0, sec: 228, dur: 1300,
+            { hw: 'C', crown: 1, mode: 'ALM 모드', s3: 110, s6h: 210, s6m: 0, sec: 228, dur: 1300,
               cap: '1단계: 3시 모드 바늘을 ALM에 맞추고 용두를 0단으로 넣습니다.' },
-            { hw: 'B', crown: 0, mode: '🔔 BEEP!', s3: 240, sec: 228, dur: 2000,
+            { hw: 'B', crown: 0, mode: '🔔 BEEP!', s3: 110, sec: 228, dur: 2000,
               cap: '2단계: B버튼(2시)을 2초 누르면 알람 모니터음이 울려 벨소리를 바로 확인할 수 있습니다!' },
             { hw: null, crown: 0, mode: 'TME', s3: 0, dur: 1300,
               cap: '3단계: 테스트가 끝나면 TME 모드로 복귀합니다.' }
@@ -1274,9 +1323,9 @@
           key: 'LLI+B 1회',
           desc: '초침이 12시~6시(Lv.0~6) 빛 충전량 표시',
           steps: [
-            { hw: 'C', crown: 1, mode: 'LLI', s3: 60, sec: 0, dur: 1400,
+            { hw: 'C', crown: 1, mode: 'LLI', s3: 180, sec: 0, dur: 1400,
               cap: '1단계: 용두 1단으로 3시 바늘을 LLI에 맞춘 뒤 0단으로 넣습니다.' },
-            { hw: 'B', crown: 0, mode: 'LLI Lv.5', s3: 60, sec: 150, dur: 1900,
+            { hw: 'B', crown: 0, mode: 'LLI Lv.5', s3: 180, sec: 150, dur: 1900,
               cap: '2단계: B버튼(2시)을 누르면 초침이 5시 방향(150°, Lv.5)으로 이동해 빛 발전량을 표시합니다!' }
           ]
         },
@@ -1298,7 +1347,7 @@
           key: 'CHR+용두2단+A',
           desc: '모든 바늘 12시(0시) 영점 정렬 검증',
           steps: [
-            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 180, dur: 2200,
+            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 60, dur: 2200,
               cap: '1단계: CHR 모드에서 용두 2단을 빼고 A버튼(4시)을 누르면 모든 바늘이 12시 정각(0시)으로 모입니다!' },
             { hw: null, crown: 0, mode: 'TME · 복귀', s3: 0, dur: 1500,
               cap: '2단계: 영점 정렬 확인·보정 후 용두를 넣으면 현재 시각으로 복귀합니다.' }
@@ -1310,7 +1359,7 @@
           key: 'CHR+용두2단+AB',
           desc: '모든 설정 초기화 및 기준 위치 재정렬',
           steps: [
-            { hw: 'AB', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 180, dur: 1800,
+            { hw: 'AB', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 60, dur: 1800,
               cap: '1단계: CHR 모드 용두 2단에서 A·B 버튼을 동시에 4초 이상 꾹 누릅니다.' },
             { hw: null, crown: 0, mode: 'RESET 완료', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: 0, dur: 1700,
               cap: '2단계: 모든 바늘이 12시 기준 위치로 초기화된 뒤, 용두를 넣고 0단에서 기준 위치 보정을 진행합니다.' }
@@ -1366,26 +1415,26 @@
         overrideHands = true;
       }
 
-      if (typeof st.mh === 'number') setHand(mainHourHand, st.mh, 458, 678);
-      if (typeof st.mm === 'number') setHand(mainMinHand, st.mm, 458, 678);
+      if (typeof st.mh === 'number') setHand(mainHourHand, st.mh, 485, 678);
+      if (typeof st.mm === 'number') setHand(mainMinHand, st.mm, 485, 678);
       if (typeof st.sec === 'number') {
         mainSecHand.classList.remove('hand-tick');
         mainSecHand.classList.add('hand-anim');
-        setHand(mainSecHand, st.sec, 458, 678);
+        setHand(mainSecHand, st.sec, 485, 678);
       }
-      if (typeof st.s9 === 'number') setHand(sub9Hand, st.s9, 278, 678);
-      if (typeof st.s6h === 'number') setHand(sub6HourHand, st.s6h, 458, 854);
-      if (typeof st.s6m === 'number') setHand(sub6MinHand, st.s6m, 458, 854);
-      if (typeof st.s3 === 'number') setHand(sub3Hand, st.s3, 638, 678);
+      if (typeof st.s9 === 'number') setHand(sub9Hand, st.s9, 296, 690);
+      if (typeof st.s6h === 'number') setHand(sub6HourHand, st.s6h, 485, 876);
+      if (typeof st.s6m === 'number') setHand(sub6MinHand, st.s6m, 485, 876);
+      if (typeof st.s3 === 'number') setHand(sub3Hand, st.s3, 676, 683);
 
       if (st.chronoRun) {
         clearInterval(chronoTimer);
         chronoSec = 0;
         chronoTimer = setInterval(() => {
           chronoSec += 1;
-          setHand(mainSecHand, (chronoSec % 60) * 6, 458, 678);
-          setHand(sub9Hand, (chronoSec * 18) % 360, 278, 678);
-          setHand(sub6MinHand, Math.floor(chronoSec / 60) * 6, 458, 854);
+          setHand(mainSecHand, (chronoSec % 60) * 6, 485, 678);
+          setHand(sub9Hand, (chronoSec * 18) % 360, 296, 690);
+          setHand(sub6MinHand, Math.floor(chronoSec / 60) * 6, 485, 876);
         }, 120 * speedMul);
       }
       if (st.chronoStop) {
