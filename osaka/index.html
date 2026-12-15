@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f8f3eb">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
   /* 낮/밤 테마 — 첫 페인트 전에 정해서 깜빡임 없음
      기본은 자동: 휴대폰의 시스템 낮/밤 설정을 따르고, 못 읽는 환경에서는 시각(06~18 낮)으로 대신해요. */
@@ -1564,7 +1566,11 @@
   pointer-events:none;
 }
 /* 구역 표시: 레이아웃을 건드리지 않는 안쪽 테두리 */
-[data-upd].upd{outline:1.5px solid var(--upd-edge);outline-offset:-2px;border-radius:8px}
+[data-upd].upd{outline:none}
+.lf-pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lf-pin.on{transform:scale(1.22);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 3px 10px rgba(0,0,0,.45)}
+.lf-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.rc-map .leaflet-container{width:100%;height:100%;font-family:inherit;background:#1a1e24}
 /* 실제로 바뀐 줄: 왼쪽 금색 막대 + 옅은 배경.
    border 대신 inset 그림자라 여백·줄높이가 1px도 움직이지 않는다(표 행에도 안전). */
 [data-upd-line].upd-line{background:var(--upd-wash);box-shadow:inset 3px 0 0 var(--upd-gold)}
@@ -1896,19 +1902,6 @@ window.updMark = function (STAMP, ADOPT, CFG) {
 };
 /* /upd-mark:js */
 </script><!--/upd-js-->
-  <link rel="manifest" href="manifest.webmanifest?v=2">
-  <meta name="theme-color" content="#10141d">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="오사카">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=2');
-      });
-    }
-  </script>
 </head>
 <body>
 <div class="wrap">
@@ -2102,6 +2095,18 @@ window.updMark = function (STAMP, ADOPT, CFG) {
 
   <main>
 
+    <nav class="tabs" id="tabs" role="tablist" aria-label="오사카 여행 노트 구역">
+      <div class="tabs-in" role="presentation">
+        <button type="button" class="tab on" role="tab" id="tab-recap" aria-controls="pane-recap" aria-selected="true" tabindex="0" data-tab="recap">총정리</button>
+        <button type="button" class="tab" role="tab" id="tab-pack" aria-controls="pane-pack" aria-selected="false" tabindex="-1" data-tab="pack">준비·날씨</button>
+        <button type="button" class="tab" role="tab" id="tab-move" aria-controls="pane-move" aria-selected="false" tabindex="-1" data-tab="move">교통</button>
+        <button type="button" class="tab" role="tab" id="tab-days" aria-controls="pane-days" aria-selected="false" tabindex="-1" data-tab="days">일정</button>
+        <button type="button" class="tab" role="tab" id="tab-eat" aria-controls="pane-eat" aria-selected="false" tabindex="-1" data-tab="eat">맛집</button>
+        <button type="button" class="tab" role="tab" id="tab-shop" aria-controls="pane-shop" aria-selected="false" tabindex="-1" data-tab="shop">쇼핑</button>
+        <button type="button" class="tab" role="tab" id="tab-map" aria-controls="pane-map" aria-selected="false" tabindex="-1" data-tab="map">지도·환율</button>
+      </div>
+    </nav>
+
     <div class="pane on" id="pane-recap" role="tabpanel" aria-labelledby="tab-recap">
 
       <section class="sec" data-upd="recap" data-upd-tab="recap">
@@ -2128,6 +2133,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
         <div class="rc-days" id="rcDays" role="group" aria-label="날짜 고르기"></div>
         <div class="rc-mapwrap">
           <div class="rc-map" id="rcMap" aria-label="여행 동선 지도">
+            <div id="rcLeaflet" style="position:absolute;inset:0;z-index:2" hidden></div>
             <svg class="rc-mapbg" id="rcSvg" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
             <div class="rc-pins" id="rcPins"></div>
             <div class="rc-zoom">
@@ -2231,18 +2237,6 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       </div>
 
     </div>
-
-    <nav class="tabs" id="tabs" role="tablist" aria-label="오사카 여행 노트 구역">
-      <div class="tabs-in" role="presentation">
-        <button type="button" class="tab on" role="tab" id="tab-recap" aria-controls="pane-recap" aria-selected="true" tabindex="0" data-tab="recap">총정리</button>
-        <button type="button" class="tab" role="tab" id="tab-pack" aria-controls="pane-pack" aria-selected="false" tabindex="-1" data-tab="pack">준비·날씨</button>
-        <button type="button" class="tab" role="tab" id="tab-move" aria-controls="pane-move" aria-selected="false" tabindex="-1" data-tab="move">교통</button>
-        <button type="button" class="tab" role="tab" id="tab-days" aria-controls="pane-days" aria-selected="false" tabindex="-1" data-tab="days">일정</button>
-        <button type="button" class="tab" role="tab" id="tab-eat" aria-controls="pane-eat" aria-selected="false" tabindex="-1" data-tab="eat">맛집</button>
-        <button type="button" class="tab" role="tab" id="tab-shop" aria-controls="pane-shop" aria-selected="false" tabindex="-1" data-tab="shop">쇼핑</button>
-        <button type="button" class="tab" role="tab" id="tab-map" aria-controls="pane-map" aria-selected="false" tabindex="-1" data-tab="map">지도·환율</button>
-      </div>
-    </nav>
 
     <div class="pane" id="pane-move" role="tabpanel" aria-labelledby="tab-move">
       <section class="sec" data-upd="bus" data-upd-tab="move">
@@ -4124,7 +4118,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   if (!pane) return;
 
   var RATE = 8.192;                    /* 원/엔 */
-  var DAYS = [{"id":"d09","d":"12/9","w":"수","color":"#b5863e","t":"서울 → 난바 · 우메다","stops":[{"t":"08:49","n":"간사이공항 착륙","k":"move","lat":34.4353,"lng":135.2446,"c":1,"m":"입국심사 1시간 · 위탁 짐을 못 찾아 세관을 지나쳐 되돌아감"},{"t":"10:29","n":"난카이 간사이공항역 충전","k":"move","lat":34.4352,"lng":135.2444,"c":1,"a":"¥5,000","m":"2,000+3,000엔 현금 · 공항급행 970엔 ×2"},{"t":"11:27","n":"일쿠오레 난바","k":"stay","lat":34.6637,"lng":135.4996,"c":1,"m":"난바나카 · 3박"},{"t":"12:51","n":"츠케멘 스즈메 아메무라 본점","k":"food","lat":34.6711,"lng":135.4978,"c":1,"a":"¥2,500","m":"특제 츠케멘 2인 현금 · 식권 1,250엔×2"},{"t":"13:44","n":"신사이바시 산책","k":"sight","lat":34.6733,"lng":135.5011,"c":0,"m":"포트폴리오·GPT 프롬프트 정리하며 이동"},{"t":"15:20","n":"다이소 미나미센바점","k":"shop","lat":34.6775,"lng":135.5015,"c":1,"m":"보조배터리 USB-A→C 케이블 220엔 후보(구매 미확인)"},{"t":"16:14","n":"다카시마야 오사카점 루이비통","k":"shop","lat":34.6712,"lng":135.5017,"c":1,"m":"1층 · 미니 바스티유 실물 확인"},{"t":"16:40","n":"도톤보리 앗치치 본포","k":"food","lat":34.6692,"lng":135.5032,"c":1,"a":"¥800","m":"타코야키 1인분 현금"},{"t":"17:07","n":"난바 마루이 앞","k":"move","lat":34.6654,"lng":135.5007,"c":1},{"t":"17:15","n":"난바역 미도스지선","k":"move","lat":34.6643,"lng":135.5009,"c":1,"a":"¥240","m":"우메다행 4정거장"},{"t":"17:52","n":"소네자키 키타스시 혼텐","k":"food","lat":34.6997,"lng":135.5015,"c":1,"m":"예약 전화 끊고 현장 입장 · 저녁(결제 미확인)"},{"t":"19:10","n":"우메다 시바타","k":"sight","lat":34.7035,"lng":135.4976,"c":1,"m":"TORA鶏YA 지도 링크 전달"},{"t":"20:52","n":"난바센니치마에","k":"move","lat":34.6655,"lng":135.5032,"c":0,"m":"우메다에서 난바로 이동한 뒤 도보"},{"t":"21:10","n":"御尽 · ひでぞう · 福太郎 간판","k":"food","lat":34.6661,"lng":135.5038,"c":0,"m":"간판만 확인 · 실제 저녁 장소 미확인"},{"t":"22:29","n":"난바나카 숙소","k":"stay","lat":34.6637,"lng":135.4996,"c":1}]},{"id":"d10","d":"12/10","w":"목","color":"#4f7a5a","t":"고베 · 아리마 온천","stops":[{"t":"09:51","n":"난바 → 우메다 한신 직통특급","k":"move","lat":34.6657,"lng":135.5006,"c":1},{"t":"10:39","n":"산노미야 도착","k":"move","lat":34.6943,"lng":135.1956,"c":1},{"t":"11:00","n":"기타노 타다","k":"food","lat":34.6987,"lng":135.1889,"c":1,"a":"¥3,300","m":"와규 스테이크 소바메시 2인 현금 · 오픈런"},{"t":"13:25","n":"산노미야 버스터미널","k":"move","lat":34.6943,"lng":135.1933,"c":1,"a":"¥780","m":"JR 아리마 익스프레스 · 전 좌석 지정"},{"t":"14:01","n":"아리마온천역","k":"event","lat":34.7992,"lng":135.2465,"c":1,"m":"입욕제를 사탕인 줄 알고 입에 넣은 해프닝"},{"t":"14:14","n":"호큐안 아리마점","k":"food","lat":34.7991,"lng":135.2466,"c":1,"a":"¥550","m":"어묵 1개 현금 · 영수증"},{"t":"15:00","n":"긴노유 은탕","k":"sight","lat":34.7956,"lng":135.2491,"c":1,"m":"입욕 45분 · 카드(금액 미확인)"},{"t":"16:21","n":"아리마 사이다","k":"food","lat":34.7985,"lng":135.247,"c":0,"a":"¥300","m":"입욕제 산 그 가게 · 영수증 없음"},{"t":"16:37","n":"관광안내소 버스표","k":"move","lat":34.7975,"lng":135.2474,"c":1,"a":"¥1,560","m":"2인 현금 · 2,000엔 내고 440엔 거슬러 받음"},{"t":"16:55","n":"타이코바시 정류장","k":"move","lat":34.7991,"lng":135.2471,"c":1,"m":"한큐 7번 시내버스 오탑승을 막음"},{"t":"17:30","n":"산노미야역","k":"move","lat":34.6943,"lng":135.1956,"c":1},{"t":"17:50","n":"고베규 라멘 야자와","k":"food","lat":34.6912,"lng":135.1911,"c":1,"m":"센터플라자 서관 1층 · 세트 1,980엔×2(결제 미확인)"},{"t":"20:00","n":"난바 도착","k":"move","lat":34.6671,"lng":135.4999,"c":1,"a":"¥420","m":"한신 19:02 쾌속급행 2인"},{"t":"21:00","n":"도톤보리 타코야키","k":"food","lat":34.6692,"lng":135.5015,"c":0,"a":"¥750","m":"영수증 없음"},{"t":"21:06","n":"POP MART","k":"shop","lat":34.6665,"lng":135.5005,"c":0,"a":"¥1,760","m":"우리 0933 해외승인"},{"t":"22:30","n":"난바나카 숙소","k":"stay","lat":34.6635,"lng":135.4997,"c":1}]},{"id":"d11","d":"12/11","w":"금","color":"#4a6b7c","t":"난바 · 우메다 · 센니치마에","stops":[{"t":"11:09","n":"ABC-MART","k":"shop","lat":34.6674,"lng":135.5,"c":0,"a":"¥7,689","m":"슈퍼노바 글라이드 W KJ8775 · 어느 지점인지 미확인"},{"t":"11:30","n":"난바역 미도스지선","k":"move","lat":34.6643,"lng":135.5009,"c":1,"a":"¥240"},{"t":"11:47","n":"카이센 키타즈시 혼텐","k":"food","lat":34.6996,"lng":135.5015,"c":1,"m":"점심 · 결제 미확인"},{"t":"13:38","n":"우메다 루이비통","k":"shop","lat":34.7031,"lng":135.5,"c":1,"m":"HEP FIVE 인근 · 재고·가격 확인"},{"t":"14:11","n":"우메다역","k":"move","lat":34.7026,"lng":135.4981,"c":1},{"t":"14:16","n":"다이마루 우메다 HARBS","k":"food","lat":34.7014,"lng":135.4965,"c":1,"m":"밀크레이프 테이크아웃 품절"},{"t":"15:26","n":"우메다 시바타","k":"shop","lat":34.7035,"lng":135.4976,"c":1,"m":"뉴욕 퍼펙트 치즈 · 구매 미확인"},{"t":"16:18","n":"다카시마야 오사카점","k":"shop","lat":34.6648,"lng":135.5014,"c":1,"m":"루이비통 1층 · SNOWS"},{"t":"16:42","n":"야키니쿠 리키마루 센니치마에","k":"food","lat":34.667,"lng":135.504,"c":0,"m":"120분 와규 코스 4,818엔 + 생맥주 528엔(총액 미확인)"},{"t":"18:28","n":"빅카메라","k":"shop","lat":34.6663,"lng":135.5008,"c":0,"m":"인스탁스 미니 필름 전 종 품절"},{"t":"21:02","n":"아메리카무라","k":"sight","lat":34.6692,"lng":135.4999,"c":1},{"t":"22:31","n":"난바나카 숙소","k":"stay","lat":34.6636,"lng":135.4996,"c":1}]},{"id":"d12","d":"12/12","w":"토","color":"#7d6b9c","t":"난바 → APA → 나라","stops":[{"t":"10:32","n":"일쿠오레 난바 체크아웃","k":"stay","lat":34.6637,"lng":135.4996,"c":1},{"t":"10:58","n":"APA 난바 에키마에 타워","k":"stay","lat":34.6662,"lng":135.4959,"c":1,"m":"짐만 맡김 · 정식 체크인 15:00"},{"t":"12:00","n":"난바 4초메 · 와비스케 줄","k":"food","lat":34.6672,"lng":135.4977,"c":1},{"t":"12:57","n":"오반자이 와비스케 난바 본점","k":"food","lat":34.6669,"lng":135.4986,"c":1,"a":"¥1,800","m":"니쿠다시마키 정식 2인 현금"},{"t":"13:21","n":"다카시마야 루이비통","k":"shop","lat":34.6712,"lng":135.5004,"c":1,"m":"상태 보고 새 재고 문의"},{"t":"14:02","n":"긴테쓰 오사카난바역","k":"move","lat":34.6642,"lng":135.5022,"c":1,"a":"¥680","m":"2번 승강장 쾌속급행 나라행"},{"t":"14:50","n":"긴테쓰나라역","k":"move","lat":34.6843,"lng":135.8276,"c":1,"a":"¥3,000","m":"개찰구 잔액 100엔 부족 → 충전"},{"t":"15:05","n":"나라역 앞 로손","k":"shop","lat":34.6842,"lng":135.8287,"c":1},{"t":"15:20","n":"나라공원","k":"sight","lat":34.6836,"lng":135.8396,"c":1,"m":"사슴 사진"},{"t":"16:19","n":"도다이지","k":"sight","lat":34.6837,"lng":135.8392,"c":1},{"t":"16:58","n":"나카타니도","k":"food","lat":34.682,"lng":135.8289,"c":1,"a":"¥250","m":"요모기모치 1개 현금"},{"t":"19:25","n":"아메리카무라 돈키호테","k":"shop","lat":34.6692,"lng":135.4999,"c":1,"m":"면세 쇼핑 · 아내 카드(금액 미확인)"},{"t":"20:57","n":"APA 숙소","k":"stay","lat":34.6663,"lng":135.4957,"c":1}]},{"id":"d13","d":"12/13","w":"일","color":"#8a6b4f","t":"결혼기념일 · 난바 · 우메다","stops":[{"t":"10:58","n":"난바 마루이 부근","k":"shop","lat":34.6664,"lng":135.5014,"c":1},{"t":"11:37","n":"리쿠로 오지상 난바 본점","k":"food","lat":34.6661,"lng":135.5014,"c":1,"a":"¥1,165","m":"치즈케이크 1개 카드"},{"t":"12:39","n":"히가시우메다","k":"move","lat":34.6995,"lng":135.5015,"c":0},{"t":"13:58","n":"카이센 키타즈시 혼텐","k":"food","lat":34.6996,"lng":135.5015,"c":1,"a":"¥6,770","m":"소네자키 본점 2F 카운터 2인 · 아내 8150"},{"t":"14:26","n":"화이티 우메다","k":"sight","lat":34.7033,"lng":135.5002,"c":1},{"t":"15:08","n":"루이비통 오사카 힐튼 플라자점","k":"shop","lat":34.6999,"lng":135.4952,"c":1,"a":"¥284,900","m":"미니 바스티유 M3A597 · 환급 19,943엔 신청"},{"t":"16:07","n":"신사이바시스지","k":"sight","lat":34.6707,"lng":135.5018,"c":1,"m":"첫날 다이소 지점 확인 · 케이블 사진 재전송"},{"t":"16:57","n":"다이코쿠 드럭 도톤보리","k":"shop","lat":34.6704,"lng":135.5013,"c":1,"m":"멘소래담 립 가격만 확인(구매 미확인)"},{"t":"17:56","n":"미나토마치 숙소","k":"stay","lat":34.6661,"lng":135.4961,"c":1,"m":"Global Blue 환급 메일 확인"},{"t":"19:23","n":"크레인 플래넷 난바점","k":"event","lat":34.6655,"lng":135.5033,"c":1,"a":"¥100","m":"뽑기 1회 · '현금 4만 엔 선은 지키자'"},{"t":"20:30","n":"미나토마치 숙소 복귀","k":"stay","lat":34.6661,"lng":135.4958,"c":1}]},{"id":"d14","d":"12/14","w":"월","color":"#5c6b73","t":"귀국 · 간사이 → 인천","stops":[{"t":"06:17","n":"OCAT 10번 승차장","k":"move","lat":34.6662,"lng":135.4952,"c":1,"a":"¥2,800","m":"리무진 2인 카드 발권 · 06:40 출발"},{"t":"07:16","n":"간사이 T1 4층 세관","k":"move","lat":34.4353,"lng":135.2446,"c":1,"m":"키오스크 초록불 · 반출 확인"},{"t":"07:33","n":"에어서울 카운터","k":"move","lat":34.4357,"lng":135.2457,"c":1,"m":"47D·47E 실물 탑승권"},{"t":"08:02","n":"출국장 샤넬","k":"shop","lat":34.4356,"lng":135.2455,"c":1,"a":"¥5,700","m":"립스틱 1개 · 우리 0933"},{"t":"08:16","n":"면세점 로이스","k":"shop","lat":34.4356,"lng":135.2457,"c":0,"m":"생초콜릿 맛만 확인(구매 미확인)"},{"t":"09:41","n":"탑승구 이동","k":"move","lat":34.4348,"lng":135.2456,"c":0},{"t":"10:00","n":"RS302 출발","k":"move","lat":null,"lng":null,"c":1,"m":"W59AY8 · 좌석 47D·47E"},{"t":"11:57","n":"인천 T2 도착","k":"move","lat":null,"lng":null,"c":1},{"t":"12:24","n":"아내분 여권 분실","k":"event","lat":null,"lng":null,"c":1,"m":"에어서울 1800-8100 · T2 유실물 032-741-8988 · 회수 결과 미확인"},{"t":"12:50","n":"6009 리무진","k":"move","lat":null,"lng":null,"c":1,"m":"2인 34,000원 · 가락1동주민센터"},{"t":"14:10","n":"귀가길","k":"move","lat":null,"lng":null,"c":1,"m":"노량진·반포 · 16:00 가락시장역 당근 직거래"}]}];
+  var DAYS = [{"id":"d09","d":"12/9","w":"수","color":"#b5863e","t":"서울 → 난바 · 우메다","stops":[{"t":"08:49","n":"간사이공항 도착","k":"move","lat":34.4353,"lng":135.2446,"c":1,"m":"입국심사 1시간 · 위탁 짐 확인 후 난바 이동"},{"t":"11:27","n":"일쿠오레 난바","k":"stay","lat":34.6637,"lng":135.4996,"c":1,"m":"난바나카 · 3박 숙소"},{"t":"12:51","n":"츠케멘 스즈메 아메무라 본점","k":"food","lat":34.6711,"lng":135.4978,"c":1,"a":"¥2,500","m":"특제 츠케멘 2인 현금"},{"t":"16:14","n":"다카시마야 오사카점 루이비통","k":"shop","lat":34.6712,"lng":135.5017,"c":1,"m":"1층 · 미니 바스티유 실물 확인"},{"t":"16:40","n":"도톤보리 앗치치 본포","k":"food","lat":34.6692,"lng":135.5032,"c":1,"a":"¥800","m":"타코야키 1인분 현금"},{"t":"17:52","n":"소네자키 키타스시 혼텐","k":"food","lat":34.6997,"lng":135.5015,"c":1,"m":"우메다 저녁(결제 미확인)"}]},{"id":"d10","d":"12/10","w":"목","color":"#4f7a5a","t":"고베 · 아리마 온천","stops":[{"t":"11:00","n":"기타노 타다","k":"food","lat":34.6987,"lng":135.1889,"c":1,"a":"¥3,300","m":"고베 와규 스테이크 소바메시 2인 현금"},{"t":"14:14","n":"호큐안 아리마점","k":"food","lat":34.7991,"lng":135.2466,"c":1,"a":"¥550","m":"아리마온천 어묵 · 입욕제 해프닝"},{"t":"15:00","n":"긴노유 은탕","k":"sight","lat":34.7956,"lng":135.2491,"c":1,"m":"입욕 45분 · 카드"},{"t":"17:50","n":"고베규 라멘 야자와","k":"food","lat":34.6912,"lng":135.1911,"c":1,"m":"산노미야 센터플라자 서관 1층"},{"t":"21:00","n":"도톤보리 타코야키","k":"food","lat":34.6692,"lng":135.5015,"c":0,"a":"¥750","m":"야식"},{"t":"21:06","n":"POP MART 난바","k":"shop","lat":34.6665,"lng":135.5005,"c":0,"a":"¥1,760","m":"우리 0933 해외승인"}]},{"id":"d11","d":"12/11","w":"금","color":"#4a6b7c","t":"난바 · 우메다 · 센니치마에","stops":[{"t":"11:09","n":"ABC-MART","k":"shop","lat":34.6674,"lng":135.5,"c":0,"a":"¥7,689","m":"슈퍼노바 글라이드 W KJ8775"},{"t":"11:47","n":"카이센 키타즈시 혼텐","k":"food","lat":34.6996,"lng":135.5015,"c":1,"m":"우메다 점심"},{"t":"13:38","n":"우메다 루이비통","k":"shop","lat":34.7031,"lng":135.5,"c":1,"m":"HEP FIVE 인근 · 재고·가격 확인"},{"t":"14:16","n":"다이마루 우메다 HARBS","k":"food","lat":34.7014,"lng":135.4965,"c":1,"m":"밀크레이프 품절 · 우메다 시바타 들름"},{"t":"16:42","n":"야키니쿠 리키마루 센니치마에","k":"food","lat":34.667,"lng":135.504,"c":0,"m":"120분 와규 코스"},{"t":"21:02","n":"아메리카무라","k":"sight","lat":34.6692,"lng":135.4999,"c":1,"m":"산책 후 일쿠오레 숙소 복귀"}]},{"id":"d12","d":"12/12","w":"토","color":"#7d6b9c","t":"난바 → APA → 나라","stops":[{"t":"10:58","n":"APA 난바 에키마에 타워","k":"stay","lat":34.6662,"lng":135.4959,"c":1,"m":"체크인 숙소 이동"},{"t":"12:57","n":"오반자이 와비스케 난바 본점","k":"food","lat":34.6669,"lng":135.4986,"c":1,"a":"¥1,800","m":"니쿠다시마키 정식 2인 현금"},{"t":"13:21","n":"다카시마야 루이비통","k":"shop","lat":34.6712,"lng":135.5004,"c":1,"m":"상태 보고 새 재고 문의"},{"t":"15:20","n":"나라공원","k":"sight","lat":34.6836,"lng":135.8396,"c":1,"m":"사슴 공원 산책"},{"t":"16:19","n":"도다이지","k":"sight","lat":34.6837,"lng":135.8392,"c":1,"m":"대불전 일대"},{"t":"16:58","n":"나카타니도","k":"food","lat":34.682,"lng":135.8289,"c":1,"a":"¥250","m":"요모기모치 쑥떡"},{"t":"19:25","n":"아메리카무라 돈키호테","k":"shop","lat":34.6692,"lng":135.4999,"c":1,"m":"면세 쇼핑"}]},{"id":"d13","d":"12/13","w":"일","color":"#8a6b4f","t":"결혼기념일 · 난바 · 우메다","stops":[{"t":"11:37","n":"리쿠로 오지상 난바 본점","k":"food","lat":34.6661,"lng":135.5014,"c":1,"a":"¥1,165","m":"치즈케이크 1개 카드"},{"t":"13:58","n":"카이센 키타즈시 혼텐","k":"food","lat":34.6996,"lng":135.5015,"c":1,"a":"¥6,770","m":"소네자키 본점 2F 카운터 2인"},{"t":"15:08","n":"루이비통 오사카 힐튼 플라자점","k":"shop","lat":34.6999,"lng":135.4952,"c":1,"a":"¥284,900","m":"미니 바스티유 M3A597 · 환급 19,943엔 신청"},{"t":"16:07","n":"신사이바시스지","k":"sight","lat":34.6707,"lng":135.5018,"c":1,"m":"도톤보리·드럭스토어 산책"},{"t":"19:23","n":"크레인 플래넷 난바점","k":"event","lat":34.6655,"lng":135.5033,"c":1,"a":"¥100","m":"뽑기 1회"},{"t":"20:30","n":"APA 난바 숙소","k":"stay","lat":34.6661,"lng":135.4958,"c":1}]},{"id":"d14","d":"12/14","w":"월","color":"#5c6b73","t":"귀국 · 간사이 → 인천","stops":[{"t":"06:17","n":"OCAT 리무진 승차장","k":"move","lat":34.6662,"lng":135.4952,"c":1,"a":"¥2,800","m":"간사이공항행 2인 카드 발권"},{"t":"08:02","n":"간사이 T1 출국장 샤넬","k":"shop","lat":34.4356,"lng":135.2455,"c":1,"a":"¥5,700","m":"면세 립스틱 1개 · 우리 0933"},{"t":"10:00","n":"RS302 출발 (간사이→인천)","k":"move","lat":null,"lng":null,"c":1,"m":"W59AY8 · 좌석 47D·47E"},{"t":"11:57","n":"인천공항 T2 도착","k":"move","lat":null,"lng":null,"c":1,"m":"귀국 후 가락동 귀가"}]}];
   var PAY = [["12/9","난카이 교통카드 충전",2000,"현금 · 간사이공항역"],["12/9","난카이 교통카드 충전",3000,"현금 · 간사이공항역"],["12/9","공항급행 2인 (970×2)",1940,"교통카드 · 충전분에서 차감"],["12/9","츠케멘 스즈메 아메무라 본점 2인",2500,"현금 · 특제 츠케멘"],["12/9","앗치치 본포 도톤보리 타코야키",800,"현금 · 영수증 없음"],["12/10","고베 기타노 타다 2인",3300,"현금 · 스테이크 소바메시"],["12/10","호큐안 아리마점 어묵",550,"현금 · 영수증"],["12/10","아리마 사이다",300,"현금 · 영수증 없음"],["12/10","JR버스 아리마→산노미야 2인",1560,"현금 · 780×2"],["12/10","도톤보리 타코야키",750,"현금 · 21시경"],["12/10","POP MART",1760,"우리 0933 · 21:06 승인"],["12/11","ABC-MART 슈퍼노바 글라이드 W",7689,"우리 0933 · 11:13 승인"],["12/12","오반자이 와비스케 난바 본점 2인",1800,"현금 · 900×2"],["12/12","긴테쓰나라역 교통카드 충전",3000,"현금 · 14:57"],["12/12","나카타니도 요모기모치",250,"현금 · 16:58"],["12/13","리쿠로 오지상 난바 본점",1165,"카드 · 11:37"],["12/13","카이센 키타즈시 혼텐 2인",6770,"아내 8150 · 13:58"],["12/13","루이비통 미니 바스티유 M3A597",284900,"우리 0933 · 15:08"],["12/13","크레인 플래넷 난바점 뽑기",100,"현금 · 19:33"],["12/14","OCAT→간사이공항 리무진 2인",2800,"카드 · 06:17"],["12/14","KIX 면세 샤넬 립스틱",5700,"우리 0933 · 08:02"]];
   var MISS = [["12/9","키타스시 혼텐 저녁 2인","10,000~11,000","가게 안내 가격대 · 결제 금액·수단 미확인"],["12/9","다이소 신사이바시점 케이블","220","단가만 확인 · 구매 여부 미확인"],["12/10","고베규 라멘 야자와 2인","3,960","세트 1,980엔×2 · 결제 수단 미확인"],["12/10","아리마 은탕 입욕","550~1,100","카드 결제 확인 · 인원 미확인"],["12/11","키타스시 혼텐 점심","—","금액·수단 미확인"],["12/11","야키니쿠 리키마루 센니치마에","4,818+528","1인 코스+생맥주 · 인원·총액 미확인"],["12/11","다이마루 HARBS · 뉴욕 퍼펙트 치즈","—","밀크레이프 품절 · 구매 미확인"],["12/12","아메리카무라 돈키호테","약 11,000","계획 금액 · 아내 카드 · 실결제 미확인"],["12/13","다이코쿠 드럭 도톤보리","107.8","가격만 확인 · 구매 미확인"],["12/14","면세점 로이스 생초콜릿","150","맛만 확인 · 구매 미확인"]];
   var SUM = {"total":330694,"cash":19910,"card":310784,"left":40090,"ic":3060,"refund":19943,"net":327634};
@@ -4353,11 +4347,99 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       y1 = toScreen(view.x, gy)[1];
       g += '<line x1="0" y1="' + y1.toFixed(1) + '" x2="100%" y2="' + y1.toFixed(1) + '"/>';
     }
+    /* 간사이 해안선 + 주요 권역 지명(타일 미지원 환경 폴백용) */
+    var coast = [[34.72,135.10],[34.69,135.19],[34.70,135.27],[34.71,135.36],[34.67,135.42],[34.63,135.43],[34.58,135.45],[34.50,135.39],[34.43,135.29],[34.36,135.22],[34.435,135.245],[34.46,135.22]];
+    var cp = '';
+    for (var ci = 0; ci < coast.length; ci++){
+      var cpt = proj(coast[ci][0], coast[ci][1]);
+      var csp = toScreen(cpt[0], cpt[1]);
+      cp += (ci === 0 ? 'M' : 'L') + csp[0].toFixed(1) + ' ' + csp[1].toFixed(1) + ' ';
+    }
+    g += '<path d="' + cp + '" fill="none" stroke="rgba(120,160,200,0.32)" stroke-width="1.6"/>';
+    var places = [
+      [34.435,135.245,'간사이공항'],[34.694,135.195,'고베·산노미야'],
+      [34.797,135.247,'아리마온천'],[34.702,135.498,'우메다'],
+      [34.665,135.500,'난바'],[34.684,135.833,'나라·도다이지']
+    ];
+    for (var pi = 0; pi < places.length; pi++){
+      var ppt = proj(places[pi][0], places[pi][1]);
+      var psp = toScreen(ppt[0], ppt[1]);
+      g += '<text x="' + (psp[0] + 5).toFixed(1) + '" y="' + (psp[1] - 4).toFixed(1) + '" fill="currentColor" opacity="0.48" font-size="10">' + places[pi][2] + '</text>';
+    }
     return g;
+  }
+
+  var lfHost = document.getElementById('rcLeaflet');
+  var lfMap = null, lfLayer = null, lfTile = null, lfTileUrl = '';
+  function syncLeaflet(){
+    if (!window.L || !lfHost) return false;
+    lfHost.hidden = false;
+    svg.style.display = 'none';
+    pinLayer.style.display = 'none';
+    var zoomBox = mapEl.querySelector('.rc-zoom');
+    if (zoomBox) zoomBox.style.display = 'none';
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var tileUrl = isDark
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+    if (!lfMap){
+      lfMap = L.map(lfHost, { zoomControl: true, attributionControl: false });
+      lfTile = L.tileLayer(tileUrl, { maxZoom: 19, subdomains: 'abcd' }).addTo(lfMap);
+      lfTileUrl = tileUrl;
+      lfLayer = L.layerGroup().addTo(lfMap);
+    } else if (lfTileUrl !== tileUrl){
+      if (lfTile) lfMap.removeLayer(lfTile);
+      lfTile = L.tileLayer(tileUrl, { maxZoom: 19, subdomains: 'abcd' }).addTo(lfMap);
+      lfTileUrl = tileUrl;
+    }
+    lfLayer.clearLayers();
+    var bounds = [];
+    for (var d = 0; d < DAYS.length; d++){
+      var day = DAYS[d];
+      if (cur !== 'all' && cur !== day.id) continue;
+      var num = 0, prev = null;
+      for (var k = 0; k < day.stops.length; k++){
+        var s = day.stops[k];
+        if (s.lat == null || s.lng == null){ prev = null; continue; }
+        num++;
+        bounds.push([s.lat, s.lng]);
+        if (prev){
+          var solid = prev.c && s.c;
+          L.polyline([[prev.lat, prev.lng], [s.lat, s.lng]], {
+            color: day.color, weight: 3, opacity: 0.85,
+            dashArray: solid ? null : '5,5'
+          }).addTo(lfLayer);
+        }
+        var uid = day.id + '-' + k;
+        var sel = uid === selected;
+        var icon = cur === 'all'
+          ? L.divIcon({ className: '', html: '<div class="lf-dot" style="background:' + day.color + '"></div>', iconSize: [12,12], iconAnchor: [6,6] })
+          : L.divIcon({ className: '', html: '<div class="lf-pin' + (sel ? ' on' : '') + '" style="background:' + day.color + '">' + num + '</div>', iconSize: [22,22], iconAnchor: [11,11] });
+        var mk = L.marker([s.lat, s.lng], { icon: icon }).addTo(lfLayer);
+        (function(u, dd, st){
+          mk.on('click', function(){
+            if (cur === 'all'){ setDay(dd.id); return; }
+            focusStop(u);
+          });
+        })(uid, day, s);
+        prev = s;
+      }
+    }
+    lfMap.invalidateSize();
+    if (atBase && bounds.length){
+      lfMap.fitBounds(bounds, { padding: [26, 26], maxZoom: 15 });
+    }
+    return true;
   }
 
   function buildMap(){
     if (mapEl.clientWidth === 0) return;
+    if (syncLeaflet()) return;
+    if (lfHost) lfHost.hidden = true;
+    svg.style.display = '';
+    pinLayer.style.display = '';
+    var zoomBox = mapEl.querySelector('.rc-zoom');
+    if (zoomBox) zoomBox.style.display = '';
     var fresh = computeBase();
     if (!fresh){ svg.innerHTML = ''; pinLayer.innerHTML = ''; return; }
     baseView = fresh;
@@ -4577,7 +4659,11 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       if (on) target = rows[q];
     }
 
-    if (st.lat != null && view){
+    if (st.lat != null && lfMap && window.L){
+      atBase = false;
+      lfMap.setView([st.lat, st.lng], 16, { animate: true });
+      buildMap();
+    } else if (st.lat != null && view){
       pt = proj(st.lat, st.lng);
       var bw = Math.max(baseView.w * 0.26, 0.0009);
       var bh = bw / (boxSize().w / boxSize().h);
@@ -4599,6 +4685,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
 
   function resize(){ buildMap(); }
   window.addEventListener('resize', resize);
+  window.addEventListener('load', resize);
   var tabsEl = document.getElementById('tabs');
   if (tabsEl) tabsEl.addEventListener('click', function(){ setTimeout(resize, 90); });
 

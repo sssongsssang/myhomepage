@@ -117,8 +117,9 @@ try{
     font-family:var(--mono);letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap
   }
   .d.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-  .d .chk{color:var(--accent);font-weight:800;font-size:11.5px}
-  .d.on .chk{color:#7ee08f}
+  .d.done:not(.on){background:rgba(16,185,129,.16);border-color:#10b981;color:#047857}
+  @media (prefers-color-scheme:dark){.d.done:not(.on){background:rgba(16,185,129,.22);border-color:#10b981;color:#6ee7b7}}
+  .d.done.on{background:#059669;border-color:#059669;color:#fff}
 
   .bar-tools{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -131,7 +132,7 @@ try{
     font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap
   }
   .tool-btn:active{transform:scale(.97)}
-  .done-btn.on{background:#1d7a46;border-color:#1d7a46;color:#fff}
+  .done-btn.on{background:#059669;border-color:#059669;color:#fff}
 
   .lvl-row{display:flex;align-items:center;gap:8px;padding:6px 0 0}
   .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
@@ -213,12 +214,17 @@ try{
   }
   .cal-cell.avail{background:var(--chip)}
   .cal-cell.cur{background:var(--fg);color:var(--bg)}
-  .cal-cell.done:not(.cur){border-color:#1d7a46}
-  .cal-cell .cd{font-size:9.5px;line-height:1;color:#1d7a46;font-weight:800;margin-top:1px}
-  .cal-cell.cur .cd{color:#7ee08f}
+  .cal-cell.done:not(.cur){background:rgba(16,185,129,.18);border-color:#10b981;color:#047857}
+  @media (prefers-color-scheme:dark){.cal-cell.done:not(.cur){background:rgba(16,185,129,.24);border-color:#10b981;color:#6ee7b7}}
+  .cal-cell.done.cur{background:#059669;border-color:#059669;color:#fff}
   .cal-cell:disabled{color:var(--fg3);opacity:.38;cursor:default}
 
+  .swipe-stage{position:relative;overflow-x:clip}
   #body{will-change:transform}
+  .swipe-ghost{
+    position:absolute;top:0;left:0;right:0;pointer-events:none;will-change:transform;
+    background:var(--bg);min-height:60vh;z-index:5;
+  }
 
   /* 해석 */
   .ko{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.75;color:var(--fg)}
@@ -439,7 +445,7 @@ try{
     if (!b) return;
     var isDone = !!(cur && doneMap[cur]);
     b.classList.toggle('on', isDone);
-    b.textContent = isDone ? '✓ 연습 완료' : '연습 완료';
+    b.textContent = '연습 완료';
   }
 
   /* ── 날짜 칩 ── */
@@ -448,9 +454,9 @@ try{
     box.innerHTML = '';
     (dates = dates || []).forEach(function(d){
       var b = document.createElement('button');
-      b.className = 'd' + (d.date === cur ? ' on' : '');
+      b.className = 'd' + (d.date === cur ? ' on' : '') + (doneMap[d.date] ? ' done' : '');
       b.type = 'button';
-      b.innerHTML = (doneMap[d.date] ? '<span class="chk">✓</span>' : '') + esc(chipDate(d.date));
+      b.innerHTML = esc(chipDate(d.date));
       b.title = d.title || '';
       b.onclick = function(){ if (d.date !== cur) pick(d.date, true); };
       box.appendChild(b);
@@ -498,7 +504,7 @@ try{
       var isCur = (dtStr === cur);
       btn.className = 'cal-cell' + (has ? ' avail' : '') + (isCur ? ' cur' : '') + (isDone ? ' done' : '');
       btn.disabled = !has;
-      btn.innerHTML = '<span>' + day + '</span>' + (isDone ? '<span class="cd">✓</span>' : '');
+      btn.innerHTML = '<span>' + day + '</span>';
       if (has){
         (function(target){
           btn.onclick = function(){
@@ -777,7 +783,48 @@ try{
 
     var bodyEl = $('body');
     if (!bodyEl) return;
-    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false;
+    function prefetchAdjacent(dateStr){
+      if (!D || !D.dates) return;
+      var idx = D.dates.findIndex(function(d){ return d.date === dateStr; });
+      if (idx < 0) return;
+      [idx - 1, idx + 1].forEach(function(i){
+        if (i >= 0 && i < D.dates.length){
+          var dt = D.dates[i].date;
+          if (!issueCache[dt]){
+            fetch('data/issues/' + encodeURIComponent(dt) + '.json')
+              .then(function(r){ return r.json(); })
+              .then(function(j){ if (j && j.issue) issueCache[dt] = j.issue; })
+              .catch(function(){});
+          }
+        }
+      });
+    }
+    function buildGhostHTML(iss){
+      if (!iss) return '';
+      var lv = parseLevel(iss.level);
+      var dlg = iss.dialogue || [];
+      var h = '<p class="when" style="margin:0 0 8px;color:var(--fg2);font-size:13px">' + fmtDate(iss.date) + (iss.title ? ' · <b>' + esc(iss.title) + '</b>' : '') + '</p>';
+      h += '<div class="lvl-row" style="margin-bottom:8px"><span class="lvl-badge"><span class="lvl-name">' + esc(lv.label) + '</span></span></div>';
+      h += '<section><h2>대화</h2><div class="lines">';
+      dlg.slice(0, 6).forEach(function(l){
+        h += '<div class="line" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="zh">' + esc(l.zh || l.text || '') + '</div>';
+        if (showPinyin && l.py) h += '<div class="line-py" style="font-size:12px;color:var(--fg3);margin-top:2px">' + esc(l.py) + '</div>';
+        h += '</div>';
+      });
+      h += '</div></section>';
+      return h;
+    }
+    var parent = bodyEl.parentElement;
+    if (parent && !parent.classList.contains('swipe-stage')) parent.classList.add('swipe-stage');
+    var ghostEl = $('swipeGhost');
+    if (!ghostEl && parent){
+      ghostEl = document.createElement('div');
+      ghostEl.id = 'swipeGhost';
+      ghostEl.className = 'swipe-ghost';
+      ghostEl.hidden = true;
+      parent.appendChild(ghostEl);
+    }
+    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false, ghostDir = 0, stageW = 360;
     function canSwipeTarget(el){
       while (el && el !== bodyEl){
         var tag = (el.tagName || '').toLowerCase();
@@ -792,8 +839,11 @@ try{
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
       stTime = Date.now();
-      dx = 0; tracking = true; locked = false;
+      dx = 0; tracking = true; locked = false; ghostDir = 0;
+      stageW = (parent && parent.clientWidth) || window.innerWidth || 360;
       bodyEl.style.transition = 'none';
+      if (ghostEl){ ghostEl.style.transition = 'none'; ghostEl.hidden = true; }
+      prefetchAdjacent(cur);
     }, { passive: true });
     bodyEl.addEventListener('touchmove', function(e){
       if (!tracking || e.touches.length !== 1) return;
@@ -806,40 +856,55 @@ try{
       }
       dx = cx;
       var idx = (D && D.dates) ? D.dates.findIndex(function(d){ return d.date === cur; }) : -1;
-      var atEdge = (dx > 0 && idx <= 0) || (dx < 0 && idx >= (D && D.dates ? D.dates.length - 1 : 0));
-      var factor = atEdge ? 0.2 : 0.65;
-      var shift = Math.max(-160, Math.min(160, dx * factor));
-      bodyEl.style.transform = 'translate3d(' + shift + 'px,0,0)';
+      var dir = dx < 0 ? 1 : -1;
+      var nextIdx = idx + dir;
+      var hasNeighbor = (idx >= 0 && nextIdx >= 0 && nextIdx < (D && D.dates ? D.dates.length : 0));
+      if (!hasNeighbor){
+        bodyEl.style.transform = 'translate3d(' + (dx * 0.22) + 'px,0,0)';
+        if (ghostEl) ghostEl.hidden = true;
+        return;
+      }
+      if (ghostEl){
+        var targetDate = D.dates[nextIdx].date;
+        if (ghostDir !== dir){
+          ghostDir = dir;
+          ghostEl.innerHTML = issueCache[targetDate] ? buildGhostHTML(issueCache[targetDate]) : '<p style="padding:24px 0;color:var(--fg3)">' + esc(targetDate) + ' 불러오는 중...</p>';
+          ghostEl.hidden = false;
+        }
+        ghostEl.style.transform = 'translate3d(' + (dir * stageW + dx) + 'px,0,0)';
+      }
+      bodyEl.style.transform = 'translate3d(' + dx + 'px,0,0)';
     }, { passive: true });
     function endSwipe(){
       if (!tracking) return;
       tracking = false;
       var dt = Math.max(1, Date.now() - stTime);
       var vel = Math.abs(dx) / dt;
-      bodyEl.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease';
-      if (locked && (Math.abs(dx) > 48 || (Math.abs(dx) > 24 && vel > 0.35)) && D && D.dates && D.dates.length){
-        var idx = D.dates.findIndex(function(d){ return d.date === cur; });
-        var nextIdx = dx < 0 ? idx + 1 : idx - 1;
-        if (idx >= 0 && nextIdx >= 0 && nextIdx < D.dates.length){
-          var targetDate = D.dates[nextIdx].date;
-          var exitX = dx < 0 ? -120 : 120;
-          bodyEl.style.opacity = '0';
-          bodyEl.style.transform = 'translate3d(' + exitX + 'px,0,0)';
-          setTimeout(function(){
-            bodyEl.style.transition = 'none';
-            bodyEl.style.transform = 'translate3d(' + (-exitX * 0.35) + 'px,0,0)';
-            pick(targetDate, true);
-            requestAnimationFrame(function(){
-              bodyEl.style.transition = 'transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease';
-              bodyEl.style.opacity = '1';
-              bodyEl.style.transform = 'translate3d(0,0,0)';
-            });
-          }, 130);
-          return;
-        }
+      var idx = (D && D.dates) ? D.dates.findIndex(function(d){ return d.date === cur; }) : -1;
+      var dir = dx < 0 ? 1 : -1;
+      var nextIdx = idx + dir;
+      var valid = locked && (Math.abs(dx) > stageW * 0.18 || (Math.abs(dx) > 28 && vel > 0.35)) &&
+                  idx >= 0 && nextIdx >= 0 && nextIdx < (D && D.dates ? D.dates.length : 0);
+      bodyEl.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)';
+      if (ghostEl && !ghostEl.hidden) ghostEl.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)';
+      if (valid){
+        var targetDate = D.dates[nextIdx].date;
+        bodyEl.style.transform = 'translate3d(' + (-dir * stageW) + 'px,0,0)';
+        if (ghostEl && !ghostEl.hidden) ghostEl.style.transform = 'translate3d(0,0,0)';
+        setTimeout(function(){
+          bodyEl.style.transition = 'none';
+          bodyEl.style.transform = 'translate3d(0,0,0)';
+          if (ghostEl){ ghostEl.style.transition = 'none'; ghostEl.hidden = true; }
+          pick(targetDate, true);
+          prefetchAdjacent(targetDate);
+        }, 215);
+        return;
       }
-      bodyEl.style.opacity = '1';
       bodyEl.style.transform = 'translate3d(0,0,0)';
+      if (ghostEl && !ghostEl.hidden){
+        ghostEl.style.transform = 'translate3d(' + (ghostDir * stageW) + 'px,0,0)';
+        setTimeout(function(){ if (ghostEl) ghostEl.hidden = true; }, 220);
+      }
     }
     bodyEl.addEventListener('touchend', endSwipe, { passive: true });
     bodyEl.addEventListener('touchcancel', endSwipe, { passive: true });

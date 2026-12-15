@@ -141,6 +141,9 @@
     white-space:nowrap;transition:background .15s,color .15s;
   }
   .chip[aria-current="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
+  .chip.done:not([aria-current="true"]){background:rgba(16,185,129,.16);box-shadow:inset 0 0 0 1px #10b981;color:#047857}
+  @media (prefers-color-scheme:dark){.chip.done:not([aria-current="true"]){background:rgba(16,185,129,.22);box-shadow:inset 0 0 0 1px #10b981;color:#6ee7b7}}
+  .chip.done[aria-current="true"]{background:#059669;color:#fff}
   .chip.basic-chip{
     position:sticky;left:0;z-index:2;
     background:var(--bg);color:var(--accent);
@@ -165,7 +168,7 @@
     font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap
   }
   .tool-btn:active{transform:scale(.97)}
-  .done-btn.on{background:#1d7a46;border-color:#1d7a46;color:#fff}
+  .done-btn.on{background:#059669;border-color:#059669;color:#fff}
 
   .lvl-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px}
   .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
@@ -202,12 +205,17 @@
   }
   .cal-cell.avail{background:var(--chip)}
   .cal-cell.cur{background:var(--chip-on);color:var(--chip-on-fg)}
-  .cal-cell.done:not(.cur){border-color:#1d7a46}
-  .cal-cell .cd{font-size:9.5px;line-height:1;color:#1d7a46;font-weight:800;margin-top:1px}
-  .cal-cell.cur .cd{color:#7ee08f}
+  .cal-cell.done:not(.cur){background:rgba(16,185,129,.18);border-color:#10b981;color:#047857}
+  @media (prefers-color-scheme:dark){.cal-cell.done:not(.cur){background:rgba(16,185,129,.24);border-color:#10b981;color:#6ee7b7}}
+  .cal-cell.done.cur{background:#059669;border-color:#059669;color:#fff}
   .cal-cell:disabled{color:var(--muted);opacity:.38;cursor:default}
 
+  .swipe-stage{position:relative;overflow-x:clip}
   #issueView{will-change:transform}
+  .swipe-ghost{
+    position:absolute;top:0;left:0;right:0;pointer-events:none;will-change:transform;
+    background:var(--bg);min-height:60vh;z-index:5;
+  }
 
   main{padding-top:26px}
   .notice{
@@ -851,7 +859,7 @@
     b.hidden = (mode === "basics");
     var isDone = !!(state.date && doneMap[state.date]);
     b.classList.toggle("on", isDone);
-    b.textContent = isDone ? "✓ 연습 완료" : "연습 완료";
+    b.textContent = "연습 완료";
   }
 
   function renderDates(){
@@ -871,8 +879,8 @@
     state.dates.forEach(function(d){
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "chip";
-      b.innerHTML = (doneMap[d.date] ? '<span class="chk">✓</span>' : '') + esc(chipDate(d.date));
+      b.className = "chip" + (doneMap[d.date] ? " done" : "");
+      b.innerHTML = esc(chipDate(d.date));
       b.setAttribute("aria-label", d.label + " · " + d.title);
       if (mode !== "basics" && d.date === state.date) b.setAttribute("aria-current","true");
       b.addEventListener("click", function(){ openDate(d.date, true); });
@@ -920,7 +928,7 @@
       var isCur = (mode !== "basics" && dtStr === state.date);
       btn.className = "cal-cell" + (has ? " avail" : "") + (isCur ? " cur" : "") + (isDone ? " done" : "");
       btn.disabled = !has;
-      btn.innerHTML = "<span>" + day + "</span>" + (isDone ? '<span class="cd">✓</span>' : "");
+      btn.innerHTML = "<span>" + day + "</span>";
       if (has){
         (function(target){
           btn.addEventListener("click", function(){
@@ -1394,7 +1402,48 @@
 
     var viewEl = $("issueView");
     if (!viewEl) return;
-    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false;
+    function prefetchAdjacent(dateStr){
+      if (!state.dates) return;
+      var idx = state.dates.findIndex(function(d){ return d.date === dateStr; });
+      if (idx < 0) return;
+      [idx - 1, idx + 1].forEach(function(i){
+        if (i >= 0 && i < state.dates.length){
+          var dt = state.dates[i].date;
+          if (!issueCache[dt]){
+            fetch("data/issues/" + encodeURIComponent(dt) + ".json")
+              .then(function(r){ return r.ok ? r.json() : null; })
+              .then(function(j){ if (j && j.issue) issueCache[dt] = j.issue; })
+              .catch(function(){});
+          }
+        }
+      });
+    }
+    function buildGhostHTML(iss){
+      if (!iss) return "";
+      var lv = parseLevel(iss.level);
+      var dlg = iss.dialogue || [];
+      var h = '<div class="lvl-row" style="margin-bottom:6px"><span class="lvl-badge"><span class="lvl-name">' + esc(lv.label) + '</span></span></div>';
+      h += '<p style="margin:0 0 12px;color:var(--muted);font-size:13px">' + esc((iss.dateLabel || iss.date) + " · " + lv.label + (iss.title ? " · " + iss.title : "")) + '</p>';
+      h += '<section><div class="sec-head"><h2>대화</h2></div>';
+      dlg.slice(0, 6).forEach(function(l){
+        h += '<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="fr">' + esc(l.fr || l.text || "") + '</div>';
+        if (l.ipa) h += '<div style="font-size:12px;color:var(--muted);margin-top:2px">' + esc(l.ipa) + '</div>';
+        h += '</div>';
+      });
+      h += '</section>';
+      return h;
+    }
+    var parent = viewEl.parentElement;
+    if (parent && !parent.classList.contains("swipe-stage")) parent.classList.add("swipe-stage");
+    var ghostEl = $("swipeGhost");
+    if (!ghostEl && parent){
+      ghostEl = document.createElement("div");
+      ghostEl.id = "swipeGhost";
+      ghostEl.className = "swipe-ghost";
+      ghostEl.hidden = true;
+      parent.appendChild(ghostEl);
+    }
+    var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false, ghostDir = 0, stageW = 360;
     function canSwipeTarget(el){
       while (el && el !== viewEl){
         var tag = (el.tagName || "").toLowerCase();
@@ -1409,8 +1458,11 @@
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
       stTime = Date.now();
-      dx = 0; tracking = true; locked = false;
+      dx = 0; tracking = true; locked = false; ghostDir = 0;
+      stageW = (parent && parent.clientWidth) || window.innerWidth || 360;
       viewEl.style.transition = "none";
+      if (ghostEl){ ghostEl.style.transition = "none"; ghostEl.hidden = true; }
+      prefetchAdjacent(state.date);
     }, { passive: true });
     viewEl.addEventListener("touchmove", function(e){
       if (!tracking || e.touches.length !== 1) return;
@@ -1423,40 +1475,55 @@
       }
       dx = cx;
       var idx = state.dates ? state.dates.findIndex(function(d){ return d.date === state.date; }) : -1;
-      var atEdge = (dx > 0 && idx <= 0) || (dx < 0 && idx >= (state.dates ? state.dates.length - 1 : 0));
-      var factor = atEdge ? 0.2 : 0.65;
-      var shift = Math.max(-160, Math.min(160, dx * factor));
-      viewEl.style.transform = "translate3d(" + shift + "px,0,0)";
+      var dir = dx < 0 ? 1 : -1;
+      var nextIdx = idx + dir;
+      var hasNeighbor = (idx >= 0 && nextIdx >= 0 && nextIdx < (state.dates ? state.dates.length : 0));
+      if (!hasNeighbor){
+        viewEl.style.transform = "translate3d(" + (dx * 0.22) + "px,0,0)";
+        if (ghostEl) ghostEl.hidden = true;
+        return;
+      }
+      if (ghostEl){
+        var targetDate = state.dates[nextIdx].date;
+        if (ghostDir !== dir){
+          ghostDir = dir;
+          ghostEl.innerHTML = issueCache[targetDate] ? buildGhostHTML(issueCache[targetDate]) : '<p style="padding:24px 0;color:var(--muted)">' + esc(targetDate) + " 불러오는 중...</p>";
+          ghostEl.hidden = false;
+        }
+        ghostEl.style.transform = "translate3d(" + (dir * stageW + dx) + "px,0,0)";
+      }
+      viewEl.style.transform = "translate3d(" + dx + "px,0,0)";
     }, { passive: true });
     function endSwipe(){
       if (!tracking) return;
       tracking = false;
       var dt = Math.max(1, Date.now() - stTime);
       var vel = Math.abs(dx) / dt;
-      viewEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease";
-      if (locked && (Math.abs(dx) > 48 || (Math.abs(dx) > 24 && vel > 0.35)) && state.dates && state.dates.length){
-        var idx = state.dates.findIndex(function(d){ return d.date === state.date; });
-        var nextIdx = dx < 0 ? idx + 1 : idx - 1;
-        if (idx >= 0 && nextIdx >= 0 && nextIdx < state.dates.length){
-          var targetDate = state.dates[nextIdx].date;
-          var exitX = dx < 0 ? -120 : 120;
-          viewEl.style.opacity = "0";
-          viewEl.style.transform = "translate3d(" + exitX + "px,0,0)";
-          setTimeout(function(){
-            viewEl.style.transition = "none";
-            viewEl.style.transform = "translate3d(" + (-exitX * 0.35) + "px,0,0)";
-            openDate(targetDate, true);
-            requestAnimationFrame(function(){
-              viewEl.style.transition = "transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease";
-              viewEl.style.opacity = "1";
-              viewEl.style.transform = "translate3d(0,0,0)";
-            });
-          }, 130);
-          return;
-        }
+      var idx = state.dates ? state.dates.findIndex(function(d){ return d.date === state.date; }) : -1;
+      var dir = dx < 0 ? 1 : -1;
+      var nextIdx = idx + dir;
+      var valid = locked && (Math.abs(dx) > stageW * 0.18 || (Math.abs(dx) > 28 && vel > 0.35)) &&
+                  idx >= 0 && nextIdx >= 0 && nextIdx < (state.dates ? state.dates.length : 0);
+      viewEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1)";
+      if (ghostEl && !ghostEl.hidden) ghostEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1)";
+      if (valid){
+        var targetDate = state.dates[nextIdx].date;
+        viewEl.style.transform = "translate3d(" + (-dir * stageW) + "px,0,0)";
+        if (ghostEl && !ghostEl.hidden) ghostEl.style.transform = "translate3d(0,0,0)";
+        setTimeout(function(){
+          viewEl.style.transition = "none";
+          viewEl.style.transform = "translate3d(0,0,0)";
+          if (ghostEl){ ghostEl.style.transition = "none"; ghostEl.hidden = true; }
+          openDate(targetDate, true);
+          prefetchAdjacent(targetDate);
+        }, 215);
+        return;
       }
-      viewEl.style.opacity = "1";
       viewEl.style.transform = "translate3d(0,0,0)";
+      if (ghostEl && !ghostEl.hidden){
+        ghostEl.style.transform = "translate3d(" + (ghostDir * stageW) + "px,0,0)";
+        setTimeout(function(){ if (ghostEl) ghostEl.hidden = true; }, 220);
+      }
     }
     viewEl.addEventListener("touchend", endSwipe, { passive: true });
     viewEl.addEventListener("touchcancel", endSwipe, { passive: true });

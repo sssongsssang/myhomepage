@@ -147,6 +147,13 @@
       animation: fadeIn 0.16s ease-out;
     }
     .tab-pane.active { display: block; }
+    #tab-demo.active {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 54px - 60px - env(safe-area-inset-bottom));
+      min-height: 460px;
+      overflow: hidden;
+    }
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -156,30 +163,46 @@
     .hero-section {
       position: relative;
       width: 100%;
-      height: 316px;
+      height: 288px;
+      flex-shrink: 0;
       overflow: hidden;
       background: #050608;
     }
+    .hero-section.is-zoomed .hero-info,
+    .hero-section.is-zoomed .hero-fade {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .hero-info, .hero-fade {
+      transition: opacity 0.2s ease;
+    }
 
     /*
-      hero-clean.png = 1054 x 1492
-      메인 다이얼 중심 = (643, 646), 베젤 반지름 ≈ 262px
-      시계 본체가 정원으로 온전하게 들어오도록 균일 스케일(1:1 aspect-ratio) 유지
+      hero-clean.png (CC4000-59E) = 1060 x 1484
+      메인 (458, 678) · 9시 (278, 678) · 6시 (458, 854) · 3시 (638, 678)
     */
     .watch-stage {
       position: absolute;
       right: -12px;
       top: 50%;
-      width: 348px;
-      aspect-ratio: 1054 / 1492;
-      transform: translateY(-43.2%);
+      width: 318px;
+      aspect-ratio: 1060 / 1484;
+      transform: translateY(-45.5%);
       pointer-events: none;
+      transition: left 0.22s ease, right 0.22s ease, transform 0.22s ease;
     }
     @media (min-width: 420px) {
       .watch-stage {
-        right: 2px;
-        width: 364px;
+        right: 4px;
+        width: 332px;
       }
+    }
+    .hero-section.is-zoomed .watch-stage {
+      right: auto;
+      left: 50%;
+      width: 340px;
+      transform: translate(-50%, -45.5%);
     }
 
     .watch-stage img {
@@ -345,14 +368,22 @@
     .pad {
       padding: 0 12px;
     }
+    #tab-demo .pad {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
     .demo-banner {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      height: 76px;
+      padding: 8px 11px;
+      margin-bottom: 7px;
+      height: 74px;
+      flex-shrink: 0;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -403,35 +434,39 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(14, 16, 21, 0.86);
-      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 4px 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--text-sub);
+      color: var(--text);
     }
     .zoom-pill button {
       background: transparent;
       border: none;
-      color: var(--text-dim);
-      font-size: 10px;
+      color: var(--text-sub);
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 999px;
       cursor: pointer;
     }
     .zoom-pill button.active {
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.26);
       color: #e0f2fe;
     }
     .watch-zoom-wrap {
       position: absolute;
       inset: 0;
-      transform-origin: 61% 43.3%;
+      transform-origin: 58% 45%;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       touch-action: pan-y;
+    }
+    .hero-section.is-zoomed .watch-zoom-wrap {
+      transform-origin: 50% 45%;
     }
     .watch-zoom-wrap.zoomed {
       touch-action: none;
@@ -444,7 +479,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
     }
     .ctrl-group {
       display: flex;
@@ -526,24 +562,36 @@
       border-color: #f4f6f9;
     }
 
-    /* 기능 버튼 그리드 (스크롤 없이 3~5개 깔끔 수용) */
+    /* 기능 버튼 목록: 카테고리까지 틀고정 후 아래 1열 풀와이드 내부 스크롤 */
+    .cat-chips { flex-shrink: 0; }
+    .feat-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+      overscroll-behavior: contain;
+    }
     .feat-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr;
+      gap: 7px;
     }
     .feat-btn {
+      box-sizing: border-box;
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 9px;
+      border-radius: 12px;
+      padding: 10px 12px;
       text-align: left;
       cursor: pointer;
       color: var(--text);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 58px;
+      justify-content: center;
+      gap: 4px;
+      outline: none;
       transition: border-color 0.15s, background 0.15s;
     }
     .feat-btn:active { background: rgba(255,255,255,0.08); }
@@ -555,28 +603,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 0;
     }
     .feat-name {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
     }
     .feat-key {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--amber);
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 1.5px 5px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
     .feat-desc {
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--text-sub);
-      line-height: 1.3;
+      line-height: 1.4;
     }
 
     /* ── 내 시계 관리 탭 ── */
@@ -717,8 +765,8 @@
         <div class="watch-stage">
           <img src="hero-clean.png" alt="Citizen Attesa CC4000-59E">
 
-          <!-- 정밀 1054x1492 오버레이 SVG: 메인 3침 + 9시/6시/3시 서브다이얼 + 우측 B/용두/A -->
-          <svg class="watch-overlay-svg" viewBox="0 0 1054 1492">
+          <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
+          <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
             <defs>
               <linearGradient id="metalHand" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#9ca3af"/>
@@ -731,70 +779,73 @@
               </filter>
             </defs>
 
+            <!-- 4~5시 날짜창 실시간 날짜 -->
+            <g transform="translate(666, 868) rotate(-45)">
+              <rect x="-23" y="-17" width="46" height="34" rx="4" fill="#10141a" stroke="#374151" stroke-width="1.4"/>
+              <text id="dateNum" x="0" y="8" text-anchor="middle" fill="#f8fafc" font-size="23" font-weight="800" font-family="Inter, sans-serif">16</text>
+            </g>
+
             <!-- 우측 하드웨어 버튼 B(상단 2시) / 용두(0·1·2단) / A(하단 4시) 시각화 인디케이터 -->
-            <!-- B버튼 (상단 푸셔, 2시 방향) -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowB" class="hw-glow" cx="870" cy="510" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+              <circle id="hwGlowB" class="hw-glow" cx="925" cy="430" r="28" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
             </g>
-            <!-- 용두 (0/1/2단 인출 바 시각화) -->
             <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
-              <rect id="crownStem" x="900" y="638" width="14" height="18" rx="3" fill="#fbbf24" opacity="0"/>
-              <circle id="hwGlowCrown" class="hw-glow" cx="916" cy="647" r="26" fill="none" stroke="#fbbf24" stroke-width="3"/>
+              <rect id="crownStem" x="965" y="668" width="14" height="20" rx="3" fill="#fbbf24" opacity="0"/>
+              <circle id="hwGlowCrown" class="hw-glow" cx="995" cy="678" r="30" fill="none" stroke="#fbbf24" stroke-width="3.2"/>
             </g>
-            <!-- A버튼 (하단 푸셔, 4시 방향) -->
             <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowA" class="hw-glow" cx="870" cy="782" r="24" fill="none" stroke="#38bdf8" stroke-width="3"/>
+              <circle id="hwGlowA" class="hw-glow" cx="925" cy="926" r="28" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
             </g>
 
-            <!-- 9시 서브다이얼 (544.5, 647.5): 기능 / LLI / 배터리 / DST / 크로노 분침 -->
-            <g id="sub9Hand" class="hand-fast" transform="rotate(0 544.5 647.5)" filter="url(#handShadow)">
-              <polygon points="544.5,606 547.5,620 546.5,655 542.5,655 541.5,620" fill="#e5e7eb" stroke="#111827" stroke-width="0.8"/>
-              <circle cx="544.5" cy="647.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            <!-- 9시 서브다이얼 (278, 678): 요일 S·M·T·W·T·F·S / ON·OFF / 0.0~0.5 -->
+            <g id="sub9Hand" class="hand-fast" transform="rotate(-30 278 678)" filter="url(#handShadow)">
+              <polygon points="278,616 281.5,634 280.5,688 275.5,688 274.5,634" fill="#e5e7eb" stroke="#111827" stroke-width="0.9"/>
+              <circle cx="278" cy="678" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
             </g>
 
-            <!-- 6시 서브다이얼 (642.5, 747.5): 듀얼타임 시·분침 (또는 알람 시각) -->
-            <g id="sub6HourHand" class="hand-anim" transform="rotate(0 642.5 747.5)" filter="url(#handShadow)">
-              <polygon points="642.5,717 645.5,726 644.5,753 640.5,753 639.5,726" fill="#f3f4f6" stroke="#111827" stroke-width="0.8"/>
+            <!-- 6시 서브다이얼 (458, 854): 듀얼타임 시·분침 (60·10·20·30·40·50 / 24·12) -->
+            <g id="sub6HourHand" class="hand-anim" transform="rotate(0 458 854)" filter="url(#handShadow)">
+              <polygon points="458,808 461.5,822 460.5,862 455.5,862 454.5,822" fill="#f3f4f6" stroke="#111827" stroke-width="0.9"/>
             </g>
-            <g id="sub6MinHand" class="hand-anim" transform="rotate(0 642.5 747.5)" filter="url(#handShadow)">
-              <polygon points="642.5,705 644.5,715 644,754 641,754 640.5,715" fill="#38bdf8" stroke="#111827" stroke-width="0.7"/>
-              <circle cx="642.5" cy="747.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
-            </g>
-
-            <!-- 3시 서브다이얼 (740.5, 647.5): 모드 바늘 (TME / LLI / CHR / ALM / 24h) -->
-            <g id="sub3Hand" class="hand-fast" transform="rotate(0 740.5 647.5)" filter="url(#handShadow)">
-              <polygon points="740.5,606 743.5,620 742.5,655 738.5,655 737.5,620" fill="#fbbf24" stroke="#111827" stroke-width="0.8"/>
-              <circle cx="740.5" cy="647.5" r="5" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
+            <g id="sub6MinHand" class="hand-anim" transform="rotate(0 458 854)" filter="url(#handShadow)">
+              <polygon points="458,790 460.5,806 460,864 456,864 455.5,806" fill="#38bdf8" stroke="#111827" stroke-width="0.8"/>
+              <circle cx="458" cy="854" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
             </g>
 
-            <!-- 메인 시침 (643, 646) -->
-            <g id="mainHourHand" class="hand-anim" transform="rotate(0 643 646)" filter="url(#handShadow)">
-              <polygon points="643,514 653,536 651,664 635,664 633,536" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
-              <rect x="640.5" y="534" width="5" height="72" rx="2" fill="#f8fafc"/>
+            <!-- 3시 서브다이얼 (638, 678): 모드 바늘 TME(0°)·CHR(60°)·ALM(120°)·LLI(180°)·SET(240°)·UTC(300°) -->
+            <g id="sub3Hand" class="hand-fast" transform="rotate(0 638 678)" filter="url(#handShadow)">
+              <polygon points="638,616 641.5,634 640.5,688 635.5,688 634.5,634" fill="#fbbf24" stroke="#111827" stroke-width="0.9"/>
+              <circle cx="638" cy="678" r="6" fill="#d1d5db" stroke="#111827" stroke-width="1"/>
             </g>
 
-            <!-- 메인 분침 (643, 646) -->
-            <g id="mainMinHand" class="hand-anim" transform="rotate(0 643 646)" filter="url(#handShadow)">
-              <polygon points="643,454 650,478 648,668 638,668 636,478" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
-              <rect x="641" y="476" width="4" height="106" rx="1.5" fill="#f8fafc"/>
+            <!-- 메인 시침 (458, 678) -->
+            <g id="mainHourHand" class="hand-anim" transform="rotate(0 458 678)" filter="url(#handShadow)">
+              <polygon points="458,526 469,554 467,698 449,698 447,554" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
+              <rect x="455.5" y="550" width="5" height="82" rx="2" fill="#f8fafc"/>
             </g>
 
-            <!-- 메인 초침 (643, 646) -->
-            <g id="mainSecHand" class="hand-tick" transform="rotate(0 643 646)" filter="url(#handShadow)">
-              <line x1="643" y1="696" x2="643" y2="442" stroke="#e5e7eb" stroke-width="2.6" stroke-linecap="round"/>
-              <polygon points="643,682 647,704 639,704" fill="#d1d5db"/>
+            <!-- 메인 분침 (458, 678) -->
+            <g id="mainMinHand" class="hand-anim" transform="rotate(0 458 678)" filter="url(#handShadow)">
+              <polygon points="458,452 465,480 463,704 453,704 451,480" fill="url(#metalHand)" stroke="#1f2937" stroke-width="1"/>
+              <rect x="456" y="478" width="4" height="122" rx="1.5" fill="#f8fafc"/>
+            </g>
+
+            <!-- 메인 초침 (458, 678) - CC4000-59E 실물 주황색 초침 -->
+            <g id="mainSecHand" class="hand-tick" transform="rotate(0 458 678)" filter="url(#handShadow)">
+              <line x1="458" y1="734" x2="458" y2="438" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="458,718 462.5,742 453.5,742" fill="#f97316"/>
             </g>
 
             <!-- 센터 피니언 캡 -->
-            <circle cx="643" cy="646" r="10.5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
-            <circle cx="643" cy="646" r="4.2" fill="#374151"/>
+            <circle cx="458" cy="678" r="11" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+            <circle cx="458" cy="678" r="4.4" fill="#374151"/>
           </svg>
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
           <div class="watch-hotspots">
-            <button id="hotB" class="hw-btn" style="left:82.5%; top:34.2%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
-            <button id="hotCrown" class="hw-btn crown" style="left:86.8%; top:43.3%;" onclick="manualPullCrown()" title="용두">용두</button>
-            <button id="hotA" class="hw-btn" style="left:82.5%; top:52.4%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
+            <button id="hotB" class="hw-btn" style="left:87.3%; top:29.0%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:93.8%; top:45.7%;" onclick="manualPullCrown()" title="용두">용두</button>
+            <button id="hotA" class="hw-btn" style="left:87.3%; top:62.4%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
           </div>
         </div>
         </div>
@@ -853,8 +904,10 @@
           <button class="cat-chip" onclick="selectCat('status', this)">상태·점검</button>
         </div>
 
-        <!-- 선택된 카테고리의 기능 버튼 (3~4개, 스크롤 없이 한 화면 수용) -->
-        <div class="feat-grid" id="featGrid"></div>
+        <!-- 선택된 카테고리의 기능 버튼 (카테고리까지 틀고정 후 아래 1열 내부 스크롤) -->
+        <div class="feat-scroll">
+          <div class="feat-grid" id="featGrid"></div>
+        </div>
       </div>
     </div>
 
@@ -998,17 +1051,17 @@
         crownStem.setAttribute('opacity', '0');
         crownStem.setAttribute('width', '14');
         crownStatePill.textContent = '👑 용두 0단 (기본)';
-        hotCrown.style.left = '86.8%';
+        hotCrown.style.left = '93.8%';
       } else if (step === 1) {
         crownStem.setAttribute('opacity', '0.9');
-        crownStem.setAttribute('width', '18');
+        crownStem.setAttribute('width', '20');
         crownStatePill.textContent = '👑 용두 1단 (모드)';
-        hotCrown.style.left = '88.6%';
+        hotCrown.style.left = '95.4%';
       } else {
         crownStem.setAttribute('opacity', '1');
-        crownStem.setAttribute('width', '26');
+        crownStem.setAttribute('width', '28');
         crownStatePill.textContent = '👑 용두 2단 (도시)';
-        hotCrown.style.left = '90.4%';
+        hotCrown.style.left = '97.0%';
       }
     }
 
@@ -1034,21 +1087,25 @@
       almSummary.textContent = alarmOn ? 'ON (07:00)' : 'OFF';
       dstSummary.textContent = dstOn ? 'ON (+1h)' : 'OFF';
 
+      const dateEl = document.getElementById('dateNum');
+      if (dateEl) dateEl.textContent = hDate.getDate();
+
       if (overrideHands) return;
 
       const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
-      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 643, 646);
-      setHand(mainMinHand, mm * 6 + ss * 0.1, 643, 646);
-      setHand(mainSecHand, ss * 6, 643, 646);
+      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 458, 678);
+      setHand(mainMinHand, mm * 6 + ss * 0.1, 458, 678);
+      setHand(mainSecHand, ss * 6, 458, 678);
 
-      // 6시 서브다이얼: 로컬 타임
-      setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 642.5, 747.5);
-      setHand(sub6MinHand, lDate.getMinutes() * 6, 642.5, 747.5);
+      // 6시 서브다이얼: 로컬 타임 (458, 854)
+      setHand(sub6HourHand, ((lDate.getHours() % 12) + lDate.getMinutes() / 60) * 30, 458, 854);
+      setHand(sub6MinHand, lDate.getMinutes() * 6, 458, 854);
 
-      // 9시 서브다이얼: 기본 TME 시 배터리 레벨(Lv.4 완충 = 12시 정각 0도)
-      setHand(sub9Hand, 0, 544.5, 647.5);
-      // 3시 서브다이얼: 기본 TME 위치 (12시 방향 0도)
-      setHand(sub3Hand, 0, 740.5, 647.5);
+      // 9시 서브다이얼 (278, 678): 기본 TME 시 오늘 요일(S·M·T·W·T·F·S)
+      const WEEKDAY_ANGLES = [-82, -66, -48, -30, -12, 6, 24];
+      setHand(sub9Hand, WEEKDAY_ANGLES[hDate.getDay()] || -30, 278, 678);
+      // 3시 서브다이얼 (638, 678): 기본 TME 위치 (12시 방향 0도)
+      setHand(sub3Hand, 0, 638, 678);
     }
 
     setInterval(updateLiveClocks, 1000);
@@ -1309,26 +1366,26 @@
         overrideHands = true;
       }
 
-      if (typeof st.mh === 'number') setHand(mainHourHand, st.mh, 643, 646);
-      if (typeof st.mm === 'number') setHand(mainMinHand, st.mm, 643, 646);
+      if (typeof st.mh === 'number') setHand(mainHourHand, st.mh, 458, 678);
+      if (typeof st.mm === 'number') setHand(mainMinHand, st.mm, 458, 678);
       if (typeof st.sec === 'number') {
         mainSecHand.classList.remove('hand-tick');
         mainSecHand.classList.add('hand-anim');
-        setHand(mainSecHand, st.sec, 643, 646);
+        setHand(mainSecHand, st.sec, 458, 678);
       }
-      if (typeof st.s9 === 'number') setHand(sub9Hand, st.s9, 544.5, 647.5);
-      if (typeof st.s6h === 'number') setHand(sub6HourHand, st.s6h, 642.5, 747.5);
-      if (typeof st.s6m === 'number') setHand(sub6MinHand, st.s6m, 642.5, 747.5);
-      if (typeof st.s3 === 'number') setHand(sub3Hand, st.s3, 740.5, 647.5);
+      if (typeof st.s9 === 'number') setHand(sub9Hand, st.s9, 278, 678);
+      if (typeof st.s6h === 'number') setHand(sub6HourHand, st.s6h, 458, 854);
+      if (typeof st.s6m === 'number') setHand(sub6MinHand, st.s6m, 458, 854);
+      if (typeof st.s3 === 'number') setHand(sub3Hand, st.s3, 638, 678);
 
       if (st.chronoRun) {
         clearInterval(chronoTimer);
         chronoSec = 0;
         chronoTimer = setInterval(() => {
           chronoSec += 1;
-          setHand(mainSecHand, (chronoSec % 60) * 6, 643, 646);
-          setHand(sub9Hand, (chronoSec * 18) % 360, 544.5, 647.5);
-          setHand(sub6MinHand, Math.floor(chronoSec / 60) * 6, 642.5, 747.5);
+          setHand(mainSecHand, (chronoSec % 60) * 6, 458, 678);
+          setHand(sub9Hand, (chronoSec * 18) % 360, 278, 678);
+          setHand(sub6MinHand, Math.floor(chronoSec / 60) * 6, 458, 854);
         }, 120 * speedMul);
       }
       if (st.chronoStop) {
@@ -1442,9 +1499,11 @@
     /* 시계 확대 및 팬(드래그) */
     let watchZoom = 1, panX = 0, panY = 0;
     const watchZoomWrap = document.getElementById('watchZoomWrap');
+    const heroSection = document.querySelector('.hero-section');
     function applyZoomTransform() {
       watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${watchZoom})`;
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
+      if (heroSection) heroSection.classList.toggle('is-zoomed', watchZoom > 1);
     }
     function setWatchZoom(scale, btn) {
       watchZoom = scale;
@@ -1465,9 +1524,10 @@
       }, { passive: true });
       watchZoomWrap.addEventListener('touchmove', e => {
         if (!dragging || e.touches.length !== 1) return;
-        const maxPan = 95 * (watchZoom - 1);
-        panX = Math.max(-maxPan, Math.min(maxPan, ox + (e.touches[0].clientX - sx)));
-        panY = Math.max(-maxPan, Math.min(maxPan, oy + (e.touches[0].clientY - sy)));
+        const maxPanX = 160 * (watchZoom - 1);
+        const maxPanY = 180 * (watchZoom - 1);
+        panX = Math.max(-maxPanX, Math.min(maxPanX, ox + (e.touches[0].clientX - sx)));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, oy + (e.touches[0].clientY - sy)));
         applyZoomTransform();
       }, { passive: true });
       const endDrag = () => {
