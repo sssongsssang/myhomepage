@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=12">
+  <link rel="manifest" href="manifest.webmanifest?v=15">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
@@ -750,7 +750,7 @@
 
   <header>
     <div class="hdr-left">
-      <div class="hdr-avatar"><img src="hero-clean.png" alt="CC4000-59E"></div>
+      <div class="hdr-avatar"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="CC4000-59E"></div>
       <div class="hdr-brand">
         <div class="b1">CITIZEN ATTESA</div>
         <div class="b2">Cal. F950 · CC4000-59E</div>
@@ -772,7 +772,7 @@
       <section class="hero-section">
         <div class="watch-zoom-wrap" id="watchZoomWrap">
         <div class="watch-stage">
-          <img src="hero-clean.png" alt="Citizen Attesa CC4000-59E">
+          <img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
 
           <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
           <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
@@ -1620,6 +1620,22 @@
         }
       } catch(e) {}
     });
+
+    /* 사진이 부분 디코드된 상태로 그려지는 경우를 막기 위해 로드 완료 후 한 번 강제 리페인트 */
+    (function ensureHeroPaint() {
+      const heroImg = document.querySelector('.watch-stage img');
+      if (!heroImg) return;
+      let done = false;
+      const kick = () => {
+        if (done) return;
+        done = true;
+        heroImg.style.transform = 'translateZ(0) scale(1.001)';
+        requestAnimationFrame(() => requestAnimationFrame(() => { heroImg.style.transform = ''; }));
+      };
+      if (heroImg.complete && heroImg.naturalWidth) kick();
+      else heroImg.addEventListener('load', kick, { once: true });
+      if (heroImg.decode) heroImg.decode().then(kick).catch(() => {});
+    })();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
