@@ -26,6 +26,12 @@
     --accent:#2a4a92;
     --play:#f1f1ee;
     --play-fg:#17181a;
+    /* 연습 완료 = 회색 계열 */
+    --done-bg:#f1f1ee;
+    --done-line:#dcdcd6;
+    --done-fg:#8b8b86;
+    --done-solid:#8b8b86;
+    --done-solid-fg:#ffffff;
     --fs:1;
     /* 문장 사이 간격: 보통 ↔ 좁게 */
     --row-pad:11px;
@@ -69,6 +75,11 @@
       --accent:#9db6f0;
       --play:#22252a;
       --play-fg:#eceef1;
+      --done-bg:#1e2024;
+      --done-line:#33353b;
+      --done-fg:#8d9098;
+      --done-solid:#575a61;
+      --done-solid-fg:#f0f2f5;
       --seal:#2f66c0;
     }
   }
@@ -141,9 +152,8 @@
     white-space:nowrap;transition:background .15s,color .15s;
   }
   .chip[aria-current="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
-  .chip.done:not([aria-current="true"]){background:rgba(16,185,129,.16);box-shadow:inset 0 0 0 1px #10b981;color:#047857}
-  @media (prefers-color-scheme:dark){.chip.done:not([aria-current="true"]){background:rgba(16,185,129,.22);box-shadow:inset 0 0 0 1px #10b981;color:#6ee7b7}}
-  .chip.done[aria-current="true"]{background:#059669;color:#fff}
+  .chip.done:not([aria-current="true"]){background:var(--done-bg);box-shadow:inset 0 0 0 1px var(--done-line);color:var(--done-fg)}
+  .chip.done[aria-current="true"]{background:var(--done-solid);color:var(--done-solid-fg)}
   .chip.basic-chip{
     position:sticky;left:0;z-index:2;
     background:var(--bg);color:var(--accent);
@@ -154,8 +164,8 @@
     background:var(--accent);color:var(--chip-on-fg);
     box-shadow:8px 0 10px -8px rgba(0,0,0,.28);
   }
-  .chip .chk{color:var(--accent);font-weight:800;font-size:11.5px;margin-right:3px}
-  .chip[aria-current="true"] .chk{color:#7ee08f}
+  .chip .chk{color:var(--done-fg);font-weight:800;font-size:11.5px;margin-right:3px}
+  .chip[aria-current="true"] .chk{color:var(--done-solid-fg)}
 
   .bar-tools{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -168,7 +178,7 @@
     font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap
   }
   .tool-btn:active{transform:scale(.97)}
-  .done-btn.on{background:#059669;border-color:#059669;color:#fff}
+  .done-btn.on{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
 
   .lvl-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px}
   .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
@@ -205,17 +215,18 @@
   }
   .cal-cell.avail{background:var(--chip)}
   .cal-cell.cur{background:var(--chip-on);color:var(--chip-on-fg)}
-  .cal-cell.done:not(.cur){background:rgba(16,185,129,.18);border-color:#10b981;color:#047857}
-  @media (prefers-color-scheme:dark){.cal-cell.done:not(.cur){background:rgba(16,185,129,.24);border-color:#10b981;color:#6ee7b7}}
-  .cal-cell.done.cur{background:#059669;border-color:#059669;color:#fff}
+  .cal-cell.done:not(.cur){background:var(--done-bg);border-color:var(--done-line);color:var(--done-fg)}
+  .cal-cell.done.cur{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
   .cal-cell:disabled{color:var(--muted);opacity:.38;cursor:default}
 
-  .swipe-stage{position:relative;overflow-x:clip}
+  /* 스와이프 무대: 리포트 본문만 잘라 낸다. 고스트가 헤더로 새지 않는다. */
+  .swipe-stage{position:relative;overflow:hidden;isolation:isolate}
   #issueView{will-change:transform}
   .swipe-ghost{
-    position:absolute;top:0;left:0;right:0;pointer-events:none;will-change:transform;
-    background:var(--bg);min-height:60vh;z-index:5;
+    position:absolute;inset:0;pointer-events:none;will-change:transform;overflow:hidden;
+    background:var(--bg);z-index:2;
   }
+  .swipe-ghost[hidden]{display:none}
 
   main{padding-top:26px}
   .notice{
@@ -465,6 +476,7 @@
     <div id="basicsList"></div>
   </div>
 
+  <div class="swipe-stage" id="swipeStage">
   <div class="cols" id="issueView">
     <div>
       <section id="sec-dialogue">
@@ -503,6 +515,7 @@
       </section>
     </div>
   </div>
+  </div>
 
   <footer id="footer"></footer>
 </main>
@@ -533,6 +546,7 @@
     date: null
   };
   var mode = "issue";      // "issue" = 날짜 리포트, "basics" = 기초 정리
+  var swipeReset = null;   // initExtras 가 채운다 (스와이프 잔상 정리)
   var basics = null;       // api/basics 응답
   var basicsFlat = [];     // 화면에 그린 순서대로의 항목 (스피커 버튼이 찾는다)
   var basicsLoading = false;
@@ -959,6 +973,7 @@
   }
 
   function renderIssue(issue){
+    if (swipeReset) swipeReset();
     state.issue = issue;
     state.date = issue.date;
     if (issue.date) issueCache[issue.date] = issue;
@@ -1433,8 +1448,7 @@
       h += '</section>';
       return h;
     }
-    var parent = viewEl.parentElement;
-    if (parent && !parent.classList.contains("swipe-stage")) parent.classList.add("swipe-stage");
+    var parent = $("swipeStage") || viewEl.parentElement;
     var ghostEl = $("swipeGhost");
     if (!ghostEl && parent){
       ghostEl = document.createElement("div");
@@ -1444,6 +1458,30 @@
       parent.appendChild(ghostEl);
     }
     var sx = 0, sy = 0, dx = 0, stTime = 0, tracking = false, locked = false, ghostDir = 0, stageW = 360;
+    var animT = null, watchT = null;
+
+    function killTimers(){
+      if (animT){ clearTimeout(animT); animT = null; }
+      if (watchT){ clearTimeout(watchT); watchT = null; }
+    }
+    /* 고스트·본문을 즉시 원위치로. 화면에 흔적을 남기지 않는다. */
+    function resetSwipe(){
+      killTimers();
+      if (ghostEl){
+        ghostEl.style.transition = "none";
+        ghostEl.style.transform = "translate3d(0,0,0)";
+        ghostEl.style.opacity = "1";
+        ghostEl.innerHTML = "";
+        ghostEl.hidden = true;
+      }
+      viewEl.style.transition = "none";
+      viewEl.style.transform = "translate3d(0,0,0)";
+      dx = 0; ghostDir = 0; tracking = false; locked = false;
+    }
+    /* 새 리포트를 그릴 때도(renderIssue) 잔상을 지운다 */
+    swipeReset = function(){ if (!animT) resetSwipe(); };
+    window.addEventListener("resize", function(){ if (!animT) resetSwipe(); }, { passive: true });
+    window.addEventListener("orientationchange", function(){ if (!animT) resetSwipe(); });
     function canSwipeTarget(el){
       while (el && el !== viewEl){
         var tag = (el.tagName || "").toLowerCase();
@@ -1454,15 +1492,17 @@
       return true;
     }
     viewEl.addEventListener("touchstart", function(e){
-      if (mode === "basics" || e.touches.length !== 1 || !canSwipeTarget(e.target)) { tracking = false; return; }
+      if (animT) return;                        /* 날짜 전환 애니메이션 중에는 새 제스처를 받지 않는다 */
+      if (mode === "basics" || e.touches.length !== 1 || !canSwipeTarget(e.target)) { tracking = false; locked = false; return; }
+      resetSwipe();
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
       stTime = Date.now();
       dx = 0; tracking = true; locked = false; ghostDir = 0;
       stageW = (parent && parent.clientWidth) || window.innerWidth || 360;
-      viewEl.style.transition = "none";
-      if (ghostEl){ ghostEl.style.transition = "none"; ghostEl.hidden = true; }
       prefetchAdjacent(state.date);
+      /* touchend 를 놓쳐도 10초 뒤에는 스스로 되돌린다 */
+      watchT = setTimeout(function(){ watchT = null; resetSwipe(); }, 10000);
     }, { passive: true });
     viewEl.addEventListener("touchmove", function(e){
       if (!tracking || e.touches.length !== 1) return;
@@ -1495,35 +1535,55 @@
       viewEl.style.transform = "translate3d(" + dx + "px,0,0)";
     }, { passive: true });
     function endSwipe(){
-      if (!tracking) return;
+      if (!tracking && !locked) return;
+      if (watchT){ clearTimeout(watchT); watchT = null; }
+      var wasLocked = locked;
       tracking = false;
       var dt = Math.max(1, Date.now() - stTime);
       var vel = Math.abs(dx) / dt;
       var idx = state.dates ? state.dates.findIndex(function(d){ return d.date === state.date; }) : -1;
       var dir = dx < 0 ? 1 : -1;
       var nextIdx = idx + dir;
-      var valid = locked && (Math.abs(dx) > stageW * 0.18 || (Math.abs(dx) > 28 && vel > 0.35)) &&
+      var valid = wasLocked && (Math.abs(dx) > stageW * 0.18 || (Math.abs(dx) > 28 && vel > 0.35)) &&
                   idx >= 0 && nextIdx >= 0 && nextIdx < (state.dates ? state.dates.length : 0);
-      viewEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1)";
-      if (ghostEl && !ghostEl.hidden) ghostEl.style.transition = "transform .22s cubic-bezier(.22,1,.36,1)";
       if (valid){
         var targetDate = state.dates[nextIdx].date;
+        var cached = !!issueCache[targetDate];
+        viewEl.style.transition = "transform .2s cubic-bezier(.22,1,.36,1)";
         viewEl.style.transform = "translate3d(" + (-dir * stageW) + "px,0,0)";
-        if (ghostEl && !ghostEl.hidden) ghostEl.style.transform = "translate3d(0,0,0)";
-        setTimeout(function(){
+        if (ghostEl && !ghostEl.hidden){
+          ghostEl.style.transition = "transform .2s cubic-bezier(.22,1,.36,1)";
+          ghostEl.style.transform = "translate3d(0,0,0)";
+        }
+        animT = setTimeout(function(){
+          animT = null;
+          if (cached){
+            resetSwipe();
+            openDate(targetDate, true);
+            prefetchAdjacent(targetDate);
+            return;
+          }
+          /* 자료가 아직 없으면 '불러오는 중' 고스트를 덮은 채로 기다린다 (renderIssue 가 정리) */
           viewEl.style.transition = "none";
-          viewEl.style.transform = "translate3d(0,0,0)";
-          if (ghostEl){ ghostEl.style.transition = "none"; ghostEl.hidden = true; }
+          if (ghostEl){
+            ghostEl.style.transition = "none";
+            ghostEl.style.transform = "translate3d(0,0,0)";
+            ghostEl.hidden = false;
+          }
           openDate(targetDate, true);
           prefetchAdjacent(targetDate);
-        }, 215);
+          watchT = setTimeout(function(){ watchT = null; resetSwipe(); }, 3000);
+        }, 200);
         return;
       }
+      /* 제자리로 되돌린 뒤 곧바로 잔상을 없앤다 */
+      viewEl.style.transition = "transform .18s cubic-bezier(.22,1,.36,1)";
       viewEl.style.transform = "translate3d(0,0,0)";
       if (ghostEl && !ghostEl.hidden){
+        ghostEl.style.transition = "transform .18s cubic-bezier(.22,1,.36,1)";
         ghostEl.style.transform = "translate3d(" + (ghostDir * stageW) + "px,0,0)";
-        setTimeout(function(){ if (ghostEl) ghostEl.hidden = true; }, 220);
       }
+      animT = setTimeout(function(){ animT = null; resetSwipe(); }, 190);
     }
     viewEl.addEventListener("touchend", endSwipe, { passive: true });
     viewEl.addEventListener("touchcancel", endSwipe, { passive: true });
@@ -1560,6 +1620,7 @@
 
   document.addEventListener("visibilitychange", function(){
     if (document.visibilityState === "visible") refreshLatest();
+    else if (swipeReset) swipeReset();
   });
   window.addEventListener("pageshow", refreshLatest);
 })();
