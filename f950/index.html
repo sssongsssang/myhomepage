@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=19">
+  <link rel="manifest" href="manifest.webmanifest?v=20">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
@@ -37,26 +37,25 @@
 
     /*
       ── 앱 셸 ──
-      바깥(html·body)은 화면 높이에 딱 맞춰 스크롤을 완전히 막고,
-      header · main · nav 를 세로 flex 로 쌓아 header/nav 는 고정,
+      html·body 는 position: fixed; inset: 0 으로 실제 가시 뷰포트에 완전히 고정한다.
+      (100dvh 는 안드로이드 인앱 웹뷰·PWA 에서 실제 가시 영역보다 크게 잡혀
+       하단 탭바를 화면 밖으로 밀어낼 수 있어 사용하지 않는다.)
+      header 는 맨 위 flex 항목, nav.bottom-nav 는 position: fixed 로 화면 최하단에 고정,
       main 안쪽의 목록(.feat-scroll / #tab-care .pad)만 스크롤한다.
     */
-    html {
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
-    }
-    html, body {
       background-color: var(--bg);
       color: var(--text);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow: hidden;
-      overscroll-behavior: none;
     }
 
     body {
-      height: 100vh;            /* dvh 미지원 브라우저 폴백 */
-      height: 100dvh;           /* 모바일 브라우저 주소창·PWA 모두 실화면 높이 */
       min-height: 0;
       display: flex;
       flex-direction: column;
@@ -162,6 +161,8 @@
       max-width: 480px;
       margin: 0 auto;
       width: 100%;
+      /* fixed 하단 탭바 높이만큼 아래를 비워 목록 마지막 카드가 탭바에 가리지 않게 한다 */
+      padding-bottom: calc(env(safe-area-inset-bottom) + 54px);
     }
 
     .tab-pane {
@@ -778,10 +779,12 @@
     .spec-table td:first-child { color: var(--text-dim); width: 36%; }
     .spec-table td:last-child { color: var(--text); text-align: right; font-weight: 500; }
 
-    /* 하단 2탭: body 세로 flex 의 마지막 칸으로 두어 화면 맨 아래에 고정 */
+    /* 하단 2탭: position: fixed 로 화면 최하단에 절대 고정 (웹뷰 높이가 어긋나도 밀려나지 않음) */
     nav.bottom-nav {
-      position: relative;
-      flex: 0 0 auto;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
       height: calc(env(safe-area-inset-bottom) + 54px);
       padding-bottom: env(safe-area-inset-bottom);
