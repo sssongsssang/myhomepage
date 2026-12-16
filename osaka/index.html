@@ -181,8 +181,9 @@
   /* ── 헤더 도구 모음 (테마·글씨 크기·D-day) ── */
   .hdr-tools{
     position:relative;z-index:2;
+    flex:0 0 auto;
     display:flex;align-items:center;justify-content:flex-end;gap:5px;
-    margin:8px 0 0;
+    margin:0 0 4px;
   }
   .hdr-tools .theme-sw{margin-left:0}
   .fs-sw{
@@ -236,7 +237,7 @@
     position:relative;
     overflow:hidden;
     margin:0 -16px;
-    padding:calc(15px + env(safe-area-inset-top)) 18px 0;
+    padding:calc(10px + env(safe-area-inset-top)) 18px 0;
     background:var(--hero);
     border-radius:0 0 24px 24px;
     isolation:isolate;
@@ -249,6 +250,8 @@
   }
   .hdr-in{position:relative;z-index:2}
   .hdr-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hdr-main{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:8px 0 0}
+  .hdr-name{min-width:0}
   .eyebrow{
     white-space:nowrap;
     min-width:0;overflow:hidden;text-overflow:ellipsis;
@@ -261,75 +264,76 @@
   .dday{
     flex:0 0 auto;
     display:inline-flex;align-items:baseline;gap:7px;
-    padding:6px 13px 7px;
+    padding:5px 11px 6px;
     border:1px solid rgba(226,191,125,.5);
     border-radius:999px;
     background:var(--navy);
     box-shadow:0 8px 18px -14px rgba(44,29,20,.95);
   }
   .dday b{
-    font-family:var(--num);font-weight:600;font-size:18px;line-height:1;
+    font-family:var(--num);font-weight:600;font-size:16.5px;line-height:1;
     letter-spacing:.05em;color:var(--gold-3);
   }
   .dday span{font-size:9.5px;letter-spacing:.04em;color:rgba(248,243,235,.66);white-space:nowrap}
   .hdr-kicker{
     position:relative;z-index:2;
-    display:flex;align-items:center;gap:8px;
-    margin:15px 0 0;
-    font-size:calc(11px*var(--fs));font-weight:600;letter-spacing:.14em;
+    display:flex;align-items:center;gap:7px;
+    margin:0 0 5px;
+    font-size:calc(10px*var(--fs));font-weight:600;letter-spacing:.12em;
     color:var(--gold-ink);
   }
   .hdr-kicker::before{
-    content:'';flex:0 0 16px;height:1px;background:var(--gold-line);
+    content:'';flex:0 0 14px;height:1px;background:var(--gold-line);
   }
   h1{
     position:relative;z-index:2;
-    margin:4px 0 0;
+    margin:0;
     font-family:var(--display);
     font-weight:800;
-    font-size:clamp(48px,15.4vw,80px);
-    line-height:.9;
+    font-size:clamp(40px,12.4vw,66px);
+    line-height:.86;
     letter-spacing:.015em;
+    white-space:nowrap;
     color:var(--h1-ink);
   }
   .hdr-sub{
     position:relative;z-index:2;
-    margin:7px 0 0;
+    margin:6px 0 0;
     font-family:var(--num);
     font-weight:600;
-    font-size:11.5px;
-    letter-spacing:.42em;
+    font-size:10.5px;
+    letter-spacing:.36em;
     text-transform:uppercase;
     color:var(--gold-ink);
   }
   .hdr-date{
     position:relative;z-index:2;
-    margin:11px 0 0;
-    font-family:var(--num);font-size:calc(13px*var(--fs));letter-spacing:.05em;
+    margin:5px 0 0;
+    font-family:var(--num);font-size:calc(12px*var(--fs));letter-spacing:.05em;
     color:var(--ink-2);
   }
   .hdr-route{
     position:relative;z-index:2;
-    display:flex;align-items:center;gap:7px;
-    margin:12px 0 4px;
-    font-size:calc(11px*var(--fs));letter-spacing:.02em;
+    display:flex;align-items:center;gap:6px;
+    margin:9px 0 2px;
+    font-size:calc(10.5px*var(--fs));letter-spacing:.02em;
     color:var(--ink-3);
   }
   .hdr-route .hp{
-    font-family:var(--num);font-weight:600;font-size:calc(13px*var(--fs));
+    font-family:var(--num);font-weight:600;font-size:calc(12px*var(--fs));
     letter-spacing:.12em;color:var(--ink);
     background:var(--hp-bg);
     border:1px solid var(--gold-line);
     border-radius:8px;
-    padding:2px 8px 3px;
+    padding:1px 7px 2px;
     white-space:nowrap;
   }
   .hdr-route .dash{
     flex:0 1 34px;min-width:10px;height:1px;
     background:linear-gradient(90deg,var(--gold-line),var(--gold));
   }
-  .hdr-plane{flex:0 0 auto;width:12px;height:12px;fill:var(--gold);transform:rotate(90deg)}
-  .hdr-art{display:block;width:calc(100% + 36px);height:auto;margin:14px -18px 0}
+  .hdr-plane{flex:0 0 auto;width:11px;height:11px;fill:var(--gold);transform:rotate(90deg)}
+  .hdr-art{display:block;width:calc(100% + 36px);height:auto;margin:6px -18px 0}
   .hdr-art-w{display:none}
   .hdr-facts{display:none}
   .hdr-meta{
@@ -337,9 +341,9 @@
     display:flex;flex-wrap:wrap;align-items:center;
     gap:4px 14px;
     margin:0 -18px;
-    padding:9px 18px 10px;
+    padding:6px 18px 7px;
     background:linear-gradient(180deg,#3a2417 0%,#2a1910 100%);
-    font-family:var(--num);font-size:calc(10px*var(--fs));letter-spacing:.06em;
+    font-family:var(--num);font-size:calc(9.5px*var(--fs));letter-spacing:.06em;
     color:rgba(248,243,235,.55);
   }
   .hdr-meta b{font-weight:600;color:rgba(248,243,235,.92);letter-spacing:.04em}
@@ -359,6 +363,7 @@
   }
 
   @media (max-width:364px){
+    h1{font-size:clamp(28px,10.2vw,44px)}
     .eyebrow{font-size:calc(9px*var(--fs));letter-spacing:.2em}
     .hdr-top{gap:6px}
     .dday{padding:5px 11px 6px}
@@ -413,7 +418,7 @@
   /* ── 안내 문구 ───────────────────────── */
   .note{
     display:flex;gap:8px;align-items:flex-start;
-    margin:12px 2px 0;
+    margin:12px 2px 12px;
     font-size:calc(12px*var(--fs));line-height:1.62;
     color:var(--ink-2);
   }
@@ -1235,7 +1240,7 @@
     .hdr-art-m{display:none}
     .hdr-art-w{display:block}
     .hdr-meta{margin:0 -34px;padding:10px 34px 11px}
-    .hdr-kicker{margin-top:24px;font-size:calc(11.5px*var(--fs))}
+    .hdr-kicker{margin:0 0 10px;font-size:calc(11.5px*var(--fs))}
     h1{font-size:clamp(74px,8.4vw,96px)}
     .hdr-sub{font-size:calc(12.5px*var(--fs));letter-spacing:.5em}
     .hdr-date{font-size:calc(14px*var(--fs));margin-top:12px}
@@ -1268,7 +1273,7 @@
     .dp b{font-size:calc(15px*var(--fs))}
     .dp span{font-size:calc(9.5px*var(--fs))}
   }  /* ── 총정리(12/15) 탭 ───────────────── */
-  .rc-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 2px 16px}
+  .rc-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 2px 18px}
   .rc-sb{
     appearance:none;-webkit-appearance:none;
     padding:9px 4px 8px;border:1px solid var(--line-2);border-radius:12px;
@@ -1330,8 +1335,12 @@
     background:
       radial-gradient(120% 90% at 18% 8%, rgba(181,134,62,.10), transparent 60%),
       linear-gradient(180deg,#f6efe2,#efe4d2);
-    touch-action:none;cursor:grab;
+    touch-action:pan-y;cursor:grab;
   }
+  /* 이동 잠금이 풀렸을 때만 터치를 지도가 가져간다 */
+  .rc-map.drag-on{touch-action:none}
+  .rc-map .leaflet-container{touch-action:pan-y}
+  .rc-map.drag-on .leaflet-container{touch-action:none}
   .rc-map.drag{cursor:grabbing}
   html[data-theme="dark"] .rc-map{
     background:
@@ -1383,6 +1392,24 @@
   .rc-pin.dot.mini{background:var(--pc,#b5863e);opacity:.55}
   .rc-pin.mini.on{opacity:1;background:var(--pc,#b5863e);box-shadow:0 0 0 3px rgba(181,134,62,.3)}
   .rc-zoom{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:5px}
+  .rc-move{
+    position:absolute;top:8px;right:8px;z-index:5;
+    display:none;align-items:center;gap:4px;
+    padding:5px 9px 6px;border:1px solid var(--line-2);border-radius:9px;
+    background:rgba(255,253,248,.94);color:var(--ink-2);
+    font-family:var(--body);font-weight:700;font-size:calc(10px*var(--fs));letter-spacing:-.01em;
+    line-height:1;box-shadow:var(--shadow-sm);cursor:pointer;
+  }
+  html.touch .rc-move{display:inline-flex}
+  html.touch .rc-zoom{top:44px}
+  .rc-move svg{flex:0 0 auto;width:11px;height:11px;fill:currentColor}
+  .rc-move .un{display:none}
+  .rc-move[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--gold-3)}
+  .rc-move[aria-pressed="true"] .lk{display:none}
+  .rc-move[aria-pressed="true"] .un{display:block}
+  html[data-theme="dark"] .rc-move{background:rgba(36,31,25,.94);color:#f3e6d2;border-color:#4a4038}
+  html[data-theme="dark"] .rc-move[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171419}
+  .rc-move:active{opacity:.82}
   .rc-zoom button{
     appearance:none;-webkit-appearance:none;width:30px;height:30px;padding:0;
     border:1px solid var(--line-2);border-radius:9px;background:rgba(255,253,248,.94);
@@ -2006,18 +2033,22 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       <span class="eyebrow">Travel Note · Osaka</span>
       <span class="dday" aria-label="출발까지 남은 날"><b id="dnum">D-3</b><span id="dsub">출발까지</span></span>
     </div>
-    <div class="hdr-tools">
-      <div class="theme-sw" role="group" aria-label="낮·밤 화면 전환">
-        <button type="button" data-theme-set="auto" aria-pressed="true"><span class="gl" aria-hidden="true">◐</span>자동</button>
-        <button type="button" data-theme-set="light" aria-pressed="false"><span class="gl" aria-hidden="true">☀</span>낮</button>
-        <button type="button" data-theme-set="dark" aria-pressed="false"><span class="gl" aria-hidden="true">☾</span>밤</button>
+    <div class="hdr-main">
+      <div class="hdr-name">
+        <p class="hdr-kicker">大阪への旅を計画しよう</p>
+        <h1>OSAKA</h1>
       </div>
-      <button type="button" class="fs-sw" id="fsBtn" aria-label="글씨 크기: 보통" title="글씨 크기 바꾸기">
-        <span class="fa" aria-hidden="true">가</span><span class="fl" id="fsLb">보통</span>
-      </button>
+      <div class="hdr-tools">
+        <div class="theme-sw" role="group" aria-label="낮·밤 화면 전환">
+          <button type="button" data-theme-set="auto" aria-pressed="true"><span class="gl" aria-hidden="true">◐</span>자동</button>
+          <button type="button" data-theme-set="light" aria-pressed="false"><span class="gl" aria-hidden="true">☀</span>낮</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false"><span class="gl" aria-hidden="true">☾</span>밤</button>
+        </div>
+        <button type="button" class="fs-sw" id="fsBtn" aria-label="글씨 크기: 보통" title="글씨 크기 바꾸기">
+          <span class="fa" aria-hidden="true">가</span><span class="fl" id="fsLb">보통</span>
+        </button>
+      </div>
     </div>
-    <p class="hdr-kicker">大阪への旅を計画しよう</p>
-    <h1>OSAKA</h1>
     <p class="hdr-sub">Travel Planner</p>
     <p class="hdr-date">12.09 수 — 12.14 월 · 5박 6일 · 2인</p>
     <p class="hdr-route">
@@ -2030,28 +2061,40 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     </p>
   </div>
 
-  <svg class="hdr-art hdr-art-m" viewBox="0 0 400 232" width="400" height="232" aria-hidden="true">
-    <use href="#art-clouds" x="2" y="0" width="136" height="48"/>
-    <use href="#art-clouds" x="266" y="4" width="104" height="36" opacity=".78"/>
-    <g class="s-line" fill="none" stroke-width="1.2" opacity=".38" stroke-linecap="round">
-      <path d="M196 46 q5 -6 10 0 q5 -6 10 0"/>
-      <path d="M222 36 q4 -5 8 0 q4 -5 8 0"/>
-      <path d="M176 28 q4 -5 8 0"/>
+  <svg class="hdr-art hdr-art-m" viewBox="0 0 426 145" width="426" height="145" aria-hidden="true">
+    <use href="#art-clouds" x="6" y="-4" width="126" height="44"/>
+    <use href="#art-clouds" x="300" y="0" width="104" height="36" opacity=".74"/>
+    <g class="s-line" fill="none" stroke-width="1.1" opacity=".34" stroke-linecap="round">
+      <path d="M196 26 q4 -5 8 0 q4 -5 8 0"/>
+      <path d="M220 17 q3 -4 6 0 q3 -4 6 0"/>
+      <path d="M176 15 q3 -4 6 0"/>
     </g>
-    <use href="#art-city" x="120" y="132" width="292" height="60" opacity=".5"/>
-    <path class="a-stone" opacity=".9" d="M150 196 C196 188 250 190 300 194 C340 197 378 196 400 192 L400 202 L150 202 Z"/>
-    <use href="#art-castle" x="208" y="54" width="188" height="145"/>
-    <path class="a-wave2" opacity=".8" d="M0 198 C42 190 82 196 122 202 C164 208 212 205 252 199 C304 191 356 198 400 204 L400 232 L0 232 Z"/>
-    <g class="s-foam" fill="none" stroke-width="1.3" opacity=".6" stroke-linecap="round">
-      <path d="M0 207 C42 198 82 204 124 210 C168 216 214 211 254 205 C304 198 356 204 400 210"/>
-      <path d="M0 222 C46 214 86 219 128 224 C172 229 218 223 258 218 C308 212 360 217 400 222" opacity=".45"/>
+    <use href="#art-city" x="118" y="64" width="308" height="60" opacity=".5"/>
+    <path class="a-stone" opacity=".9" d="M150 122 C196 114 254 116 306 120 C346 123 386 122 426 118 L426 130 L150 130 Z"/>
+    <use href="#art-castle" x="251" y="8" width="153" height="118"/>
+    <path class="a-wave2" opacity=".8" d="M0 122 C44 114 86 120 128 126 C172 132 220 129 262 123 C310 116 362 122 426 128 L426 145 L0 145 Z"/>
+    <g class="s-foam" fill="none" stroke-width="1.2" opacity=".58" stroke-linecap="round">
+      <path d="M0 130 C44 122 86 128 130 134 C174 140 222 135 264 129 C312 122 364 128 426 134"/>
+      <path d="M0 138 C48 131 88 136 132 141 C176 146 224 141 266 135 C314 129 366 134 426 140" opacity=".42"/>
     </g>
     <g class="a-foam" opacity=".9">
-      <path d="M52 213 q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q6 4 12 0"/>
-      <path d="M248 207 q6 -4 12 0 q6 4 12 0 q6 -4 12 0"/>
-      <path d="M36 226 q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q6 4 12 0"/>
+      <path d="M188 136 q5 -3.5 10 0 q5 3.5 10 0 q5 -3.5 10 0"/>
+      <path d="M300 131 q5 -3.5 10 0 q5 3.5 10 0"/>
     </g>
-    <use href="#art-wave" x="-22" y="40" width="252" height="196"/>
+    <g transform="translate(4 12) scale(.55)">
+      <path class="a-wave" d="M-40 240 L-40 168 C-10 157 20 152 56 156 C100 161 152 184 166 208 C174 224 178 232 182 240 Z"/>
+      <g fill="none" stroke-linecap="round">
+        <path class="w-foam-stroke" d="M24 240 C2 198 16 154 54 132 C90 111 136 116 158 144 C174 165 168 194 146 204 C128 212 108 200 107 182 C106 166 120 156 133 161"/>
+        <path class="w-curl-stroke" d="M24 240 C2 198 16 154 54 132 C90 111 136 116 158 144 C174 165 168 194 146 204 C128 212 108 200 107 182 C106 166 120 156 133 161"/>
+      </g>
+      <path class="s-foam" fill="none" stroke-width="2.7" opacity=".6" stroke-linecap="round" d="M42 234 C26 198 38 164 70 148 C102 132 136 136 150 158"/>
+      <g class="a-foam">
+        <circle cx="72" cy="124" r="6.2"/><circle cx="88" cy="113" r="5.1"/><circle cx="104" cy="107" r="4.4"/>
+        <circle cx="120" cy="104" r="4"/><circle cx="136" cy="106" r="3.6"/>
+        <circle cx="56" cy="132" r="4.7"/><circle cx="44" cy="146" r="4"/>
+        <circle cx="150" cy="120" r="3.3"/><circle cx="160" cy="140" r="2.9"/><circle cx="96" cy="94" r="3.3"/>
+      </g>
+    </g>
   </svg>
 
   <svg class="hdr-art hdr-art-w" viewBox="0 0 900 224" width="900" height="224" aria-hidden="true">
@@ -2142,6 +2185,11 @@ window.updMark = function (STAMP, ADOPT, CFG) {
               <button type="button" data-z="out" aria-label="축소">－</button>
               <button type="button" data-z="fit" aria-label="전체 보기">⤢</button>
             </div>
+            <button type="button" class="rc-move" id="rcMove" aria-pressed="false" aria-label="지도 이동">
+              <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v2H9V7a3 3 0 0 1 3-3zm0 10a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg>
+              <svg class="un" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5h2a3 3 0 0 1 6 0v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm0 12a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg>
+              <span id="rcMoveLb">지도 이동</span>
+            </button>
             <div class="rc-mapcap" id="rcMapCap">핀을 누르면 아래 목록에서 짚어 줘</div>
           </div>
         </div>
@@ -4393,6 +4441,50 @@ window.updMark = function (STAMP, ADOPT, CFG) {
 
   var lfHost = document.getElementById('rcLeaflet');
   var lfMap = null, lfLayer = null, lfTile = null, lfTileUrl = '';
+
+  /* ── 지도 이동 잠금 ──────────────────────────────
+     모바일: 한 손가락은 페이지 스크롤에 넘기고 지도는 잠가 둔다.
+     두 손가락을 대거나 우측 상단 「지도 이동」을 누르면 풀린다. */
+  var isTouch = false;
+  try { isTouch = ('ontouchstart' in window) && window.matchMedia('(pointer:coarse)').matches; } catch(e){}
+  if (isTouch) document.documentElement.classList.add('touch');
+  var moveBtn = document.getElementById('rcMove');
+  var moveLb = document.getElementById('rcMoveLb');
+  var dragOn = !isTouch;   /* 기본: 터치에서는 잠금 */
+  var dragTemp = false;    /* 두 손가락으로 잠시 풀린 상태 */
+  function anyDragOn(){ return dragOn || dragTemp; }
+  function applyDrag(){
+    var on = anyDragOn();
+    if (mapEl) mapEl.classList.toggle('drag-on', on);
+    if (lfMap && lfMap.dragging){
+      if (on){ if (!lfMap.dragging.enabled()) lfMap.dragging.enable(); }
+      else if (lfMap.dragging.enabled()) lfMap.dragging.disable();
+    }
+    if (moveBtn){
+      moveBtn.setAttribute('aria-pressed', dragOn ? 'true' : 'false');
+      if (moveLb) moveLb.textContent = dragOn ? '이동 잠금' : '지도 이동';
+    }
+  }
+  if (moveBtn){
+    moveBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      dragOn = !dragOn; dragTemp = false; applyDrag();
+    });
+  }
+  if (mapEl && isTouch){
+    mapEl.addEventListener('touchstart', function(ev){
+      if (ev.touches && ev.touches.length >= 2 && !anyDragOn()){ dragTemp = true; applyDrag(); }
+    }, { passive: true });
+    mapEl.addEventListener('touchend', function(ev){
+      if (dragTemp && (!ev.touches || ev.touches.length < 2)){ dragTemp = false; applyDrag(); }
+    }, { passive: true });
+    mapEl.addEventListener('touchcancel', function(){
+      if (dragTemp){ dragTemp = false; applyDrag(); }
+    }, { passive: true });
+  }
+  applyDrag();
+
   function syncLeaflet(){
     if (!window.L || !lfHost) return false;
     lfHost.hidden = false;
@@ -4406,6 +4498,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       lfTile = L.tileLayer(tileUrl, { maxZoom: 19 }).addTo(lfMap);
       lfTileUrl = tileUrl;
       lfLayer = L.layerGroup().addTo(lfMap);
+      applyDrag();
     } else if (lfTileUrl !== tileUrl){
       if (lfTile) lfMap.removeLayer(lfTile);
       lfTile = L.tileLayer(tileUrl, { maxZoom: 19 }).addTo(lfMap);
@@ -4578,7 +4671,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     pinLayer.style.transform = t;
   }
   mapEl.addEventListener('pointerdown', function(ev){
-    if (ev.target.closest && ev.target.closest('.rc-zoom')) return;
+    if (ev.target.closest && ev.target.closest('.rc-zoom, .rc-move')) return;
+    if (ev.pointerType === 'touch' && !anyDragOn()) return;   /* 한 손가락 = 페이지 스크롤 */
     if (!view) return;
     drag = { x: ev.clientX, y: ev.clientY, v: { x: view.x, y: view.y, w: view.w, h: view.h }, s: scaleOf(), moved: 0 };
     moving = false;
@@ -4652,7 +4746,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     if (!capEl) return;
     if (!dayObj || !s){
       capEl.innerHTML = cur === 'all'
-        ? '점을 누르면 그날 동선만 보여 · 끌어서 이동, ＋로 확대'
+        ? '점을 누르면 그날 동선만 보여 · ' + (isTouch ? '두 손가락으로 이동' : '끌어서 이동, ＋로 확대')
         : '번호·묶인 숫자를 누르면 확대되고 아래 목록에서 짚어 줘';
       return;
     }
