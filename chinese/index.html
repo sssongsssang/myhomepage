@@ -39,6 +39,10 @@ try{
     --done-fg:#8d8a83;
     --done-solid:#8d8a83;
     --done-solid-fg:#ffffff;
+    /* 완료 날짜 표시: 칩은 회색 글자, 달력 칸은 회색 바탕 */
+    --chip-done-fg:#7c7a74;
+    --cal-done-bg:#e3e1db;
+    --cal-done-fg:#6d6a63;
     --sans:system-ui,-apple-system,'Roboto','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
     --han:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
     --mono:system-ui,-apple-system,'Roboto','Noto Sans KR',sans-serif;
@@ -70,6 +74,9 @@ try{
       --done-fg:#8e8b84;
       --done-solid:#5c5a55;
       --done-solid-fg:#f1efeb;
+      --chip-done-fg:#8a8882;
+      --cal-done-bg:#4a4946;
+      --cal-done-fg:#d5d1c9;
     }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -124,12 +131,13 @@ try{
   .dates::-webkit-scrollbar{display:none}
   .d{
     flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);color:var(--fg2);font-size:12.5px;font-weight:600;
+    background:var(--card);color:var(--fg);font-size:12.5px;font-weight:600;
     font-family:var(--mono);letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap
   }
   .d.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-  .d.done:not(.on){background:var(--done-bg);border-color:var(--done-line);color:var(--done-fg)}
-  .d.done.on{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
+  .d.done:not(.on){background:var(--done-bg);border-color:var(--done-line);color:var(--chip-done-fg)}
+  /* 완료됐어도 선택은 흰 바탕으로 — 완료 표시는 글자 회색만 */
+  .d.done.on{background:var(--fg);border-color:var(--fg);color:var(--chip-done-fg)}
 
   .bar-tools{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -224,8 +232,9 @@ try{
   }
   .cal-cell.avail{background:var(--chip)}
   .cal-cell.cur{background:var(--fg);color:var(--bg)}
-  .cal-cell.done:not(.cur){background:var(--done-bg);border-color:var(--done-line);color:var(--done-fg)}
-  .cal-cell.done.cur{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
+  .cal-cell.done:not(.cur){background:var(--cal-done-bg);border-color:var(--cal-done-bg);color:var(--cal-done-fg)}
+  /* 완료 칸은 회색 바탕을 유지하고 테두리로만 현재 선택을 표시 */
+  .cal-cell.done.cur{background:var(--cal-done-bg);border:2px solid var(--fg);color:var(--cal-done-fg)}
   .cal-cell:disabled{color:var(--fg3);opacity:.38;cursor:default}
 
   /* 스와이프 무대: 본문 영역만 잘라 낸다. 고스트가 헤더로 새어 나가지 않는다. */
