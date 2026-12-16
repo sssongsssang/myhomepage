@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=15">
+  <link rel="manifest" href="manifest.webmanifest?v=16">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
@@ -168,13 +168,12 @@
       overflow: hidden;
       background: #050608;
     }
-    .hero-section.is-zoomed .hero-info,
+    /* 확대 중에도 좌측 상태 글자는 숨기지 않는다. 시계 위로 글자가 읽히도록 전용 어두운 그라데이션을 깐다. */
     .hero-section.is-zoomed .hero-fade {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
     }
-    .hero-info, .hero-fade {
+    .hero-fade {
       transition: opacity 0.2s ease;
     }
 
@@ -185,7 +184,7 @@
     */
     .watch-stage {
       position: absolute;
-      right: 2px;
+      right: 18px;
       top: 4px;
       width: 200px;
       height: 280px;
@@ -194,7 +193,12 @@
     }
     @media (min-width: 420px) {
       .watch-stage {
-        right: 6px;
+        right: 20px;
+      }
+    }
+    @media (max-width: 340px) {
+      .watch-stage {
+        right: 8px;
       }
     }
     .hero-section.is-zoomed .watch-stage {
@@ -305,10 +309,27 @@
     /* 좌측 미니멀 상태 정보 */
     .hero-info {
       position: relative;
-      z-index: 5;
+      z-index: 12;
       padding: 16px 12px 10px 14px;
       width: 39%;
       pointer-events: none;
+    }
+    .hero-info::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -10px -26px -10px 0;
+      background: linear-gradient(90deg,
+        rgba(5,6,8,0.88) 0%,
+        rgba(5,6,8,0.72) 55%,
+        rgba(5,6,8,0.32) 82%,
+        rgba(5,6,8,0) 100%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .hero-section.is-zoomed .hero-info::before {
+      opacity: 1;
     }
     .hero-badge {
       display: inline-block;
@@ -436,31 +457,34 @@
     /* 시계 확대 컨트롤 */
     .zoom-pill {
       position: absolute;
-      right: 10px;
+      right: 8px;
       bottom: 8px;
       z-index: 25;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 1px;
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 999px;
-      padding: 4px 9px;
+      padding: 3px 6px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text);
+      white-space: nowrap;
     }
     .zoom-pill button {
       background: transparent;
       border: none;
       color: var(--text-sub);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 3px 5px;
       border-radius: 999px;
       cursor: pointer;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
     }
     .zoom-pill button.active {
       background: rgba(56, 189, 248, 0.26);
@@ -776,22 +800,30 @@
           <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
           <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
             <defs>
+              <!-- 실물 CC4000-59E 메탈 바늘: 양 가장자리 건메탈 → 안쪽으로 밝은 실버 베벨 -->
               <linearGradient id="metalHand" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7e8792"/>
-                <stop offset="16%" stop-color="#e2e8ef"/>
-                <stop offset="48%" stop-color="#fbfdff"/>
-                <stop offset="76%" stop-color="#bcc4ce"/>
-                <stop offset="100%" stop-color="#68707c"/>
+                <stop offset="0%" stop-color="#3a4049"/>
+                <stop offset="9%" stop-color="#8b949f"/>
+                <stop offset="20%" stop-color="#e6ebf1"/>
+                <stop offset="62%" stop-color="#aeb7c2"/>
+                <stop offset="84%" stop-color="#f3f6f9"/>
+                <stop offset="100%" stop-color="#414852"/>
               </linearGradient>
               <linearGradient id="metalHandV" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fdfefe"/>
-                <stop offset="55%" stop-color="#dfe5ec"/>
-                <stop offset="100%" stop-color="#8d95a0"/>
+                <stop offset="0%" stop-color="#eef2f6"/>
+                <stop offset="50%" stop-color="#c3ccd6"/>
+                <stop offset="100%" stop-color="#7f8894"/>
+              </linearGradient>
+              <linearGradient id="subHandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c6ced8"/>
+                <stop offset="35%" stop-color="#fdfefe"/>
+                <stop offset="70%" stop-color="#e3e9f0"/>
+                <stop offset="100%" stop-color="#9aa3af"/>
               </linearGradient>
               <linearGradient id="lumeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d3d9e1"/>
-                <stop offset="45%" stop-color="#fdfefe"/>
-                <stop offset="100%" stop-color="#c2c9d3"/>
+                <stop offset="0%" stop-color="#d5dbe3"/>
+                <stop offset="42%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#c6cdd7"/>
               </linearGradient>
               <radialGradient id="capGrad" cx="36%" cy="30%" r="82%">
                 <stop offset="0%" stop-color="#ffffff"/>
@@ -831,59 +863,62 @@
               <circle id="hwGlowA" class="hw-glow" cx="936" cy="878" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
             </g>
 
-            <!-- 9시 서브다이얼 (296,690): 실버 요일·모드 바늘 -->
+            <!-- 9시 서브다이얼 (296,690): 실물 비례(길이 ~74)의 가는 실버 펜슬 바늘 -->
             <circle cx="296" cy="690" r="7.5" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
             <g id="sub9Hand" class="hand-fast" transform="rotate(-30 296 690)" filter="url(#subHandShadow)">
-              <path d="M296 626 L300.0 646 L298.6 694 L293.4 694 L292.0 646 Z"
-                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M296 616 L298.7 634 L299.0 690 L298.0 696 L294.0 696 L293.0 690 L293.3 634 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M296 622 L296 688" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
               <circle cx="296" cy="690" r="5.2" fill="#e8edf3" stroke="#11141a" stroke-width="1.1"/>
             </g>
 
-            <!-- 6시 서브다이얼 (485,876): 실버 듀얼타임 시·분 바늘 -->
+            <!-- 6시 서브다이얼 (485,876): 실물 비례(시 ~65·분 ~94)의 가는 실버 바늘 -->
             <circle cx="485" cy="876" r="20" fill="url(#subHub)" stroke="#12151a" stroke-width="1.6" opacity="0.95"/>
             <circle cx="485" cy="876" r="7" fill="#2b313a" opacity="0.55"/>
             <g id="sub6HourHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
-              <path d="M485 822 L490.2 846 L488.8 884 L481.2 884 L479.8 846 Z"
-                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M485 811 L488.4 831 L488.6 882 L487.0 892 L483.0 892 L481.4 882 L481.6 831 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
             </g>
             <g id="sub6MinHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
-              <path d="M485 804 L489.6 830 L488.4 884 L481.6 884 L480.4 830 Z"
-                    fill="url(#metalHandV)" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M485 782 L488.6 806 L488.8 886 L487.0 894 L483.0 894 L481.2 886 L481.4 806 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
             </g>
             <circle cx="485" cy="876" r="6.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
 
-            <!-- 3시 서브다이얼 (676,683): 앰버 포인트 모드 바늘 -->
+            <!-- 3시 서브다이얼 (676,683): 앰버 포인트 모드 바늘 (실물 길이 ~72·가는 펜슬형) -->
             <circle cx="676" cy="683" r="8" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
             <g id="sub3Hand" class="hand-fast" transform="rotate(0 676 683)" filter="url(#subHandShadow)">
-              <path d="M676 619 L680.6 641 L679.0 687 L673.0 687 L671.4 641 Z"
-                    fill="#f7b52b" stroke="#11141a" stroke-width="1.3" stroke-linejoin="round"/>
-              <path d="M676 624 L678.4 643 L677.6 685 L674.4 685 L673.6 643 Z" fill="#ffd76a" opacity="0.75"/>
+              <path d="M676 611 L679.1 632 L679.1 688 L677.8 694 L674.2 694 L672.9 688 L672.9 632 Z"
+                    fill="#f7b52b" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M676 620 L677.4 638 L677.4 684 L674.6 684 L674.6 638 Z" fill="#ffe08a" opacity="0.65"/>
               <circle cx="676" cy="683" r="5.4" fill="#ffc244" stroke="#11141a" stroke-width="1.1"/>
             </g>
 
-            <!-- 메인 시침 (485,678): 실버 베벨드 + 화이트 야광 -->
+            <!-- 메인 시침 (485,678): 실물 비례(길이 ~198·폭 ~24)의 날씬한 펜슬형 건메탈·실버 베벨 + 가는 화이트 야광 띠 -->
             <g id="mainHourHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 460 L500.4 506 L507.4 564 L503.6 622 L494.6 652 L491.2 684 L478.8 684 L475.4 652 L466.4 622 L462.6 564 L469.6 506 Z"
-                    fill="url(#metalHand)" stroke="#0f1217" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M485 498 L495.0 540 L495.6 596 L487.8 640 L482.2 640 L474.4 596 L475.0 540 Z"
+              <path d="M485 480 L491.4 496 L497 518 L497.2 590 L495.6 640 L494.2 694 L475.8 694 L474.4 640 L472.8 590 L473 518 L478.6 496 Z"
+                    fill="url(#metalHand)" stroke="#0b0e13" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M485 500 L491.6 520 L491.6 594 L490.4 644 L485.8 660 L484.2 660 L479.6 644 L478.4 594 L478.4 520 Z"
                     fill="url(#lumeGrad)" opacity="0.98"/>
-              <path d="M485 486 L485 648" stroke="rgba(120,130,142,0.35)" stroke-width="1.2"/>
+              <path d="M485 500 L485 646" stroke="rgba(255,255,255,0.35)" stroke-width="0.9"/>
+              <path d="M494.4 522 L493 632" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
             </g>
 
-            <!-- 메인 분침 (485,678): 롱 소드형 실버 베벨드 + 화이트 야광 -->
+            <!-- 메인 분침 (485,678): 실물 비례(길이 ~307·폭 ~24)의 롱 펜슬형 건메탈·실버 베벨 + 가는 화이트 야광 띠 -->
             <g id="mainMinHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 358 L499.0 410 L506.6 480 L506.6 594 L497.2 634 L492.2 682 L477.8 682 L472.8 634 L463.4 594 L463.4 480 L471.0 410 Z"
-                    fill="url(#metalHand)" stroke="#0f1217" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M485 418 L494.2 474 L494.8 568 L487.6 622 L482.4 622 L475.2 568 L475.8 474 Z"
+              <path d="M485 371 L491.2 388 L497 412 L497.2 500 L496 580 L494.8 650 L494 694 L476 694 L475.2 650 L474 580 L472.8 500 L473 412 L478.8 388 Z"
+                    fill="url(#metalHand)" stroke="#0b0e13" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M485 392 L491.2 414 L491.2 502 L490 584 L488.6 650 L485 664 L481.4 650 L480 584 L478.8 502 L478.8 414 Z"
                     fill="url(#lumeGrad)" opacity="0.98"/>
-              <path d="M485 404 L485 650" stroke="rgba(120,130,142,0.32)" stroke-width="1.2"/>
+              <path d="M485 392 L485 652" stroke="rgba(255,255,255,0.35)" stroke-width="0.9"/>
+              <path d="M494.3 416 L493 640" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
             </g>
 
-            <!-- 메인 초침 (485,678): 주황 니들 + 평형추 -->
+            <!-- 메인 초침 (485,678): 더 가늘고 날렵한 주황 니들 + 작은 창끝 -->
             <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <line x1="485" y1="724" x2="485" y2="340" stroke="#f97316" stroke-width="3.6" stroke-linecap="round"/>
-              <polygon points="485,330 488.4,354 481.6,354" fill="#fb8c2a"/>
-              <circle cx="485" cy="708" r="7.4" fill="#f97316" opacity="0.95"/>
+              <line x1="485" y1="704" x2="485" y2="352" stroke="#f97316" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M485 324 L488.4 352 L486.4 368 L485 375 L483.6 368 L481.6 352 Z" fill="#fb8c2a" stroke="#c2410c" stroke-width="0.5" stroke-linejoin="round"/>
+              <rect x="482.6" y="698" width="4.8" height="16" rx="2.2" fill="#f97316"/>
             </g>
 
             <!-- 센터 캡 -->
@@ -904,8 +939,10 @@
         <div class="zoom-pill" aria-label="시계 확대">
           <span>🔍</span>
           <button class="active" onclick="setWatchZoom(1, this)">1x</button>
-          <button onclick="setWatchZoom(1.6, this)">1.6x</button>
+          <button onclick="setWatchZoom(1.4, this)">1.4x</button>
+          <button onclick="setWatchZoom(1.8, this)">1.8x</button>
           <button onclick="setWatchZoom(2.2, this)">2.2x</button>
+          <button onclick="setWatchZoom(2.6, this)">2.6x</button>
         </div>
 
         <div class="hero-fade"></div>
@@ -1556,9 +1593,16 @@
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
       if (heroSection) heroSection.classList.toggle('is-zoomed', watchZoom > 1);
     }
+    const ZOOM_MAX_PAN_X = 170, ZOOM_MAX_PAN_Y = 195;
+    function clampPanToZoom() {
+      const maxPanX = ZOOM_MAX_PAN_X * (watchZoom - 1);
+      const maxPanY = ZOOM_MAX_PAN_Y * (watchZoom - 1);
+      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    }
     function setWatchZoom(scale, btn) {
       watchZoom = scale;
-      if (scale === 1) { panX = 0; panY = 0; }
+      if (scale === 1) { panX = 0; panY = 0; } else clampPanToZoom();
       document.querySelectorAll('.zoom-pill button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       applyZoomTransform();
@@ -1575,8 +1619,8 @@
       }, { passive: true });
       watchZoomWrap.addEventListener('touchmove', e => {
         if (!dragging || e.touches.length !== 1) return;
-        const maxPanX = 160 * (watchZoom - 1);
-        const maxPanY = 180 * (watchZoom - 1);
+        const maxPanX = ZOOM_MAX_PAN_X * (watchZoom - 1);
+        const maxPanY = ZOOM_MAX_PAN_Y * (watchZoom - 1);
         panX = Math.max(-maxPanX, Math.min(maxPanX, ox + (e.touches[0].clientX - sx)));
         panY = Math.max(-maxPanY, Math.min(maxPanY, oy + (e.touches[0].clientY - sy)));
         applyZoomTransform();
