@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=18">
+  <link rel="manifest" href="manifest.webmanifest?v=19">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
@@ -35,22 +35,39 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /*
+      ── 앱 셸 ──
+      바깥(html·body)은 화면 높이에 딱 맞춰 스크롤을 완전히 막고,
+      header · main · nav 를 세로 flex 로 쌓아 header/nav 는 고정,
+      main 안쪽의 목록(.feat-scroll / #tab-care .pad)만 스크롤한다.
+    */
+    html {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     html, body {
       background-color: var(--bg);
       color: var(--text);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     body {
-      min-height: 100dvh;
-      padding-bottom: calc(env(safe-area-inset-bottom) + 60px);
+      height: 100vh;            /* dvh 미지원 브라우저 폴백 */
+      height: 100dvh;           /* 모바일 브라우저 주소창·PWA 모두 실화면 높이 */
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0;
     }
 
     /* 상단 헤더 (컴팩트) */
     header {
-      position: sticky;
-      top: 0;
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
       z-index: 60;
       background: rgba(5, 6, 8, 0.92);
       backdrop-filter: blur(12px);
@@ -137,6 +154,11 @@
     }
 
     main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       max-width: 480px;
       margin: 0 auto;
       width: 100%;
@@ -144,15 +166,15 @@
 
     .tab-pane {
       display: none;
-      animation: fadeIn 0.16s ease-out;
     }
-    .tab-pane.active { display: block; }
-    #tab-demo.active {
+    /* 활성 탭은 남은 높이를 그대로 차지하는 세로 flex 컨테이너 (바깥 스크롤 없음) */
+    .tab-pane.active {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 54px - 60px - env(safe-area-inset-bottom));
-      min-height: 460px;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow: hidden;
+      animation: fadeIn 0.16s ease-out;
     }
     @keyframes fadeIn {
       from { opacity: 0; }
@@ -164,7 +186,7 @@
       position: relative;
       width: 100%;
       height: 288px;
-      flex-shrink: 0;
+      flex: 0 0 288px;
       overflow: hidden;
       background: #050608;
     }
@@ -602,6 +624,16 @@
       border-color: #f4f6f9;
     }
 
+    /* 내 시계 관리 탭: 헤더·탭바는 고정, 이 본문만 스크롤 */
+    #tab-care .pad {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-bottom: 18px;
+    }
+
     /* 기능 버튼 목록: 카테고리까지 틀고정 후 아래 1열 풀와이드 내부 스크롤 */
     .cat-chips { flex-shrink: 0; }
     .feat-scroll {
@@ -746,12 +778,11 @@
     .spec-table td:first-child { color: var(--text-dim); width: 36%; }
     .spec-table td:last-child { color: var(--text); text-align: right; font-weight: 500; }
 
-    /* 하단 2탭 */
+    /* 하단 2탭: body 세로 flex 의 마지막 칸으로 두어 화면 맨 아래에 고정 */
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
       height: calc(env(safe-area-inset-bottom) + 54px);
       padding-bottom: env(safe-area-inset-bottom);
       background: rgba(8, 10, 14, 0.96);
@@ -775,6 +806,15 @@
     }
     .nav-item svg { width: 18px; height: 18px; stroke: currentColor; }
     .nav-item.active { color: #ffffff; }
+
+    /*
+      아주 낮은 화면(가로 모드·키보드 열림 등)에서만 쓰는 안전장치:
+      헤더·시계는 그대로 고정하고, 시계 아래(자막·제어·칩·목록)만 한 덩어리로 스크롤한다.
+    */
+    @media (max-height: 600px) {
+      #tab-demo .pad { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .feat-scroll { flex: 0 0 auto; overflow: visible; }
+    }
   </style>
 </head>
 <body>
