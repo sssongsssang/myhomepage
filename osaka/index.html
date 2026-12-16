@@ -1223,6 +1223,7 @@
   @media (min-width:760px){
     body{font-size:calc(15.5px*var(--fs))}
     .wrap{max-width:900px;padding:0 24px}
+    .rc-stage{margin:0 -24px;padding-left:24px;padding-right:24px}
     .hdr{margin:18px 0 0;border-radius:26px;padding:30px 34px 0}
     .hdr::before{
       background:
@@ -1331,7 +1332,7 @@
     overflow:hidden;background:var(--paper-2);box-shadow:var(--shadow-sm);
   }
   .rc-map{
-    position:relative;height:340px;width:100%;overflow:hidden;
+    position:relative;height:240px;width:100%;overflow:hidden;
     background:
       radial-gradient(120% 90% at 18% 8%, rgba(181,134,62,.10), transparent 60%),
       linear-gradient(180deg,#f6efe2,#efe4d2);
@@ -1423,17 +1424,71 @@
     border:1px solid var(--line);color:var(--ink-2);
     font-size:calc(10.5px*var(--fs));line-height:1.45;box-shadow:var(--shadow-sm);
     overflow:hidden;
+    pointer-events:none;          /* 지도 핀을 가리지 않게(안내 문구라 누를 일은 없다) */
   }
   html[data-theme="dark"] .rc-mapcap{background:rgba(28,24,20,.92);color:#d9cbb6;border-color:#413831}
   .rc-mapcap b{color:var(--ink);font-weight:700}
   html[data-theme="dark"] .rc-mapcap b{color:#f3e6d2}
+  @media (max-width:639px){
+    .rc-mapcap{left:6px;right:42px;bottom:6px;padding:4px 8px;font-size:calc(9.5px*var(--fs));line-height:1.4;background:rgba(255,253,248,.86)}
+    html[data-theme="dark"] .rc-mapcap{background:rgba(28,24,20,.86)}
+  }
+  /* ── 화면 고정 띠: 날짜·지도·범례는 위에 남고 아래 목록만 스크롤 ── */
+  .rc-stage{
+    position:sticky;
+    top:calc(env(safe-area-inset-top,0px) + var(--rc-tabs-h,36px));
+    z-index:20;
+    margin:0 -16px;
+    padding:4px 16px 0;
+    background:var(--paper);
+    border-bottom:1px solid transparent;
+  }
+  /* 목록이 지도 밑으로 들어가기 시작하면 경계를 살짝 보여 준다 */
+  .rc-stage.stuck{border-bottom-color:var(--line);box-shadow:0 12px 18px -22px rgba(44,29,20,.9)}
+  .rc-body{
+    height:60vh;                 /* 화면 높이에 맞춰 스크립트가 다시 계산한다 */
+    overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:auto;
+    scrollbar-width:thin;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    box-shadow:inset 0 9px 10px -11px rgba(44,29,20,.75);
+  }
+  html[data-theme="dark"] .rc-body{box-shadow:inset 0 9px 10px -10px rgba(0,0,0,.95)}
+  /* 세로가 아주 낮은 화면(가로 모드)에서는 고정하지 않고 페이지가 그대로 스크롤된다 */
+  @media (max-height:560px){
+    .rc-stage{position:static;border-bottom-color:transparent;box-shadow:none}
+    .rc-body{height:auto;overflow:visible;box-shadow:none;padding-bottom:0}
+  }
+  .rc-body > #rcList > .rc-dayh:first-child{margin-top:8px}
   .rc-mapnote{
-    display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:0 2px;padding:6px 0 7px;
     font-size:calc(10px*var(--fs));color:var(--ink-3);line-height:1.5;
   }
+  .rc-mapnote .lg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
   .rc-mapnote i{display:inline-block;width:20px;height:0;border-top:2px solid var(--gold);flex:0 0 auto}
   .rc-mapnote i.dash{border-top-style:dashed;border-top-color:var(--ink-3)}
   .rc-mapnote b{color:var(--ink-2);font-weight:600}
+  .rc-foldbtn{
+    appearance:none;-webkit-appearance:none;
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    margin-left:auto;padding:5px 10px 6px;
+    border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink-2);
+    font-family:var(--body);font-size:calc(10px*var(--fs));font-weight:700;letter-spacing:-.01em;
+    line-height:1;box-shadow:var(--shadow-sm);cursor:pointer;
+  }
+  .rc-foldbtn svg{width:11px;height:11px;fill:currentColor;transition:transform .16s}
+  .rc-foldbtn:active{opacity:.8}
+  .rc-foldbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .rc-stage.folded .rc-mapwrap{display:none}
+  .rc-stage.folded .rc-mapnote .lg{display:none}
+  .rc-stage.folded .rc-mapnote{padding:6px 0 8px}
+  .rc-stage.folded .rc-foldbtn{
+    margin-left:0;width:100%;padding:8px 0 9px;
+    color:var(--gold-ink);border-color:var(--gold-line);background:var(--gold-soft);
+  }
+  @media (max-width:479px){ .rc-mapnote .hint{display:none} }
 
   .rc-dayh{
     display:flex;align-items:center;gap:9px;margin:18px 2px 9px;
@@ -1450,7 +1505,7 @@
   .rc-stops{display:grid;gap:5px;margin:0 2px}
   .rc-stop{
     appearance:none;-webkit-appearance:none;width:100%;text-align:left;
-    display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;align-items:center;gap:7px;
+    display:grid;grid-template-columns:26px auto minmax(0,1fr) auto;align-items:center;gap:7px;
     padding:9px 10px;border:1px solid var(--line);border-radius:12px;
     background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);
   }
@@ -1461,7 +1516,7 @@
     background:var(--chip-bg);border:1.5px solid var(--pc,#b5863e);color:var(--chip-ink);
     font-family:var(--num);font-weight:700;font-size:11px;line-height:1;
   }
-  .rc-stop .tm{font-family:var(--num);font-weight:600;font-size:calc(12.5px*var(--fs));color:var(--ink-2);letter-spacing:.01em}
+  .rc-stop .tm{font-family:var(--num);font-weight:600;font-size:calc(12.5px*var(--fs));color:var(--ink-2);letter-spacing:.01em;white-space:nowrap}
   .rc-stop .nm{font-size:calc(13px*var(--fs));font-weight:700;line-height:1.35;letter-spacing:-.02em;min-width:0}
   .rc-stop .nm .kg{
     display:inline-block;margin-left:4px;padding:0 5px 1px;border-radius:999px;
@@ -1534,7 +1589,7 @@
 
   @media (min-width:640px){
     .rc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .rc-map{height:380px}
+    .rc-map{height:320px}
   }
 </style>
 <!--upd-css--><style>
@@ -2174,8 +2229,9 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       <!-- ── 동선 · 지도 ── -->
       <div class="rc-view on" id="rcv-route">
         <div class="rc-cards" id="rcCards"></div>
+        <div class="rc-stage" id="rcStage">
         <div class="rc-days" id="rcDays" role="group" aria-label="날짜 고르기"></div>
-        <div class="rc-mapwrap">
+        <div class="rc-mapwrap" id="rcMapWrap">
           <div class="rc-map" id="rcMap" aria-label="여행 동선 지도">
             <div id="rcLeaflet" style="position:absolute;inset:0;z-index:2" hidden></div>
             <svg class="rc-mapbg" id="rcSvg" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
@@ -2193,16 +2249,25 @@ window.updMark = function (STAMP, ADOPT, CFG) {
             <div class="rc-mapcap" id="rcMapCap">핀을 누르면 아래 목록에서 짚어 줘</div>
           </div>
         </div>
-        <div class="rc-mapnote">
-          <i></i><span><b>실선</b> 확인된 이동</span>
-          <i class="dash"></i><span><b>점선</b> 추정 구간</span>
-          <span>· 가까이 붙은 곳은 <b>숫자 하나로 묶여</b> 있어 — 누르면 확대돼</span>
+        <div class="rc-mapnote" id="rcNote">
+          <span class="lg">
+            <i></i><span><b>실선</b> 확인된 이동</span>
+            <i class="dash"></i><span><b>점선</b> 추정 구간</span>
+            <span class="hint">· 가까이 붙은 곳은 <b>숫자 하나로 묶여</b> 있어 — 누르면 확대돼</span>
+          </span>
+          <button type="button" class="rc-foldbtn" id="rcFoldBtn" aria-expanded="true" aria-controls="rcMapWrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6a1 1 0 0 1 1.4 0l3.2 3.2 3.2-3.2a1 1 0 1 1 1.4 1.4l-3.9 3.9a1 1 0 0 1-1.4 0L7.4 10a1 1 0 0 1 0-1.4z"/></svg>
+            <span id="rcFoldLb">지도 접기</span>
+          </button>
         </div>
+        </div>
+        <div class="rc-body" id="rcBody">
         <div id="rcList"></div>
         <details class="rc-fold" id="rcAmbig">
           <summary>애매하게 남은 구간 <span id="rcAmbigN">—</span></summary>
           <div class="bd"><ol id="rcAmbigList"></ol></div>
         </details>
+        </div>
       </div>
 
       <!-- ── 정산 ── -->
@@ -3665,7 +3730,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   /* ── 새로 바뀜 표시 ───────────────────
      내용을 고치면 아래 UPD_STAMP의 해당 키 값만 새 시각으로 올리면 돼요(공통 모듈 work/upd-mark). */
   var UPD_STAMP = {
-    recap: '2026-12-15T03:40',   // 총정리 · 12/9–14 정산·동선·기록
+    recap: '2026-12-17T06:10',   // 총정리 · 12/9–14 정산·동선·기록 (12/17 지도 고정+목록 스크롤·지도 접기)
     pack:  '2026-12-08T06:46',   // 준비·날씨 · 준비물(보냉백 제거)
     wx:    '2026-12-07T12:44',   // 준비·날씨 · 날씨
     arrive:'2026-12-07T12:44',   // 교통 · 12/9 도착 순서
@@ -4306,6 +4371,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       all[k].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     render();
+    if (bodyEl) bodyEl.scrollTop = 0;   /* 날짜를 바꾸면 그날 목록 처음부터 */
+    markStage();
   }
 
   /* ── 목록 ─────────────────────────── */
@@ -4791,12 +4858,102 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     caption(dayObj, st);
 
     if (target){
-      try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-      catch(e){ target.scrollIntoView(); }
+      pinStage();          /* 지도가 화면 위로 밀려 있으면 탭 아래로 붙인다 */
+      scrollListTo(target);
     }
   }
 
-  function resize(){ buildMap(); }
+  /* ── 화면 고정: 날짜·지도·범례는 위에 두고 아래 목록만 스크롤 ─────
+     목록 높이 = 화면 높이 − (탭 + 고정 띠). 지도는 sticky 라서
+     목록을 내려도 화면 위에 그대로 남는다. */
+  var stageEl = document.getElementById('rcStage');
+  var bodyEl = document.getElementById('rcBody');
+  var foldBtn = document.getElementById('rcFoldBtn');
+  var foldLb = document.getElementById('rcFoldLb');
+  var tabsBar = document.getElementById('tabs');
+  var FOLD_KEY = 'rcMapFold';
+  var folded = false;
+  try { folded = sessionStorage.getItem(FOLD_KEY) === '1'; } catch(e){}
+
+  function stageVisible(){ return !!(stageEl && stageEl.getClientRects().length); }
+  function tabsHeight(){ return tabsBar ? tabsBar.getBoundingClientRect().height : 0; }
+
+  function fitStage(){
+    if (!stageVisible() || !bodyEl) return;
+    var th = tabsHeight();
+    document.documentElement.style.setProperty('--rc-tabs-h', Math.round(th) + 'px');
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (vh <= 560){ bodyEl.style.height = ''; return; }   /* 가로 모드: CSS가 알아서 */
+    var h = vh - th - stageEl.getBoundingClientRect().height - 12;
+    bodyEl.style.height = Math.max(180, Math.round(h)) + 'px';
+  }
+
+  function markStage(){
+    if (!stageEl) return;
+    if (!stageVisible()){ stageEl.classList.remove('stuck'); return; }
+    stageEl.classList.toggle('stuck', stageEl.getBoundingClientRect().top <= tabsHeight() + 1);
+  }
+
+  function applyFold(){
+    if (!stageEl || !foldBtn) return;
+    stageEl.classList.toggle('folded', folded);
+    foldBtn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    if (foldLb) foldLb.textContent = folded ? '지도 펼치기' : '지도 접기';
+    var ic = foldBtn.querySelector('svg');
+    if (ic) ic.style.transform = folded ? 'rotate(180deg)' : '';
+  }
+
+  if (foldBtn){
+    foldBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      folded = !folded;
+      try { sessionStorage.setItem(FOLD_KEY, folded ? '1' : '0'); } catch(e){}
+      applyFold();
+      fitStage();
+      markStage();
+      if (!folded){
+        /* 숨겼다 다시 보이면 지도 칸 크기를 새로 재야 타일·핀이 맞는다 */
+        setTimeout(function(){
+          if (lfMap) lfMap.invalidateSize();
+          buildMap();
+          fitStage();
+          markStage();
+        }, 60);
+      }
+    });
+  }
+  applyFold();
+
+  /* 핀이 가리키는 카드로 목록만 옮긴다(페이지가 따라 움직이지 않게) */
+  function scrollListTo(el){
+    if (!bodyEl || !el) return;
+    var lr = bodyEl.getBoundingClientRect(), er = el.getBoundingClientRect();
+    var top = bodyEl.scrollTop + (er.top - lr.top) - Math.max(6, (bodyEl.clientHeight - er.height) / 2);
+    var max = Math.max(0, bodyEl.scrollHeight - bodyEl.clientHeight);
+    top = Math.max(0, Math.min(top, max));
+    try { bodyEl.scrollTo({ top: top, behavior: 'smooth' }); }
+    catch(e){ bodyEl.scrollTop = top; }
+  }
+
+  /* 지도가 이미 화면 위로 밀려 올라가 있으면 탭 바로 아래로 붙여 준다 */
+  function pinStage(){
+    if (!stageVisible()) return;
+    var th = tabsHeight(), r = stageEl.getBoundingClientRect();
+    if (r.top <= th + 2) return;
+    var y = r.top + (window.pageYOffset || document.documentElement.scrollTop || 0) - th;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
+    catch(e2){ window.scrollTo(0, y); }
+  }
+
+  window.addEventListener('scroll', markStage, { passive: true });
+  if (window.ResizeObserver && stageEl){
+    try {
+      new ResizeObserver(function(){ fitStage(); markStage(); }).observe(stageEl);
+    } catch(e){}
+  }
+
+  function resize(){ buildMap(); fitStage(); markStage(); }
   window.addEventListener('resize', resize);
   window.addEventListener('load', resize);
   var tabsEl = document.getElementById('tabs');
@@ -4814,7 +4971,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
         subs[q].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
       for (var v in views) if (views.hasOwnProperty(v)) views[v].classList.toggle('on', v === k);
-      if (k === 'route') setTimeout(resize, 90);
+      /* 동선·지도로 돌아오면 지도가 화면 위에 붙은 채로 열린다 */
+      if (k === 'route') setTimeout(function(){ resize(); pinStage(); }, 90);
     });
   }
 
@@ -4846,6 +5004,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   document.getElementById('rcTips').innerHTML = tiph;
 
   render();
+  fitStage();
+  markStage();
 })();
 
 </script>
