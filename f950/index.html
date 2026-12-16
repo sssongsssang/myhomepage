@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=17">
+  <link rel="manifest" href="manifest.webmanifest?v=18">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
@@ -944,13 +944,11 @@
         </div>
         </div>
 
-        <div class="zoom-pill" aria-label="시계 확대">
+        <div class="zoom-pill" aria-label="시계 배율">
           <span>🔍</span>
-          <button onclick="setWatchZoom(1.2, this)" title="1.2배 (다시 누르면 1x)">1.2x</button>
-          <button onclick="setWatchZoom(1.35, this)" title="1.35배 (다시 누르면 1x)">1.35x</button>
-          <button onclick="setWatchZoom(1.5, this)" title="1.5배 (다시 누르면 1x)">1.5x</button>
-          <button onclick="setWatchZoom(1.65, this)" title="1.65배 (다시 누르면 1x)">1.65x</button>
-          <button onclick="setWatchZoom(1.8, this)" title="1.8배 (다시 누르면 1x)">1.8x</button>
+          <button class="active" data-zoom="1" onclick="setWatchZoom(1)" title="기본 크기 (1배)">1x</button>
+          <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)">1.25x</button>
+          <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)">1.5x</button>
         </div>
 
         <div class="hero-fade"></div>
@@ -1656,9 +1654,9 @@
     function manualPressB() { startDemo('gps'); }
     function manualPullCrown() { startDemo('world'); }
 
-    /* 시계 확대 및 팬(드래그) — 1.2x · 1.35x · 1.5x · 1.65x · 1.8x (기본 1x) */
+    /* 시계 배율 및 팬(드래그) — 1x · 1.25x · 1.5x (기본 1x) */
     let watchZoom = 1, panX = 0, panY = 0;
-    const ZOOM_STEPS = [1.2, 1.35, 1.5, 1.65, 1.8];
+    const ZOOM_STEPS = [1, 1.25, 1.5];
     const watchZoomWrap = document.getElementById('watchZoomWrap');
     const heroSection = document.querySelector('.hero-section');
     function applyZoomTransform() {
@@ -1666,7 +1664,7 @@
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
       if (heroSection) heroSection.classList.toggle('is-zoomed', watchZoom > 1);
     }
-    /* 1.2~1.8 배율 구간에 맞춘 팬 한도: 1.2x ±31/±41px → 1.8x ±124/±164px */
+    /* 배율 구간에 맞춘 팬 한도: 1.25x ±39/±51px → 1.5x ±78/±103px */
     const ZOOM_MAX_PAN_X = 155, ZOOM_MAX_PAN_Y = 205;
     function clampPanToZoom() {
       if (watchZoom <= 1) { panX = 0; panY = 0; return; }
@@ -1675,18 +1673,15 @@
       panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
       panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
     }
-    function setWatchZoom(scale, btn) {
-      // 현재 켜져 있는 배율 버튼을 한 번 더 누르면 1x(기본 크기)로 복귀
-      if (watchZoom === scale) {
-        watchZoom = 1; panX = 0; panY = 0;
-        document.querySelectorAll('.zoom-pill button').forEach(b => b.classList.remove('active'));
-        applyZoomTransform();
-        return;
-      }
-      watchZoom = scale;
+    function setWatchZoom(scale) {
+      // 켜져 있는 배율(1.25x·1.5x)을 한 번 더 누르면 1x(기본 크기)로 복귀
+      const next = (scale > 1 && watchZoom === scale) ? 1 : Math.max(1, scale);
+      watchZoom = next;
+      if (watchZoom <= 1) { panX = 0; panY = 0; }
       clampPanToZoom();
-      document.querySelectorAll('.zoom-pill button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.zoom-pill button').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.zoom) === watchZoom);
+      });
       applyZoomTransform();
     }
     (function initZoomPan() {
