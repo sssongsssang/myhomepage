@@ -1454,6 +1454,10 @@
     padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
     box-shadow:inset 0 9px 10px -11px rgba(44,29,20,.75);
   }
+  /* 동선·지도는 '지도+목록'이 한 화면인 스크린처럼 동작한다:
+     지도 밑으로 목록이 화면 끝까지 차고, 페이지는 그 지점에서 끝난다. */
+  body.rc-screen{padding-bottom:0}
+  body.rc-screen .foot{display:none}
   html[data-theme="dark"] .rc-body{box-shadow:inset 0 9px 10px -10px rgba(0,0,0,.95)}
   /* 세로가 아주 낮은 화면(가로 모드)에서는 고정하지 않고 페이지가 그대로 스크롤된다 */
   @media (max-height:560px){
@@ -4884,8 +4888,13 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     document.documentElement.style.setProperty('--rc-tabs-h', Math.round(th) + 'px');
     var vh = window.innerHeight || document.documentElement.clientHeight;
     if (vh <= 560){ bodyEl.style.height = ''; return; }   /* 가로 모드: CSS가 알아서 */
-    var h = vh - th - stageEl.getBoundingClientRect().height - 12;
-    bodyEl.style.height = Math.max(180, Math.round(h)) + 'px';
+    /* 목록 아래(푸터 등)의 높이까지 빼 둔다. 그러면 화면이 고정되는 지점에서
+       페이지 스크롤이 끝나, 더 밀어 내려도 목록이 지도 밑으로 들어가지 않는다. */
+    var brect = bodyEl.getBoundingClientRect();
+    var bodyBottomDoc = brect.bottom + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var belowH = Math.max(0, document.documentElement.scrollHeight - bodyBottomDoc);
+    var h = vh - th - stageEl.getBoundingClientRect().height - belowH;
+    bodyEl.style.height = Math.max(140, Math.round(h)) + 'px';
   }
 
   function markStage(){
@@ -4901,6 +4910,22 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     if (foldLb) foldLb.textContent = folded ? '지도 펼치기' : '지도 접기';
     var ic = foldBtn.querySelector('svg');
     if (ic) ic.style.transform = folded ? 'rotate(180deg)' : '';
+  }
+
+  /* 동선·지도가 화면에 나와 있을 때만 '스크린' 모드(페이지 끝 = 목록 끝) */
+  function applyScreen(){
+    var rv = document.getElementById('rcv-route');
+    var on = !!(rv && pane.classList.contains('on') && rv.classList.contains('on'));
+    document.body.classList.toggle('rc-screen', on);
+    fitStage();
+  }
+  if (window.MutationObserver){
+    try {
+      var mo = new MutationObserver(function(){ applyScreen(); });
+      mo.observe(pane, { attributes: true, attributeFilter: ['class'] });
+      var rvObs = document.getElementById('rcv-route');
+      if (rvObs) mo.observe(rvObs, { attributes: true, attributeFilter: ['class'] });
+    } catch(e){}
   }
 
   if (foldBtn){
@@ -5004,7 +5029,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   document.getElementById('rcTips').innerHTML = tiph;
 
   render();
-  fitStage();
+  applyScreen();
   markStage();
 })();
 
