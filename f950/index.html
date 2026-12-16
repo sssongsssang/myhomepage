@@ -186,24 +186,23 @@
     .watch-stage {
       position: absolute;
       right: 2px;
-      top: 50%;
+      top: 4px;
       width: 200px;
-      aspect-ratio: 1060 / 1484;
-      transform: translateY(-50%);
+      height: 280px;
       pointer-events: none;
-      transition: left 0.22s ease, right 0.22s ease, transform 0.22s ease;
+      transition: left 0.22s ease, right 0.22s ease;
     }
     @media (min-width: 420px) {
       .watch-stage {
         right: 6px;
-        width: 206px;
       }
     }
     .hero-section.is-zoomed .watch-stage {
       right: auto;
-      left: 50%;
+      left: calc(50% - 106px);
+      top: -4px;
       width: 212px;
-      transform: translate(-50%, -50%);
+      height: 297px;
     }
 
     .watch-stage img {
@@ -1629,8 +1628,12 @@
       const kick = () => {
         if (done) return;
         done = true;
-        heroImg.style.transform = 'translateZ(0) scale(1.001)';
-        requestAnimationFrame(() => requestAnimationFrame(() => { heroImg.style.transform = ''; }));
+        // 사진이 부분 디코드된 채 굳는 경우를 깨기 위해 잠깐 몇 번 다시 그리게 한다
+        let n = 0;
+        const tag = setInterval(() => {
+          heroImg.style.visibility = n % 2 ? 'visible' : 'hidden';
+          if (++n > 5) { clearInterval(tag); heroImg.style.visibility = 'visible'; }
+        }, 120);
       };
       if (heroImg.complete && heroImg.naturalWidth) kick();
       else heroImg.addEventListener('load', kick, { once: true });
