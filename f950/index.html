@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=21">
-  <link rel="icon" type="image/png" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest?v=22">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
     :root {
       --bg: #050608;
@@ -824,6 +824,212 @@
       #tab-demo .pad { overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .feat-scroll { flex: 0 0 auto; overflow: visible; }
     }
+
+    /* ═══════ v22 추가: 야광 · 직접 조작 · 39도시 · 다중 시계 ═══════ */
+    .watch-stage img { transition: filter 0.35s ease; }
+    .hero-section.lume .watch-stage img {
+      filter: brightness(0.16) contrast(1.15) saturate(0.25);
+    }
+    #lumeIdx { opacity: 0; transition: opacity 0.35s ease; }
+    .hero-section.lume #lumeIdx { opacity: 1; }
+    .hero-section.lume #mainHourHand > path:nth-of-type(2),
+    .hero-section.lume #mainMinHand > path:nth-of-type(2) {
+      fill: #d8ffe8;
+      filter: drop-shadow(0 0 4px #7dffb0) drop-shadow(0 0 10px #22c55e);
+    }
+    .lume-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .lume-pill.on {
+      background: rgba(74, 222, 128, 0.18);
+      border-color: rgba(74, 222, 128, 0.6);
+      color: #dcfce7;
+    }
+
+    /* 자동 시연 / 직접 조작 전환 */
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 7px;
+      flex-shrink: 0;
+    }
+    .ms-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ms-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+    }
+    .ms-hint {
+      margin-left: auto;
+      font-size: 9.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 직접 조작 패널 */
+    .mctl { display: flex; flex-direction: column; gap: 7px; padding-bottom: 10px; }
+    .mctl[hidden] { display: none !important; }
+    .mctl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .mctl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mctl-label { font-size: 11px; color: var(--text-sub); font-weight: 700; }
+    .seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg button {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg button.active { background: rgba(56, 189, 248, 0.24); color: #e0f2fe; }
+    .mbtn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .mbtn:active { background: rgba(56, 189, 248, 0.22); }
+    .mbtn.a { border-color: rgba(56, 189, 248, 0.5); }
+    .mbtn.b { border-color: rgba(56, 189, 248, 0.5); }
+    .mlog {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      max-height: 72px;
+      overflow-y: auto;
+    }
+
+    /* 39도시 검색·목록 */
+    .city-search {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 12px;
+      margin: 8px 0 8px;
+    }
+    .city-search::placeholder { color: var(--text-dim); }
+    .city-list {
+      max-height: 216px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .city-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+    .city-row:last-child { border-bottom: none; }
+    .city-row:active { background: rgba(255, 255, 255, 0.06); }
+    .city-row.active { background: rgba(56, 189, 248, 0.14); }
+    .city-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--amber);
+      width: 46px;
+      flex: 0 0 46px;
+    }
+    .city-name { flex: 1; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .city-sec {
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      flex: 0 0 auto;
+    }
+
+    /* 시계 컬렉션 슬롯 */
+    .watch-collection {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .wc-slot {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .wc-slot.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+    }
+    .wc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); }
+    .wc-slot.active .wc-dot { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    .wc-slot.locked { opacity: 0.55; }
+
+    .care-meta { font-size: 10px; color: var(--text-dim); margin-top: 3px; }
   </style>
 </head>
 <body>
@@ -898,7 +1104,19 @@
               <filter id="subHandShadow" x="-60%" y="-60%" width="220%" height="220%">
                 <feDropShadow dx="1" dy="1.6" stdDeviation="1.4" flood-color="#000" flood-opacity="0.65"/>
               </filter>
+              <!-- 야광(축광) 발광용 -->
+              <filter id="lumeGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="6" result="lg"/>
+                <feMerge>
+                  <feMergeNode in="lg"/>
+                  <feMergeNode in="lg"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
             </defs>
+
+            <!-- 야광 미리보기: 인덱스 12개 (JS가 채운다, 평소 opacity 0) -->
+            <g id="lumeIdx" filter="url(#lumeGlow)"></g>
 
             <!-- 4~5시 날짜창 (중심 693,888 · 창 기울기 -46°): 사진의 인쇄 숫자를 지운 자리에 오늘 날짜 -->
             <g transform="translate(693 888) rotate(45)">
@@ -986,9 +1204,9 @@
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
           <div class="watch-hotspots">
-            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" onclick="manualPressB()" title="B버튼 (상단 2시)">B</button>
-            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" onclick="manualPullCrown()" title="용두">용두</button>
-            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" onclick="manualPressA()" title="A버튼 (하단 4시)">A</button>
+            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" aria-label="B버튼 (2시) 짧게=배터리, 길게=GPS 수신">B</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" aria-label="용두 (3시) 탭=단수 변경">용두</button>
+            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신">A</button>
           </div>
         </div>
         </div>
@@ -999,6 +1217,8 @@
           <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)">1.25x</button>
           <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)">1.5x</button>
         </div>
+
+        <button class="lume-pill" id="lumeBtn" onclick="toggleLume()" title="야광(축광) 미리보기">🌙 야광</button>
 
         <div class="hero-fade"></div>
 
@@ -1022,6 +1242,13 @@
             <span class="demo-step-pill" id="demoStepPill">LIVE</span>
           </div>
           <div class="demo-caption" id="demoCaption">아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.</div>
+        </div>
+
+        <!-- 자동 시연 ↔ 직접 조작 -->
+        <div class="mode-switch">
+          <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')">▶ 자동 시연</button>
+          <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')">🎮 직접 조작</button>
+          <span class="ms-hint">A·B 짧게 / 길게</span>
         </div>
 
         <!-- 시연 제어 바 + 속도 옵션 -->
@@ -1049,6 +1276,44 @@
 
         <!-- 선택된 카테고리의 기능 버튼 (카테고리까지 틀고정 후 아래 1열 내부 스크롤) -->
         <div class="feat-scroll">
+          <!-- 직접 조작 모드 패널 (자동 시연에서는 숨김) -->
+          <div class="mctl" id="manualPanel" hidden>
+            <div class="mctl-card">
+              <div class="mctl-row" style="margin-bottom:8px;">
+                <span class="mctl-label">용두</span>
+                <div class="seg" id="crownSeg">
+                  <button data-crown="0" class="active" onclick="mSetCrown(0)">0단</button>
+                  <button data-crown="1" onclick="mSetCrown(1)">1단</button>
+                  <button data-crown="2" onclick="mSetCrown(2)">2단</button>
+                </div>
+              </div>
+              <div class="mctl-row">
+                <span class="mctl-label">용두 회전 · 모드</span>
+                <div class="seg">
+                  <button onclick="mRotate(-1)" aria-label="용두 반시계 회전">◀</button>
+                  <span id="mModeLabel" style="min-width:42px;text-align:center;font-size:11px;font-weight:700;color:var(--cyan);">TME</span>
+                  <button onclick="mRotate(1)" aria-label="용두 시계 회전">▶</button>
+                </div>
+              </div>
+            </div>
+            <div class="mctl-card">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button class="mbtn a" onclick="mPress('A', false)">A 짧게</button>
+                <button class="mbtn b" onclick="mPress('B', false)">B 짧게</button>
+                <button class="mbtn a" onclick="mPress('A', true)">A 길게</button>
+                <button class="mbtn b" onclick="mPress('B', true)">B 길게</button>
+              </div>
+              <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)">A + B 동시 (홈·로컬 교체)</button>
+              <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
+                <span class="mctl-label">현재</span>
+                <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
+              </div>
+            </div>
+            <div class="mctl-card">
+              <div class="mctl-label" style="margin-bottom:5px;">조작 기록</div>
+              <div class="mlog" id="mLog">아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.</div>
+            </div>
+          </div>
           <div class="feat-grid" id="featGrid"></div>
         </div>
       </div>
@@ -1062,19 +1327,37 @@
           10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.
         </div>
 
+        <!-- 다중 시계 컬렉션 슬롯 -->
+        <div class="panel-card">
+          <div class="sec-title">
+            <span>⌚ 내 시계 컬렉션</span>
+            <span style="font-size:10.5px; color:var(--text-dim);">Watch Box</span>
+          </div>
+          <div class="watch-collection" id="watchCollection"></div>
+          <div id="wcNote" class="care-meta">시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.</div>
+        </div>
+
         <div class="panel-card">
           <div class="sec-title">
             <span>🌍 6시 로컬 타임 도시</span>
             <span style="font-size:10.5px; color:var(--text-dim);">시연에도 반영됨</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button class="pill-tag active" onclick="setLocalCity(this, '뉴욕', -5)">🇺🇸 뉴욕 UTC-5</button>
-            <button class="pill-tag" onclick="setLocalCity(this, '런던', 0)">🇬🇧 런던 UTC+0</button>
-            <button class="pill-tag" onclick="setLocalCity(this, '파리', 1)">🇫🇷 파리 UTC+1</button>
-            <button class="pill-tag" onclick="setLocalCity(this, '방콕', 7)">🇹🇭 방콕 UTC+7</button>
-            <button class="pill-tag" onclick="setLocalCity(this, 'LA', -8)">🇺🇸 LA UTC-8</button>
-            <button class="pill-tag" onclick="setLocalCity(this, '하와이', -10)">🌺 하와이 UTC-10</button>
+            <button class="pill-tag active" data-city="NYC" onclick="setLocalCity('NYC')">🇺🇸 뉴욕 UTC-5</button>
+            <button class="pill-tag" data-city="LON" onclick="setLocalCity('LON')">🇬🇧 런던 UTC+0</button>
+            <button class="pill-tag" data-city="PAR" onclick="setLocalCity('PAR')">🇫🇷 파리 UTC+1</button>
+            <button class="pill-tag" data-city="BKK" onclick="setLocalCity('BKK')">🇹🇭 방콕 UTC+7</button>
+            <button class="pill-tag" data-city="LAX" onclick="setLocalCity('LAX')">🇺🇸 LA UTC-8</button>
+            <button class="pill-tag" data-city="HNL" onclick="setLocalCity('HNL')">🌺 하와이 UTC-10</button>
           </div>
+
+          <div class="sec-title" style="margin-top:14px; margin-bottom:6px;">
+            <span style="font-size:11.5px;">🔎 39도시 베젤 코드</span>
+            <span style="font-size:10.5px; color:var(--text-dim);">초침 위치 = 초</span>
+          </div>
+          <input id="citySearch" class="city-search" type="search" placeholder="도시 코드·이름·UTC로 검색 (TYO, 뉴욕, +9)" oninput="renderCityList(this.value)">
+          <div class="city-list" id="cityList"></div>
+          <div class="care-meta">매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.</div>
         </div>
 
         <div class="panel-card">
@@ -1086,6 +1369,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;">이달의 햇빛 일광욕 완충 (월 2회)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">창가 직사광선 5~6시간</div>
+              <div class="care-meta" id="careMeta_sun"></div>
             </div>
             <div class="check-box">✓</div>
           </div>
@@ -1093,6 +1377,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;">GPS 위성 시간·위치 정합</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">오사카·고베 현지 수신 완료</div>
+              <div class="care-meta" id="careMeta_gps"></div>
             </div>
             <div class="check-box">✓</div>
           </div>
@@ -1100,6 +1385,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;">티타늄 밴드 미온수 세척</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">땀/먼지 헹구고 마른 천 건조</div>
+              <div class="care-meta" id="careMeta_clean"></div>
             </div>
             <div class="check-box">✓</div>
           </div>
@@ -1140,6 +1426,101 @@
     let alarmOn = false;
     let dstOn = false;
     let speedMul = 1.0; // 1.6 느림, 1.0 보통, 0.5 빠름
+
+    /* ── v22 추가 상태 ── */
+    let localDstOn = false;        // 로컬 타임 서머타임
+    let localCityKey = 'NYC';      // 39도시 중 현재 로컬 도시 key
+    let interactMode = 'auto';     // 'auto' | 'manual'
+    let handsFrozen = false;       // 파워 세이브 시연용
+    let lumeOn = false;            // 야광 보기
+    let activeWatchId = 'f950';    // 다중 시계 컬렉션
+    // 직접 조작 모드
+    let mCrown = 0, mMode = 'TME', mTarget = 'home';
+    let mReadout = null;
+    let mChronoRun = false, mChronoAccum = 0, mChronoStart = 0;
+    let mAlarmMin = 7 * 60;
+    let mCityIdx = 0;
+    let mSetTarget = 0;
+    let mLogLines = [];
+    let chgTimer = null;
+
+    /* F950 매뉴얼 p.36~39 「Table of time zones and representative places」 39개 시간대 */
+    const CITIES = [
+      { off: 0, sec: 0, code: 'LON', name: '런던', flag: '🇬🇧' },
+      { off: 1, sec: 2, code: 'PAR', name: '파리', flag: '🇫🇷' },
+      { off: 2, sec: 4, code: 'ATH', name: '아테네', flag: '🇬🇷' },
+      { off: 3, sec: 6, code: 'RUH', name: '리야드', flag: '🇸🇦' },
+      { off: 3.5, sec: 7, code: '—', name: '테헤란', flag: '🇮🇷' },
+      { off: 4, sec: 8, code: 'DXB', name: '두바이', flag: '🇦🇪' },
+      { off: 4.5, sec: 9, code: '—', name: '카불', flag: '🇦🇫' },
+      { off: 5, sec: 10, code: 'KHI', name: '카라치', flag: '🇵🇰' },
+      { off: 5.5, sec: 12, code: 'DEL', name: '델리', flag: '🇮🇳' },
+      { off: 5.75, sec: 13, code: '—', name: '카트만두', flag: '🇳🇵' },
+      { off: 6, sec: 14, code: 'DAC', name: '다카', flag: '🇧🇩' },
+      { off: 6.5, sec: 15, code: '—', name: '양곤', flag: '🇲🇲' },
+      { off: 7, sec: 16, code: 'BKK', name: '방콕', flag: '🇹🇭' },
+      { off: 8, sec: 18, code: 'BJS', name: '베이징·홍콩', flag: '🇨🇳' },
+      { off: 8.5, sec: 19, code: '—', name: '평양', flag: '🇰🇵' },
+      { off: 8.75, sec: 20, code: '—', name: '유클라', flag: '🇦🇺' },
+      { off: 9, sec: 21, code: 'TYO', name: '도쿄(서울)', flag: '🇯🇵' },
+      { off: 9.5, sec: 23, code: 'ADL', name: '애들레이드', flag: '🇦🇺' },
+      { off: 10, sec: 25, code: 'SYD', name: '시드니', flag: '🇦🇺' },
+      { off: 10.5, sec: 26, code: '—', name: '로드하우섬', flag: '🇦🇺' },
+      { off: 11, sec: 27, code: 'NOU', name: '누메아', flag: '🇳🇨' },
+      { off: 12, sec: 29, code: 'AKL', name: '오클랜드', flag: '🇳🇿' },
+      { off: 12.75, sec: 31, code: '—', name: '채템제도', flag: '🇳🇿' },
+      { off: 13, sec: 32, code: 'TBU', name: '누쿠알로파', flag: '🇹🇴' },
+      { off: 14, sec: 34, code: 'CXI', name: '키리티마티', flag: '🇰🇮' },
+      { off: -12, sec: 36, code: '—', name: '베이커섬', flag: '🇺🇸' },
+      { off: -11, sec: 38, code: 'MDY', name: '미드웨이', flag: '🇺🇸' },
+      { off: -10, sec: 40, code: 'HNL', name: '호놀룰루', flag: '🇺🇸' },
+      { off: -9.5, sec: 41, code: '—', name: '마르키즈제도', flag: '🇵🇫' },
+      { off: -9, sec: 42, code: 'ANC', name: '앵커리지', flag: '🇺🇸' },
+      { off: -8, sec: 44, code: 'LAX', name: '로스앤젤레스', flag: '🇺🇸' },
+      { off: -7, sec: 46, code: 'DEN', name: '덴버', flag: '🇺🇸' },
+      { off: -6, sec: 48, code: 'CHI', name: '시카고', flag: '🇺🇸' },
+      { off: -5, sec: 50, code: 'NYC', name: '뉴욕', flag: '🇺🇸' },
+      { off: -4, sec: 52, code: 'MAO', name: '마나우스', flag: '🇧🇷' },
+      { off: -3.5, sec: 53, code: '—', name: '세인트존스', flag: '🇨🇦' },
+      { off: -3, sec: 54, code: 'RIO', name: '리우데자네이루', flag: '🇧🇷' },
+      { off: -2, sec: 56, code: 'FEN', name: '페르난두지노로냐', flag: '🇧🇷' },
+      { off: -1, sec: 58, code: 'PDL', name: '아조레스', flag: '🇵🇹' }
+    ].map(c => Object.assign({}, c, { key: c.code !== '—' ? c.code : 'z' + String(c.off).replace('.', '_') }));
+
+    const fmtOff = (o) => `UTC${o >= 0 ? '+' : ''}${o}`;
+    const BATT_ANG = [108.5, 84, 60, 35.5, 10.5];  // Lv.0 ~ Lv.4
+
+    /* 다중 시계 컬렉션 (앞으로 추가할 시계 자리) */
+    const WATCHES = [
+      { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', ready: true },
+      { id: 'rolex', short: 'Rolex (예정)', brand: 'ROLEX', model: '컬렉션 슬롯 · 준비 중', ready: false },
+      { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
+    ];
+
+    /* ── 설정 저장(localStorage) ── */
+    const STORE_KEY = 'f950_state_v2';
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (typeof s.homeOffset === 'number') homeOffset = s.homeOffset;
+        if (typeof s.localOffset === 'number') localOffset = s.localOffset;
+        if (typeof s.homeName === 'string') homeName = s.homeName;
+        if (typeof s.localName === 'string') localName = s.localName;
+        if (typeof s.alarmOn === 'boolean') alarmOn = s.alarmOn;
+        if (typeof s.dstOn === 'boolean') dstOn = s.dstOn;
+        if (typeof s.localDstOn === 'boolean') localDstOn = s.localDstOn;
+        if (typeof s.localCityKey === 'string') localCityKey = s.localCityKey;
+        if (typeof s.watchId === 'string') activeWatchId = s.watchId;
+      } catch (e) {}
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          homeOffset, localOffset, homeName, localName,
+          alarmOn, dstOn, localDstOn, localCityKey, watchId: activeWatchId
+        }));
+      } catch (e) {}
+    }
 
     // 시연 엔진 상태
     let activeCat = 'sat';
@@ -1243,7 +1624,7 @@
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
       const hDate = new Date(utc + hOff * 3600000);
-      const lDate = new Date(utc + localOffset * 3600000);
+      const lDate = new Date(utc + (localOffset + (localDstOn ? 1 : 0)) * 3600000);
 
       hdrLiveTime.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}:${pad2(hDate.getSeconds())}`;
       digHM.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}`;
@@ -1255,6 +1636,8 @@
       const dateEl = document.getElementById('dateNum');
       if (dateEl) dateEl.textContent = hDate.getDate();
 
+      if (handsFrozen) return;
+      if (interactMode === 'manual') { updateManualHands(); return; }
       if (overrideHands) return;
 
       const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
@@ -1513,6 +1896,62 @@
             { hw: null, crown: 0, mode: 'REF POS 보정', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 1900,
               cap: '3단계: 초기화 후에는 기준 위치 보정 모드가 됩니다. A버튼으로 대상을 골라 용두로 기준 위치를 보정하고, 이어서 세계시(월드타임)를 다시 설정합니다.' }
           ]
+        },
+        {
+          id: 'autorx',
+          name: '🌤️ 자동 위성 수신',
+          key: '자동',
+          desc: '6일 이상 미수신 + 햇빛 20초 → 스스로 시간 수신',
+          steps: [
+            { hw: null, crown: 0, mode: 'AUTO RX 대기', sec: NOW_SEC_ANGLE, s9day: true, s3: ANG.MODE_TME, dur: 2200,
+              cap: '1단계(자동): 다음이 모두 맞으면 손대지 않아도 스스로 수신합니다 — ① 6일 이상 위성 신호를 못 받았고 ② 다이얼에 강한 직사광선이 20초 이상 닿고 ③ 용두 0단·모드 TME(또는 UTC) ④ 홈 타임이 06:00~18:00 ⑤ 초침이 2초 운침이 아닐 때.' },
+            { hw: null, crown: 0, mode: 'RX-TME', sec: ANG.RX_TME, s9day: true, s3: ANG.MODE_TME, dur: 2100,
+              cap: '2단계(자동): 초침이 RX-TME(312°)로 이동해 시간을 자동 수신합니다. 수신 중에는 초침이 그 자리에 머뭅니다.' },
+            { hw: null, crown: 0, mode: 'TME · OK', sec: ANG.OK, s9day: true, s3: ANG.MODE_TME, dur: 2000,
+              cap: '3단계(자동): 수신이 끝나면 초침이 OK(17.6°)를 잠깐 가리킨 뒤 초 표시로 돌아갑니다. 자동 수신을 끄려면 모드를 TME·UTC가 아닌 다른 모드로 두면 됩니다.' }
+          ]
+        },
+        {
+          id: 'powersave',
+          name: '🌙 파워 세이브',
+          key: '자동',
+          desc: '오래 어두우면 시·분·초침 자동 정지 (내부 시각 유지)',
+          steps: [
+            { hw: null, crown: 0, mode: 'POWER SAVE', sec: NOW_SEC_ANGLE, s9day: true, s3: ANG.MODE_TME, dur: 1800,
+              cap: '1단계(자동): 다이얼에 오랫동안 빛이 닿지 않으면 시·분·초침이 자동으로 멈춥니다. 내부 회로는 계속 돌아 시각·달력은 정확히 유지되고, 이 상태에서는 알람도 울리지 않습니다.' },
+            { hw: null, crown: 0, mode: 'POWER SAVE', freeze: true, s3: ANG.MODE_TME, dur: 2400,
+              cap: '2단계: 바늘이 멈춰 있어도 시간은 계속 흐르고 있습니다. 용두를 1·2단으로 빼면 파워 세이브는 작동하지 않습니다.' },
+            { hw: null, crown: 0, mode: 'TME 복귀', unfreeze: true, sec: NOW_SEC_ANGLE, s9day: true, s3: ANG.MODE_TME, dur: 1800,
+              cap: '3단계: 빛을 받아 발전이 시작되거나 버튼을 누르면 파워 세이브가 풀리고 바늘이 현재 시각으로 즉시 돌아옵니다.' }
+          ]
+        },
+        {
+          id: 'chgwarn',
+          name: '🪫 충전 경고 (2초 운침)',
+          key: '자동',
+          desc: '배터리 바닥이면 초침이 2초마다 한 칸씩',
+          steps: [
+            { hw: null, crown: 0, mode: 'CHARGE WARNING', sec: NOW_SEC_ANGLE, s9: 108.5, s3: ANG.MODE_TME, dur: 1800,
+              cap: '1단계(자동): 배터리가 거의 바닥이 되면 초침이 2초에 한 칸씩 움직입니다(2초 운침). 시각·날짜 표시는 그대로 정확합니다.' },
+            { hw: null, crown: 0, mode: '2초 운침', action: 'chgTick', s9: 108.5, s3: ANG.MODE_TME, dur: 3600,
+              cap: '2단계: 이 상태에서는 위성 수신·위치 취득 같은 기능을 쓸 수 없고, 빛 발전량 확인·세계시 설정·수동 시각 맞추기·올 리셋만 됩니다. 직사광선에 바로 충전하세요.' },
+            { hw: null, crown: 0, mode: '충전 필요', sec: NOW_SEC_ANGLE, s9: 108.5, s3: ANG.MODE_TME, dur: 2000,
+              cap: '3단계: 충전하지 않고 5일이 지나면 완전히 멈춥니다. 멈춘 뒤 30일이 넘으면 과방전 감지로 충전이 안 되니 빛이 드는 곳에 두세요.' }
+          ]
+        },
+        {
+          id: 'rollover',
+          name: '🔢 롤오버 번호',
+          key: 'SET+B 7초',
+          desc: 'GPS 주(週) 번호 세대 확인 · 2026년은 1세대',
+          steps: [
+            { hw: 'C', crown: 1, mode: 'SET 준비', s3: ANG.MODE_SET, sec: 180, s9day: true, dur: 1600,
+              cap: '1단계: 용두를 1단 뽑아 3시 모드 바늘을 SET에 맞춘 뒤, 용두를 2단까지 뽑으면 초침이 멈춥니다.' },
+            { hw: 'B', crown: 2, mode: '롤오버 확인', s3: ANG.MODE_SET, s9day: true, dur: 2200,
+              cap: '2단계: B버튼(2시)을 2초 이상 누르면 초침·분침이 윤년 설정을, 이어 7초 이상 누르면 초침이 현재 롤오버 번호(0~5)를 가리킵니다. 2026년 지금은 1세대(2019-07-04~2038-11-21)입니다.' },
+            { hw: null, crown: 0, mode: 'TME 복귀', sec: NOW_SEC_ANGLE, s3: ANG.MODE_TME, s9day: true, dur: 1700,
+              cap: '3단계: 롤오버 번호는 보통 자동으로 갱신되므로 일반 사용에서는 볼 필요가 없습니다. 모드를 TME로 돌리고 용두를 0단으로 넣어 마칩니다.' }
+          ]
         }
       ]
     };
@@ -1548,20 +1987,32 @@
       if (st.mode && (st.mode.includes('SYNC') || st.mode.includes('RX-'))) hdrDot.classList.add('syncing');
       else hdrDot.classList.remove('syncing');
 
+      if (st.freeze) handsFrozen = true;
+      if (st.unfreeze) handsFrozen = false;
+      if (st.action === 'chgTick') startChgTick(st.dur || 3600);
+
       if (st.action === 'swap') {
         const tO = homeOffset; homeOffset = localOffset; localOffset = tO;
         const tN = homeName; homeName = localName; localName = tN;
+        const tD = dstOn; dstOn = localDstOn; localDstOn = tD;
+        const swapHit = CITIES.find(c => c.off === localOffset);
+        if (swapHit) localCityKey = swapHit.key;
+        saveState();
+        syncLocalUI();
         overrideHands = false;
         updateLiveClocks();
         overrideHands = true;
       } else if (st.action === 'almOn') {
         alarmOn = true;
+        saveState();
         updateLiveClocks();
       } else if (st.action === 'almToggle') {
         alarmOn = !alarmOn;
+        saveState();
         updateLiveClocks();
       } else if (st.action === 'dstToggle') {
         dstOn = !dstOn;
+        saveState();
         overrideHands = false;
         updateLiveClocks();
         overrideHands = true;
@@ -1679,6 +2130,8 @@
     function resetToLive() {
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
+      clearInterval(chgTimer);
+      handsFrozen = false;
       activeDemoId = null;
       demoSteps = [];
       demoIndex = -1;
@@ -1698,10 +2151,53 @@
       updateLiveClocks();
     }
 
-    /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) 터치 시 */
-    function manualPressA() { startDemo('rxtime'); }
-    function manualPressB() { startDemo('gps'); }
-    function manualPullCrown() { startDemo('world'); }
+    /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) — 짧게/길게 구분 */
+    function bindHotspot(el, onShort, onLong) {
+      if (!el) return;
+      let timer = null, longFired = false, pressed = false;
+      const down = (e) => {
+        e.preventDefault();
+        pressed = true;
+        longFired = false;
+        el.classList.add('lit');
+        timer = setTimeout(() => { longFired = true; onLong(); }, 650);
+      };
+      const up = () => {
+        if (!pressed) return;
+        pressed = false;
+        el.classList.remove('lit');
+        clearTimeout(timer);
+        if (!longFired) onShort();
+      };
+      const cancel = () => {
+        pressed = false;
+        el.classList.remove('lit');
+        clearTimeout(timer);
+      };
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', cancel);
+      el.addEventListener('pointerleave', cancel);
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+    function hotspotA(long) {
+      if (interactMode === 'manual') { mPress('A', long); return; }
+      startDemo(long ? 'rxtime' : 'rxres');
+    }
+    function hotspotB(long) {
+      if (interactMode === 'manual') { mPress('B', long); return; }
+      startDemo(long ? 'gps' : 'battery');
+    }
+    function hotspotCrown(long) {
+      if (interactMode === 'manual') {
+        if (long) mRotate(1); else mSetCrown((mCrown + 1) % 3);
+        return;
+      }
+      startDemo(long ? 'dst' : 'world');
+    }
+    bindHotspot(hotA, () => hotspotA(false), () => hotspotA(true));
+    bindHotspot(hotB, () => hotspotB(false), () => hotspotB(true));
+    bindHotspot(hotCrown, () => hotspotCrown(false), () => hotspotCrown(true));
 
     /* 시계 배율 및 팬(드래그) — 1x · 1.25x · 1.5x (기본 1x) */
     let watchZoom = 1, panX = 0, panY = 0;
@@ -1735,29 +2231,37 @@
     }
     (function initZoomPan() {
       let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-      watchZoomWrap.addEventListener('touchstart', e => {
-        if (watchZoom <= 1 || e.touches.length !== 1) return;
+      const start = (e) => {
+        if (watchZoom <= 1) return;
+        if (typeof e.button === 'number' && e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('.watch-hotspots')) return;
         dragging = true;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        sx = e.clientX; sy = e.clientY;
         ox = panX; oy = panY;
         watchZoomWrap.style.transition = 'none';
-      }, { passive: true });
-      watchZoomWrap.addEventListener('touchmove', e => {
-        if (!dragging || e.touches.length !== 1) return;
+        watchZoomWrap.style.cursor = 'grabbing';
+        try { watchZoomWrap.setPointerCapture(e.pointerId); } catch (err) {}
+      };
+      const move = (e) => {
+        if (!dragging) return;
         const maxPanX = ZOOM_MAX_PAN_X * (watchZoom - 1);
         const maxPanY = ZOOM_MAX_PAN_Y * (watchZoom - 1);
-        panX = Math.max(-maxPanX, Math.min(maxPanX, ox + (e.touches[0].clientX - sx)));
-        panY = Math.max(-maxPanY, Math.min(maxPanY, oy + (e.touches[0].clientY - sy)));
+        panX = Math.max(-maxPanX, Math.min(maxPanX, ox + (e.clientX - sx)));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, oy + (e.clientY - sy)));
         applyZoomTransform();
-      }, { passive: true });
-      const endDrag = () => {
+      };
+      const end = () => {
         if (!dragging) return;
         dragging = false;
         watchZoomWrap.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+        watchZoomWrap.style.cursor = '';
       };
-      watchZoomWrap.addEventListener('touchend', endDrag, { passive: true });
-      watchZoomWrap.addEventListener('touchcancel', endDrag, { passive: true });
+      /* Pointer Events 하나로 터치·마우스(PC) 모두 확대 팬 지원 */
+      watchZoomWrap.addEventListener('pointerdown', start);
+      watchZoomWrap.addEventListener('pointermove', move);
+      watchZoomWrap.addEventListener('pointerup', end);
+      watchZoomWrap.addEventListener('pointercancel', end);
+      watchZoomWrap.addEventListener('pointerleave', end);
     })();
 
     function switchTab(id, idx) {
@@ -1765,20 +2269,114 @@
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
       document.querySelectorAll('.nav-item')[idx].classList.add('active');
+      if (id === 'care') {
+        renderCityList(document.getElementById('citySearch') ? document.getElementById('citySearch').value : '');
+        syncLocalUI();
+        renderCareMeta();
+        renderWatchSlots();
+      }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    function setLocalCity(btn, name, off) {
-      document.querySelectorAll('#tab-care .pill-tag').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      localName = name;
-      localOffset = off;
+    /* ── 로컬 도시 · 탭 연동 ── */
+    function activeCityKey() {
+      if (localCityKey && CITIES.some(c => c.key === localCityKey)) return localCityKey;
+      const hit = CITIES.find(c => c.off === localOffset);
+      return hit ? hit.key : null;
+    }
+    function syncLocalUI() {
+      const key = activeCityKey();
+      document.querySelectorAll('#tab-care .pill-tag').forEach(b => b.classList.toggle('active', b.dataset.city === key));
+      document.querySelectorAll('#tab-care .city-row').forEach(r => r.classList.toggle('active', r.dataset.city === key));
+    }
+    function setLocalCity(key) {
+      const c = CITIES.find(x => x.key === key);
+      if (!c) return;
+      localName = c.name;
+      localOffset = c.off;
+      localCityKey = c.key;
+      saveState();
+      syncLocalUI();
       updateLiveClocks();
+      if (interactMode === 'manual') mStateLine();
+    }
+    function renderCityList(filter) {
+      const box = document.getElementById('cityList');
+      if (!box) return;
+      const q = (filter || '').trim().toLowerCase();
+      const act = activeCityKey();
+      const rows = CITIES.filter(c => {
+        if (!q) return true;
+        return c.code.toLowerCase().includes(q)
+          || c.name.toLowerCase().includes(q)
+          || fmtOff(c.off).toLowerCase().includes(q)
+          || String(c.off).includes(q);
+      });
+      if (!rows.length) {
+        box.innerHTML = '<div class="city-row" style="color:var(--text-dim);cursor:default;">검색 결과가 없습니다</div>';
+        return;
+      }
+      box.innerHTML = rows.map(c => `
+        <div class="city-row ${c.key === act ? 'active' : ''}" data-city="${c.key}" onclick="setLocalCity('${c.key}')">
+          <span class="city-code">${c.code}</span>
+          <span class="city-name">${c.flag} ${c.name}</span>
+          <span class="city-sec">${fmtOff(c.off)} · ${c.sec}초</span>
+        </div>`).join('');
     }
 
+    /* ── 관리 체크리스트: 마지막 완료일 · 다음 권장일 ── */
+    const CARE_DEFS = [
+      { key: 'sun', interval: 15 },
+      { key: 'gps', interval: 30 },
+      { key: 'clean', interval: 30 }
+    ];
+    const CARE_STORE = 'f950_care_log_v1';
+    function loadCareLog() {
+      try { return JSON.parse(localStorage.getItem(CARE_STORE) || '{}'); } catch (e) { return {}; }
+    }
+    function saveCareLog(o) { try { localStorage.setItem(CARE_STORE, JSON.stringify(o)); } catch (e) {} }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function addDaysISO(iso, days) {
+      const p = iso.split('-').map(Number);
+      const dt = new Date(p[0], p[1] - 1, p[2] + days);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+    }
+    function fmtShort(iso) {
+      const p = String(iso).split('-');
+      return `${p[0]}.${Number(p[1])}.${Number(p[2])}`;
+    }
+    function renderCareMeta() {
+      const log = loadCareLog();
+      CARE_DEFS.forEach(def => {
+        const el = document.getElementById('careMeta_' + def.key);
+        if (!el) return;
+        const rec = log[def.key];
+        if (rec && rec.last) {
+          const due = rec.next || addDaysISO(rec.last, def.interval);
+          const late = due < todayISO();
+          el.innerHTML = `최근 완료 ${fmtShort(rec.last)} · 다음 권장 ${fmtShort(due)}`
+            + (late ? ' <span style="color:var(--amber);">(지났어요)</span>' : '');
+        } else {
+          el.textContent = `${def.interval}일 주기 · 기록 없음 (체크하면 오늘 날짜가 찍힙니다)`;
+        }
+      });
+    }
     function toggleCareCheck(el, key) {
-      el.classList.toggle('done');
-      try { localStorage.setItem('f950_care_' + key, el.classList.contains('done') ? '1' : '0'); } catch(e) {}
+      const done = el.classList.toggle('done');
+      try { localStorage.setItem('f950_care_' + key, done ? '1' : '0'); } catch (e) {}
+      const log = loadCareLog();
+      const def = CARE_DEFS.find(d => d.key === key) || { interval: 30 };
+      if (done) {
+        const t = todayISO();
+        log[key] = { last: t, next: addDaysISO(t, def.interval) };
+      } else if (log[key]) {
+        log[key].done = false;
+      }
+      saveCareLog(log);
+      renderCareMeta();
     }
     ['sun', 'gps', 'clean'].forEach((k, i) => {
       try {
@@ -1787,8 +2385,36 @@
           const rows = document.querySelectorAll('#tab-care .check-row');
           if (rows[i]) rows[i].classList.toggle('done', v === '1');
         }
-      } catch(e) {}
+      } catch (e) {}
     });
+
+    /* ── 시계 컬렉션 슬롯 ── */
+    function renderWatchSlots() {
+      const box = document.getElementById('watchCollection');
+      if (!box) return;
+      box.innerHTML = WATCHES.map(w => `
+        <div class="wc-slot ${w.id === activeWatchId ? 'active' : ''} ${w.ready ? '' : 'locked'}" onclick="selectWatch('${w.id}')">
+          <span class="wc-dot"></span>${w.short}
+        </div>`).join('');
+    }
+    function selectWatch(id) {
+      const w = WATCHES.find(x => x.id === id);
+      const note = document.getElementById('wcNote');
+      if (!w || !w.ready) {
+        if (note) note.textContent = w && w.id === 'add'
+          ? '시계 추가 슬롯입니다. 새 시계를 등록하면 이 자리에 들어갑니다.'
+          : '이 슬롯은 아직 비어 있습니다. 시계를 추가할 때 여기에 붙입니다(데이터 구조만 준비됨).';
+        return;
+      }
+      activeWatchId = w.id;
+      saveState();
+      renderWatchSlots();
+      const b1 = document.querySelector('.hdr-brand .b1');
+      const b2 = document.querySelector('.hdr-brand .b2');
+      if (b1) b1.textContent = w.brand;
+      if (b2) b2.textContent = w.model;
+      if (note) note.textContent = '지금은 F950 한 개가 등록되어 있습니다. 추가 슬롯은 다음 시계를 위해 비워 두었습니다.';
+    }
 
     /* 사진이 부분 디코드된 상태로 그려지는 경우를 막기 위해 로드 완료 후 한 번 강제 리페인트 */
     (function ensureHeroPaint() {
@@ -1808,6 +2434,469 @@
       if (heroImg.complete && heroImg.naturalWidth) kick();
       else heroImg.addEventListener('load', kick, { once: true });
       if (heroImg.decode) heroImg.decode().then(kick).catch(() => {});
+    })();
+
+    /* ══════════════════════════════════════════════════════════
+       v22 — 직접 조작 모드 · 야광 · 자동 동작 · 저장 복원
+       ══════════════════════════════════════════════════════════ */
+    const M_MODES = ['TME', 'CHR', 'ALM', 'LLI', 'SET', 'UTC'];
+    const M_MODE_ANG = { TME: 0, CHR: 60, ALM: 122, LLI: 181, SET: 240, UTC: 300 };
+    const M_MODE_DESC = {
+      TME: '기본 시각 표시 (초침은 초, 9시는 요일)',
+      CHR: '스톱워치 — B 시작·정지, A 리셋',
+      ALM: '알람 — A로 ON/OFF, 용두 2단으로 시각',
+      LLI: '빛 발전량 — B로 레벨 확인',
+      SET: '수동 시각·달력 보정',
+      UTC: '6시 듀얼타임을 UTC로 고정'
+    };
+    let mSetMinOffset = 0;
+    mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
+
+    function mLog(text) {
+      const d = new Date();
+      mLogLines.unshift(`${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())} · ${text}`);
+      mLogLines = mLogLines.slice(0, 6);
+      const el = document.getElementById('mLog');
+      if (el) el.innerHTML = mLogLines.map(l => `<div>${l}</div>`).join('');
+    }
+    function mStateLine() {
+      const el = document.getElementById('mStateLine');
+      if (el) {
+        const dstNow = mTarget === 'home' ? dstOn : localDstOn;
+        el.textContent = `${mMode} · 용두 ${mCrown}단 · ${mTarget === 'home' ? '홈' : '로컬'} · 알람 ${alarmOn ? 'ON' : 'OFF'} · DST ${dstNow ? 'ON' : 'OFF'}`;
+      }
+      const ml = document.getElementById('mModeLabel');
+      if (ml) ml.textContent = mMode;
+      document.querySelectorAll('#crownSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.crown) === mCrown));
+    }
+    function mCaption(title, text) {
+      demoTitle.textContent = title;
+      demoCaption.textContent = text;
+      demoStepPill.textContent = 'MANUAL';
+    }
+    function mShowReadout(sec, s9, ms, title, text) {
+      mReadout = { sec, s9, until: Date.now() + ms };
+      mCaption(title, text);
+      updateLiveClocks();
+    }
+    function mChronoMs() {
+      return mChronoAccum + (mChronoRun ? Date.now() - mChronoStart : 0);
+    }
+    function mChronoReset() {
+      mChronoRun = false;
+      mChronoAccum = 0;
+      mChronoStart = 0;
+    }
+    function mCity() { return CITIES[mCityIdx] || CITIES[0]; }
+
+    function applyCityToHome(c) {
+      homeOffset = c.off;
+      homeName = c.name;
+      saveState();
+      syncLocalUI();
+      updateLiveClocks();
+    }
+    function applyCityToLocal(c) {
+      localOffset = c.off;
+      localName = c.name;
+      localCityKey = c.key;
+      saveState();
+      syncLocalUI();
+      updateLiveClocks();
+    }
+
+    /* 용두 단수 */
+    function mSetCrown(n) {
+      const prev = mCrown;
+      mCrown = n;
+      setCrownVisual(n);
+      mReadout = null;
+      if (prev === 2 && n === 0) {
+        if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
+          if (mTarget === 'home') applyCityToHome(mCity());
+          else applyCityToLocal(mCity());
+          mLog('용두 0단 → ' + (mTarget === 'home' ? '홈' : '로컬') + ' ' + mCity().code + ' 적용');
+        }
+      }
+      if (n === 1) {
+        mCaption('용두 1단', `초침이 30초에서 멈춥니다. ◀ ▶ 로 모드를 고르세요 — 현재 ${mMode}.`);
+      } else if (n === 2) {
+        mCaption('용두 2단', '모드에 따라 도시·DST·알람 시각을 바꿉니다. 다 맞추면 용두를 0단으로 밀어 넣으세요.');
+      } else {
+        mCaption('용두 0단', 'A·B를 짧게/길게 눌러 실제 동작을 확인해 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.');
+      }
+      mStateLine();
+      updateLiveClocks();
+    }
+
+    /* 용두 회전 */
+    function mRotate(dir) {
+      if (mCrown === 1) {
+        const i = M_MODES.indexOf(mMode);
+        mMode = M_MODES[(i + dir + M_MODES.length) % M_MODES.length];
+        if (mMode !== 'CHR') mChronoReset();
+        mSetMinOffset = 0;
+        mCaption(`모드 · ${mMode}`, M_MODE_DESC[mMode] || '');
+        mLog('용두 회전 → 모드 ' + mMode);
+        mStateLine();
+        updateLiveClocks();
+        return;
+      }
+      if (mCrown !== 2) {
+        mCaption('용두 0단', '모드나 도시를 바꾸려면 용두를 1단·2단으로 빼야 합니다.');
+        return;
+      }
+      if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
+        mCityIdx = (mCityIdx + dir + CITIES.length) % CITIES.length;
+        const c = mCity();
+        mCaption(`도시 · ${c.code} ${c.name}`, `${fmtOff(c.off)} · 베젤 ${c.sec}초 위치. 용두를 0단으로 밀면 ${mTarget === 'home' ? '홈' : '로컬'} 도시로 적용됩니다.`);
+        mLog(`용두 회전 → ${c.code} ${fmtOff(c.off)}`);
+      } else if (mMode === 'ALM') {
+        mAlarmMin = (mAlarmMin + dir * 5 + 1440) % 1440;
+        mCaption('알람 시각', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)} 로 맞췄습니다. (6시 다이얼 24시간계)`);
+      } else if (mMode === 'SET') {
+        mSetMinOffset += dir;
+        mCaption('수동 보정', `${['시·분', '날짜', '연·월', '요일'][mSetTarget]} 보정 중 · 분침 ${mSetMinOffset >= 0 ? '+' : ''}${mSetMinOffset}분`);
+      } else {
+        mCaption('용두 2단', 'CHR 모드의 용두 2단은 기준 위치 점검 상태입니다.');
+      }
+      updateLiveClocks();
+    }
+
+    /* 버튼 — 용두 0단 */
+    function mPress(btn, isLong) {
+      mReadout = null;
+      if (btn === 'AB') {
+        if (mCrown !== 0) { mCaption('A+B 동시', 'TME(또는 LLI)·용두 0단에서만 홈·로컬을 바꿀 수 있습니다.'); return; }
+        const tO = homeOffset; homeOffset = localOffset; localOffset = tO;
+        const tN = homeName; homeName = localName; localName = tN;
+        const tD = dstOn; dstOn = localDstOn; localDstOn = tD;
+        const swapHit2 = CITIES.find(c => c.off === localOffset);
+        if (swapHit2) localCityKey = swapHit2.key;
+        saveState(); syncLocalUI();
+        mCaption('홈·로컬 교체', `메인 시각과 6시 듀얼타임을 맞바꿨습니다 — 홈 ${homeName}, 로컬 ${localName}.`);
+        mLog('A+B 동시 → 홈·로컬 교체');
+        mStateLine(); updateLiveClocks();
+        return;
+      }
+      if (mCrown === 1) { mCaption('용두 1단', '이 상태에서는 A·B가 동작하지 않습니다. 용두를 돌려 모드를 고르세요.'); return; }
+      if (mCrown === 2) { mCrown2Press(btn, isLong); return; }
+
+      if (mMode === 'CHR') {
+        if (btn === 'B') {
+          if (mChronoRun) {
+            mChronoAccum += Date.now() - mChronoStart;
+            mChronoRun = false;
+            mLog('CHR 정지 ' + (mChronoMs() / 1000).toFixed(2) + '초');
+            mCaption('CHR 정지', `정지 ${(mChronoMs() / 1000).toFixed(2)}초. 정지 중에는 9시 바늘이 1/20초를 가리킵니다. A를 누르면 리셋.`);
+          } else {
+            mChronoStart = Date.now();
+            mChronoRun = true;
+            mLog('CHR 시작');
+            mCaption('CHR 계측', '스톱워치가 돌아갑니다. B로 정지, A로 리셋.');
+          }
+        } else {
+          if (mChronoRun) { mCaption('CHR', '돌아가는 중에는 리셋되지 않습니다. B로 먼저 정지하세요.'); }
+          else { mChronoReset(); mLog('CHR 리셋'); mCaption('CHR 리셋', '모든 크로노 바늘이 0.00으로 돌아갔습니다.'); }
+        }
+        updateLiveClocks();
+        return;
+      }
+      if (mMode === 'ALM') {
+        if (btn === 'A') {
+          alarmOn = !alarmOn;
+          saveState();
+          mLog('알람 ' + (alarmOn ? 'ON' : 'OFF'));
+          mCaption('알람 ' + (alarmOn ? 'ON' : 'OFF'), `초침이 ${alarmOn ? 'ON 234°(39초)' : 'OFF 216°(36초)'}를 가리킵니다.`);
+          mStateLine();
+        } else if (isLong) {
+          mCaption('🔔 알람 모니터', '알람음이 울립니다 — 실제 벨소리 미리 듣기.');
+        } else {
+          mCaption('알람 시각', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)} · 6시 다이얼 24시간계. 용두 2단에서 시각을 바꿉니다.`);
+        }
+        updateLiveClocks();
+        return;
+      }
+      if (mMode === 'SET') {
+        mCaption('SET 모드', '용두 2단에서 A를 눌러 보정 대상(시·분→날짜→연·월→요일)을 골라 보세요.');
+        return;
+      }
+      if (mMode === 'LLI') {
+        if (btn === 'B') {
+          mShowReadout(150, BATT_ANG[5] || 10.5, 8000, 'LLI · 빛 발전량 Lv.5', '초침이 Lv.5(150° = 5시 방향)를 가리킵니다. Lv.0=12시, Lv.6=180°(6시)까지 30° 간격.');
+          mLog('B 짧게 → LLI Lv.5');
+        } else {
+          mCaption('LLI', 'A는 LLI 모드에서 동작하지 않습니다. B로 발전량을 확인하세요.');
+        }
+        return;
+      }
+      /* TME / UTC */
+      if (btn === 'A') {
+        if (isLong) { mRxTme(); }
+        else {
+          const ang = mRxResult === 'OK' ? ANG.OK : ANG.NO;
+          mShowReadout(ang, homeDayAngle(), 8000, '수신 결과 · ' + mRxResult,
+            `초침이 직전 수신 결과 ${mRxResult === 'OK' ? 'OK(17.6° = 12시 바로 오른쪽)' : 'NO(342.1° = 12시 바로 왼쪽)'}를 가리킵니다. 6일이 지나면 NO가 됩니다.`);
+          mLog('A 짧게 → 수신 결과 ' + mRxResult);
+        }
+      } else {
+        if (isLong) { mRxGps(); }
+        else {
+          mShowReadout(mCity().sec * 6, BATT_ANG[4], 8000, '배터리 잔량 Lv.4',
+            `9시 바늘이 잔량 Lv.4(10.5° = 완충)를, 초침이 홈 도시 ${mCity().code}(${mCity().sec}초)를 가리킵니다.`);
+          mLog('B 짧게 → 배터리 Lv.4');
+        }
+      }
+    }
+
+    function mRxTme() {
+      mLog('A 길게 → RX-TME 수신');
+      mReadout = { sec: ANG.RX_TME, until: Date.now() + 2200 };
+      mCaption('RX-TME 수신 중', '초침이 RX-TME(312° = 52초)로 이동해 시간을 수신합니다.');
+      updateLiveClocks();
+      setTimeout(() => {
+        if (interactMode !== 'manual') return;
+        mRxResult = 'OK';
+        mReadout = { sec: ANG.OK, s9: homeDayAngle(), until: Date.now() + 1800 };
+        mCaption('수신 완료 · OK', '시간·달력을 수신했습니다. 초침이 OK(17.6°)를 가리킵니다.');
+        mLog('RX-TME 완료 · OK');
+        updateLiveClocks();
+      }, 2400);
+    }
+    function mRxGps() {
+      mLog('B 길게 → RX-GPS 수신');
+      mReadout = { sec: ANG.RX_GPS, until: Date.now() + 2600 };
+      mCaption('RX-GPS 수신 중', '초침이 RX-GPS(46.5° ≈ 7.8초)로 이동해 위성 4기 이상에서 위치와 시각을 받습니다.');
+      updateLiveClocks();
+      setTimeout(() => {
+        if (interactMode !== 'manual') return;
+        mReadout = { sec: 126, until: Date.now() + 1800 };
+        mCaption('위치 수신 완료 · TYO', '수신한 위치의 타임존(서울·도쿄 +9 = 21초)을 초침이 가리킵니다. 이어 초 표시로 돌아갑니다.');
+        mLog('RX-GPS 완료 · TYO(+9)');
+        updateLiveClocks();
+      }, 2800);
+    }
+
+    /* 버튼 — 용두 2단 */
+    function mCrown2Press(btn, isLong) {
+      if (mMode === 'ALM') {
+        if (btn === 'A') {
+          alarmOn = !alarmOn;
+          saveState();
+          mLog('ALM ' + (alarmOn ? 'ON' : 'OFF'));
+          mCaption('알람 ' + (alarmOn ? 'ON' : 'OFF'), `알람을 ${alarmOn ? '켰습니다 (ON 234°)' : '껐습니다 (OFF 216°)'}.`);
+          mStateLine();
+        } else {
+          mTarget = mTarget === 'home' ? 'local' : 'home';
+          mCaption('대상 전환', `${mTarget === 'home' ? '홈 타임' : '로컬 타임'} 설정으로 바꿨습니다.`);
+          mStateLine();
+        }
+        updateLiveClocks();
+        return;
+      }
+      if (mMode === 'CHR') {
+        if (btn === 'A' && isLong) {
+          mReadout = { sec: 0, s9: 0, until: Date.now() + 3000 };
+          mCaption('기준 위치로 이동', '모든 바늘이 저장된 기준 위치(0:00:00)로 이동했습니다.');
+          mLog('CHR+2단+A 길게 → 기준 위치');
+        } else {
+          mCaption('기준 위치 점검', 'CHR+용두 2단은 기준 위치 점검 상태입니다. A를 길게 누르면 기준 위치로 이동합니다.');
+        }
+        updateLiveClocks();
+        return;
+      }
+      if (mMode === 'SET') {
+        if (btn === 'A') {
+          mSetTarget = (mSetTarget + 1) % 4;
+          const names = ['시·분', '날짜', '연·월', '요일'];
+          mCaption('보정 대상 · ' + names[mSetTarget], `A를 누를 때마다 시·분 → 날짜 → 연·월 → 요일 순으로 바뀝니다. 지금은 ${names[mSetTarget]} · 용두로 맞추세요.`);
+          mLog('SET 대상 ' + names[mSetTarget]);
+        }
+        updateLiveClocks();
+        return;
+      }
+      /* TME / LLI / UTC */
+      if (btn === 'A') {
+        if (mTarget === 'home') dstOn = !dstOn; else localDstOn = !localDstOn;
+        const on = mTarget === 'home' ? dstOn : localDstOn;
+        saveState();
+        mLog((mTarget === 'home' ? '홈' : '로컬') + ' DST ' + (on ? 'ON' : 'OFF'));
+        mCaption('DST ' + (on ? 'ON' : 'OFF'), `9시 바늘이 ${on ? 'ON(210.5° ≈ 7시)' : 'OFF(147° ≈ 5시)'}를 가리킵니다. ${on ? '시각이 1시간 빨라집니다.' : ''}`);
+        mStateLine();
+      } else {
+        mTarget = mTarget === 'home' ? 'local' : 'home';
+        const off = mTarget === 'home' ? homeOffset : localOffset;
+        const idx = CITIES.findIndex(c => c.off === off);
+        if (idx >= 0) mCityIdx = idx;
+        mCaption('대상 전환', `${mTarget === 'home' ? '홈' : '로컬'} 타임의 도시·DST를 바꿉니다. 현재 ${mCity().code} ${fmtOff(mCity().off)}.`);
+        mStateLine();
+      }
+      updateLiveClocks();
+    }
+
+    /* 직접 조작 모드 렌더 */
+    function updateManualHands() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const hDate = new Date(utc + (homeOffset + (dstOn ? 1 : 0)) * 3600000);
+      const lDate = new Date(utc + (localOffset + (localDstOn ? 1 : 0)) * 3600000);
+      const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
+
+      setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 485, 678);
+      setHand(mainMinHand, (mm + mSetMinOffset) * 6 + ss * 0.1, 485, 678);
+      setHand(sub3Hand, M_MODE_ANG[mMode] || 0, 676, 683);
+
+      let secAng = ss * 6;
+      let s9 = WEEKDAY_ANGLES[hDate.getDay()];
+      let s6h = ((lDate.getHours() % 24) + lDate.getMinutes() / 60) * 15;
+      let s6m = lDate.getMinutes() * 6;
+
+      if (mMode === 'CHR') {
+        const ms = mChronoMs();
+        secAng = Math.floor(ms / 1000) % 60 * 6;
+        s6m = ((ms / 60000) % 60) * 6;
+        s6h = ((ms / 3600000) % 24) * 15;
+        s9 = mChronoRun ? 0 : Math.min(180, (ms % 1000) / 1000 * 360);
+      } else if (mMode === 'ALM') {
+        s6h = (mAlarmMin / 60) * 15;
+        s6m = 0;
+      } else if (mMode === 'LLI') {
+        s9 = BATT_ANG[4];
+      } else if (mMode === 'UTC') {
+        s6h = (now.getUTCHours() + now.getUTCMinutes() / 60) * 15;
+        s6m = now.getUTCMinutes() * 6;
+      }
+
+      if (mCrown === 1) {
+        secAng = 180;
+      } else if (mCrown === 2) {
+        if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
+          secAng = mCity().sec * 6;
+          s9 = (mTarget === 'home' ? dstOn : localDstOn) ? ANG.DST_ON : ANG.DST_OFF;
+        } else if (mMode === 'CHR') {
+          secAng = 0; s9 = 0; s6h = 0; s6m = 0;
+        } else {
+          secAng = 180;
+        }
+      }
+
+      if (mReadout && Date.now() < mReadout.until) {
+        secAng = mReadout.sec;
+        if (typeof mReadout.s9 === 'number') s9 = mReadout.s9;
+      } else if (mReadout) {
+        mReadout = null;
+      }
+
+      setHand(mainSecHand, secAng, 485, 678);
+      setHand(sub9Hand, s9, 296, 690);
+      setHand(sub6HourHand, s6h, 485, 876);
+      setHand(sub6MinHand, s6m, 485, 876);
+    }
+
+    function setInteractMode(mode) {
+      interactMode = mode;
+      document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      const panel = document.getElementById('manualPanel');
+      const grid = document.getElementById('featGrid');
+      const chips = document.querySelector('.cat-chips');
+      if (mode === 'manual') {
+        clearTimeout(demoTimer);
+        clearInterval(chronoTimer);
+        clearInterval(chgTimer);
+        handsFrozen = false;
+        activeDemoId = null;
+        demoSteps = [];
+        demoIndex = -1;
+        demoPaused = false;
+        if (panel) panel.hidden = false;
+        if (grid) grid.style.display = 'none';
+        if (chips) chips.style.display = 'none';
+        mCrown = 0; mMode = 'TME'; mTarget = 'home';
+        mReadout = null; mSetMinOffset = 0; mSetTarget = 0;
+        mChronoReset();
+        mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
+        setCrownVisual(0);
+        lightHardware(null);
+        hdrDot.classList.remove('syncing');
+        mainSecHand.classList.remove('hand-anim');
+        mainSecHand.classList.add('hand-tick');
+        modeBadge.textContent = 'MODE · TME';
+        mCaption('직접 조작 모드', '용두를 0→1→2단으로 뽑고 ◀ ▶ 로 모드를 바꾼 뒤, A·B를 짧게/길게 눌러 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.');
+        mStateLine();
+        mLog('직접 조작 시작 · TME · 용두 0단');
+        updateLiveClocks();
+      } else {
+        if (panel) panel.hidden = true;
+        if (grid) grid.style.display = '';
+        if (chips) chips.style.display = '';
+        resetToLive();
+      }
+    }
+
+    /* ── 야광 보기 ── */
+    function buildLumeIndices() {
+      const g = document.getElementById('lumeIdx');
+      if (!g || g.childElementCount) return;
+      const cx = 485, cy = 678, r1 = 236, r2 = 272;
+      for (let i = 0; i < 12; i++) {
+        const a = i * 30 * Math.PI / 180;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', (cx + Math.sin(a) * r1).toFixed(1));
+        line.setAttribute('y1', (cy - Math.cos(a) * r1).toFixed(1));
+        line.setAttribute('x2', (cx + Math.sin(a) * r2).toFixed(1));
+        line.setAttribute('y2', (cy - Math.cos(a) * r2).toFixed(1));
+        line.setAttribute('stroke', '#b6ffd2');
+        line.setAttribute('stroke-width', i % 3 === 0 ? '14' : '10');
+        line.setAttribute('stroke-linecap', 'round');
+        g.appendChild(line);
+      }
+    }
+    function toggleLume() {
+      lumeOn = !lumeOn;
+      const hero = document.querySelector('.hero-section');
+      if (hero) hero.classList.toggle('lume', lumeOn);
+      const btn = document.getElementById('lumeBtn');
+      if (btn) {
+        btn.classList.toggle('on', lumeOn);
+        btn.textContent = lumeOn ? '🌙 야광 ON' : '🌙 야광';
+      }
+      if (lumeOn) buildLumeIndices();
+    }
+
+    /* ── 충전 경고: 2초 운침 시연 ── */
+    function startChgTick(dur) {
+      clearInterval(chgTimer);
+      const t0 = Date.now();
+      let k = 0;
+      mainSecHand.classList.remove('hand-tick');
+      mainSecHand.classList.add('hand-instant');
+      const tick = () => {
+        if (Date.now() - t0 > dur + 800) {
+          clearInterval(chgTimer);
+          mainSecHand.classList.remove('hand-instant');
+          mainSecHand.classList.add('hand-tick');
+          return;
+        }
+        k = (k + 2) % 60;
+        setHand(mainSecHand, k * 6, 485, 678);
+      };
+      tick();
+      chgTimer = setInterval(tick, 2000);
+    }
+
+    /* ── 초기화: 저장값 복원 + UI ── */
+    (function initV22() {
+      loadState();
+      if (typeof localCityKey !== 'string' || !CITIES.some(c => c.key === localCityKey)) {
+        const hit = CITIES.find(c => c.off === localOffset);
+        localCityKey = hit ? hit.key : 'NYC';
+      }
+      renderWatchSlots();
+      renderCityList('');
+      renderCareMeta();
+      syncLocalUI();
+      document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'auto'));
+      updateLiveClocks();
     })();
 
     if ('serviceWorker' in navigator) {
