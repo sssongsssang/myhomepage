@@ -2467,6 +2467,7 @@
       }
       const ml = document.getElementById('mModeLabel');
       if (ml) ml.textContent = mMode;
+      modeBadge.textContent = `MODE · ${mMode}`;
       document.querySelectorAll('#crownSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.crown) === mCrown));
     }
     function mCaption(title, text) {
