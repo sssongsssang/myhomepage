@@ -411,6 +411,30 @@
     .theme-sw button{padding:3px 5px 4px;gap:2px;font-size:calc(9px*var(--fs));letter-spacing:.02em}
   }
 
+  /* ── 좌은 화면: 제목 폭을 줄이고 도구 칩을 조여 한 줄에 깔끔하게 ── */
+  @media (max-width:560px){
+    h1{font-size:clamp(30px,9.8vw,66px)}
+    .hdr-main{gap:6px}
+    .hdr-tools{gap:4px}
+    .theme-sw{padding:2px}
+    .theme-sw button{padding:3px 4px 4px;gap:2px;font-size:calc(9px*var(--fs));letter-spacing:.01em}
+    .theme-sw button .gl{font-size:9px}
+    .fs-sw{padding:3px 5px 4px;gap:3px;font-size:calc(9px*var(--fs))}
+    .mu-sw{padding:3px 5px 4px;gap:2px;font-size:calc(9px*var(--fs))}
+    .mu-sw .mu-ic{font-size:10px}
+    .mu-sw .mu-eq{gap:1px}
+    .mu-sw .mu-eq i{width:1.4px}
+  }
+  /* 아주 좁은 화면: 글자 라범을 접어 ♪·가 아이콘만 남긴다 */
+  @media (max-width:380px){
+    h1{font-size:clamp(28px,9.4vw,44px)}
+    .fs-sw .fl{display:none}
+    .fs-sw{padding:3px 6px 4px;gap:0}
+    .mu-sw .mu-lb{display:none}
+    .mu-sw .mu-eq{display:none}
+    .mu-sw{padding:3px 7px 4px;gap:0}
+  }
+
   /* ── 판화 SVG 색 ─────────────────────── */
   .a-wave{fill:var(--art-wave)}
   .a-wave2{fill:var(--art-wave-2)}
@@ -3719,6 +3743,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     var on = bgmPlaying();
     bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     bgmBtn.setAttribute('aria-label', on ? '배경음악: 재생 중' : '배경음악: 꺼짐');
+    var ic = bgmBtn.querySelector('.mu-ic');
+    if (ic) ic.textContent = on ? '♫' : '♪';
   }
   function bgmRemember(off){
     bgmOff = off;
