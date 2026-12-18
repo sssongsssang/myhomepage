@@ -48,17 +48,22 @@ try{
     --han:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
     --mono:system-ui,-apple-system,'Roboto','Noto Sans KR',sans-serif;
     --fs:1;
-    --row-pad:9px;
-    --row-pad-sm:7px;
-    --lh:1.7;
-    --lh-ko:1.65;
+    --row-pad:4px;
+    --row-pad-sm:3px;
+    --lh:1.38;
+    --lh-ko:1.38;
+    --py-gap:2px;
+    --lh-py:1.4;
+    --vocab-pad:5px;
+    --vocab-lh:1.4;
+    --p-lh:1.45;
   }
   /* 본문 글씨 크기: 작게(0.88) · 보통(1) · 크게(1.12) · 아주 크게(1.26) */
   html[data-fs="sm"]{--fs:0.88}
   html[data-fs="lg"]{--fs:1.12}
   html[data-fs="xl"]{--fs:1.26}
-  html[data-gap="tight"]{--row-pad:6px;--row-pad-sm:4px;--lh:1.5;--lh-ko:1.48}
-  html[data-gap="xtight"]{--row-pad:4px;--row-pad-sm:3px;--lh:1.35;--lh-ko:1.35}
+  html[data-gap="tight"]{--row-pad:2px;--row-pad-sm:1.5px;--lh:1.26;--lh-ko:1.28;--py-gap:1px;--lh-py:1.3;--vocab-pad:3px;--vocab-lh:1.3;--p-lh:1.38}
+  html[data-gap="xtight"]{--row-pad:1px;--row-pad-sm:0.5px;--lh:1.18;--lh-ko:1.20;--py-gap:0.5px;--lh-py:1.2;--vocab-pad:1.5px;--vocab-lh:1.2;--p-lh:1.3}
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#151514;
@@ -189,7 +194,7 @@ try{
   }
   .line-txt{flex:1;min-width:0}
   .zh{margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:.01em;word-break:break-word}
-  .line-py{margin:4px 0 0;font-family:var(--mono);font-size:calc(14px * var(--fs));line-height:1.55;color:var(--fg3);word-break:break-word}
+  .line-py{margin:var(--py-gap) 0 0;font-family:var(--mono);font-size:calc(14px * var(--fs));line-height:var(--lh-py);color:var(--fg3);word-break:break-word}
   .pb{
     flex:none;width:30px;height:30px;align-self:flex-start;margin-top:1px;border-radius:50%;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
@@ -249,19 +254,19 @@ try{
   .swipe-ghost[hidden]{display:none}
 
   /* 해석 */
-  .ko{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.75;color:var(--fg)}
+  .ko{margin:0;font-size:calc(14.5px * var(--fs));color:var(--fg)}
 
   /* 단어 */
   table{width:100%;border-collapse:collapse;font-size:calc(14px * var(--fs))}
   th{
     text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--fg3);
-    padding:0 0 7px;border-bottom:1px solid var(--line)
+    padding:0 0 calc(var(--vocab-pad) + 2px);border-bottom:1px solid var(--line)
   }
-  td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td{padding:var(--vocab-pad) 0;border-bottom:1px solid var(--line);vertical-align:top}
   td:first-child{width:38%;padding-right:12px}
-  .w{font-family:var(--han);font-size:calc(15px * var(--fs));font-weight:500;word-break:break-word}
-  .p{display:block;font-family:var(--mono);font-size:calc(10.5px * var(--fs));line-height:1.5;color:var(--fg3);margin-top:1px;word-break:break-word}
-  .m{color:var(--fg2);font-size:calc(13.5px * var(--fs));line-height:1.6}
+  .w{font-family:var(--han);font-size:calc(15px * var(--fs));font-weight:500;line-height:var(--vocab-lh);word-break:break-word}
+  .p{display:block;font-family:var(--mono);font-size:calc(10.5px * var(--fs));line-height:var(--p-lh);color:var(--fg3);margin-top:1px;word-break:break-word}
+  .m{color:var(--fg2);font-size:calc(13.5px * var(--fs));line-height:var(--vocab-lh)}
 
   /* 부연 */
   .note + .note{margin-top:18px}
