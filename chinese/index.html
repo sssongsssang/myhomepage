@@ -41,6 +41,7 @@ try{
     --done-solid-fg:#ffffff;
     /* 완료 날짜 표시: 칩은 회색 글자, 달력 칸은 회색 바탕 */
     --chip-done-fg:#7c7a74;
+    --chip-done-on-fg:#666560;
     --cal-done-bg:#e3e1db;
     --cal-done-fg:#6d6a63;
     --sans:system-ui,-apple-system,'Roboto','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
@@ -75,6 +76,7 @@ try{
       --done-solid:#5c5a55;
       --done-solid-fg:#f1efeb;
       --chip-done-fg:#8a8882;
+      --chip-done-on-fg:#b5b3ad;
       --cal-done-bg:#4a4946;
       --cal-done-fg:#d5d1c9;
     }
@@ -137,7 +139,7 @@ try{
   .d.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
   .d.done:not(.on){background:var(--done-bg);border-color:var(--done-line);color:var(--chip-done-fg)}
   /* 완료됐어도 선택은 흰 바탕으로 — 완료 표시는 글자 회색만 */
-  .d.done.on{background:var(--fg);border-color:var(--fg);color:var(--chip-done-fg)}
+  .d.done.on{background:var(--fg);border-color:var(--fg);color:var(--chip-done-on-fg)}
 
   .bar-tools{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
