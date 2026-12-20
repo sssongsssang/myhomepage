@@ -46,6 +46,8 @@
     --lh-sm:1.45;
     --lh-td:1.5;
     --note-gap:5px;
+    --note-pad:16px;
+    --note-t:var(--accent);
     --sans:system-ui,-apple-system,"Roboto","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     --seal:#0055a4;
   }
@@ -57,6 +59,7 @@
     --lh-sm:1.35;
     --lh-td:1.36;
     --note-gap:3px;
+    --note-pad:11px;
   }
   html[data-gap="xtight"]{
     --row-pad:3px;
@@ -66,6 +69,7 @@
     --lh-sm:1.32;
     --lh-td:1.32;
     --note-gap:2px;
+    --note-pad:8px;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -90,9 +94,11 @@
       --cal-done-bg:#4a4946;
       --cal-done-fg:#d5d1c9;
       --seal:#2f66c0;
+      --note-t:#7ea6ff;
     }
   }
-  /* reader text size: 작게(0.88) · 보통(1) · 크게(1.12) · 아주 크게(1.26) */
+  /* reader text size: 아주 작게(0.78) · 작게(0.88) · 보통(1) · 크게(1.12) · 아주 크게(1.26) */
+  html[data-fs="xsm"]{--fs:0.78}
   html[data-fs="sm"]{--fs:0.88}
   html[data-fs="lg"]{--fs:1.12}
   html[data-fs="xl"]{--fs:1.26}
@@ -146,6 +152,7 @@
   .fs-btn:active{transform:scale(.96)}
   .fs-btn .g{font-size:12px;font-weight:700;line-height:1;letter-spacing:0}
   .fs-btn .nm{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1;white-space:nowrap}
+  html[data-fs="xsm"] .fs-btn .g{font-size:9.5px}
   html[data-fs="sm"] .fs-btn .g{font-size:10.5px}
   html[data-fs="lg"] .fs-btn .g{font-size:15px}
   html[data-fs="xl"] .fs-btn .g{font-size:18px}
@@ -153,13 +160,15 @@
   .dates{
     display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
   }
   .dates::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:0;border-radius:999px;background:var(--chip);color:var(--fg);
     font:inherit;font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;
-    white-space:nowrap;transition:background .15s,color .15s;
+    white-space:nowrap;transition:background .15s,color .15s;scroll-snap-align:start;
   }
+  .chip.basic-chip{scroll-snap-align:none}
   .chip[aria-current="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
   .chip.done:not([aria-current="true"]){background:var(--done-bg);box-shadow:inset 0 0 0 1px var(--done-line);color:var(--chip-done-fg)}
   /* 완료됐어도 선택은 흰 바탕으로 — 완료 표시는 글자 회색만 */
@@ -182,6 +191,13 @@
     padding:8px 0 2px
   }
   .bar-left{display:flex;align-items:center;gap:6px}
+  .dtog{
+    border:1px solid var(--line);background:var(--bg);color:var(--muted);
+    font:inherit;font-size:11.5px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .dtog:active{transform:scale(.97)}
+  .dtog.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
   .tool-btn{
     display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
     border:1px solid var(--line);background:var(--bg);color:var(--muted);
@@ -247,7 +263,7 @@
 
   section{margin:0 0 34px}
   h2{
-    display:flex;align-items:baseline;gap:8px;
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
     font-size:13px;font-weight:700;color:var(--muted);
     letter-spacing:.02em;margin:0 0 12px;padding:0;
   }
@@ -255,7 +271,7 @@
     font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
     font-size:12px;font-weight:500;opacity:.7;
   }
-  h2 .tools{margin-left:auto;display:flex;gap:12px;align-items:center}
+  h2 .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:flex-end}
   .link{
     border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;
     padding:2px 0;cursor:pointer;
@@ -272,6 +288,16 @@
   .fr{display:block;font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere}
   .line-ipa{display:block;margin-top:5px;font-family:var(--sans);font-size:calc(15px * var(--fs));line-height:1.5;color:var(--muted);opacity:1;overflow-wrap:anywhere}
   .line-ipa[hidden]{display:none}
+  .line-en,.line-ko{display:block;margin-top:5px;font-family:var(--sans);font-size:calc(15px * var(--fs));line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+  .line-ko{word-break:keep-all}
+  .line-en[hidden],.line-ko[hidden]{display:none}
+  /* 대화 단어 탭: 평소엔 원문 그대로, 탭한 단어만 살짝 하이라이트 */
+  .fr-w{color:inherit}
+  .fr-w.on{background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:4px;box-shadow:0 1px 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+  .wbox{margin-top:8px;padding:7px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft)}
+  .wbox table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .wbox td{border-bottom:0;padding:1px 0;font-size:calc(14.5px * var(--fs));line-height:var(--lh-td)}
+  .wbox td+td{padding-left:9px}
   .link.on{color:var(--fg);font-weight:700}
   .play{
     flex:0 0 34px;width:34px;height:34px;border:0;border-radius:50%;
@@ -341,24 +367,22 @@
   /* notes */
   ul.notes{list-style:none;margin:0;padding:0}
   ul.notes li{
-    padding:var(--row-pad-xs) 0;border-top:1px solid var(--line);font-size:calc(15px * var(--fs));line-height:var(--lh);
+    padding:var(--note-pad) 0;border-top:1px solid var(--line);font-size:calc(15px * var(--fs));line-height:var(--lh);
     word-break:keep-all;overflow-wrap:anywhere;
   }
   ul.notes li:first-child{border-top:0;padding-top:2px}
   ul.notes b{font-weight:700}
-  /* 노트: 제목은 한 줄로 떼고, 본문은 문장·불릿 단위로 나눠 읽는다 */
-  .note-t{display:block;font-weight:700;line-height:var(--lh-sm);margin-bottom:var(--note-gap)}
-  .note-p{display:block;line-height:var(--lh)}
-  .note-p + .note-p{margin-top:2px}
+  /* 노트: 제목은 포인트 블루, 설명은 본문색, 예문은 왼쪽 선 + 연한 회색 */
+  .note-t{display:block;font-weight:700;line-height:var(--lh-sm);margin-bottom:6px;color:var(--note-t);font-size:calc(15.5px * var(--fs))}
+  .note-p{display:block;line-height:var(--lh);color:var(--fg)}
+  .note-p + .note-p{margin-top:3px}
   .note-li{
-    display:block;position:relative;padding-left:14px;line-height:var(--lh);
+    display:block;position:relative;padding-left:11px;line-height:var(--lh);color:var(--muted);
+    border-left:2px solid var(--line);
   }
-  .note-li + .note-li{margin-top:2px}
-  .note-li::before{
-    content:"";position:absolute;left:4px;top:.66em;width:4px;height:4px;
-    border-radius:50%;background:var(--muted);
-  }
-  .note-p + .note-li,.note-li + .note-p{margin-top:5px}
+  .note-li b{font-weight:600}
+  .note-li + .note-li{margin-top:0;padding-top:6px}
+  .note-p + .note-li,.note-li + .note-p{margin-top:9px}
 
   .empty{font-size:calc(14px * var(--fs));color:var(--muted)}
   footer{
@@ -443,7 +467,7 @@
   /* 글씨 크기는 첫 그림 전에 적용해 깜빡임을 막는다. */
   try{
     var frbFs = localStorage.getItem("frb.fs");
-    if (frbFs === "sm" || frbFs === "lg" || frbFs === "xl") document.documentElement.setAttribute("data-fs", frbFs);
+    if (frbFs === "xsm" || frbFs === "sm" || frbFs === "lg" || frbFs === "xl") document.documentElement.setAttribute("data-fs", frbFs);
     var frbGap = localStorage.getItem("frb.gap");
     if (frbGap === "tight" || frbGap === "xtight") document.documentElement.setAttribute("data-gap", frbGap);
   }catch(e){}
@@ -492,7 +516,7 @@
     <div>
       <section id="sec-dialogue">
         <h2><span class="n">1</span>대화
-          <span class="tools"><button class="link" id="toggleIpa" type="button">발음 보기</button><button class="link" id="playAll" type="button">전체 듣기</button></span>
+          <span class="tools"><button class="dtog" id="toggleIpa" type="button">발음 보기</button><button class="dtog" id="toggleEnDlg" type="button">영문 보기</button><button class="dtog" id="toggleKoDlg" type="button">해석 보기</button><button class="dtog" id="playAll" type="button">전체 듣기</button></span>
         </h2>
         <div class="section-body" id="dialogue"></div>
       </section>
@@ -568,6 +592,11 @@
   var qi = 0;
   var enOpen = true;
   var koOpen = true;
+  var enDlgOpen = false;    // 대화 문장 아래 영문 (기본 숨김)
+  var koDlgOpen = false;    // 대화 문장 아래 한글 해석 (기본 숨김)
+  var openWord = null;      // 인라인 단어 설명 박스 { line, tok }
+  var wm = null;            // 현재 이슈의 단어 매칭 정보
+  var pendingDate = null;   // 날짜 칩 클릭 선반영 중인 날짜
 
   var audio = window.createDeviceSpeaker("fr-FR");
   audio.preload = "auto";
@@ -700,9 +729,9 @@
 
   /* ---------- 노트(핵심 문법 · 표현 노트) ---------- */
 
-  /* 본문에서 굵게 표시한 **...**를 <b>로 살린다(esc 뒤에 적용). */
+  /* 본문에서 굵게 표시한 **...**와 `...`를 <b>로 살린다(esc 뒤에 적용). */
   function inlineHtml(s){
-    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<b>$1</b>");
   }
 
   /* 마침표 뒤가 진짜 문장 끝인지 볼 때 약어·숫자는 자르지 않는다. */
@@ -804,10 +833,10 @@
   /* ---------- 글씨 크기 ---------- */
 
   var FS_KEY = "frb.fs";
-  var FS_VALS = ["sm", "md", "lg", "xl"];
-  var FS_NAMES = ["작게", "보통", "크게", "아주 크게"];
+  var FS_VALS = ["xsm", "sm", "md", "lg", "xl"];
+  var FS_NAMES = ["아주 작게", "작게", "보통", "크게", "아주 크게"];
   var fsIdx = FS_VALS.indexOf(document.documentElement.getAttribute("data-fs") || "md");
-  if (fsIdx < 0) fsIdx = 0;
+  if (fsIdx < 0) fsIdx = FS_VALS.indexOf("md");
 
   function applyFs(idx){
     fsIdx = Math.max(0, Math.min(FS_VALS.length - 1, idx));
@@ -854,6 +883,125 @@
       el.hidden = !showIpa;
     });
   }
+  function applyDlgEnVis(){
+    var b = $("toggleEnDlg");
+    if (b){
+      b.classList.toggle("on", enDlgOpen);
+      b.textContent = enDlgOpen ? "영문 접기" : "영문 보기";
+    }
+    Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-en"), function(el){
+      el.hidden = !enDlgOpen;
+    });
+  }
+  function applyDlgKoVis(){
+    var b = $("toggleKoDlg");
+    if (b){
+      b.classList.toggle("on", koDlgOpen);
+      b.textContent = koDlgOpen ? "해석 접기" : "해석 보기";
+    }
+    Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ko"), function(el){
+      el.hidden = !koDlgOpen;
+    });
+  }
+
+  /* ---------- 대화 단어 탭 → 문장 아래 인라인 설명 ---------- */
+
+  function frNorm(s){
+    var t = String(s == null ? "" : s);
+    try { t = t.normalize("NFC"); } catch (e) {}
+    t = t.toLowerCase().replace(/\u2019/g, "'");
+    return t.replace(/^[^0-9a-z\u00e0-\u00ff']+|[^0-9a-z\u00e0-\u00ff']+$/g, "");
+  }
+  /* 서버의 토큰 규칙(공백 + 축약 l', c', d', s', j', n', m', t', qu' 단위)과 같게 split */
+  function frTokens(text){
+    var t = String(text == null ? "" : text).replace(/\u2019/g, "'");
+    t = t.replace(/([0-9A-Za-z\u00c0-\u024f])'/g, "$1' ");
+    var out = [];
+    t.split(/\s+/).forEach(function(x){ var n = frNorm(x); if (n) out.push(n); });
+    return out;
+  }
+  var FR_TOK_RE = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*['\u2019]?/gu;
+  function buildWordMatch(issue){
+    var words = (issue && issue.words) || [];
+    var dlg = (issue && issue.dialogue) || [];
+    var flat = [], offsets = [];
+    dlg.forEach(function(l){
+      offsets.push(flat.length);
+      frTokens(l.fr).forEach(function(t){ flat.push(t); });
+    });
+    var map = {};
+    words.forEach(function(w, i){
+      var k = frNorm(w.term);
+      if (k && !(k in map)) map[k] = i;
+      var k2 = k.replace(/'+$/, "");
+      if (k2 && !(k2 in map)) map[k2] = i;
+    });
+    var occ = flat.length > 0 && words.length === flat.length && flat.every(function(t, i){
+      return frNorm(words[i].term) === t;
+    });
+    return { occ: occ, flat: flat, offsets: offsets, map: map };
+  }
+  function wordIndexFor(li, ti, tok){
+    if (!wm || !state.issue) return -1;
+    if (wm.occ){
+      var g = wm.offsets[li] + ti;
+      if (wm.flat[g] === tok && state.issue.words[g]) return g;
+    }
+    if (Object.prototype.hasOwnProperty.call(wm.map, tok)) return wm.map[tok];
+    var k = tok.replace(/'+$/, "");
+    if (k && Object.prototype.hasOwnProperty.call(wm.map, k)) return wm.map[k];
+    return -1;
+  }
+  /* 원문 글자·공백·구두점은 그대로 두고 단어 토큰만 탭 가능한 span으로 감싼다. */
+  function frWordsHtml(text, lineIdx){
+    var raw = String(text == null ? "" : text);
+    var html = "", last = 0, ti = 0, m;
+    FR_TOK_RE.lastIndex = 0;
+    while ((m = FR_TOK_RE.exec(raw))){
+      if (m.index > last) html += esc(raw.slice(last, m.index));
+      var tok = m[0];
+      var wi = wordIndexFor(lineIdx, ti, frNorm(tok));
+      if (wi >= 0){
+        html += '<span class="fr-w" data-l="' + lineIdx + '" data-t="' + ti + '" data-w="' + wi + '">' + esc(tok) + '</span>';
+      } else {
+        html += esc(tok);
+      }
+      ti++;
+      last = m.index + tok.length;
+    }
+    if (last < raw.length) html += esc(raw.slice(last));
+    return html;
+  }
+  function closeWordBox(){
+    openWord = null;
+    var host = $("dialogue");
+    if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll(".fr-w.on"), function(el){ el.classList.remove("on"); });
+    Array.prototype.forEach.call(host.querySelectorAll(".wbox"), function(el){ el.remove(); });
+  }
+  function toggleWord(el){
+    var lineIdx = parseInt(el.getAttribute("data-l"), 10);
+    var tokIdx = parseInt(el.getAttribute("data-t"), 10);
+    var wi = parseInt(el.getAttribute("data-w"), 10);
+    var w = state.issue && state.issue.words && state.issue.words[wi];
+    if (!w) return;
+    var same = !!(openWord && openWord.line === lineIdx && openWord.tok === tokIdx);
+    closeWordBox();
+    if (same) return;
+    openWord = { line: lineIdx, tok: tokIdx };
+    el.classList.add("on");
+    var txt = $("dialogue").querySelector('.line[data-line="' + lineIdx + '"] .line-txt');
+    if (!txt) return;
+    var box = document.createElement("div");
+    box.className = "wbox";
+    box.innerHTML = '<table><colgroup><col class="w"><col></colgroup><tbody><tr>'
+      + '<td class="term">' + esc(w.term)
+      + (w.ipa ? '<span class="word-ipa">' + esc(w.ipa) + '</span>' : '')
+      + (w.base ? '<span class="base">원형 ' + esc(w.base) + '</span>' : '')
+      + '</td><td class="desc"><span class="meaning">' + esc(w.meaning) + '</span>'
+      + descMetaHtml(w) + '</td></tr></tbody></table>';
+    txt.appendChild(box);
+  }
   function parseLevel(lv){
     var s = String(lv || "");
     if (/고급|C1|C2/i.test(s)) return { tier: 5, label: "고급" };
@@ -872,11 +1020,29 @@
   }
   function alignActiveDate(){
     var box = $("dates");
-    var act = box && box.querySelector('.chip:not(.basic-chip)[aria-current="true"]');
-    var bc = box && box.querySelector('.basic-chip');
-    if (!box || !act) return;
-    var leftOffset = bc ? (bc.offsetWidth + 10) : 20;
-    box.scrollLeft = Math.max(0, act.offsetLeft - leftOffset - 20);
+    if (!box) return;
+    var act = box.querySelector('.chip:not(.basic-chip)[aria-current="true"]');
+    if (!act) return;
+    var bc = box.querySelector(".basic-chip");
+    /* 기초 정리 칩은 왼쪽에 고정(sticky)이라 그 오른쪽 시작선에 맞춘다. */
+    var target = bc ? (bc.offsetWidth + 10) : (parseFloat(getComputedStyle(box).paddingLeft) || 0);
+    box.style.scrollPaddingLeft = target + "px";
+    var br = box.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    box.scrollLeft = Math.max(0, box.scrollLeft + (ar.left - br.left) - target);
+  }
+  function setActiveChip(date){
+    var box = $("dates");
+    if (!box) return;
+    var bc = box.querySelector(".basic-chip");
+    if (bc) bc.removeAttribute("aria-current");
+    Array.prototype.forEach.call(box.querySelectorAll(".chip:not(.basic-chip)"), function(el){
+      if (el.getAttribute("data-date") === date) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
+    });
+    alignActiveDate();
+  }
+  function scrollTopNow(){
+    try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) { window.scrollTo(0, 0); }
   }
   function renderDoneBtn(){
     var b = $("doneBtn");
@@ -906,6 +1072,7 @@
       b.type = "button";
       b.className = "chip" + (doneMap[d.date] ? " done" : "");
       b.innerHTML = esc(chipDate(d.date));
+      b.setAttribute("data-date", d.date);
       b.setAttribute("aria-label", d.label + " · " + d.title);
       if (mode !== "basics" && d.date === state.date) b.setAttribute("aria-current","true");
       b.addEventListener("click", function(){ openDate(d.date, true); });
@@ -1012,14 +1179,18 @@
       notice.hidden = true;
     }
 
-    /* 1. 대화 (+ 문장 아래 발음) */
+    /* 1. 대화 (+ 문장 아래 발음·영문·해석) */
+    openWord = null;
+    wm = buildWordMatch(issue);
     var dlg = $("dialogue");
     dlg.innerHTML = issue.dialogue.map(function(l, i){
       return '<div class="line" data-line="' + i + '">'
         + '<span class="who">' + esc(l.who) + '</span>'
         + '<div class="line-txt">'
-        + '<span class="fr">' + esc(l.fr) + '</span>'
+        + '<span class="fr">' + frWordsHtml(l.fr, i) + '</span>'
         + (l.ipa ? '<span class="line-ipa"' + (showIpa ? '' : ' hidden') + '>' + esc(formatIpa(l.ipa)) + '</span>' : '')
+        + (l.en ? '<span class="line-en"' + (enDlgOpen ? '' : ' hidden') + '>' + esc(l.en) + '</span>' : '')
+        + (l.ko ? '<span class="line-ko"' + (koDlgOpen ? '' : ' hidden') + '>' + esc(l.ko) + '</span>' : '')
         + '</div>'
         + '<button class="play" type="button" data-play="' + i + '" aria-label="' + i + '번째 대사 듣기">'
         + '<svg class="tri" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.4v9.2L10.4 6z" fill="currentColor"/></svg>'
@@ -1027,7 +1198,11 @@
         + '</button></div>';
     }).join("");
     if ($("toggleIpa")) $("toggleIpa").onclick = function(){ showIpa = !showIpa; applyIpaVis(); };
+    if ($("toggleEnDlg")) $("toggleEnDlg").onclick = function(){ enDlgOpen = !enDlgOpen; applyDlgEnVis(); };
+    if ($("toggleKoDlg")) $("toggleKoDlg").onclick = function(){ koDlgOpen = !koDlgOpen; applyDlgKoVis(); };
     applyIpaVis();
+    applyDlgEnVis();
+    applyDlgKoVis();
 
     /* 2. 발음(하단 별도 섹션은 숨기고 문장 아래로 통합) */
     $("sec-ipa").hidden = true;
@@ -1361,6 +1536,16 @@
     speakBasics(basicsFlat[idx], btn);
   });
 
+  /* 대화 단어 탭: 같은 단어를 다시 누르거나 바깥을 누르면 닫고, 다른 단어를 누르면 그 설명으로 바꿔 연다. */
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    var w = t && t.closest && t.closest(".fr-w");
+    var dlgHost = $("dialogue");
+    if (w && dlgHost && dlgHost.contains(w)){ toggleWord(w); return; }
+    if (t && t.closest && t.closest(".wbox")) return;
+    if (openWord) closeWordBox();
+  });
+
   $("playAll").addEventListener("click", function(){
     if (queue){ stopAll(true); return; }
     if (!state.issue || !state.issue.dialogue.length) return;
@@ -1385,25 +1570,39 @@
 
   function openDate(date, noSmooth){
     if (!date) return;
-    if (date === state.date && state.issue){
-      if (mode === "basics") showIssue();
+    if (date === state.date && state.issue && mode !== "basics"){
+      /* 로딩 중이던 다른 날짜를 취소하고 원래 날짜로 되돌린다. */
+      if (pendingDate){ pendingDate = null; setActiveChip(state.date); }
+      alignActiveDate();
       return;
     }
+    /* 클릭 즉시: 날짜 칩 하이라이트·왼쪽 정렬·최상단 이동을 먼저 반영하고 본문이 뒤따른다. */
+    pendingDate = date;
+    setActiveChip(date);
+    scrollTopNow();
     if (issueCache[date]){
+      pendingDate = null;
       renderIssue(issueCache[date]);
+      scrollTopNow();
       try { sessionStorage.setItem("frb.date", date); } catch (e) {}
-      if (!noSmooth) window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
     fetch("data/issues/" + encodeURIComponent(date) + ".json")
       .then(function(r){ if (!r.ok) throw new Error("issue"); return r.json(); })
       .then(function(j){
         if (!j || !j.issue) throw new Error("issue");
+        if (pendingDate && pendingDate !== date) return;
+        pendingDate = null;
         renderIssue(j.issue);
+        scrollTopNow();
         try { sessionStorage.setItem("frb.date", j.issue.date); } catch (e) {}
-        window.scrollTo({ top: 0, behavior: "auto" });
       })
-      .catch(function(){});
+      .catch(function(){
+        if (pendingDate === date){
+          pendingDate = null;
+          setActiveChip(state.date || "");
+        }
+      });
   }
 
   function initExtras(){
@@ -1609,6 +1808,7 @@
   function refreshLatest(){
     fetch("data/index.json", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(data){
       if (!data || !data.issue || !data.dates) return;
+      if (pendingDate) return;
       state.dates = data.dates;
       renderDates();
       if (!userPickedPast && mode !== "basics" && data.issue.date !== state.date){

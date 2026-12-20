@@ -134,12 +134,14 @@ try{
   .when{margin:6px 0 0;font-size:12.5px;color:var(--fg2);word-break:keep-all}
   .when b{font-weight:600;color:var(--fg)}
 
-  .dates{display:flex;gap:7px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 10px;scrollbar-width:none}
+  .dates{display:flex;gap:7px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 10px;scrollbar-width:none;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
   .dates::-webkit-scrollbar{display:none}
   .d{
     flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
     background:var(--card);color:var(--fg);font-size:12.5px;font-weight:600;
-    font-family:var(--mono);letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap
+    font-family:var(--mono);letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    scroll-snap-align:start
   }
   .d.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
   .d.done:not(.on){background:var(--done-bg);border-color:var(--done-line);color:var(--chip-done-fg)}
@@ -195,6 +197,8 @@ try{
   .line-txt{flex:1;min-width:0}
   .zh{margin:0;font-family:var(--han);font-size:calc(17px * var(--fs));line-height:var(--lh);letter-spacing:.01em;word-break:break-word}
   .line-py{margin:var(--py-gap) 0 0;font-family:var(--mono);font-size:calc(14px * var(--fs));line-height:var(--lh-py);color:var(--fg3);word-break:break-word}
+  .line-ko{margin:var(--py-gap) 0 0;font-family:var(--sans);font-size:calc(14px * var(--fs));line-height:var(--lh-py);color:var(--fg3);word-break:keep-all;overflow-wrap:anywhere}
+  .line-ko[hidden]{display:none}
   .pb{
     flex:none;width:30px;height:30px;align-self:flex-start;margin-top:1px;border-radius:50%;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
@@ -267,6 +271,29 @@ try{
   .w{font-family:var(--han);font-size:calc(15px * var(--fs));font-weight:500;line-height:var(--vocab-lh);word-break:break-word}
   .p{display:block;font-family:var(--mono);font-size:calc(10.5px * var(--fs));line-height:var(--p-lh);color:var(--fg3);margin-top:1px;word-break:break-word}
   .m{color:var(--fg2);font-size:calc(13.5px * var(--fs));line-height:var(--vocab-lh)}
+  /* 단어장 별표: 행 높이(--vocab-pad/--vocab-lh)를 키우지 않도록 글자 높이에 맞춘다 */
+  td.starcell{width:26px;padding-left:2px;padding-right:0;text-align:right}
+  thead th.starth{width:26px;padding:0}
+  .star{
+    display:inline-block;width:26px;padding:0;border:0;background:none;cursor:pointer;
+    font:inherit;font-size:calc(15px * var(--fs));line-height:var(--vocab-lh);color:var(--fg3);text-align:center;
+    vertical-align:top;border-radius:6px
+  }
+  .star:active{transform:scale(.9)}
+  .star.on{color:var(--accent)}
+  /* 단어장 모아보기 */
+  .wb-box{max-height:78vh;display:flex;flex-direction:column}
+  .wb-list{overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+  .wb-empty{margin:18px 0;text-align:center;font-size:13px;line-height:1.7;color:var(--fg3)}
+  .wb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+  .wb-item:first-child{border-top:0}
+  .wb-main{flex:1 1 auto;min-width:0}
+  .wb-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .wb-word{font-family:var(--han);font-size:16px;font-weight:600;color:var(--fg)}
+  .wb-date{font-size:11px;font-weight:600;color:var(--fg3)}
+  .wb-py{margin-top:1px;font-family:var(--mono);font-size:11.5px;color:var(--fg3);overflow-wrap:anywhere}
+  .wb-mean{margin-top:2px;font-size:13px;line-height:1.5;color:var(--fg2);word-break:keep-all;overflow-wrap:anywhere}
+  .wb-remove{flex:none;margin-top:2px;font-size:16px}
 
   /* 부연 */
   .note + .note{margin-top:18px}
@@ -317,6 +344,7 @@ try{
       <div class="bar-left">
         <button class="tool-btn" id="calBtn" type="button">📅 달력 보기</button>
         <button class="tool-btn" id="todayBtn" type="button">오늘</button>
+        <button class="tool-btn" id="wbBtn" type="button">★ 단어장 (0)</button>
       </div>
       <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
     </div>
@@ -328,7 +356,7 @@ try{
     <div class="msg" id="msg">불러오는 중…</div>
 
     <section id="s1" hidden>
-      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
+      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="toggleKoDlg" type="button">해석 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
       <div id="dialogue"></div>
     </section>
 
@@ -340,7 +368,7 @@ try{
     <section id="s4" hidden>
       <h2><span class="n">3</span>주요 어휘</h2>
       <table>
-        <thead><tr><th>단어</th><th>뜻</th></tr></thead>
+        <thead><tr><th>단어</th><th>뜻</th><th class="starth"></th></tr></thead>
         <tbody id="vocab"></tbody>
       </table>
     </section>
@@ -367,6 +395,15 @@ try{
     <p class="cal-sub" id="calSub"></p>
     <div class="cal-wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="cal-grid" id="calGrid"></div>
+  </div>
+</div>
+<div class="cal-back" id="wbModal" hidden>
+  <div class="cal-box wb-box" role="dialog" aria-modal="true" aria-label="단어장">
+    <div class="cal-head">
+      <span class="cal-title" id="wbTitle">★ 단어장</span>
+      <button class="cal-ic" id="wbClose" type="button" aria-label="단어장 닫기">✕</button>
+    </div>
+    <div class="wb-list" id="wbList"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -440,15 +477,114 @@ try{
   var doneMap = {};
   try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { doneMap = {}; }
   var showPinyin = false;
+  var showKoDlg = false;     /* 대화 문장 아래 한글 해석 (기본 숨김) */
   var issueCache = {};
   var calYM = null;
   var swipeReset = null;   /* initExtras 가 채운다 */
+  var pendingPick = null;  /* 날짜 칩 클릭 선반영 중인 날짜 */
 
+  /* ── 단어장 (★) ── */
+  var WB_KEY = 'zhb.wordbook.v1';
+  var SAVE_URL = '';
+  var wbList = [];
+  try {
+    var _wb = JSON.parse(localStorage.getItem(WB_KEY) || '[]');
+    if (Array.isArray(_wb)) wbList = _wb.filter(function(x){ return x && x.word; });
+  } catch (e) { wbList = []; }
+  function wbKeyOf(date, word){ return String(date || '') + '|' + String(word || ''); }
+  function wbHas(k){ return wbList.some(function(x){ return wbKeyOf(x.date, x.word) === k; }); }
+  function syncSaved(){
+    if (!SAVE_URL) return;
+    try {
+      fetch(SAVE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bookmarks: wbList, done: doneMap })
+      }).catch(function(){});
+    } catch (e) {}
+  }
   function saveDone(){
     try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
   }
+  function saveWordbook(){
+    try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
+    syncSaved();
+  }
+  function updateWbBtn(){
+    var b = $('wbBtn');
+    if (b) b.textContent = '★ 단어장 (' + wbList.length + ')';
+  }
+  function refreshStars(){
+    var host = $('vocab');
+    if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('.star'), function(b){
+      var on = wbHas(b.getAttribute('data-wkey'));
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★' : '☆';
+      b.setAttribute('aria-label', on ? '단어장에서 빼기' : '단어장에 저장');
+    });
+  }
+  function toggleBookmark(date, word, pinyin, meaning){
+    if (!word) return;
+    var k = wbKeyOf(date, word);
+    var idx = -1;
+    for (var i = 0; i < wbList.length; i++){
+      if (wbKeyOf(wbList[i].date, wbList[i].word) === k){ idx = i; break; }
+    }
+    if (idx >= 0) wbList.splice(idx, 1);
+    else wbList.unshift({ date: date, word: word, pinyin: pinyin || '', meaning: meaning || '' });
+    saveWordbook();
+    updateWbBtn();
+    refreshStars();
+    if ($('wbModal') && !$('wbModal').hidden) renderWb();
+  }
+  function fmtShortDate(s){
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return s || '';
+    return (+p[1]) + '/' + (+p[2]);
+  }
+  function renderWb(){
+    var host = $('wbList');
+    var title = $('wbTitle');
+    if (title) title.textContent = '★ 단어장 (' + wbList.length + ')';
+    if (!host) return;
+    if (!wbList.length){
+      host.innerHTML = '<p class="wb-empty">아직 저장한 단어가 없어요.<br>주요 어휘 오른쪽 ☆를 누르면 여기에 모여요.</p>';
+      return;
+    }
+    host.innerHTML = wbList.map(function(x){
+      var k = wbKeyOf(x.date, x.word);
+      return '<div class="wb-item">'
+        + '<div class="wb-main">'
+        + '<div class="wb-top"><span class="wb-word">' + esc(x.word) + '</span><span class="wb-date">' + esc(fmtShortDate(x.date)) + '</span></div>'
+        + (x.pinyin ? '<div class="wb-py">' + esc(x.pinyin) + '</div>' : '')
+        + '<div class="wb-mean">' + esc(x.meaning) + '</div>'
+        + '</div>'
+        + '<button class="star on wb-remove" type="button" data-wkey="' + esc(k) + '" aria-label="단어장에서 빼기">★</button>'
+        + '</div>';
+    }).join('');
+  }
+  function openWb(){ renderWb(); $('wbModal').hidden = false; }
+  function mergeSaved(sv){
+    if (!sv || typeof sv !== 'object') return;
+    if (sv.done && typeof sv.done === 'object'){
+      var changed = false;
+      Object.keys(sv.done).forEach(function(k){
+        if (sv.done[k] && !doneMap[k]){ doneMap[k] = true; changed = true; }
+      });
+      if (changed) saveDone();
+    }
+    var hasLocal = false;
+    try { hasLocal = localStorage.getItem(WB_KEY) !== null; } catch (e) { hasLocal = true; }
+    if (!hasLocal && Array.isArray(sv.bookmarks)){
+      wbList = sv.bookmarks.filter(function(x){ return x && x.word; });
+      try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
+    }
+    updateWbBtn();
+  }
   function parseLevel(lv){
     var s = String(lv || '');
+    if (/중고급|중상급/.test(s)) return { tier: 3, label: '중고급' };
     if (/고급|C1|C2/i.test(s)) return { tier: 5, label: '고급' };
     if (/중상급|B2/i.test(s)) return { tier: 4, label: '중상급' };
     if (/중급|B1/i.test(s)) return { tier: 3, label: '중급' };
@@ -465,10 +601,24 @@ try{
   }
   function alignActiveDate(){
     var box = $('dates');
-    var act = box && box.querySelector('.d.on');
-    if (!box || !act) return;
-    var pad = 20;
-    box.scrollLeft = Math.max(0, act.offsetLeft - pad);
+    if (!box) return;
+    var act = box.querySelector('.d.on');
+    if (!act || !act.getClientRects().length) return;
+    var pad = parseFloat(getComputedStyle(box).paddingLeft) || 0;
+    box.style.scrollPaddingLeft = pad + 'px';
+    var br = box.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    box.scrollLeft = Math.max(0, box.scrollLeft + (ar.left - br.left) - pad);
+  }
+  function highlightChip(date){
+    var box = $('dates');
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.d'), function(el){
+      el.classList.toggle('on', el.getAttribute('data-date') === date);
+    });
+    alignActiveDate();
+  }
+  function scrollTopNow(){
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
   }
   function renderDoneBtn(){
     var b = $('doneBtn');
@@ -482,13 +632,15 @@ try{
   function drawDates(dates){
     var box = $('dates');
     box.innerHTML = '';
+    var active = pendingPick || cur;
     (dates = dates || []).forEach(function(d){
       var b = document.createElement('button');
-      b.className = 'd' + (d.date === cur ? ' on' : '') + (doneMap[d.date] ? ' done' : '');
+      b.className = 'd' + (d.date === active ? ' on' : '') + (doneMap[d.date] ? ' done' : '');
       b.type = 'button';
+      b.setAttribute('data-date', d.date);
       b.innerHTML = esc(chipDate(d.date));
       b.title = d.title || '';
-      b.onclick = function(){ if (d.date !== cur) pick(d.date, true); };
+      b.onclick = function(){ pick(d.date, true); };
       box.appendChild(b);
     });
     box.style.display = dates.length ? 'flex' : 'none';
@@ -539,8 +691,7 @@ try{
         (function(target){
           btn.onclick = function(){
             $('calModal').hidden = true;
-            if (target !== cur) pick(target, true);
-            else alignActiveDate();
+            pick(target, true);
           };
         })(dtStr);
       }
@@ -571,6 +722,16 @@ try{
       el.hidden = !showPinyin;
     });
   }
+  function applyKoVis(){
+    var b = $('toggleKoDlg');
+    if (b){
+      b.classList.toggle('on', showKoDlg);
+      b.textContent = showKoDlg ? '해석 접기' : '해석 보기';
+    }
+    Array.prototype.forEach.call($('dialogue').querySelectorAll('.line-ko'), function(el){
+      el.hidden = !showKoDlg;
+    });
+  }
 
   function draw(iss){
     if (swipeReset) swipeReset();
@@ -589,15 +750,17 @@ try{
     var dlg = iss.dialogue || [], ph = iss.phonetics || [], tr = iss.translation || [];
     var vb = iss.vocab || [], nt = iss.notes || [];
 
-    /* 1 대화 (+ 문장 아래 병음) */
+    /* 1 대화 (+ 문장 아래 병음·해석) */
     var h = '';
     dlg.forEach(function(l, i){
       var pyText = (ph[i] && ph[i].text) || l.pinyin || '';
+      var koText = (tr[i] && tr[i].text) || '';
       h += '<div class="line">'
          + '<span class="sp">' + esc(l.speaker || '') + '</span>'
          + '<div class="line-txt">'
          + '<p class="zh">' + esc(l.text) + '</p>'
          + (pyText ? '<p class="line-py"' + (showPinyin ? '' : ' hidden') + '>' + esc(pyText) + '</p>' : '')
+         + (koText ? '<p class="line-ko"' + (showKoDlg ? '' : ' hidden') + '>' + esc(koText) + '</p>' : '')
          + '</div>'
          + '<button class="pb" type="button" data-i="' + i + '" aria-label="듣기">'
          + '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'
@@ -610,7 +773,9 @@ try{
     });
     $('playAll').onclick = playAll;
     $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); };
+    $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); };
     applyPinyinVis();
+    applyKoVis();
 
     /* 2 해석 */
     h = '';
@@ -621,15 +786,19 @@ try{
     $('translation').innerHTML = h;
     $('s3').hidden = !tr.length;
 
-    /* 3 주요 어휘 */
+    /* 3 주요 어휘 (+ ★ 단어장) */
     h = '';
     vb.forEach(function(w){
+      var wk = wbKeyOf(cur, w.word);
+      var won = wbHas(wk);
       h += '<tr><td><span class="w">' + esc(w.word) + '</span>'
          + (w.pinyin ? '<span class="p">' + esc(w.pinyin) + '</span>' : '')
-         + '</td><td><span class="m">' + esc(w.meaning) + '</span></td></tr>';
+         + '</td><td><span class="m">' + esc(w.meaning) + '</span></td>'
+         + '<td class="starcell"><button class="star' + (won ? ' on' : '') + '" type="button" data-wkey="' + esc(wk) + '" data-word="' + esc(w.word) + '" data-py="' + esc(w.pinyin || '') + '" data-m="' + esc(w.meaning || '') + '" aria-label="' + (won ? '단어장에서 빼기' : '단어장에 저장') + '">' + (won ? '★' : '☆') + '</button></td></tr>';
     });
     $('vocab').innerHTML = h;
     $('s4').hidden = !vb.length;
+    updateWbBtn();
 
     /* 4 부연 */
     h = '';
@@ -743,6 +912,7 @@ try{
       return;
     }
     latest = data.today || data.latest.date;
+    mergeSaved(data.saved);
     var saved = '';
     try { saved = sessionStorage.getItem('cb.date') || ''; } catch (e) {}
     var has = (data.dates || []).some(function(d){ return d.date === saved; });
@@ -752,19 +922,39 @@ try{
     setTimeout(function(){ drawDates(data.dates); }, 0);
   }
   function pick(date, noSmooth){
+    if (!date) return;
     try { sessionStorage.setItem('cb.date', date); } catch (e) {}
+    /* 클릭 즉시: 날짜 칩 하이라이트·왼쪽 정렬·최상단 이동을 먼저 반영하고 본문이 뒤따른다. */
+    if (date === cur && issue){
+      if (pendingPick){ pendingPick = null; highlightChip(cur); }
+      return;
+    }
+    pendingPick = date;
+    highlightChip(date);
+    scrollTopNow();
     if (issueCache[date]){
+      pendingPick = null;
       draw(issueCache[date]);
-      if (!noSmooth) window.scrollTo({top: 0, behavior: 'auto'});
+      scrollTopNow();
       return;
     }
     fetch('data/issues/' + encodeURIComponent(date) + '.json')
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.issue) { draw(j.issue); window.scrollTo({top: 0, behavior: 'auto'}); }
-        else toast('리포트를 불러오지 못했어요.');
+        if (pendingPick && pendingPick !== date) return;
+        if (j && j.issue){
+          pendingPick = null;
+          draw(j.issue);
+          scrollTopNow();
+        } else {
+          if (pendingPick === date){ pendingPick = null; highlightChip(cur); }
+          toast('리포트를 불러오지 못했어요.');
+        }
       })
-      .catch(function(){ toast('리포트를 불러오지 못했어요.'); });
+      .catch(function(){
+        if (pendingPick === date){ pendingPick = null; highlightChip(cur); }
+        toast('리포트를 불러오지 못했어요.');
+      });
   }
 
   /* ── 스와이프 · 달력 · 완료 이벤트 ── */
@@ -798,6 +988,26 @@ try{
       var target = (D && D.dates && D.dates[0] && D.dates[0].date) || latest;
       if (target) pick(target, true);
     };
+    if ($('wbBtn')) $('wbBtn').onclick = openWb;
+    if ($('wbClose')) $('wbClose').onclick = function(){ $('wbModal').hidden = true; };
+    if ($('wbModal')) $('wbModal').onclick = function(e){ if (e.target === $('wbModal')) $('wbModal').hidden = true; };  /* backdrop tap closes */
+    if ($('vocab')) $('vocab').addEventListener('click', function(ev){
+      var b = ev.target.closest && ev.target.closest('.star');
+      if (!b) return;
+      toggleBookmark(cur, b.getAttribute('data-word'), b.getAttribute('data-py'), b.getAttribute('data-m'));
+    });
+    if ($('wbList')) $('wbList').addEventListener('click', function(ev){
+      var b = ev.target.closest && ev.target.closest('.wb-remove');
+      if (!b) return;
+      var k = b.getAttribute('data-wkey');
+      for (var i = 0; i < wbList.length; i++){
+        if (wbKeyOf(wbList[i].date, wbList[i].word) === k){ wbList.splice(i, 1); break; }
+      }
+      saveWordbook();
+      updateWbBtn();
+      refreshStars();
+      renderWb();
+    });
     if ($('calClose')) $('calClose').onclick = function(){ $('calModal').hidden = true; };
     if ($('calModal')) $('calModal').onclick = function(e){ if (e.target === $('calModal')) $('calModal').hidden = true; };
     if ($('calPrev')) $('calPrev').onclick = function(){ shiftCal(-1); };
@@ -807,6 +1017,7 @@ try{
       if (doneMap[cur]) delete doneMap[cur];
       else doneMap[cur] = true;
       saveDone();
+      syncSaved();
       renderDoneBtn();
       drawDates((D && D.dates) || [{date: cur}]);
       renderCal();
@@ -993,9 +1204,11 @@ try{
   function refreshLatest(){
     fetch('data/index.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
       if (!j || !j.latest) return;
+      if (pendingPick) return;
       var wasLatest = (cur === latest);
       D = j;
       latest = j.today || j.latest.date;
+      mergeSaved(j.saved);
       drawDates(j.dates);
       if ((wasLatest || cur !== latest) && j.latest.date === latest && cur !== latest){
         draw(j.latest);
