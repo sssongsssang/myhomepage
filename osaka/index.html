@@ -9,7 +9,7 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
   /* 낮/밤 테마 — 첫 페인트 전에 정해서 깜빡임 없음
-     기본은 자동: 휴대폰의 시스템 낮/밤 설정을 따르고, 못 읽는 환경에서는 시각(06~18 낮)으로 대신해요. */
+     기본은 자동: 시스템 낮/밤 설정(prefers-color-scheme)은 보지 않고 현재 시각만으로 정해요(06~18시 낮, 그 외 밤). */
   (function(){
     var t;
     try {
@@ -17,9 +17,7 @@
       if (pref !== 'light' && pref !== 'dark') pref = 'auto';
       try { sessionStorage.removeItem('theme'); } catch(e2){}
       if (pref === 'auto'){
-        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        if (mq) t = mq.matches ? 'dark' : 'light';
-        else { var h = new Date().getHours(); t = (h >= 6 && h < 18) ? 'light' : 'dark'; }
+        var h = new Date().getHours(); t = (h >= 6 && h < 18) ? 'light' : 'dark';
       } else t = pref;
     } catch(e){
       var h2 = new Date().getHours(); t = (h2 >= 6 && h2 < 18) ? 'light' : 'dark';
@@ -247,6 +245,10 @@
     .mu-sw[aria-pressed="true"] .mu-eq i{animation:none;height:5px}
   }
   .mu-sw:active{opacity:.72}
+  /* ⏭ 다음 곡 버튼 + 현재 곡 번호(1/4) */
+  .mu-sw.mu-next{gap:2px}
+  .mu-sw .mu-nx{font-family:var(--body);font-weight:700;font-size:10.5px;line-height:1;letter-spacing:0;color:var(--ink-2)}
+  .mu-sw .mu-tr{font-family:var(--num);font-size:8.5px;font-weight:600;letter-spacing:.01em;line-height:1;opacity:.9}
 
   /* ── 기본 ───────────────────────────── */
   *{box-sizing:border-box}
@@ -425,14 +427,19 @@
     .mu-sw .mu-eq{gap:1px}
     .mu-sw .mu-eq i{width:1.4px}
   }
-  /* 아주 좁은 화면: 글자 라범을 접어 ♪·가 아이콘만 남긴다 */
-  @media (max-width:380px){
+  /* 아주 좁은 화면(390px 포함): 글자 라벨을 접어 ♪·가 아이콘과 ⏭ 1/4 만 남긴다 */
+  @media (max-width:430px){
     h1{font-size:clamp(28px,9.4vw,44px)}
     .fs-sw .fl{display:none}
     .fs-sw{padding:3px 6px 4px;gap:0}
     .mu-sw .mu-lb{display:none}
     .mu-sw .mu-eq{display:none}
     .mu-sw{padding:3px 7px 4px;gap:0}
+    .mu-sw.mu-next{gap:2px;padding:3px 6px 4px}
+    .mu-sw .mu-tr{font-size:8px}
+    .theme-sw{padding:2px}
+    .theme-sw button{padding:3px 4px 4px;gap:2px;font-size:calc(9px*var(--fs));letter-spacing:.01em}
+    .theme-sw button .gl{font-size:9px}
   }
 
   /* ── 판화 SVG 색 ─────────────────────── */
@@ -2055,7 +2062,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
 </script><!--/upd-js-->
 </head>
 <body>
-<audio id="bgmAudio" src="bgm.mp3" loop preload="metadata" playsinline></audio>
+<audio id="bgmAudio" src="bgm2.mp3" preload="metadata" playsinline></audio>
 <div class="wrap">
 
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -2174,6 +2181,9 @@ window.updMark = function (STAMP, ADOPT, CFG) {
         <button type="button" class="mu-sw" id="bgmBtn" aria-pressed="false" aria-label="배경음악: 꺼짐" title="배경음악 켜기·끄기">
           <span class="mu-ic" aria-hidden="true">♪</span><span class="mu-lb">음악</span><span class="mu-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
+        <button type="button" class="mu-sw mu-next" id="bgmNext" aria-label="다음 곡 (1/4)" title="다음 곡">
+          <span class="mu-nx" aria-hidden="true">⏭</span><span class="mu-tr" id="bgmTrack">1/4</span>
+        </button>
       </div>
     </div>
     <p class="hdr-sub">Travel Planner</p>
@@ -2278,9 +2288,9 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       </div>
     </nav>
 
-    <div class="pane on" id="pane-recap" role="tabpanel" aria-labelledby="tab-recap">
+    <div class="pane on" id="pane-recap" role="tabpanel" aria-labelledby="tab-recap" data-upd="recap" data-upd-tab="recap">
 
-      <section class="sec" data-upd="recap" data-upd-tab="recap">
+      <section class="sec">
         <div class="sec-h">
           <span class="sec-n">01</span>
           <h2 class="sec-t">여행로그</h2>
@@ -3651,16 +3661,11 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   var THEME_KEY = 'themePref';
   var themeBtns = document.querySelectorAll('.theme-sw button');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var themeMQ = null;
-  try { themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null; } catch(e){}
   var themeTimer = null;
 
   function hourTheme(){
     var h = new Date().getHours();
     return (h >= 6 && h < 18) ? 'light' : 'dark';
-  }
-  function systemTheme(){
-    return themeMQ ? (themeMQ.matches ? 'dark' : 'light') : hourTheme();
   }
   function themePref(){
     try {
@@ -3669,9 +3674,10 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     } catch(e){}
     return 'auto';
   }
-  /* 시각 폴백이 필요한 환경(구형 웹뷰)에서만 1분 확인 타이머를 하나만 돌린다 */
+  /* 자동은 시각(06~18시 낮, 그 외 밤)만 본다 — prefers-color-scheme 은 보지 않는다.
+     06시·18시 경계를 넘길 수 있게 1분마다 한 번 확인하는 타이머를 하나만 돌린다 */
   function syncThemeTimer(pref){
-    var need = (pref === 'auto' && !themeMQ);
+    var need = (pref === 'auto');
     if (need && !themeTimer){
       themeTimer = setInterval(function(){ if (themePref() === 'auto') paintTheme(); }, 60000);
     } else if (!need && themeTimer){
@@ -3680,7 +3686,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
   }
   function paintTheme(){
     var pref = themePref();
-    var t = pref === 'auto' ? systemTheme() : pref;
+    var t = pref === 'auto' ? hourTheme() : pref;
     document.documentElement.setAttribute('data-theme', t);
     if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#111013' : '#f8f3eb');
     for (var i = 0; i < themeBtns.length; i++){
@@ -3696,12 +3702,8 @@ window.updMark = function (STAMP, ADOPT, CFG) {
       paintTheme();
     });
   }
-  /* 앱을 켜 둔 상태에서 폰이 낮/밤으로 바뀌면 바로 따라간다(자동일 때만) */
-  function onSystemTheme(){ if (themePref() === 'auto') paintTheme(); }
-  if (themeMQ){
-    if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSystemTheme);
-    else if (themeMQ.addListener) themeMQ.addListener(onSystemTheme);
-  }
+  /* 앱을 다른 화면으로 보냈다 돌아오면 시각이 바뀌었을 수 있으니 자동일 때 다시 칠한다 */
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && themePref() === 'auto') paintTheme(); });
 
 
   /* ── 글씨 크기 (보통 · 크게 · 아주 크게) ─ */
@@ -3726,15 +3728,24 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     try { localStorage.setItem(FS_KEY, next); } catch(e){}
   });
 
-  /* ── 배경음악 (bgm.mp3 · 잔잔한 일본풍 연주) ─────────
+  /* ── 배경음악 (4곡 플레이리스트: bgm2 → bgm3 → bgm4 → bgm) ─────────
      · ♪음악 버튼을 누르면 바로 재생/정지.
+     · ⏭ 버튼을 누르면 다음 곡으로 넘어가 바로 재생한다(일시정지 상태여도).
+     · 곡이 끝나면 다음 곡으로 자동 전환하고, 마지막 곡 뒤에는 처음 곡으로 돌아온다.
      · 사용자가 직접 끄기 전에는, 페이지를 열고 처음 터치·클릭할 때 조용히 시작한다
        (모바일 브라우저는 제스처 없이는 소리를 틀지 못한다).
-     · 한 번 끄면(bgmMuted=1 저장) 다음 방문에는 저절로 켜지지 않는다. */
-  var BGM_KEY = 'bgmMuted', BGM_VOL = 0.28;
-  var bgmAudio = $('bgmAudio'), bgmBtn = $('bgmBtn');
-  var bgmOff = false, bgmArmed = false;
+     · 한 번 끄면(bgmMuted=1 저장) 다음 방문에는 저절로 켜지지 않는다.
+     · 고른 곡(0~3)은 bgmTrack 에 저장해 다음 방문에 이어서 튼다. */
+  var BGM_KEY = 'bgmMuted', BGM_TRACK_KEY = 'bgmTrack', BGM_VOL = 0.28;
+  var BGM_TRACKS = ['bgm2.mp3', 'bgm3.mp3', 'bgm4.mp3', 'bgm.mp3'];
+  var BGM_TITLES = ['도톤보리 밤 산책', '아리마 온천, 비 오는 밤', '오사카의 아침 햇살', '잔잔한 연주'];
+  var bgmAudio = $('bgmAudio'), bgmBtn = $('bgmBtn'), bgmNextBtn = $('bgmNext'), bgmTrackEl = $('bgmTrack');
+  var bgmOff = false, bgmArmed = false, bgmIdx = 0;
   try { bgmOff = localStorage.getItem(BGM_KEY) === '1'; } catch(e){}
+  try {
+    var bgmSaved = parseInt(localStorage.getItem(BGM_TRACK_KEY), 10);
+    if (bgmSaved >= 0 && bgmSaved < BGM_TRACKS.length) bgmIdx = bgmSaved;
+  } catch(e){}
   function bgmPlaying(){
     return !!bgmAudio && !bgmAudio.paused && !bgmAudio.ended;
   }
@@ -3742,9 +3753,14 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     if (!bgmBtn) return;
     var on = bgmPlaying();
     bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    bgmBtn.setAttribute('aria-label', on ? '배경음악: 재생 중' : '배경음악: 꺼짐');
+    bgmBtn.setAttribute('aria-label', on ? '배경음악: 재생 중 (' + (bgmIdx + 1) + '/' + BGM_TRACKS.length + ')' : '배경음악: 꺼짐');
     var ic = bgmBtn.querySelector('.mu-ic');
     if (ic) ic.textContent = on ? '♫' : '♪';
+    if (bgmTrackEl) bgmTrackEl.textContent = (bgmIdx + 1) + '/' + BGM_TRACKS.length;
+    if (bgmNextBtn){
+      bgmNextBtn.setAttribute('aria-label', '다음 곡 (' + (bgmIdx + 1) + '/' + BGM_TRACKS.length + ' · ' + BGM_TITLES[bgmIdx] + ')');
+      bgmNextBtn.setAttribute('title', '다음 곡 · ' + BGM_TITLES[(bgmIdx + 1) % BGM_TRACKS.length]);
+    }
   }
   function bgmRemember(off){
     bgmOff = off;
@@ -3763,6 +3779,23 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     if (bgmAudio) { try { bgmAudio.pause(); } catch(e){} }
     bgmPaint();
   }
+  function bgmSetTrack(i, play){
+    bgmIdx = ((i % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+    try { localStorage.setItem(BGM_TRACK_KEY, String(bgmIdx)); } catch(e){}
+    if (bgmAudio){
+      try { bgmAudio.pause(); } catch(e){}
+      bgmAudio.src = BGM_TRACKS[bgmIdx];
+      try { bgmAudio.load(); } catch(e){}
+      try { bgmAudio.volume = BGM_VOL; } catch(e){}
+    }
+    if (play) bgmPlay();
+    bgmPaint();
+  }
+  function bgmNext(){
+    bgmDisarm();
+    bgmRemember(false);
+    bgmSetTrack(bgmIdx + 1, true);
+  }
   function bgmDisarm(){
     bgmArmed = true;
     document.removeEventListener('pointerdown', bgmArm, true);
@@ -3770,20 +3803,23 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     document.removeEventListener('mousedown', bgmArm, true);
     document.removeEventListener('keydown', bgmArm, true);
   }
-  /* 첫 제스처에서 한 번만 재생 (음악 버튼을 직접 누른 경우는 버튼이 처리) */
+  /* 첫 제스처에서 한 번만 재생 (음악·다음 곡 버튼을 직접 누른 경우는 버튼이 처리) */
   function bgmArm(e){
     if (bgmArmed) return;
     if (bgmBtn && e && e.target && bgmBtn.contains(e.target)) return;
+    if (bgmNextBtn && e && e.target && bgmNextBtn.contains(e.target)) return;
     bgmDisarm();
     if (bgmOff || bgmPlaying()) return;
     bgmPlay();
   }
   if (bgmAudio){
+    try { bgmAudio.volume = BGM_VOL; } catch(e){}
+    /* 저장된 곡이 있으면 그 곡부터 시작 */
+    if (bgmIdx !== 0){ try { bgmAudio.src = BGM_TRACKS[bgmIdx]; bgmAudio.load(); } catch(e){} }
     bgmAudio.addEventListener('play', bgmPaint);
     bgmAudio.addEventListener('pause', bgmPaint);
-    bgmAudio.addEventListener('ended', bgmPaint);
+    bgmAudio.addEventListener('ended', bgmNext);
     bgmAudio.addEventListener('error', bgmPaint);
-    try { bgmAudio.volume = BGM_VOL; } catch(e){}
   }
   bgmPaint();
   if (bgmBtn) bgmBtn.addEventListener('click', function(){
@@ -3791,6 +3827,7 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     if (bgmPlaying()){ bgmPause(); bgmRemember(true); }
     else { bgmRemember(false); bgmPlay(); }
   });
+  if (bgmNextBtn) bgmNextBtn.addEventListener('click', bgmNext);
   if (!bgmOff){
     document.addEventListener('pointerdown', bgmArm, true);
     document.addEventListener('touchstart', bgmArm, true);
@@ -3894,7 +3931,9 @@ window.updMark = function (STAMP, ADOPT, CFG) {
     map:   '2026-12-07T12:44',   // 지도·환율 · 지도
     fx:    '2026-12-07T12:44'    // 지도·환율 · 엔화 계산기
   };
-  updMark(UPD_STAMP, '2026-12-08T07:00');
+  /* ADOPT(기준 시각): 2026-12-21 02:00. 이보다 앞선 스탬프(12/17 recap 등)는 옛 '새로 바뀜'으로 띄우지 않는다.
+     앞으로 내용을 고쳐 스탬프를 이 시각보다 뒤로 올리면 그때부터 다시 '새로 바뀜'이 뜬다. */
+  updMark(UPD_STAMP, '2026-12-21T02:00');
 
   function markStuck(){
     if (!tabsEl || !mainEl) return;

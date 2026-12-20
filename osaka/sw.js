@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osaka-trip-v9';
+const CACHE_NAME = 'osaka-trip-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -23,10 +23,10 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // 배경음악(bgm.mp3)과 Range 요청은 서비스워커가 가로막지 않고 브라우저에 그대로 맡긴다.
+  // 배경음악(bgm.mp3 · bgm2~4.mp3)과 Range 요청은 서비스워커가 가로막지 않고 브라우저에 그대로 맡긴다.
   // (캐시된 200 응답을 Range 요청에 돌려주면 재생·탐색이 깨질 수 있음)
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith('bgm.mp3') || e.request.headers.has('range')) return;
+  if (/\.mp3$/i.test(url.pathname) || e.request.headers.has('range')) return;
   e.respondWith(
     fetch(e.request).catch(() => caches.match(e.request))
   );
