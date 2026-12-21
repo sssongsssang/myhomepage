@@ -209,6 +209,7 @@ try{
   .pb.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
   /* 해석 */
+  #translation[hidden]{display:none}
   .row{display:flex;align-items:baseline;gap:10px;padding:var(--row-pad-sm) 0}
   .ko{margin:0;flex:1;font-size:calc(15px * var(--fs));line-height:var(--lh-ko);word-break:keep-all}
   .row + .row{border-top:1px dashed var(--line)}
@@ -366,12 +367,12 @@ try{
     <div class="msg" id="msg">불러오는 중…</div>
 
     <section id="s1" hidden>
-      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="toggleKoDlg" type="button">해석 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
+      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 접기</button><button class="all" id="toggleKoDlg" type="button">해석 접기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
       <div id="dialogue"></div>
     </section>
 
     <section id="s3" hidden>
-      <h2><span class="n">2</span>해석</h2>
+      <h2><span class="n">2</span>해석 <span class="tools"><button class="all" id="toggleTr" type="button">해석 접기</button></span></h2>
       <div id="translation"></div>
     </section>
 
@@ -488,6 +489,9 @@ try{
   try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { doneMap = {}; }
   var showPinyin = false;
   var showKoDlg = false;     /* 대화 문장 아래 한글 해석 (기본 숨김) */
+  var TR_KEY = 'zhb.tr.v1';
+  var showTranslation = false;   /* 2번 해석 섹션 펼침 (기본 접힘) */
+  try { showTranslation = localStorage.getItem(TR_KEY) === '1'; } catch (e) {}
   var issueCache = {};
   var calYM = null;
   var swipeReset = null;   /* initExtras 가 채운다 */
@@ -734,7 +738,7 @@ try{
     var b = $('togglePy');
     if (b){
       b.classList.toggle('on', showPinyin);
-      b.textContent = showPinyin ? '병음 접기' : '병음 보기';
+      b.textContent = showPinyin ? '병음 보기' : '병음 접기';
     }
     Array.prototype.forEach.call($('dialogue').querySelectorAll('.line-py'), function(el){
       el.hidden = !showPinyin;
@@ -744,11 +748,19 @@ try{
     var b = $('toggleKoDlg');
     if (b){
       b.classList.toggle('on', showKoDlg);
-      b.textContent = showKoDlg ? '해석 접기' : '해석 보기';
+      b.textContent = showKoDlg ? '해석 보기' : '해석 접기';
     }
     Array.prototype.forEach.call($('dialogue').querySelectorAll('.line-ko'), function(el){
       el.hidden = !showKoDlg;
     });
+  }
+  function applyTrVis(){
+    var b = $('toggleTr');
+    if (b){
+      b.classList.toggle('on', showTranslation);
+      b.textContent = showTranslation ? '해석 보기' : '해석 접기';
+    }
+    if ($('translation')) $('translation').hidden = !showTranslation;
   }
 
   function draw(iss, dir){
@@ -803,6 +815,12 @@ try{
     });
     $('translation').innerHTML = h;
     $('s3').hidden = !tr.length;
+    $('toggleTr').onclick = function(){
+      showTranslation = !showTranslation;
+      try { localStorage.setItem(TR_KEY, showTranslation ? '1' : '0'); } catch (e) {}
+      applyTrVis();
+    };
+    applyTrVis();
 
     /* 3 주요 어휘 (+ ★ 단어장) */
     h = '';

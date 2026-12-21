@@ -524,7 +524,7 @@
     <div>
       <section id="sec-dialogue">
         <h2><span class="n">1</span>대화
-          <span class="tools"><button class="dtog" id="toggleIpa" type="button">발음 보기</button><button class="dtog" id="toggleEnDlg" type="button">영문 보기</button><button class="dtog" id="toggleKoDlg" type="button">해석 보기</button><button class="dtog" id="playAll" type="button">전체 듣기</button></span>
+          <span class="tools"><button class="dtog" id="toggleIpa" type="button">발음 접기</button><button class="dtog" id="toggleEnDlg" type="button">영문 접기</button><button class="dtog" id="toggleKoDlg" type="button">해석 접기</button><button class="dtog" id="playAll" type="button">전체 듣기</button></span>
         </h2>
         <div class="section-body" id="dialogue"></div>
       </section>
@@ -598,8 +598,12 @@
   var playing = null;      // index of the line being played
   var queue = null;        // indexes for 전체 듣기
   var qi = 0;
-  var enOpen = true;
-  var koOpen = true;
+  var EN_OPEN_KEY = "frb.enOpen.v1";
+  var KO_OPEN_KEY = "frb.koOpen.v1";
+  var enOpen = false;       // 2번 해석 영문 (기본 접힘)
+  var koOpen = false;       // 2번 해석 한글 (기본 접힘)
+  try { enOpen = localStorage.getItem(EN_OPEN_KEY) === "1"; } catch (e) { enOpen = false; }
+  try { koOpen = localStorage.getItem(KO_OPEN_KEY) === "1"; } catch (e) { koOpen = false; }
   var enDlgOpen = false;    // 대화 문장 아래 영문 (기본 숨김)
   var koDlgOpen = false;    // 대화 문장 아래 한글 해석 (기본 숨김)
   var openWord = null;      // 인라인 단어 설명 박스 { line, tok }
@@ -886,7 +890,7 @@
     var b = $("toggleIpa");
     if (b){
       b.classList.toggle("on", showIpa);
-      b.textContent = showIpa ? "발음 접기" : "발음 보기";
+      b.textContent = showIpa ? "발음 보기" : "발음 접기";
     }
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ipa"), function(el){
       el.hidden = !showIpa;
@@ -896,7 +900,7 @@
     var b = $("toggleEnDlg");
     if (b){
       b.classList.toggle("on", enDlgOpen);
-      b.textContent = enDlgOpen ? "영문 접기" : "영문 보기";
+      b.textContent = enDlgOpen ? "영문 보기" : "영문 접기";
     }
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-en"), function(el){
       el.hidden = !enDlgOpen;
@@ -906,7 +910,7 @@
     var b = $("toggleKoDlg");
     if (b){
       b.classList.toggle("on", koDlgOpen);
-      b.textContent = koDlgOpen ? "해석 접기" : "해석 보기";
+      b.textContent = koDlgOpen ? "해석 보기" : "해석 접기";
     }
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ko"), function(el){
       el.hidden = !koDlgOpen;
@@ -1238,12 +1242,12 @@
       return '<div class="en-row"><span class="who">' + esc(l.who) + '</span>'
         + '<span class="en-txt">' + esc(l.en) + '</span></div>';
     }).join("");
-    setEnOpen(enRows.length > 0);
+    setEnOpen(enOpen && enRows.length > 0);
     $("ko").innerHTML = koRows.map(function(l){
       return '<div class="ko-row"><span class="who">' + esc(l.who) + '</span>'
         + '<span class="ko">' + esc(l.ko) + '</span></div>';
     }).join("");
-    setKoOpen(true);
+    setKoOpen(koOpen);
 
     /* 4. 단어 */
     $("sec-words").hidden = issue.words.length === 0;
@@ -1280,13 +1284,17 @@
     var el = $("en");
     if (!el) return;
     el.hidden = !open || !el.innerHTML;
-    if ($("toggleEn")) $("toggleEn").textContent = open ? "영문 접기" : "영문 펼치기";
+    if ($("toggleEn")){
+      $("toggleEn").textContent = open ? "영문 보기" : "영문 접기";
+      $("toggleEn").classList.toggle("on", open);
+    }
   }
 
   function setKoOpen(open){
     koOpen = open;
     $("ko").classList.toggle("collapsed", !open);
-    $("toggleKo").textContent = open ? "한글 접기" : "한글 펼치기";
+    $("toggleKo").textContent = open ? "한글 보기" : "한글 접기";
+    $("toggleKo").classList.toggle("on", open);
   }
 
   /* ---------- 기초 정리 (날짜와 무관) ---------- */
@@ -1581,8 +1589,16 @@
     nextInQueue();
   });
 
-  if ($("toggleEn")) $("toggleEn").addEventListener("click", function(){ setEnOpen(!enOpen); });
-  $("toggleKo").addEventListener("click", function(){ setKoOpen(!koOpen); });
+  if ($("toggleEn")) $("toggleEn").addEventListener("click", function(){
+    var next = !enOpen;
+    try { localStorage.setItem(EN_OPEN_KEY, next ? "1" : "0"); } catch (e) {}
+    setEnOpen(next);
+  });
+  $("toggleKo").addEventListener("click", function(){
+    var next = !koOpen;
+    try { localStorage.setItem(KO_OPEN_KEY, next ? "1" : "0"); } catch (e) {}
+    setKoOpen(next);
+  });
 
   function applyLoad(data){
     if (!data) return;
