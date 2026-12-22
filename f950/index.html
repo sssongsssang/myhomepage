@@ -225,6 +225,8 @@
       display: block;
       user-select: none;
       transition: filter 0.35s ease;
+      -webkit-mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 86%, transparent 100%);
+      mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 86%, transparent 100%);
     }
     .watch-overlay-svg {
       position: absolute;
@@ -406,6 +408,7 @@
       padding: 0;
     }
     .col-thumb {
+      display: block;
       position: relative;
       width: 52px; height: 52px;
       border-radius: 50%;
@@ -420,6 +423,7 @@
       transform: scale(1.03);
     }
     .col-thumb-in {
+      display: block;
       width: 100%; height: 100%;
       border-radius: 50%;
       overflow: hidden;
@@ -1258,11 +1262,10 @@
             <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신">A</button>
           </div>
         </div>
+          <span class="hw-tag" style="left:99%; top:24%;">B</span>
+          <span class="hw-tag" style="left:103%; top:44%;">Crown</span>
+          <span class="hw-tag" style="left:99%; top:60%;">A</span>
           </div>
-          <!-- 시트 뷰에서만 보이는 B · Crown · A 라벨 -->
-          <span class="hw-tag" style="left:96%; top:22%;">B</span>
-          <span class="hw-tag" style="left:95%; top:50%;">Crown</span>
-          <span class="hw-tag" style="left:95%; top:68%;">A</span>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
         <div class="view-pills">
@@ -1297,7 +1300,7 @@
           </button>
           <button class="col-item" data-id="seiko" data-tone="green" onclick="tapCollection('seiko')">
             <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="세이코 SPB143"></span></span>
-            <span class="col-name">세이코</span>
+            <span class="col-name">SPB143</span>
           </button>
           <button class="col-item" data-id="sub" data-tone="blue" onclick="tapCollection('sub')">
             <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="서브마리너"></span><span class="col-lock">🔒</span></span>
