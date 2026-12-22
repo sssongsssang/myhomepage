@@ -3,29 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CITIZEN ATTESA F950</title>
-  <meta name="theme-color" content="#050608">
+  <title>Watch Box — CITIZEN ATTESA F950</title>
+  <meta name="theme-color" content="#101215">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=22">
+  <link rel="manifest" href="manifest.webmanifest?v=23">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
+    /* ══════════════════════════════════════════════════════════════
+       Watch Box #07 — 매트 카본 & 건메탈 티타늄 디자인 시스템
+       (Step 1: 히어로 / Adjust 반화면 시트 / Guide 반화면 시트)
+       ══════════════════════════════════════════════════════════════ */
     :root {
-      --bg: #050608;
-      --surface: #0e1015;
-      --surface-2: #14171f;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f4f6f9;
-      --text-sub: #a3aab8;
-      --text-dim: #6e7687;
+      --bg: #101215;
+      --bg-2: #181b1f;
+      --surface: #15181c;
+      --surface-2: #1c2026;
+      --border: rgba(140, 149, 159, 0.22);
+      --border-strong: rgba(140, 149, 159, 0.42);
+      --titan-hi: #8c959f;
+      --titan-lo: #6e7681;
+      --text: #eef1f5;
+      --text-sub: #a6afba;
+      --text-dim: #6e7681;
       --green: #4ade80;
-      --cyan: #38bdf8;
-      --amber: #fbbf24;
+      --cyan: #5cc8f5;
+      --teal: #4fd1c5;
+      --amber: #d9a441;
       --rose: #fb7185;
       --radius: 14px;
+      --carbon:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 5px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.24) 0 2px, transparent 2px 5px),
+        linear-gradient(150deg, #1a1d21 0%, #121417 55%, #16191d 100%);
+      --brushed: linear-gradient(135deg, #8c959f 0%, #6e7681 38%, #99a2ac 62%, #6e7681 100%);
     }
 
     * {
@@ -35,113 +48,99 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /*
-      ── 앱 셸 ──
-      바깥(html·body)은 스크롤을 잠그지 않는다. 높이만 화면(100%)과 정확히 같게 맞춰
-      세로 넘침 0px · 바깥 스크롤바 없이 두고, overscroll-behavior 는 기본값(auto)으로
-      남겨 상단 시계·헤더 쪽에서 아래로 당기면 브라우저·PWA 의 당겨서 새로고침이 동작한다.
-      (v20 의 position: fixed / inset: 0 / overflow: hidden / overscroll-behavior: none 은
-       당겨서 새로고침까지 막아 v21에서 제거했다.)
-      header 는 맨 위 flex 항목, nav.bottom-nav 는 position: fixed 로 화면 최하단에 고정,
-      main 안쪽의 목록(.feat-scroll / #tab-care .pad)만 스크롤한다.
-    */
-    html {
-      height: 100%;
-      background-color: var(--bg);
-    }
+    html { height: 100%; background-color: var(--bg); }
     html, body {
       width: 100%;
       color: var(--text);
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
     body {
       height: 100%;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
-      padding-bottom: 0;
-      background-color: var(--bg);
-    }
-
-    /* 상단 헤더 (컴팩트) */
-    header {
-      position: relative;
-      flex: 0 0 auto;
-      width: 100%;
-      z-index: 60;
-      background: rgba(5, 6, 8, 0.92);
-      backdrop-filter: blur(12px);
-      padding: calc(env(safe-area-inset-top) + 6px) 14px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-
-    .hdr-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .hdr-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
       overflow: hidden;
-      background: #0a0c10;
-      flex-shrink: 0;
+      background: var(--carbon);
+      background-attachment: fixed;
     }
-    .hdr-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 61% 45%;
-      transform: scale(1.75);
-    }
-    .hdr-brand {
-      line-height: 1.08;
-      user-select: none;
-    }
-    .hdr-brand .b1 {
-      font-family: "Bodoni Moda", Georgia, serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      color: #ffffff;
-    }
-    .hdr-brand .b2 {
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      color: var(--text-dim);
-      margin-top: 1px;
-    }
+    button { font-family: inherit; }
 
-    .hdr-right {
+    /* ── 상단 헤더 ── */
+    .wb-header {
+      flex: 0 0 auto;
+      z-index: 60;
+      width: 100%;
+      padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+      background: linear-gradient(180deg, rgba(16, 18, 21, 0.98), rgba(16, 18, 21, 0.88));
+      border-bottom: 1px solid rgba(140, 149, 159, 0.22);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .hdr-hero, .hdr-sheet {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-height: 38px;
     }
-    .hdr-clock-pill {
-      font-variant-numeric: tabular-nums;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
+    .hdr-hero { display: none; }
+    body:not(.view-adjust):not(.view-guide) .hdr-hero { display: flex; }
+    body.view-adjust .hdr-sheet, body.view-guide .hdr-sheet { display: flex; }
+    .hdr-sheet { display: none; }
+    .icon-btn {
+      width: 32px; height: 32px;
+      flex: 0 0 32px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 17px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.06); }
+    .hdr-title { flex: 1; min-width: 0; text-align: center; line-height: 1.15; }
+    .hdr-title .t1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #f6f8fa;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hdr-title .t2 {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hdr-badge {
+      flex: 0 0 auto;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
       padding: 4px 8px;
       border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      color: var(--teal);
+      background: rgba(79, 209, 197, 0.1);
+      border: 1px solid rgba(79, 209, 197, 0.42);
+    }
+    .hdr-badge.guide {
+      color: #e7e2d4;
+      background: rgba(140, 149, 159, 0.14);
+      border-color: rgba(140, 149, 159, 0.5);
+    }
+    .hdr-clock-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px; font-weight: 700;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
     }
     .dot-green {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+      width: 6px; height: 6px; border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 6px var(--green);
     }
@@ -150,11 +149,9 @@
       box-shadow: 0 0 8px var(--amber);
       animation: pulse 0.45s infinite alternate;
     }
-    @keyframes pulse {
-      from { opacity: 0.35; }
-      to { opacity: 1; }
-    }
+    @keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
 
+    /* ── 메인 셸 ── */
     main {
       flex: 1 1 auto;
       min-height: 0;
@@ -164,14 +161,8 @@
       max-width: 480px;
       margin: 0 auto;
       width: 100%;
-      /* fixed 하단 탭바 높이만큼 아래를 비워 목록 마지막 카드가 탭바에 가리지 않게 한다 */
-      padding-bottom: calc(env(safe-area-inset-bottom) + 54px);
     }
-
-    .tab-pane {
-      display: none;
-    }
-    /* 활성 탭은 남은 높이를 그대로 차지하는 세로 flex 컨테이너 (바깥 스크롤 없음) */
+    .tab-pane { display: none; }
     .tab-pane.active {
       display: flex;
       flex-direction: column;
@@ -180,68 +171,61 @@
       overflow: hidden;
       animation: fadeIn 0.16s ease-out;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    #tab-care.tab-pane.active {
+      display: block;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 18px;
     }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ── 시계 히어로: 정원 비율 보장 & 여백 정돈 ── */
+    /* ── 시계 영역 (3뷰 공통 — 화면 상단에 고정되어 바늘이 계속 돈다) ── */
     .hero-section {
       position: relative;
       width: 100%;
-      height: 288px;
-      flex: 0 0 288px;
+      flex: 0 0 auto;
+      height: var(--watch-h, 296px);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-      background: #050608;
+      background:
+        radial-gradient(120% 90% at 50% 42%, rgba(60, 68, 78, 0.35) 0%, rgba(16, 18, 21, 0) 62%),
+        var(--carbon);
+      transition: height 0.22s ease;
     }
-    /* 확대 중에도 좌측 상태 글자는 숨기지 않는다. 시계 위로 글자가 읽히도록 전용 어두운 그라데이션을 깐다. */
-    .hero-section.is-zoomed .hero-fade {
-      opacity: 0;
-      pointer-events: none;
+    body.view-hero .hero-section {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 300px;
     }
-    .hero-fade {
-      transition: opacity 0.2s ease;
+    .watch-zone {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-
-    /*
-      hero-clean.png (CC4000-59E) = 1060 x 1484 (실측 피벗)
-      메인 (485, 678) · 9시 (296, 690) · 6시 (485, 876) · 3시 (676, 683) · 날짜창 (693, 888)
-      1x 기본: 시계 전체 높이 280px ≤ 히어로 288px → 위아래 잘림 없이 한눈에 들어옴
-    */
+    .watch-zoom-wrap {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 1060 / 1484;
+      transform-origin: center center;
+      will-change: transform;
+    }
     .watch-stage {
       position: absolute;
-      right: 18px;
-      top: 4px;
-      width: 200px;
-      height: 280px;
+      inset: 0;
       pointer-events: none;
-      transition: left 0.22s ease, right 0.22s ease;
     }
-    @media (min-width: 420px) {
-      .watch-stage {
-        right: 20px;
-      }
-    }
-    @media (max-width: 340px) {
-      .watch-stage {
-        right: 8px;
-      }
-    }
-    .hero-section.is-zoomed .watch-stage {
-      right: auto;
-      left: calc(50% - 106px);
-      top: -4px;
-      width: 212px;
-      height: 297px;
-    }
-
     .watch-stage img {
       width: 100%;
       height: 100%;
       display: block;
       user-select: none;
+      transition: filter 0.35s ease;
     }
-
     .watch-overlay-svg {
       position: absolute;
       inset: 0;
@@ -250,656 +234,539 @@
       overflow: visible;
       pointer-events: none;
     }
+    .hand-anim { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hand-fast { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hand-tick { transition: transform 0.1s cubic-bezier(0.3, 1.4, 0.5, 1); }
+    .hand-instant { transition: none !important; }
 
-    .hand-anim {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hand-fast {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hand-tick {
-      transition: transform 0.1s cubic-bezier(0.3, 1.4, 0.5, 1);
-    }
-    .hand-instant {
-      transition: none !important;
-    }
-
-    /* 용두/버튼 시각화 애니메이션 */
-    .hw-ind {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s;
-    }
-    .hw-glow {
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .hw-glow.on {
-      opacity: 1;
-      animation: ringPulse 0.9s infinite alternate;
-    }
+    .hw-ind { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s; }
+    .hw-glow { opacity: 0; transition: opacity 0.2s; }
+    .hw-glow.on { opacity: 1; animation: ringPulse 0.9s infinite alternate; }
     @keyframes ringPulse {
       from { stroke-opacity: 0.45; transform: scale(0.94); }
       to { stroke-opacity: 1; transform: scale(1.08); }
     }
 
     /* 시계 위 A / 용두 / B 터치 핫스팟 */
-    .watch-hotspots {
-      position: absolute;
-      inset: 0;
-      pointer-events: auto;
-    }
+    .watch-hotspots { position: absolute; inset: 0; pointer-events: auto; }
     .hw-btn {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 26px; height: 26px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1.2px solid rgba(56, 189, 248, 0.55);
-      color: #e0f2fe;
-      font-size: 9px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(79, 209, 197, 0.1);
+      border: 1.2px solid rgba(140, 149, 159, 0.6);
+      color: #e6ebf0;
+      font-size: 8.5px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
       cursor: pointer;
       backdrop-filter: blur(2px);
-      transition: transform 0.12s, background 0.15s, box-shadow 0.2s;
+      transition: transform 0.12s, background 0.15s, box-shadow 0.2s, border-color 0.2s;
+      z-index: 3;
     }
     .hw-btn:active, .hw-btn.lit {
-      transform: translate(-50%, -50%) scale(1.08);
-      background: rgba(56, 189, 248, 0.38);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      transform: translate(-50%, -50%) scale(1.12);
+      background: rgba(79, 209, 197, 0.34);
+      border-color: rgba(79, 209, 197, 0.9);
+      box-shadow: 0 0 14px rgba(79, 209, 197, 0.7);
     }
     .hw-btn.crown {
-      border-color: rgba(251, 191, 36, 0.65);
-      background: rgba(251, 191, 36, 0.14);
-      color: #fef3c7;
-      width: 30px;
-      height: 30px;
-      font-size: 8.5px;
+      width: 28px; height: 28px;
+      font-size: 8px;
+      border-color: rgba(217, 164, 65, 0.65);
+      background: rgba(217, 164, 65, 0.1);
+      color: #f3e6c8;
     }
     .hw-btn.crown.lit, .hw-btn.crown:active {
-      background: rgba(251, 191, 36, 0.38);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+      background: rgba(217, 164, 65, 0.36);
+      box-shadow: 0 0 14px rgba(217, 164, 65, 0.75);
     }
-
-    .hero-fade {
+    /* 시트 뷰: 핫스팟 옆 원형 라벨 (B · Crown · A) */
+    .hw-tag {
+      display: none;
       position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(5,6,8,0.94) 0%, rgba(5,6,8,0.68) 28%, rgba(5,6,8,0) 48%),
-        linear-gradient(180deg, rgba(5,6,8,0.45) 0%, rgba(5,6,8,0) 14%, rgba(5,6,8,0) 84%, rgba(5,6,8,1) 100%);
+      transform: translate(-50%, -50%);
+      min-width: 22px; height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 149, 159, 0.55);
+      background: rgba(20, 23, 27, 0.88);
+      color: #dfe5ec;
+      font-size: 9px; font-weight: 700;
+      align-items: center; justify-content: center;
       pointer-events: none;
+      z-index: 2;
     }
+    body.view-adjust .hw-tag, body.view-guide .hw-tag { display: flex; }
 
-    /* 좌측 미니멀 상태 정보 */
-    .hero-info {
-      position: relative;
-      z-index: 12;
-      padding: 16px 12px 10px 14px;
-      width: 39%;
-      pointer-events: none;
-    }
-    .hero-info::before {
-      content: '';
+    /* 시트 뷰 하단: 야광 알약 · 배율 알약 */
+    .view-pills {
       position: absolute;
-      z-index: -1;
-      inset: -10px -26px -10px 0;
-      background: linear-gradient(90deg,
-        rgba(5,6,8,0.88) 0%,
-        rgba(5,6,8,0.72) 55%,
-        rgba(5,6,8,0.32) 82%,
-        rgba(5,6,8,0) 100%);
-      opacity: 0;
-      transition: opacity 0.22s ease;
+      left: 0; right: 0; bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 26;
       pointer-events: none;
     }
-    .hero-section.is-zoomed .hero-info::before {
-      opacity: 1;
+    .view-pills > * { pointer-events: auto; }
+    body.view-hero .view-pills { display: none; }
+    .lume-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(24, 27, 31, 0.88);
+      border: 1px solid rgba(140, 149, 159, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px; font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .hero-badge {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 2px 6px;
-      border-radius: 5px;
-      margin-bottom: 6px;
+    .lume-pill.on {
+      background: rgba(74, 222, 128, 0.16);
+      border-color: rgba(74, 222, 128, 0.6);
+      color: #dcfce7;
     }
-    .hero-time-big {
+    .zoom-pill {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(24, 27, 31, 0.88);
+      border: 1px solid rgba(140, 149, 159, 0.45);
+      border-radius: 999px;
+      padding: 3px 4px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .zoom-pill span { display: none; }
+    .zoom-pill button {
+      background: transparent; border: none;
+      color: var(--text-dim);
+      font-size: 10px; font-weight: 700;
       font-variant-numeric: tabular-nums;
-      font-size: 23px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .zoom-pill button.active { background: rgba(140, 149, 159, 0.28); color: #fff; }
+
+    /* ── 히어로: 3필 버튼 + 원형 컬렉션 바 ── */
+    .hero-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px 6px;
+    }
+    body:not(.view-hero) .hero-actions { display: none; }
+    .hero-pill {
+      flex: 1 1 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(44, 49, 56, 0.9), rgba(26, 29, 34, 0.92));
+      border: 1px solid rgba(140, 149, 159, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
+      color: #e9edf2;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.05;
-      color: #fff;
+      letter-spacing: 0.2px;
+      cursor: pointer;
     }
-    .hero-time-sub {
-      font-size: 10px;
-      color: var(--text-sub);
-      margin-top: 2px;
+    .hero-pill:active { background: linear-gradient(180deg, rgba(64, 70, 78, 0.95), rgba(34, 38, 44, 0.95)); }
+    .hero-pill svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .hero-pill.on { border-color: rgba(74, 222, 128, 0.65); color: #dcfce7; background: linear-gradient(180deg, rgba(34, 64, 48, 0.9), rgba(22, 40, 30, 0.92)); }
+
+    .collection-bar {
+      flex: 0 0 auto;
+      padding: 6px 10px 8px;
+      background: linear-gradient(180deg, rgba(16, 18, 21, 0), rgba(16, 18, 21, 0.85) 30%);
     }
-    .hero-divider {
-      width: 20px;
-      height: 1px;
-      background: rgba(255,255,255,0.2);
-      margin: 8px 0;
+    body:not(.view-hero) .collection-bar { display: none; }
+    .col-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 4px;
     }
-    .hero-stat-line {
-      font-size: 10px;
-      color: var(--text-sub);
-      line-height: 1.45;
-    }
-    .hero-stat-line strong {
-      color: #fff;
-      font-weight: 600;
-    }
-    .crown-pill {
-      display: inline-flex;
+    .col-row::-webkit-scrollbar { display: none; }
+    .col-item {
+      flex: 1 0 52px;
+      max-width: 76px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 4px;
-      margin-top: 7px;
-      font-size: 9.5px;
-      font-weight: 600;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--amber);
-    }
-
-    /* ── 시연 자막 & 제어 바 ── */
-    .pad {
-      padding: 0 12px;
-    }
-    #tab-demo .pad {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    /* 자막 배너: 문구·단계가 바뀌어도 높이·아래 컨트롤 위치가 1px도 움직이지 않도록 고정 */
-    .demo-banner {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 8px 11px;
-      margin-bottom: 7px;
-      height: 84px;
-      min-height: 84px;
-      max-height: 84px;
-      flex: 0 0 84px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-    .demo-banner-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-      flex: 0 0 18px;
-      height: 18px;
-      overflow: hidden;
-    }
-    .demo-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      line-height: 18px;
-      color: var(--cyan);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .demo-step-pill {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-sub);
-      background: rgba(255,255,255,0.07);
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .demo-caption {
-      font-size: 11.2px;
-      color: var(--text);
-      line-height: 15px;
-      height: 45px;
-      max-height: 45px;
-      flex: 0 0 45px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-    }
-
-    /* 시계 확대 컨트롤 */
-    .zoom-pill {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      z-index: 25;
-      display: inline-flex;
-      align-items: center;
-      gap: 1px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 999px;
-      padding: 3px 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(8px);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .zoom-pill button {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 5px;
-      border-radius: 999px;
-      cursor: pointer;
-      line-height: 1.1;
-      letter-spacing: -0.1px;
-    }
-    .zoom-pill button.active {
-      background: rgba(56, 189, 248, 0.26);
-      color: #e0f2fe;
-    }
-    .watch-zoom-wrap {
-      position: absolute;
-      inset: 0;
-      transform-origin: 58% 45%;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      touch-action: pan-y;
-    }
-    .hero-section.is-zoomed .watch-zoom-wrap {
-      transform-origin: 50% 45%;
-    }
-    .watch-zoom-wrap.zoomed {
-      touch-action: none;
-      cursor: grab;
-    }
-
-    /* 제어 컨트롤 + 속도 */
-    .ctrl-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-      flex-shrink: 0;
-    }
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .c-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
-    .c-btn:active { background: rgba(255,255,255,0.12); }
-    .c-btn.primary {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #e0f2fe;
-    }
-    .c-btn.reset {
-      color: var(--green);
-      border-color: rgba(74, 222, 128, 0.35);
-      background: rgba(74, 222, 128, 0.08);
-    }
-
-    .speed-group {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .sp-btn {
       background: transparent;
       border: none;
       color: var(--text-dim);
-      font-size: 10px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .col-thumb {
+      position: relative;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--brushed);
+      opacity: 0.72;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .col-item.active .col-thumb {
+      opacity: 1;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 16px rgba(140, 149, 159, 0.45);
+      transform: scale(1.03);
+    }
+    .col-thumb-in {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #2a2f36, #0c0e11 75%);
+      position: relative;
+    }
+    .col-thumb-in img {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 128%; height: auto;
+      transform: translate(-50%, -48%);
+      display: block;
+      pointer-events: none;
+    }
+    .col-item[data-tone="blue"] .col-thumb-in img { filter: hue-rotate(165deg) saturate(0.85) brightness(0.95); }
+    .col-item[data-tone="gold"] .col-thumb-in img { filter: sepia(0.55) saturate(1.1) brightness(0.95); }
+    .col-item[data-tone="green"] .col-thumb-in img { filter: hue-rotate(85deg) saturate(0.7); }
+    .col-item[data-tone="warm"] .col-thumb-in img { filter: sepia(0.3) hue-rotate(-25deg) saturate(1.15); }
+    .col-item[data-tone="mono"] .col-thumb-in img { filter: grayscale(0.35) brightness(0.9); }
+    .col-lock {
+      position: absolute;
+      right: -1px; top: -1px;
+      width: 17px; height: 17px;
+      border-radius: 50%;
+      background: #1b1e23;
+      border: 1px solid rgba(140, 149, 159, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px;
+      color: #cfd6de;
+    }
+    .col-name {
+      font-size: 8.5px;
       font-weight: 600;
-      padding: 4px 7px;
-      border-radius: 6px;
-      cursor: pointer;
+      letter-spacing: 0.1px;
       white-space: nowrap;
+      color: var(--text-dim);
+      max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis;
     }
-    /* 좁은 화면(≤400px)에서 제어 바·속도 버튼이 줄바꿈으로 두 줄이 되지 않게 압축 */
-    @media (max-width: 400px) {
-      .ctrl-bar { gap: 4px; }
-      .ctrl-group { gap: 4px; }
-      .c-btn { padding: 6px 6px; font-size: 10.5px; }
-      .sp-btn { padding: 4px 5px; font-size: 9.5px; }
+    .col-item.active .col-name { color: #f0f3f6; }
+    .col-caption {
+      display: flex; align-items: center; gap: 6px;
+      padding: 0 4px;
+      font-size: 8.5px; font-weight: 700; letter-spacing: 1.2px;
+      color: var(--text-dim);
     }
-    .sp-btn.active {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-    }
+    .col-caption .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #cbd3dc; }
+    .col-caption .sp { margin-left: auto; }
 
-    /* ── 카테고리 알약 칩 4개 ── */
-    .cat-chips {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 8px;
+    /* ── 반화면 카본 시트 (Adjust / Guide 공통) ── */
+    .sheet {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
+      position: relative;
+      background: var(--carbon);
+      border-top: 1px solid rgba(140, 149, 159, 0.42);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08), 0 -14px 30px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
     }
-    .cat-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 4px;
+    body.view-adjust #sheetAdjust { display: flex; }
+    body.view-guide #sheetGuide { display: flex; }
+    .sheet-handle {
+      flex: 0 0 auto;
+      width: 46px; height: 4px;
+      margin: 8px auto 4px;
       border-radius: 999px;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      transition: all 0.15s;
+      background: rgba(140, 149, 159, 0.55);
+      cursor: ns-resize;
+      position: relative;
     }
-    .cat-chip.active {
-      background: #f4f6f9;
-      color: #050608;
-      border-color: #f4f6f9;
+    .sheet-handle::after {
+      content: ''; position: absolute; inset: -12px -30px;
     }
-
-    /* 내 시계 관리 탭: 헤더·탭바는 고정, 이 본문만 스크롤 */
-    #tab-care .pad {
+    .sheet-body {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      /* overscroll-behavior 를 잠그지 않는다: 목록 맨 위에서 당기면 바깥(viewport)으로
-         넘겨져 당겨서 새로고침이 동작한다. */
-      padding-bottom: 18px;
+      padding: 4px 14px calc(env(safe-area-inset-bottom) + 14px);
     }
+    #sheetGuide .sheet-body { display: flex; flex-direction: column; overflow: hidden; padding: 4px 14px 0; }
 
-    /* 기능 버튼 목록: 카테고리까지 틀고정 후 아래 1열 풀와이드 내부 스크롤 */
-    .cat-chips { flex-shrink: 0; }
-    .feat-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 12px;
-      /* 목록을 굴리는 동안에는 새로고침으로 번지지 않게 세로만 contain.
-         시계·헤더·자막 영역에서 당기면 새로고침 가능. */
-      overscroll-behavior-y: contain;
-    }
-    .feat-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-    }
-    .feat-btn {
-      box-sizing: border-box;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .feat-btn:active { background: rgba(255,255,255,0.08); }
-    .feat-btn.running {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-    }
-    .feat-top {
+    /* ── Adjust 시트 ── */
+    .adj-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 0;
-    }
-    .feat-name {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .feat-key {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--amber);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 2px 7px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-    .feat-desc {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.4;
-    }
-
-    /* ── 내 시계 관리 탭 ── */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 14px;
       margin-bottom: 10px;
     }
-    .sec-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .warn-box {
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 11.5px;
-      color: #fde68a;
-      line-height: 1.48;
-      margin-bottom: 10px;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 11px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 7px;
-      cursor: pointer;
-    }
-    .check-row:last-child { margin-bottom: 0; }
-    .check-row.done { border-color: rgba(74, 222, 128, 0.35); }
-    .check-box {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      border: 1.5px solid var(--text-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: transparent;
-      flex-shrink: 0;
-    }
-    .check-row.done .check-box {
-      background: var(--green);
-      border-color: var(--green);
-      color: #000;
+    .adj-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 34px;
       font-weight: 800;
-    }
-    .pill-tag {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .pill-tag.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(56, 189, 248, 0.45);
+      letter-spacing: -0.5px;
+      line-height: 1;
       color: #fff;
-      font-weight: 600;
     }
-    .spec-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .spec-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .spec-table tr:last-child { border-bottom: none; }
-    .spec-table td { padding: 8px 3px; }
-    .spec-table td:first-child { color: var(--text-dim); width: 36%; }
-    .spec-table td:last-child { color: var(--text); text-align: right; font-weight: 500; }
-
-    /* 하단 2탭: position: fixed 로 화면 최하단에 절대 고정 (웹뷰 높이가 어긋나도 밀려나지 않음) */
-    nav.bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: calc(env(safe-area-inset-bottom) + 54px);
-      padding-bottom: env(safe-area-inset-bottom);
-      background: rgba(8, 10, 14, 0.96);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      z-index: 100;
+    .hero-badge {
+      display: inline-block;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.7px;
+      color: var(--teal);
+      background: rgba(79, 209, 197, 0.1);
+      border: 1px solid rgba(79, 209, 197, 0.36);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
-    .nav-item {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .nav-item svg { width: 18px; height: 18px; stroke: currentColor; }
-    .nav-item.active { color: #ffffff; }
-
-    /*
-      아주 낮은 화면(가로 모드·키보드 열림 등)에서만 쓰는 안전장치:
-      헤더·시계는 그대로 고정하고, 시계 아래(자막·제어·칩·목록)만 한 덩어리로 스크롤한다.
-    */
-    @media (max-height: 600px) {
-      #tab-demo .pad { overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .feat-scroll { flex: 0 0 auto; overflow: visible; }
-    }
-
-    /* ═══════ v22 추가: 야광 · 직접 조작 · 39도시 · 다중 시계 ═══════ */
-    .watch-stage img { transition: filter 0.35s ease; }
-    .hero-section.lume .watch-stage img {
-      filter: brightness(0.16) contrast(1.15) saturate(0.25);
-    }
-    #lumeIdx { opacity: 0; transition: opacity 0.35s ease; }
-    .hero-section.lume #lumeIdx { opacity: 1; }
-    .hero-section.lume #mainHourHand > path:nth-of-type(2),
-    .hero-section.lume #mainMinHand > path:nth-of-type(2) {
-      fill: #d8ffe8;
-      filter: drop-shadow(0 0 4px #7dffb0) drop-shadow(0 0 10px #22c55e);
-    }
-    .lume-pill {
-      position: absolute;
-      left: 10px;
-      bottom: 8px;
-      z-index: 26;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.45);
+    .crown-pill {
+      margin-left: auto;
+      display: inline-flex; align-items: center;
+      font-size: 10px; font-weight: 700;
+      padding: 5px 10px;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      background: rgba(217, 164, 65, 0.1);
+      border: 1px solid rgba(217, 164, 65, 0.45);
+      color: #e8cf9b;
+      white-space: nowrap;
     }
-    .lume-pill.on {
-      background: rgba(74, 222, 128, 0.18);
-      border-color: rgba(74, 222, 128, 0.6);
-      color: #dcfce7;
+    .adj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(140, 149, 159, 0.16);
+      border-bottom: 1px solid rgba(140, 149, 159, 0.16);
+    }
+    .adj-cell { min-width: 0; }
+    .adj-label {
+      font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .adj-val {
+      font-size: 12.5px; font-weight: 700;
+      color: #f1f4f7;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    .adj-val .stat-pair { display: flex; gap: 6px; align-items: center; }
+    .adj-val .batt { color: var(--green); display: inline-flex; align-items: center; gap: 5px; }
+    .adj-val .batt::after {
+      content: ''; display: inline-block;
+      width: 18px; height: 9px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--green) 0 85%, transparent 85%);
+      box-shadow: 2px 0 0 -1px var(--green);
+    }
+    .dc-title {
+      display: flex; align-items: center; gap: 8px;
+      margin: 12px 0 8px;
+      font-size: 9px; font-weight: 800; letter-spacing: 1.4px;
+      color: var(--text-dim);
+    }
+    .dc-title::after { content: ''; flex: 1; height: 1px; background: rgba(140, 149, 159, 0.18); }
+    .dc-row { display: flex; gap: 7px; }
+    .dc-btn {
+      flex: 1 1 0;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      height: 40px;
+      background: linear-gradient(180deg, rgba(40, 45, 52, 0.9), rgba(24, 27, 32, 0.92));
+      border: 1px solid rgba(140, 149, 159, 0.36);
+      border-radius: 10px;
+      color: #e8ecf1;
+      font-size: 10.5px; font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dc-btn:active, .dc-btn.lit { border-color: rgba(79, 209, 197, 0.7); background: rgba(79, 209, 197, 0.16); }
+    .dc-btn .dc-key {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1px solid rgba(140, 149, 159, 0.6);
+      font-size: 8.5px; font-weight: 800;
+      color: #dfe5ec;
+    }
+    .adj-note {
+      margin-top: 10px;
+      font-size: 10px; line-height: 1.5;
+      color: var(--text-dim);
     }
 
-    /* 자동 시연 / 직접 조작 전환 */
+    /* ── Guide 시트 ── */
+    .live-box {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid rgba(217, 164, 65, 0.45);
+      border-radius: 12px;
+      background: rgba(217, 164, 65, 0.07);
+      margin-bottom: 8px;
+    }
+    .live-pill {
+      flex: 0 0 auto;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.6px;
+      color: #f0c15c;
+      background: rgba(217, 164, 65, 0.16);
+      border: 1px solid rgba(217, 164, 65, 0.5);
+      border-radius: 999px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+    .live-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+    .demo-title {
+      font-size: 11px; font-weight: 700;
+      color: #f3f5f7;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .demo-caption {
+      flex: 0 0 auto;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      padding: 0 2px 8px;
+    }
+    .ctrl-bar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(28, 32, 38, 0.7);
+      margin-bottom: 8px;
+    }
+    .ctrl-group { display: flex; gap: 4px; }
+    .c-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px;
+      padding: 0 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-sub);
+      font-size: 10px; font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .c-btn:active { background: rgba(79, 209, 197, 0.16); }
+    .c-btn.primary { color: #e6ebf0; border-color: var(--border-strong); }
+    .speed-group {
+      margin-left: auto;
+      display: inline-flex; gap: 1px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .sp-btn {
+      background: transparent; border: none;
+      color: var(--text-dim);
+      font-size: 9.5px; font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sp-btn.active { background: rgba(140, 149, 159, 0.3); color: #fff; }
     .mode-switch {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 5px;
       margin-bottom: 7px;
-      flex-shrink: 0;
     }
     .ms-btn {
-      background: var(--surface);
+      background: rgba(28, 32, 38, 0.8);
       border: 1px solid var(--border);
       color: var(--text-dim);
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 10px; font-weight: 700;
       padding: 5px 9px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .ms-btn.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #e0f2fe;
+    .ms-btn.active { background: rgba(79, 209, 197, 0.14); border-color: rgba(79, 209, 197, 0.5); color: #d9f7f2; }
+    .ms-hint { margin-left: auto; font-size: 9px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-chips {
+      flex: 0 0 auto;
+      display: flex; gap: 5px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .ms-hint {
-      margin-left: auto;
-      font-size: 9.5px;
+    .cat-chips::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex: 1 0 auto;
+      background: rgba(28, 32, 38, 0.8);
+      border: 1px solid var(--border);
       color: var(--text-dim);
+      font-size: 10.5px; font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
+    .cat-chip.active {
+      background: linear-gradient(180deg, rgba(60, 66, 74, 0.95), rgba(36, 40, 46, 0.95));
+      border-color: rgba(140, 149, 159, 0.6);
+      color: #fff;
+    }
+    .feat-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+    .feat-grid { display: flex; flex-direction: column; gap: 7px; }
+    .feat-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(180deg, rgba(36, 40, 46, 0.82), rgba(24, 27, 32, 0.86));
+      border: 1px solid rgba(140, 149, 159, 0.24);
+      border-left: 2px solid rgba(140, 149, 159, 0.45);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .feat-btn:active { background: rgba(60, 66, 74, 0.8); }
+    .feat-btn.running {
+      border-color: rgba(217, 164, 65, 0.55);
+      border-left-color: var(--amber);
+      background: linear-gradient(180deg, rgba(58, 48, 30, 0.55), rgba(30, 27, 22, 0.8));
+    }
+    .feat-top { display: flex; align-items: center; gap: 8px; }
+    .feat-name { flex: 1; font-size: 12.5px; font-weight: 700; color: #f3f5f7; }
+    .feat-key {
+      flex: 0 0 auto;
+      font-size: 9px; font-weight: 800;
+      color: #cfd6de;
+      border: 1px solid rgba(140, 149, 159, 0.45);
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .feat-btn.running .feat-key { border-color: rgba(217, 164, 65, 0.55); color: #f0c15c; }
+    .feat-desc { font-size: 10.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.45; }
 
     /* 직접 조작 패널 */
     .mctl { display: flex; flex-direction: column; gap: 7px; padding-bottom: 10px; }
     .mctl[hidden] { display: none !important; }
     .mctl-card {
-      background: var(--surface);
+      background: rgba(28, 32, 38, 0.8);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 11px;
@@ -907,39 +774,33 @@
     .mctl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .mctl-label { font-size: 11px; color: var(--text-sub); font-weight: 700; }
     .seg {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
+      display: inline-flex; align-items: center; gap: 2px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 2px;
     }
     .seg button {
-      background: transparent;
-      border: none;
+      background: transparent; border: none;
       color: var(--text-dim);
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 10.5px; font-weight: 700;
       padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
     }
-    .seg button.active { background: rgba(56, 189, 248, 0.24); color: #e0f2fe; }
+    .seg button.active { background: rgba(79, 209, 197, 0.22); color: #d9f7f2; }
     .mbtn {
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       color: #fff;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12px; font-weight: 700;
       padding: 9px 0;
       border-radius: 10px;
       cursor: pointer;
       width: 100%;
     }
-    .mbtn:active { background: rgba(56, 189, 248, 0.22); }
-    .mbtn.a { border-color: rgba(56, 189, 248, 0.5); }
-    .mbtn.b { border-color: rgba(56, 189, 248, 0.5); }
+    .mbtn:active { background: rgba(79, 209, 197, 0.2); }
+    .mbtn.a, .mbtn.b { border-color: rgba(79, 209, 197, 0.45); }
     .mlog {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10.5px;
@@ -948,6 +809,117 @@
       max-height: 72px;
       overflow-y: auto;
     }
+
+    /* 시트 하단 탭 전환: 기능 시연 / 내 시계 관리(39도시) */
+    .sheet-tabs {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 4px;
+      padding: 6px 14px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(16, 18, 21, 0.92);
+      border-top: 1px solid rgba(140, 149, 159, 0.22);
+    }
+    .st-btn {
+      flex: 1 1 0;
+      height: 34px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      font-size: 11px; font-weight: 700;
+      cursor: pointer;
+    }
+    .st-btn.active {
+      background: linear-gradient(180deg, rgba(56, 62, 70, 0.95), rgba(34, 38, 44, 0.95));
+      border-color: rgba(140, 149, 159, 0.5);
+      color: #fff;
+    }
+
+    /* ── 하단 5아이콘 탭바 ── */
+    nav.bottom-nav {
+      flex: 0 0 auto;
+      z-index: 55;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
+      background: linear-gradient(180deg, rgba(22, 25, 29, 0.96), rgba(14, 16, 19, 0.99));
+      border-top: 1px solid rgba(140, 149, 159, 0.26);
+    }
+    body.view-adjust nav.bottom-nav, body.view-guide nav.bottom-nav { display: none; }
+    .nav-item {
+      flex: 1 1 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: transparent; border: none;
+      color: var(--text-dim);
+      font-size: 9px; font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .nav-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .nav-item.active { color: #f2f5f8; }
+    .nav-item.active svg { stroke: #f2f5f8; }
+
+    /* ── 내 시계 관리(컬렉션) 탭 ── */
+    .pad { padding: 0 12px; }
+    #tab-care .pad { padding-top: 12px; }
+    .panel-card {
+      background: rgba(24, 27, 32, 0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 800;
+      color: #eef1f5;
+      margin-bottom: 8px;
+    }
+    .warn-box {
+      background: rgba(217, 164, 65, 0.08);
+      border: 1px solid rgba(217, 164, 65, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11px; line-height: 1.55;
+      color: #ead9b5;
+      margin-bottom: 10px;
+    }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(140, 149, 159, 0.14);
+      cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-box {
+      flex: 0 0 20px;
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+      color: transparent;
+    }
+    .check-row.done .check-box { background: rgba(79, 209, 197, 0.24); border-color: rgba(79, 209, 197, 0.7); color: #d9f7f2; }
+    .pill-tag {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 10.5px; font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tag.active { background: rgba(79, 209, 197, 0.16); border-color: rgba(79, 209, 197, 0.55); color: #d9f7f2; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .spec-table tr { border-bottom: 1px solid rgba(140, 149, 159, 0.14); }
+    .spec-table tr:last-child { border-bottom: none; }
+    .spec-table td { padding: 6px 0; }
+    .spec-table td:first-child { color: var(--text-dim); width: 38%; }
+    .spec-table td:last-child { color: #e9edf2; text-align: right; }
+    .care-meta { font-size: 10px; color: var(--text-dim); margin-top: 3px; line-height: 1.45; }
 
     /* 39도시 검색·목록 */
     .city-search {
@@ -958,105 +930,182 @@
       padding: 8px 10px;
       color: var(--text);
       font-size: 12px;
-      margin: 8px 0 8px;
+      margin: 8px 0;
     }
     .city-search::placeholder { color: var(--text-dim); }
     .city-list {
-      max-height: 216px;
+      max-height: 230px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: rgba(0, 0, 0, 0.18);
+      background: rgba(0, 0, 0, 0.22);
     }
     .city-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
       padding: 7px 9px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      border-bottom: 1px solid rgba(140, 149, 159, 0.1);
       cursor: pointer;
       font-size: 11.5px;
     }
     .city-row:last-child { border-bottom: none; }
     .city-row:active { background: rgba(255, 255, 255, 0.06); }
-    .city-row.active { background: rgba(56, 189, 248, 0.14); }
+    .city-row.active { background: rgba(79, 209, 197, 0.14); }
     .city-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 11px;
+      font-weight: 700; font-size: 11px;
       color: var(--amber);
-      width: 46px;
-      flex: 0 0 46px;
+      width: 46px; flex: 0 0 46px;
     }
     .city-name { flex: 1; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .city-sec {
-      color: var(--text-dim);
-      font-variant-numeric: tabular-nums;
-      font-size: 10.5px;
-      flex: 0 0 auto;
-    }
+    .city-sec { color: var(--text-dim); font-variant-numeric: tabular-nums; font-size: 10.5px; flex: 0 0 auto; }
 
-    /* 시계 컬렉션 슬롯 */
-    .watch-collection {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 2px;
-    }
+    /* 컬렉션 슬롯 (관리 탭) */
+    .watch-collection { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
     .wc-slot {
       flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      display: flex; align-items: center; gap: 6px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 10px;
       cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11px; font-weight: 600;
       color: var(--text-sub);
       white-space: nowrap;
     }
-    .wc-slot.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #fff;
-    }
+    .wc-slot.active { background: rgba(79, 209, 197, 0.14); border-color: rgba(79, 209, 197, 0.5); color: #fff; }
     .wc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); }
-    .wc-slot.active .wc-dot { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    .wc-slot.active .wc-dot { background: var(--teal); box-shadow: 0 0 6px var(--teal); }
     .wc-slot.locked { opacity: 0.55; }
 
-    .care-meta { font-size: 10px; color: var(--text-dim); margin-top: 3px; }
+    /* ── 야광(Lume) ── */
+    .hero-section.lume .watch-stage img { filter: brightness(0.16) contrast(1.15) saturate(0.25); }
+    #lumeIdx { opacity: 0; transition: opacity 0.35s ease; }
+    .hero-section.lume #lumeIdx { opacity: 1; }
+    .hero-section.lume #mainHourHand > path:nth-of-type(2),
+    .hero-section.lume #mainMinHand > path:nth-of-type(2) {
+      fill: #d8ffe8;
+      filter: drop-shadow(0 0 4px #7dffb0) drop-shadow(0 0 10px #22c55e);
+    }
+
+    /* ── Pro 미리보기 · 잠금 모달 ── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 24px;
+      background: rgba(6, 7, 9, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 320px;
+      background: var(--carbon);
+      border: 1px solid rgba(140, 149, 159, 0.5);
+      border-radius: 18px;
+      padding: 20px 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .modal-eyebrow { font-size: 9.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 8px; }
+    .cnt-ring {
+      width: 76px; height: 76px;
+      margin: 4px auto 12px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; font-weight: 800;
+      color: #fff;
+      background: conic-gradient(var(--amber) var(--p, 0%), rgba(140, 149, 159, 0.22) 0);
+      position: relative;
+      font-variant-numeric: tabular-nums;
+    }
+    .cnt-ring::before {
+      content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #15181c;
+    }
+    .cnt-ring span { position: relative; z-index: 1; }
+    .cnt-ring.lock { font-size: 28px; background: conic-gradient(rgba(140, 149, 159, 0.5) 100%, transparent 0); }
+    .modal-title { font-size: 16px; font-weight: 800; color: #f6f8fa; margin-bottom: 6px; }
+    .modal-text { font-size: 12px; line-height: 1.55; color: var(--text-sub); margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-btn {
+      flex: 1 1 0;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(140, 149, 159, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+    }
+    .modal-btn.primary {
+      background: linear-gradient(180deg, #6c757f, #4c545d);
+      border-color: rgba(180, 190, 200, 0.6);
+      color: #fff;
+    }
+
+    /* ── 토스트 ── */
+    #toast {
+      position: fixed;
+      left: 50%; bottom: 84px;
+      transform: translate(-50%, 12px);
+      z-index: 220;
+      max-width: 86%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(26, 30, 35, 0.96);
+      border: 1px solid rgba(140, 149, 159, 0.5);
+      color: #eef1f5;
+      font-size: 11.5px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-height: 620px) {
+      .sheet-body { padding-bottom: 10px; }
+    }
+
   </style>
 </head>
-<body>
+<body class="view-hero">
 
-  <header>
-    <div class="hdr-left">
-      <div class="hdr-avatar"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="CC4000-59E"></div>
-      <div class="hdr-brand">
-        <div class="b1">CITIZEN ATTESA</div>
-        <div class="b2">Cal. F950 · CC4000-59E</div>
+  <!-- 상단 헤더: 히어로에서는 "Watch Box", 시트(Adjust/Guide)에서는 뒤로가기 + 모델명 + 배지 -->
+  <header class="wb-header">
+    <div class="hdr-hero">
+      <button class="icon-btn" onclick="toast('메뉴는 준비 중입니다')" aria-label="메뉴">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="hdr-title">
+        <div class="t1">⌚ Watch Box</div>
+        <div class="t2"><span class="hdr-brand"><span class="b1">CITIZEN ATTESA</span> · <span class="b2">Cal. F950 · CC4000-59E</span></span></div>
       </div>
+      <button class="icon-btn" onclick="toast('알림은 준비 중입니다')" aria-label="알림">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      </button>
     </div>
-    <div class="hdr-right">
-      <div class="hdr-clock-pill">
-        <span class="dot-green" id="hdrDot"></span>
-        <span id="hdrLiveTime">00:00:00</span>
-      </div>
+    <div class="hdr-sheet">
+      <button class="icon-btn" onclick="closeSheet()" aria-label="뒤로 가기">‹</button>
+      <div class="hdr-title"><div class="t1">Citizen Attesa F950</div></div>
+      <span class="hdr-badge" id="hdrBadge">ADJUST</span>
+      <button class="icon-btn" onclick="toast('설정은 준비 중입니다')" aria-label="설정" style="font-size:15px;">⚙</button>
+      <button class="icon-btn" onclick="toast('Watch Box #07 · 매트 카본 & 건메탈 티타늄')" aria-label="정보" style="font-size:15px;">ⓘ</button>
+      <span id="hdrDot" class="dot-green" style="display:none"></span><span id="hdrLiveTime" style="display:none">00:00:00</span>
     </div>
   </header>
 
   <main>
 
-    <!-- 1. 기능 시연 탭 -->
+    <!-- 1. 시계함 (히어로 / Adjust 반화면 / Guide 반화면 공통 시계 화면) -->
     <div id="tab-demo" class="tab-pane active">
 
       <section class="hero-section">
-        <div class="watch-zoom-wrap" id="watchZoomWrap">
+        <div class="watch-zone">
+          <div class="watch-zoom-wrap" id="watchZoomWrap">
         <div class="watch-stage">
           <img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
 
@@ -1209,119 +1258,194 @@
             <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신">A</button>
           </div>
         </div>
+          </div>
+          <!-- 시트 뷰에서만 보이는 B · Crown · A 라벨 -->
+          <span class="hw-tag" style="left:96%; top:22%;">B</span>
+          <span class="hw-tag" style="left:95%; top:50%;">Crown</span>
+          <span class="hw-tag" style="left:95%; top:68%;">A</span>
         </div>
-
-        <div class="zoom-pill" aria-label="시계 배율">
-          <span>🔍</span>
-          <button class="active" data-zoom="1" onclick="setWatchZoom(1)" title="기본 크기 (1배)">1x</button>
-          <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)">1.25x</button>
-          <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)">1.5x</button>
-        </div>
-
-        <button class="lume-pill" id="lumeBtn" onclick="toggleLume()" title="야광(축광) 미리보기">🌙 야광</button>
-
-        <div class="hero-fade"></div>
-
-        <div class="hero-info">
-          <div class="hero-badge" id="modeBadge">MODE · TME</div>
-          <div class="hero-time-big" id="digHM">00:00</div>
-          <div class="hero-time-sub" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
-          <div class="hero-divider"></div>
-          <div class="hero-stat-line">6시 로컬: <strong id="localSummary">뉴욕 10:00</strong></div>
-          <div class="hero-stat-line">알람: <strong id="almSummary">OFF</strong> · DST: <strong id="dstSummary">OFF</strong></div>
-          <div class="hero-stat-line">배터리: <strong style="color:var(--green);">85% (Lv.4)</strong></div>
-          <div class="crown-pill" id="crownStatePill">👑 용두 0단 (기본)</div>
+        <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
+        <div class="view-pills">
+          <button class="lume-pill" id="lumeBtn" onclick="toggleLume()" title="야광(축광) 미리보기">🌙 야광</button>
+          <div class="zoom-pill" aria-label="시계 배율">
+            <button class="active" data-zoom="1" onclick="setWatchZoom(1)" title="기본 크기 (1배)">1x</button>
+            <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)">1.25x</button>
+            <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)">1.5x</button>
+          </div>
         </div>
       </section>
 
-      <div class="pad">
-        <!-- 단계별 자막 배너 -->
-        <div class="demo-banner">
-          <div class="demo-banner-top">
+      <!-- 히어로: 야광 / 조작 / 가이드 3필 버튼 -->
+      <div class="hero-actions">
+        <button class="hero-pill" id="heroLumeBtn" onclick="toggleLume()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>야광
+        </button>
+        <button class="hero-pill" onclick="openSheet('adjust')">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.2"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.2"/></svg>조작
+        </button>
+        <button class="hero-pill" onclick="openSheet('guide')">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>가이드
+        </button>
+      </div>
+
+      <!-- 히어로: 원형 컬렉션 썸네일 바 (무료 2종 + Pro 4종 자물쇠) -->
+      <div class="collection-bar">
+        <div class="col-row" id="colRow">
+          <button class="col-item active" data-id="f950" data-tone="" onclick="tapCollection('f950')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="F950"></span></span>
+            <span class="col-name">F950</span>
+          </button>
+          <button class="col-item" data-id="seiko" data-tone="green" onclick="tapCollection('seiko')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="세이코 SPB143"></span></span>
+            <span class="col-name">세이코</span>
+          </button>
+          <button class="col-item" data-id="sub" data-tone="blue" onclick="tapCollection('sub')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="서브마리너"></span><span class="col-lock">🔒</span></span>
+            <span class="col-name">서브마리너</span>
+          </button>
+          <button class="col-item" data-id="moon" data-tone="mono" onclick="tapCollection('moon')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="문워치"></span><span class="col-lock">🔒</span></span>
+            <span class="col-name">문워치</span>
+          </button>
+          <button class="col-item" data-id="royal" data-tone="warm" onclick="tapCollection('royal')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="로열 오크"></span><span class="col-lock">🔒</span></span>
+            <span class="col-name">로열 오크</span>
+          </button>
+          <button class="col-item" data-id="carrera" data-tone="gold" onclick="tapCollection('carrera')">
+            <span class="col-thumb"><span class="col-thumb-in"><img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="까레라"></span><span class="col-lock">🔒</span></span>
+            <span class="col-name">까레라</span>
+          </button>
+        </div>
+        <div class="col-caption"><span class="live-dot"></span> 활성 <span class="sp">내 컬렉션 · 무료 2 / Pro 4</span></div>
+      </div>
+
+      <!-- 2-A. Adjust 반화면 시트 -->
+      <section class="sheet" id="sheetAdjust" aria-label="조작 시트">
+        <div class="sheet-handle" id="handleAdjust" title="위아래로 끌어 높이 조절"></div>
+        <div class="sheet-body">
+          <div class="adj-top">
+            <div class="adj-time" id="digHM">00:00</div>
+            <div class="hero-badge" id="modeBadge">MODE · TME</div>
+            <div class="crown-pill" id="crownStatePill">용두 0단 (기본)</div>
+          </div>
+          <div class="adj-grid">
+            <div class="adj-cell">
+              <div class="adj-label">홈 타임</div>
+              <div class="adj-val" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label">로컬 (6시 다이얼)</div>
+              <div class="adj-val" id="localSummary">뉴욕 10:00</div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label">알람 · DST</div>
+              <div class="adj-val"><span class="stat-pair"><span id="almSummary">OFF</span>·<span id="dstSummary">OFF</span></span></div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label">배터리</div>
+              <div class="adj-val"><span class="batt">85% (Lv.4)</span></div>
+            </div>
+          </div>
+          <div class="dc-title">직접 조작</div>
+          <div class="dc-row">
+            <button class="dc-btn" id="dcA"><span class="dc-key">A</span> 짧게·길게</button>
+            <button class="dc-btn" id="dcB"><span class="dc-key">B</span> 짧게·길게</button>
+            <button class="dc-btn" id="dcCrown">◎ 용두 뽑기</button>
+          </div>
+          <div class="adj-note">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
+        </div>
+      </section>
+
+      <!-- 2-B. Guide 반화면 시트 (시계는 위에 고정되어 계속 시청) -->
+      <section class="sheet" id="sheetGuide" aria-label="가이드 시트">
+        <div class="sheet-handle" id="handleGuide" title="위아래로 끌어 높이 조절"></div>
+        <div class="sheet-body">
+          <div class="live-box">
+            <span class="live-pill" id="demoStepPill">LIVE</span>
             <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
-            <span class="demo-step-pill" id="demoStepPill">LIVE</span>
           </div>
           <div class="demo-caption" id="demoCaption">아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.</div>
-        </div>
-
-        <!-- 자동 시연 ↔ 직접 조작 -->
-        <div class="mode-switch">
-          <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')">▶ 자동 시연</button>
-          <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')">🎮 직접 조작</button>
-          <span class="ms-hint">A·B 짧게 / 길게</span>
-        </div>
-
-        <!-- 시연 제어 바 + 속도 옵션 -->
-        <div class="ctrl-bar">
-          <div class="ctrl-group">
-            <button class="c-btn primary" id="playPauseBtn" onclick="togglePlayPause()">⏸ 일시정지</button>
-            <button class="c-btn" onclick="stepDemo(-1)">◀ 이전</button>
-            <button class="c-btn" onclick="stepDemo(1)">다음 ▶</button>
-            <button class="c-btn reset" onclick="resetToLive()">↺ 복귀</button>
+          <div class="ctrl-bar">
+            <div class="ctrl-group">
+              <button class="c-btn primary" id="playPauseBtn" onclick="togglePlayPause()">⏸ 일시정지</button>
+              <button class="c-btn" onclick="stepDemo(-1)">◀ 이전</button>
+              <button class="c-btn" onclick="stepDemo(1)">다음 ▶</button>
+              <button class="c-btn reset" onclick="resetToLive()">↺ 복귀</button>
+            </div>
+            <div class="speed-group" aria-label="시연 속도">
+              <button class="sp-btn" onclick="setSpeed(1.6, this)">느림</button>
+              <button class="sp-btn active" onclick="setSpeed(1.0, this)">보통</button>
+              <button class="sp-btn" onclick="setSpeed(0.5, this)">빠름</button>
+            </div>
           </div>
-          <div class="speed-group" aria-label="시연 속도">
-            <button class="sp-btn" onclick="setSpeed(1.6, this)">느림</button>
-            <button class="sp-btn active" onclick="setSpeed(1.0, this)">보통</button>
-            <button class="sp-btn" onclick="setSpeed(0.5, this)">빠름</button>
+          <div class="mode-switch">
+            <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')">▶ 자동 시연</button>
+            <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')">🎮 직접 조작</button>
+            <span class="ms-hint">A·B 짧게 / 길게</span>
           </div>
-        </div>
-
-        <!-- 카테고리 알약 칩 4개 -->
-        <div class="cat-chips">
-          <button class="cat-chip active" onclick="selectCat('sat', this)">위성·시간</button>
-          <button class="cat-chip" onclick="selectCat('set', this)">시계·설정</button>
-          <button class="cat-chip" onclick="selectCat('measure', this)">계측·알림</button>
-          <button class="cat-chip" onclick="selectCat('status', this)">상태·점검</button>
-        </div>
-
-        <!-- 선택된 카테고리의 기능 버튼 (카테고리까지 틀고정 후 아래 1열 내부 스크롤) -->
-        <div class="feat-scroll">
-          <!-- 직접 조작 모드 패널 (자동 시연에서는 숨김) -->
-          <div class="mctl" id="manualPanel" hidden>
-            <div class="mctl-card">
-              <div class="mctl-row" style="margin-bottom:8px;">
-                <span class="mctl-label">용두</span>
-                <div class="seg" id="crownSeg">
-                  <button data-crown="0" class="active" onclick="mSetCrown(0)">0단</button>
-                  <button data-crown="1" onclick="mSetCrown(1)">1단</button>
-                  <button data-crown="2" onclick="mSetCrown(2)">2단</button>
+          <div class="cat-chips">
+            <button class="cat-chip active" onclick="selectCat('sat', this)">위성·시간</button>
+            <button class="cat-chip" onclick="selectCat('set', this)">시계·설정</button>
+            <button class="cat-chip" onclick="selectCat('measure', this)">계측·알림</button>
+            <button class="cat-chip" onclick="selectCat('status', this)">상태·점검</button>
+          </div>
+          <div class="feat-scroll">
+            <!-- 직접 조작 모드 패널 (자동 시연에서는 숨김) -->
+            <div class="mctl" id="manualPanel" hidden>
+              <div class="mctl-card">
+                <div class="mctl-row" style="margin-bottom:8px;">
+                  <span class="mctl-label">용두</span>
+                  <div class="seg" id="crownSeg">
+                    <button data-crown="0" class="active" onclick="mSetCrown(0)">0단</button>
+                    <button data-crown="1" onclick="mSetCrown(1)">1단</button>
+                    <button data-crown="2" onclick="mSetCrown(2)">2단</button>
+                  </div>
+                </div>
+                <div class="mctl-row">
+                  <span class="mctl-label">용두 회전 · 모드</span>
+                  <div class="seg">
+                    <button onclick="mRotate(-1)" aria-label="용두 반시계 회전">◀</button>
+                    <span id="mModeLabel" style="min-width:42px;text-align:center;font-size:11px;font-weight:700;color:var(--teal);">TME</span>
+                    <button onclick="mRotate(1)" aria-label="용두 시계 회전">▶</button>
+                  </div>
                 </div>
               </div>
-              <div class="mctl-row">
-                <span class="mctl-label">용두 회전 · 모드</span>
-                <div class="seg">
-                  <button onclick="mRotate(-1)" aria-label="용두 반시계 회전">◀</button>
-                  <span id="mModeLabel" style="min-width:42px;text-align:center;font-size:11px;font-weight:700;color:var(--cyan);">TME</span>
-                  <button onclick="mRotate(1)" aria-label="용두 시계 회전">▶</button>
+              <div class="mctl-card">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <button class="mbtn a" onclick="mPress('A', false)">A 짧게</button>
+                  <button class="mbtn b" onclick="mPress('B', false)">B 짧게</button>
+                  <button class="mbtn a" onclick="mPress('A', true)">A 길게</button>
+                  <button class="mbtn b" onclick="mPress('B', true)">B 길게</button>
+                </div>
+                <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)">A + B 동시 (홈·로컬 교체)</button>
+                <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
+                  <span class="mctl-label">현재</span>
+                  <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
                 </div>
               </div>
-            </div>
-            <div class="mctl-card">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                <button class="mbtn a" onclick="mPress('A', false)">A 짧게</button>
-                <button class="mbtn b" onclick="mPress('B', false)">B 짧게</button>
-                <button class="mbtn a" onclick="mPress('A', true)">A 길게</button>
-                <button class="mbtn b" onclick="mPress('B', true)">B 길게</button>
-              </div>
-              <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)">A + B 동시 (홈·로컬 교체)</button>
-              <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
-                <span class="mctl-label">현재</span>
-                <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
+              <div class="mctl-card">
+                <div class="mctl-label" style="margin-bottom:5px;">조작 기록</div>
+                <div class="mlog" id="mLog">아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.</div>
               </div>
             </div>
-            <div class="mctl-card">
-              <div class="mctl-label" style="margin-bottom:5px;">조작 기록</div>
-              <div class="mlog" id="mLog">아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.</div>
-            </div>
+            <div class="feat-grid" id="featGrid"></div>
           </div>
-          <div class="feat-grid" id="featGrid"></div>
         </div>
-      </div>
+        <div class="sheet-tabs">
+          <button class="st-btn active" onclick="openSheet('guide')">기능 시연</button>
+          <button class="st-btn" onclick="switchTab('care', 2)">내 시계 관리 (39도시)</button>
+        </div>
+      </section>
     </div>
 
-    <!-- 2. 내 시계 관리 탭 -->
+    <!-- 3. 내 시계 관리(컬렉션) 탭 -->
     <div id="tab-care" class="tab-pane">
-      <div class="pad" style="padding-top:14px;">
+      <div class="pad" style="padding-top:10px;">
+        <div class="sheet-tabs" style="border-top:none;background:transparent;padding:0 0 10px;">
+          <button class="st-btn" onclick="switchTab('demo', 0)">기능 시연</button>
+          <button class="st-btn active" onclick="switchTab('care', 2)">내 시계 관리 (39도시)</button>
+        </div>
+
         <div class="warn-box">
           <strong>⚠️ 온천·사우나 입욕 시 착용 금지</strong><br>
           10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.
@@ -1405,16 +1529,44 @@
 
   </main>
 
+  <!-- 하단 5아이콘 탭바 (시계함 활성 + 준비 중 슬롯) -->
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('demo', 0)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-      <span>기능 시연</span>
+    <button class="nav-item active" data-nav="demo" onclick="switchTab('demo', 0)">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+      <span>시계함</span>
     </button>
-    <button class="nav-item" onclick="switchTab('care', 1)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span>내 시계 관리</span>
+    <button class="nav-item" data-nav="search" onclick="toast('검색은 준비 중입니다')">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <span>검색</span>
+    </button>
+    <button class="nav-item" data-nav="care" onclick="switchTab('care', 2)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 8v4l2.5 1.5"/></svg>
+      <span>컬렉션</span>
+    </button>
+    <button class="nav-item" data-nav="stats" onclick="toast('통계는 준비 중입니다')">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="19" y1="20" x2="19" y2="10"/></svg>
+      <span>통계</span>
+    </button>
+    <button class="nav-item" data-nav="settings" onclick="toast('설정은 준비 중입니다')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
+      <span>설정</span>
     </button>
   </nav>
+
+  <!-- Pro 미리보기 · 잠금 안내 모달 -->
+  <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-eyebrow" id="pmEyebrow">PRO 컬렉션 미리보기</div>
+      <div class="cnt-ring" id="pmRing"><span id="pmCount">5</span></div>
+      <div class="modal-title" id="pmTitle">서브마리너</div>
+      <div class="modal-text" id="pmText">5초 미리보기 후 Pro 잠금 안내가 표시됩니다.</div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="pmClose" onclick="closeProModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
 
   <script>
     /* ── 상태 변수 ── */
@@ -2267,13 +2419,19 @@
     function switchTab(id, idx) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      document.querySelectorAll('.nav-item')[idx].classList.add('active');
+      const pane = document.getElementById('tab-' + id);
+      if (pane) pane.classList.add('active');
+      const navs = document.querySelectorAll('.bottom-nav .nav-item');
+      const navIdx = id === 'care' ? 2 : 0;
+      if (navs[navIdx]) navs[navIdx].classList.add('active');
       if (id === 'care') {
+        setView('care');
         renderCityList(document.getElementById('citySearch') ? document.getElementById('citySearch').value : '');
         syncLocalUI();
         renderCareMeta();
         renderWatchSlots();
+      } else {
+        setView('hero');
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -2861,6 +3019,8 @@
         btn.classList.toggle('on', lumeOn);
         btn.textContent = lumeOn ? '🌙 야광 ON' : '🌙 야광';
       }
+      const hbtn = document.getElementById('heroLumeBtn');
+      if (hbtn) hbtn.classList.toggle('on', lumeOn);
       if (lumeOn) buildLumeIndices();
     }
 
@@ -2898,6 +3058,128 @@
       syncLocalUI();
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'auto'));
       updateLiveClocks();
+    })();
+
+    /* ══════════════════════════════════════════════════════════
+       #07 3뷰 (히어로 / Adjust / Guide) · 컬렉션 바 · Pro 미리보기
+       ══════════════════════════════════════════════════════════ */
+    let toastTimer = null;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+    }
+
+    const VIEW_CLASSES = ['view-hero', 'view-adjust', 'view-guide', 'view-care'];
+    function setView(v) {
+      VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
+      document.body.classList.add('view-' + v);
+    }
+    function openSheet(name) {
+      setView(name);
+      const badge = document.getElementById('hdrBadge');
+      if (badge) {
+        badge.textContent = name === 'adjust' ? 'ADJUST' : 'GUIDE';
+        badge.classList.toggle('guide', name === 'guide');
+      }
+    }
+    function closeSheet() { setView('hero'); }
+
+    /* 컬렉션 바 6종: 무료 F950·세이코 SPB143(준비 중) / Pro 4종(5초 미리보기 후 잠금 모달) */
+    const PRO_WATCHES = {
+      sub: '서브마리너',
+      moon: '문워치',
+      royal: '로열 오크',
+      carrera: '까레라'
+    };
+    function tapCollection(id) {
+      if (id === 'f950') { toast('지금 착용 중인 F950입니다'); return; }
+      if (id === 'seiko') { toast('세이코 SPB143 — 준비 중입니다 (무료 예정)'); return; }
+      if (PRO_WATCHES[id]) startProPreview(id);
+    }
+    let proTimer = null;
+    function startProPreview(id) {
+      const name = PRO_WATCHES[id] || 'Pro 시계';
+      const modal = document.getElementById('proModal');
+      const ring = document.getElementById('pmRing');
+      const cnt = document.getElementById('pmCount');
+      const title = document.getElementById('pmTitle');
+      const text = document.getElementById('pmText');
+      const eyebrow = document.getElementById('pmEyebrow');
+      const btn = document.getElementById('pmClose');
+      if (!modal) return;
+      clearInterval(proTimer);
+      let left = 5;
+      modal.classList.add('open');
+      ring.classList.remove('lock');
+      eyebrow.textContent = 'PRO 컬렉션 미리보기';
+      title.textContent = name + ' 미리보기';
+      text.textContent = '5초 뒤 Pro 잠금 안내가 표시됩니다.';
+      btn.textContent = '취소';
+      const paint = () => {
+        cnt.textContent = String(left);
+        ring.style.setProperty('--p', Math.round(((5 - left) / 5) * 100) + '%');
+      };
+      paint();
+      proTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(proTimer);
+          proTimer = null;
+          ring.classList.add('lock');
+          ring.style.setProperty('--p', '100%');
+          cnt.textContent = '🔒';
+          eyebrow.textContent = 'PRO 전용 컬렉션';
+          title.textContent = '🔒 ' + name + ' — Pro 전용';
+          text.textContent = 'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.';
+          btn.textContent = '닫기';
+          return;
+        }
+        paint();
+      }, 1000);
+    }
+    function closeProModal() {
+      clearInterval(proTimer);
+      proTimer = null;
+      const modal = document.getElementById('proModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    /* Adjust 시트 직접 조작 버튼 (A·B·용두) — 핫스팟과 같은 짧게/길게 동작 */
+    bindHotspot(document.getElementById('dcA'), () => hotspotA(false), () => hotspotA(true));
+    bindHotspot(document.getElementById('dcB'), () => hotspotB(false), () => hotspotB(true));
+    bindHotspot(document.getElementById('dcCrown'), () => hotspotCrown(false), () => hotspotCrown(true));
+
+    /* 반화면 시트 높이 드래그 조절 */
+    (function initSheetDrag() {
+      const bind = (handleId) => {
+        const handle = document.getElementById(handleId);
+        if (!handle) return;
+        let startY = 0, startH = 0, dragging = false;
+        const getH = () => parseFloat(getComputedStyle(document.querySelector('.hero-section')).height) || 296;
+        const down = (e) => {
+          dragging = true;
+          startY = e.clientY;
+          startH = getH();
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        };
+        const move = (e) => {
+          if (!dragging) return;
+          const h = Math.max(180, Math.min(430, startH + (e.clientY - startY)));
+          document.documentElement.style.setProperty('--watch-h', h + 'px');
+        };
+        const up = () => { dragging = false; };
+        handle.addEventListener('pointerdown', down);
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', up);
+        handle.addEventListener('pointercancel', up);
+      };
+      bind('handleAdjust');
+      bind('handleGuide');
     })();
 
     if ('serviceWorker' in navigator) {
