@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=25">
+  <link rel="manifest" href="manifest.webmanifest?v=26">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
@@ -1213,9 +1213,216 @@
     .feat-scroll::-webkit-scrollbar{width:0;height:0;display:none}
     .watch-zone{background:radial-gradient(50% 42% at 50% 47%, rgba(92,104,118,.14) 0%, rgba(32,37,44,.05) 55%, rgba(16,18,21,0) 82%) !important}
     .hero-section{background:var(--carbon) !important}
+
+    /* ══ v26: Guide 시안 1:1 — 배경 분리 · 시트 실버 테두리 · Solid 아이콘 · 골드 강조 · 진행 도트 ══ */
+    /* 1) 히어로는 굵은 대각 카본 유지 / Adjust·Guide는 위 시계 영역을 매트 차콜로 분리하고 시트에만 카본 */
+    body.view-adjust .hero-section,
+    body.view-guide .hero-section {
+      background: linear-gradient(180deg, #0d0f12 0%, #14161a 100%) !important;
+    }
+    body.view-adjust .watch-zone,
+    body.view-guide .watch-zone {
+      background: radial-gradient(52% 44% at 50% 47%, rgba(74, 84, 96, 0.20) 0%, rgba(22, 25, 29, 0.06) 58%, rgba(13, 15, 18, 0) 82%) !important;
+    }
+    body.view-adjust .wb-header, body.view-guide .wb-header {
+      background: linear-gradient(180deg, #0d0f12 0%, #111418 100%);
+      border-bottom-color: rgba(140, 149, 159, 0.18);
+    }
+    /* 2) 시트 상단 둥근 실버 테두리 + 뚜렷한 손잡이 */
+    .sheet {
+      border-radius: 22px 22px 0 0;
+      border-top: 1px solid rgba(180, 190, 200, 0.35);
+      box-shadow: 0 -1px 0 rgba(255,255,255,0.10), 0 -12px 28px rgba(0,0,0,0.65);
+    }
+    .sheet::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 26px;
+      border-radius: 22px 22px 0 0;
+      border-top: 1px solid rgba(198, 208, 220, 0.42);
+      border-left: 1px solid rgba(180, 190, 200, 0.16);
+      border-right: 1px solid rgba(180, 190, 200, 0.16);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .sheet-handle {
+      width: 48px; height: 5px;
+      margin: 9px auto 5px;
+      background: linear-gradient(180deg, rgba(186, 196, 208, 0.85), rgba(120, 130, 142, 0.72));
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      touch-action: none;
+    }
+    /* 3) 컨트롤 바: 채워진 입체 실버 Solid 아이콘 (1줄 정렬 h=40px 유지) */
+    .ctrl-bar {
+      height: 40px;
+      padding: 4px 6px;
+      flex-wrap: nowrap;
+      background: linear-gradient(180deg, rgba(42, 47, 54, 0.72), rgba(22, 25, 30, 0.86));
+      border: 1px solid rgba(150, 160, 172, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .ctrl-bar .c-btn.icon-only { width: 34px; height: 30px; padding: 0; background: transparent; border-color: transparent; }
+    .ctrl-bar .c-btn.icon-only:active { background: rgba(215, 224, 234, 0.10); border-color: rgba(150, 160, 172, 0.3); }
+    .ctrl-bar .c-btn.icon-only.primary { border-color: transparent; }
+    .ico-solid {
+      width: 19px; height: 19px;
+      fill: url(#icoSilver) !important;
+      stroke: none !important;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8));
+      flex: 0 0 auto;
+    }
+    .c-btn .ic-play { display: none; }
+    .c-btn.paused .ic-play { display: block; }
+    .c-btn.paused .ic-pause { display: none; }
+    .ctrl-bar .speed-select { height: 30px; border: 1px solid rgba(150, 160, 172, 0.34); background: rgba(16, 18, 22, 0.72); color: #d5dce4; }
+    .ctrl-bar .speed-select svg { color: #c9d1da; }
+    /* 4) LIVE 박스 골드 광택·글로우 강조 */
+    .live-box {
+      border: 1px solid rgba(217,164,65,0.62);
+      background: linear-gradient(180deg, rgba(64,50,24,0.62), rgba(28,24,16,0.78));
+      box-shadow: 0 0 18px rgba(217,164,65,0.14), inset 0 1px 0 rgba(255,230,170,0.18);
+      padding: 8px 10px;
+      border-radius: 12px;
+      gap: 9px;
+    }
+    .live-pill {
+      border-radius: 7px;
+      padding: 3px 8px 3px 7px;
+      font-size: 9.5px;
+      letter-spacing: 0.8px;
+      color: #f4cc72;
+      background: rgba(217, 164, 65, 0.14);
+      border: 1px solid rgba(217, 164, 65, 0.68);
+      box-shadow: 0 0 10px rgba(217, 164, 65, 0.24), inset 0 1px 0 rgba(255, 230, 170, 0.22);
+    }
+    .live-pill::before { width: 6px; height: 6px; background: #f6cf76; box-shadow: 0 0 8px rgba(246, 207, 118, 0.95); }
+    .demo-title { font-size: 11.5px; font-weight: 600; color: #f4f6f8; letter-spacing: 0.1px; }
+    .demo-caption { font-size: 10.5px; line-height: 1.5; padding: 0 2px 7px; }
+    .demo-caption:empty { display: none; }
+    /* 5) 활성 카테고리 탭: 은은한 골드 그라데이션 + 실버-골드 테두리 */
+    .cat-chip.active {
+      background: linear-gradient(180deg, rgba(72,58,32,0.72), rgba(38,32,22,0.86));
+      border-color: rgba(217,164,65,0.58);
+      color: #f6e7c2;
+      box-shadow: inset 0 1px 0 rgba(255,230,170,0.18), 0 0 12px rgba(217,164,65,0.10);
+    }
+    /* 6) 선택/활성 기능 카드: 왼쪽 골드 엣지 + 골드 테두리 + 내부 글로우 + 진행 도트(연결선·단계/상태) */
+    .feat-btn { padding-left: 15px; }
+    .feat-btn.running {
+      overflow: hidden;
+      border: 1px solid rgba(217, 164, 65, 0.58);
+      border-left-color: rgba(217, 164, 65, 0.58);
+      background: linear-gradient(180deg, rgba(68, 54, 30, 0.58) 0%, rgba(34, 31, 26, 0.86) 55%, rgba(26, 29, 34, 0.86) 100%);
+      box-shadow: 0 0 0 1px rgba(217,164,65,0.16), 0 0 20px rgba(217,164,65,0.14),
+                  inset 0 1px 0 rgba(255,230,170,0.12), inset 14px 0 22px -14px rgba(224,179,90,0.42);
+    }
+    .feat-btn.running::before {
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      border-radius: 12px 0 0 12px;
+      background: linear-gradient(180deg, #f8da95 0%, #e0b35a 48%, #b17f2e 100%);
+      box-shadow: 0 0 12px rgba(224, 179, 90, 0.75);
+    }
+    .feat-btn.running .feat-key {
+      border-color: rgba(217, 164, 65, 0.62);
+      color: #f3c96a;
+      background: rgba(217, 164, 65, 0.10);
+      box-shadow: 0 0 8px rgba(217, 164, 65, 0.14);
+    }
+    .feat-btn.running .feat-name { color: #f7f2e6; }
+    .feat-btn .feat-name { font-size: 12.5px; }
+    .feat-btn .feat-desc { font-size: 10.5px; }
+    .feat-stepdots { gap: 8px; font-size: 9.5px; color: #929ba6; }
+    .feat-stepdots .sdots { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .feat-stepdots i { width: 6px; height: 6px; background: rgba(140, 149, 159, 0.55); }
+    .feat-stepdots i.on { background: #f0c15c; box-shadow: 0 0 7px rgba(240, 193, 92, 0.9); }
+    .feat-stepdots .sdash { display: inline-block; width: 7px; height: 1px; background: rgba(140, 149, 159, 0.45); }
+    .feat-stepdots .stxt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ══ v26 A안(클래식 부티크) 첫 화면: 아담한 시계 · 모델 타이틀 · 골드 상태 배지 · 큰 3필 · 골드 컬렉션 링 ══ */
+    body.view-hero .hero-section {
+      justify-content: flex-start;
+    }
+    body.view-hero .watch-zone { flex: 1 1 auto; min-height: 0; }
+    /* 1) 시계 축소 + 여유 있는 카본 여백 (A안 비율) */
+    body.view-hero .watch-zoom-wrap { height: min(96%, calc(54vw * 1484 / 1060)); }
+    body.view-hero .watch-stage img { filter: brightness(1.04) contrast(1.05) saturate(1.0) drop-shadow(0 12px 22px rgba(0,0,0,.55)); }
+    /* 2) 시계 아래 타이틀 & 샴페인골드 상태 배지 */
+    .hero-info { display: none; }
+    body.view-hero .hero-info {
+      flex: 0 0 auto;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 14px 8px;
+    }
+    .hero-rule {
+      width: 46%; height: 1px;
+      background: linear-gradient(90deg, rgba(180,190,200,0), rgba(186,196,208,.5) 22%, rgba(186,196,208,.5) 78%, rgba(180,190,200,0));
+      margin: 2px auto 13px;
+    }
+    .hero-model {
+      text-align: center;
+      font-size: 19px; font-weight: 600; letter-spacing: 1.1px;
+      color: #f1f4f7;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+      text-shadow: 0 1px 2px rgba(0,0,0,.55);
+    }
+    .hero-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px;
+      height: 27px; padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(217, 164, 65, 0.55);
+      background: linear-gradient(180deg, rgba(64, 50, 24, 0.55), rgba(32, 27, 16, 0.68));
+      box-shadow: inset 0 1px 0 rgba(255, 230, 170, 0.18), 0 0 14px rgba(217, 164, 65, 0.12);
+      color: #e9c377;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px;
+      white-space: nowrap;
+    }
+    .hero-status svg { width: 14px; height: 14px; stroke: #e9c377; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    /* 3) 3개 액션 필 버튼 확대 (묵직한 유리 질감) */
+    .hero-actions { padding: 8px 12px 8px; gap: 9px; }
+    .hero-pill {
+      min-height: 48px;
+      padding: 0 8px;
+      gap: 8px;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.3px;
+      border: 1px solid rgba(152, 162, 174, 0.62);
+      background: linear-gradient(180deg, rgba(72, 79, 88, 0.94) 0%, rgba(40, 45, 52, 0.96) 46%, rgba(22, 25, 30, 0.97) 100%);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.26), inset 0 -2px 3px rgba(0,0,0,0.72), 0 4px 12px rgba(0,0,0,0.5);
+      text-shadow: 0 1px 1px rgba(0,0,0,0.65);
+    }
+    .hero-pill svg { width: 20px; height: 20px; stroke-width: 1.8; }
+    .hero-pill:active { background: linear-gradient(180deg, rgba(92, 100, 110, 0.96) 0%, rgba(52, 58, 66, 0.97) 100%); }
+    /* 4) MY COLLECTION 라벨 상단 왼쪽 + 썸네일 확대 + 활성 F950 골드 발광 링 */
+    .collection-bar { padding: 4px 12px 8px; background: linear-gradient(180deg, rgba(16, 18, 21, 0.0), rgba(16, 18, 21, 0.82) 34%); }
+    .col-caption {
+      justify-content: flex-start;
+      padding: 0 4px 5px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 2.2px;
+      color: #8f98a3;
+    }
+    .col-row { gap: 5px; padding: 3px 2px 4px; }
+    .col-item { flex: 1 0 54px; max-width: 78px; gap: 5px; }
+    .col-thumb { width: 56px; height: 56px; }
+    .col-item.active .col-thumb {
+      background: linear-gradient(135deg, #fbe7b4 0%, #d2a352 34%, #f6d897 56%, #a87a34 82%, #e8c47a 100%);
+      box-shadow: 0 0 0 1.5px rgba(248, 222, 164, 0.95), 0 0 14px rgba(232, 196, 122, 0.70), 0 0 28px rgba(217, 164, 65, 0.38);
+    }
+    .col-name { font-size: 9px; }
   </style>
 </head>
 <body class="view-hero">
+  <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="icoSilver" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="45%" stop-color="#d3dae2"/>
+        <stop offset="100%" stop-color="#8d97a4"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- 당겨서 새로고침 상단 인디케이터 (다크 카본 + 샴페인 골드) -->
   <div class="ptr" id="ptr" role="status" aria-live="polite" aria-hidden="true">
@@ -1231,23 +1438,23 @@
   <!-- 상단 헤더: 히어로에서는 "Watch Box", 시트(Adjust/Guide)에서는 뒤로가기 + 모델명 + 배지 -->
   <header class="wb-header">
     <div class="hdr-hero">
-      <button class="icon-btn" onclick="toggleLangPop()" aria-label="Language / 언어">
+      <button class="icon-btn" onclick="toggleLangPop()" aria-label="Language / 언어" data-i18n-aria="ariaLang">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
       <div class="hdr-title">
         <div class="t1"><svg class="hdr-watch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/><path d="M12 10.2v2.1l1.4.8"/></svg><span>Watch Box</span></div>
         <div class="t2"><span class="hdr-brand"><span class="b1">CITIZEN ATTESA</span> · <span class="b2">Cal. F950 · CC4000-59E</span></span></div>
       </div>
-      <button class="icon-btn" onclick="toast(t('soonAlarm'))" aria-label="알림">
+      <button class="icon-btn" onclick="toast(t('soonAlarm'))" aria-label="알림" data-i18n-aria="ariaAlarm">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
       </button>
     </div>
     <div class="hdr-sheet">
-      <button class="icon-btn" onclick="closeSheet()" aria-label="뒤로 가기"><svg class="ico16" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></svg></button>
+      <button class="icon-btn" onclick="closeSheet()" aria-label="뒤로 가기" data-i18n-aria="ariaBack"><svg class="ico16" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></svg></button>
       <div class="hdr-title"><div class="t1">Citizen Attesa F950</div></div>
       <span class="hdr-badge" id="hdrBadge">ADJUST</span>
-      <button class="icon-btn" onclick="toggleLangPop()" aria-label="Language / 언어"><svg class="ico16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></button>
-      <button class="icon-btn" onclick="toast(t('infoToast'))" aria-label="정보"><svg class="ico16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" onclick="toggleLangPop()" aria-label="Language / 언어" data-i18n-aria="ariaLang"><svg class="ico16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></button>
+      <button class="icon-btn" onclick="toast(t('infoToast'))" aria-label="정보" data-i18n-aria="ariaInfo"><svg class="ico16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></svg></button>
       <span id="hdrDot" class="dot-green" style="display:none"></span><span id="hdrLiveTime" style="display:none">00:00:00</span>
     </div>
     <div class="lang-pop" id="langPop" role="menu" aria-label="Language">
@@ -1435,9 +1642,9 @@
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
           <div class="watch-hotspots">
-            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" aria-label="B버튼 (2시) 짧게=배터리, 길게=GPS 수신">B</button>
-            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" aria-label="용두 (3시) 탭=단수 변경">용두</button>
-            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신">A</button>
+            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" aria-label="B버튼 (2시) 짧게=배터리, 길게=GPS 수신" data-i18n-aria="ariaHotB">B</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" aria-label="용두 (3시) 탭=단수 변경" data-i18n-aria="ariaHotCrown">Crown</button>
+            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
           <span class="hw-tag" style="left:101%; top:24%;">B</span>
@@ -1447,11 +1654,20 @@
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
         <div class="view-pills">
-          <button class="lume-pill" id="lumeBtn" onclick="toggleLume()" title="Lume"><svg class="ico14" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span class="lume-tx">야광</span></button>
-          <div class="zoom-pill" aria-label="시계 배율">
-            <button class="active" data-zoom="1" onclick="setWatchZoom(1)" title="기본 크기 (1배)">1x</button>
-            <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)">1.25x</button>
-            <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)">1.5x</button>
+          <button class="lume-pill" id="lumeBtn" onclick="toggleLume()" title="Lume" aria-label="야광" data-i18n-aria="ariaLume"><svg class="ico14" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span class="lume-tx">야광</span></button>
+          <div class="zoom-pill" aria-label="시계 배율" data-i18n-aria="ariaZoom">
+            <button class="active" data-zoom="1" onclick="setWatchZoom(1)" title="기본 크기 (1배)" data-i18n-title="zoom1Title">1x</button>
+            <button data-zoom="1.25" onclick="setWatchZoom(1.25)" title="1.25배 (다시 누르면 1x)" data-i18n-title="zoom125Title">1.25x</button>
+            <button data-zoom="1.5" onclick="setWatchZoom(1.5)" title="1.5배 (다시 누르면 1x)" data-i18n-title="zoom15Title">1.5x</button>
+          </div>
+        </div>
+        <!-- 히어로(A안): 구분선 · 모델 타이틀 · 샴페인골드 상태 배지 -->
+        <div class="hero-info" id="heroInfo">
+          <div class="hero-rule"></div>
+          <div class="hero-model" id="heroModel">ATTESA F950 · CC4000-59E</div>
+          <div class="hero-status" id="heroStatus" role="status" aria-live="polite">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 6.4a5.6 5.6 0 0 1 5.6 5.6M12 3.4a8.6 8.6 0 0 1 8.6 8.6"/><path d="M5.5 13.5 10.2 18.2M8.1 10.9l7.4-7.4M4.2 14.8l5 5"/></svg>
+            <span id="heroStatusText">GPS SYNC · 85%</span>
           </div>
         </div>
       </section>
@@ -1471,6 +1687,7 @@
 
       <!-- 히어로: 원형 컬렉션 썸네일 바 (무료 2종 + Pro 4종 자물쇠) -->
       <div class="collection-bar">
+        <div class="col-caption"><span data-i18n="colMine">MY COLLECTION</span></div>
         <div class="col-row" id="colRow">
           <button class="col-item active" data-id="f950" onclick="tapCollection('f950')"><span class="col-thumb"><span class="col-thumb-in"><img src="thumbs/f950.webp" alt="Citizen Attesa F950"></span></span><span class="col-name">F950</span></button>
           <button class="col-item" data-id="seiko" onclick="tapCollection('seiko')"><span class="col-thumb"><span class="col-thumb-in"><img src="thumbs/seiko.webp" alt="Seiko SPB143" loading="lazy"></span></span><span class="col-name">Seiko</span></button>
@@ -1479,12 +1696,11 @@
           <button class="col-item" data-id="royal" onclick="tapCollection('royal')"><span class="col-thumb"><span class="col-thumb-in"><img src="thumbs/royal.webp" alt="Royal Oak 15500ST" loading="lazy"></span><span class="col-lock"><svg class="ico10" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></span><span class="col-name">Royal Oak 15500ST</span></button>
           <button class="col-item" data-id="carrera" onclick="tapCollection('carrera')"><span class="col-thumb"><span class="col-thumb-in"><img src="thumbs/carrera.webp" alt="Carrera Chronograph" loading="lazy"></span><span class="col-lock"><svg class="ico10" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></span><span class="col-name">Carrera Chronograph</span></button>
         </div>
-        <div class="col-caption"><span class="live-dot"></span><span data-i18n="colActive">ACTIVE</span><span class="sp" data-i18n="colMine">MY COLLECTION</span></div>
       </div>
 
       <!-- 2-A. Adjust 반화면 시트 -->
-      <section class="sheet" id="sheetAdjust" aria-label="조작 시트">
-        <div class="sheet-handle" id="handleAdjust" title="위아래로 끌어 높이 조절"></div>
+      <section class="sheet" id="sheetAdjust" aria-label="조작 시트" data-i18n-aria="ariaSheetAdjust">
+        <div class="sheet-handle" id="handleAdjust" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body">
           <div class="adj-top">
             <div class="adj-time" id="digHM">00:00</div>
@@ -1520,22 +1736,22 @@
       </section>
 
       <!-- 2-B. Guide 반화면 시트 (시계는 위에 고정되어 계속 시청) -->
-      <section class="sheet" id="sheetGuide" aria-label="가이드 시트">
-        <div class="sheet-handle" id="handleGuide" title="위아래로 끌어 높이 조절"></div>
+      <section class="sheet" id="sheetGuide" aria-label="가이드 시트" data-i18n-aria="ariaSheetGuide">
+        <div class="sheet-handle" id="handleGuide" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body">
           <div class="live-box">
             <span class="live-pill" id="demoStepPill">LIVE</span>
             <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
           </div>
-          <div class="demo-caption" id="demoCaption">아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.</div>
+          <div class="demo-caption" id="demoCaption"></div>
           <div class="ctrl-bar">
             <div class="ctrl-group">
-              <button class="c-btn primary icon-only" id="playPauseBtn" onclick="togglePlayPause()" aria-label="일시정지" title="Play / Pause"><svg class="ico16 ic-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg><svg class="ico16 ic-play" viewBox="0 0 24 24"><path d="M7.5 4.8 19 12 7.5 19.2z"/></svg></button>
-              <button class="c-btn icon-only" onclick="stepDemo(-1)" aria-label="이전" title="Previous"><svg class="ico16" viewBox="0 0 24 24"><path d="M18.5 5.5v13L9 12z"/><line x1="6" y1="5.5" x2="6" y2="18.5"/></svg></button>
-              <button class="c-btn icon-only" onclick="stepDemo(1)" aria-label="다음" title="Next"><svg class="ico16" viewBox="0 0 24 24"><path d="M5.5 5.5v13L15 12z"/><line x1="18" y1="5.5" x2="18" y2="18.5"/></svg></button>
-              <button class="c-btn reset icon-only" onclick="resetToLive()" aria-label="복귀" title="Live"><svg class="ico16" viewBox="0 0 24 24"><path d="M4.8 12a7.2 7.2 0 1 0 2.3-5.3"/><polyline points="4.2 4.6 4.2 8.4 8 8.4"/></svg></button>
+              <button class="c-btn primary icon-only" id="playPauseBtn" onclick="togglePlayPause()" aria-label="일시정지" data-i18n-aria="ariaPause" aria-pressed="false" title="Pause" data-i18n-title="ariaPause"><svg class="ico-solid ic-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3"/></svg><svg class="ico-solid ic-play" viewBox="0 0 24 24"><path d="M7.2 4.4 19.6 12 7.2 19.6z"/></svg></button>
+              <button class="c-btn icon-only" onclick="stepDemo(-1)" aria-label="이전" data-i18n-aria="ariaPrev" data-i18n-title="ariaPrev" title="Previous"><svg class="ico-solid" viewBox="0 0 24 24"><rect x="5" y="5" width="2.8" height="14" rx="1"/><path d="M19 4.8v14.4L8.4 12z"/></svg></button>
+              <button class="c-btn icon-only" onclick="stepDemo(1)" aria-label="다음" data-i18n-aria="ariaNext" data-i18n-title="ariaNext" title="Next"><svg class="ico-solid" viewBox="0 0 24 24"><rect x="16.2" y="5" width="2.8" height="14" rx="1"/><path d="M5 4.8v14.4L15.6 12z"/></svg></button>
+              <button class="c-btn reset icon-only" onclick="resetToLive()" aria-label="복귀" data-i18n-aria="ariaReset" data-i18n-title="ariaReset" title="Live"><svg class="ico-solid" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg></button>
             </div>
-            <label class="speed-select" aria-label="시연 속도">
+            <label class="speed-select" aria-label="시연 속도" data-i18n-aria="ariaSpeed">
               <svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 13.5 16 9.5"/><circle cx="12" cy="14" r="1.4"/></svg>
               <select id="speedSel" onchange="setSpeed(parseFloat(this.value))">
                 <option value="1.6" data-i18n="spSlow">느림</option>
@@ -1560,37 +1776,37 @@
             <div class="mctl" id="manualPanel" hidden>
               <div class="mctl-card">
                 <div class="mctl-row" style="margin-bottom:8px;">
-                  <span class="mctl-label">용두</span>
+                  <span class="mctl-label" data-i18n="mCrownLabel">용두</span>
                   <div class="seg" id="crownSeg">
-                    <button data-crown="0" class="active" onclick="mSetCrown(0)">0단</button>
-                    <button data-crown="1" onclick="mSetCrown(1)">1단</button>
-                    <button data-crown="2" onclick="mSetCrown(2)">2단</button>
+                    <button data-crown="0" class="active" onclick="mSetCrown(0)" data-i18n="crownSeg0">0단</button>
+                    <button data-crown="1" onclick="mSetCrown(1)" data-i18n="crownSeg1">1단</button>
+                    <button data-crown="2" onclick="mSetCrown(2)" data-i18n="crownSeg2">2단</button>
                   </div>
                 </div>
                 <div class="mctl-row">
-                  <span class="mctl-label">용두 회전 · 모드</span>
+                  <span class="mctl-label" data-i18n="mCrownRot">용두 회전 · 모드</span>
                   <div class="seg">
-                    <button onclick="mRotate(-1)" aria-label="용두 반시계 회전"><svg class="ico12" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg></button>
+                    <button onclick="mRotate(-1)" aria-label="용두 반시계 회전" data-i18n-aria="mRotateCCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg></button>
                     <span id="mModeLabel" style="min-width:42px;text-align:center;font-size:11px;font-weight:700;color:var(--teal);">TME</span>
-                    <button onclick="mRotate(1)" aria-label="용두 시계 회전"><svg class="ico12" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg></button>
+                    <button onclick="mRotate(1)" aria-label="용두 시계 회전" data-i18n-aria="mRotateCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg></button>
                   </div>
                 </div>
               </div>
               <div class="mctl-card">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <button class="mbtn a" onclick="mPress('A', false)">A 짧게</button>
-                  <button class="mbtn b" onclick="mPress('B', false)">B 짧게</button>
-                  <button class="mbtn a" onclick="mPress('A', true)">A 길게</button>
-                  <button class="mbtn b" onclick="mPress('B', true)">B 길게</button>
+                  <button class="mbtn a" onclick="mPress('A', false)" data-i18n="mAShort">A 짧게</button>
+                  <button class="mbtn b" onclick="mPress('B', false)" data-i18n="mBShort">B 짧게</button>
+                  <button class="mbtn a" onclick="mPress('A', true)" data-i18n="mALong">A 길게</button>
+                  <button class="mbtn b" onclick="mPress('B', true)" data-i18n="mBLong">B 길게</button>
                 </div>
-                <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)">A + B 동시 (홈·로컬 교체)</button>
+                <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)" data-i18n="mAB">A + B 동시 (홈·로컬 교체)</button>
                 <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
-                  <span class="mctl-label">현재</span>
+                  <span class="mctl-label" data-i18n="mCurLabel">현재</span>
                   <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
                 </div>
               </div>
               <div class="mctl-card">
-                <div class="mctl-label" style="margin-bottom:5px;">조작 기록</div>
+                <div class="mctl-label" style="margin-bottom:5px;" data-i18n="mLogTitle">조작 기록</div>
                 <div class="mlog" id="mLog">아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.</div>
               </div>
             </div>
@@ -1613,26 +1829,26 @@
         </div>
 
         <div class="warn-box">
-          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> 온천·사우나 입욕 시 착용 금지</strong><br>
-          10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="careWarnTitle">온천·사우나 입욕 시 착용 금지</span></strong><br>
+          <span data-i18n="careWarnBody">10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.</span>
         </div>
 
         <!-- 다중 시계 컬렉션 슬롯 -->
         <div class="panel-card">
           <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> 내 시계 컬렉션</span>
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="careColTitle">내 시계 컬렉션</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);">Watch Box</span>
           </div>
           <div class="watch-collection" id="watchCollection"></div>
-          <div id="wcNote" class="care-meta">시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.</div>
+          <div id="wcNote" class="care-meta" data-note="wcNote">시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.</div>
         </div>
 
         <div class="panel-card">
           <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg> 6시 로컬 타임 도시</span>
-            <span style="font-size:10.5px; color:var(--text-dim);">시연에도 반영됨</span>
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg> <span data-i18n="careLocalTitle">6시 로컬 타임 도시</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careLocalHint">시연에도 반영됨</span>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <div id="cityPills" style="display:flex; flex-wrap:wrap; gap:6px;">
             <button class="pill-tag active" data-city="NYC" onclick="setLocalCity('NYC')">뉴욕 UTC-5</button>
             <button class="pill-tag" data-city="LON" onclick="setLocalCity('LON')">런던 UTC+0</button>
             <button class="pill-tag" data-city="PAR" onclick="setLocalCity('PAR')">파리 UTC+1</button>
@@ -1642,39 +1858,39 @@
           </div>
 
           <div class="sec-title" style="margin-top:14px; margin-bottom:6px;">
-            <span class="s-ico" style="font-size:11.5px;"><svg class="ico14" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg> 39도시 베젤 코드</span>
-            <span style="font-size:10.5px; color:var(--text-dim);">초침 위치 = 초</span>
+            <span class="s-ico" style="font-size:11.5px;"><svg class="ico14" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg> <span data-i18n="careCityTitle">39도시 베젤 코드</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careCityHint">초침 위치 = 초</span>
           </div>
           <input id="citySearch" class="city-search" type="search" placeholder="도시 코드·이름·UTC로 검색 (TYO, 뉴욕, +9)" oninput="renderCityList(this.value)">
           <div class="city-list" id="cityList"></div>
-          <div class="care-meta">매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.</div>
+          <div class="care-meta" data-i18n="careCityMeta">매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.</div>
         </div>
 
         <div class="panel-card">
           <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> 관리 체크리스트</span>
-            <span style="font-size:10.5px; color:var(--text-dim);">자동 저장</span>
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
           <div class="check-row done" onclick="toggleCareCheck(this, 'sun')">
             <div>
-              <div style="font-size:12px; font-weight:600;">이달의 햇빛 일광욕 완충 (월 2회)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">창가 직사광선 5~6시간</div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="chk1T">이달의 햇빛 일광욕 완충 (월 2회)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk1D">창가 직사광선 5~6시간</div>
               <div class="care-meta" id="careMeta_sun"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
           <div class="check-row done" onclick="toggleCareCheck(this, 'gps')">
             <div>
-              <div style="font-size:12px; font-weight:600;">GPS 위성 시간·위치 정합</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">오사카·고베 현지 수신 완료</div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="chk2T">GPS 위성 시간·위치 정합</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk2D">오사카·고베 현지 수신 완료</div>
               <div class="care-meta" id="careMeta_gps"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
           <div class="check-row" onclick="toggleCareCheck(this, 'clean')">
             <div>
-              <div style="font-size:12px; font-weight:600;">티타늄 밴드 미온수 세척</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">땀/먼지 헹구고 마른 천 건조</div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="chk3T">티타늄 밴드 미온수 세척</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk3D">땀/먼지 헹구고 마른 천 건조</div>
               <div class="care-meta" id="careMeta_clean"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
@@ -1682,12 +1898,12 @@
         </div>
 
         <div class="panel-card">
-          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> CC4000-59E (Cal. F950) 스펙</span></div>
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="specTitle">CC4000-59E (Cal. F950) 스펙</span></span></div>
           <table class="spec-table">
-            <tr><td>무브먼트</td><td>Cal. F950 (비수신 시 월 ±5초)</td></tr>
-            <tr><td>구동 시간</td><td>완충 1.5년 (절전 모드 5년)</td></tr>
-            <tr><td>소재 / 유리</td><td>수퍼 티타늄 DLC / 사파이어</td></tr>
-            <tr><td>방수 / 무게</td><td>10기압 (100m) / 약 100g</td></tr>
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="specMoveV">Cal. F950 (비수신 시 월 ±5초)</td></tr>
+            <tr><td data-i18n="specRunL">구동 시간</td><td data-i18n="specRunV">완충 1.5년 (절전 모드 5년)</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="specMatV">수퍼 티타늄 DLC / 사파이어</td></tr>
+            <tr><td data-i18n="specWRL">방수 / 무게</td><td data-i18n="specWRV">10기압 (100m) / 약 100g</td></tr>
           </table>
         </div>
       </div>
@@ -1753,7 +1969,26 @@
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
         toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
-        ptrPull:'당겨서 새로고침', ptrRelease:'놓으면 새로고침', ptrLoading:'새로고침 중…'
+        ptrPull:'당겨서 새로고침', ptrRelease:'놓으면 새로고침', ptrLoading:'새로고침 중…',
+        ariaLang:'언어 선택', ariaAlarm:'알림', ariaBack:'뒤로 가기', ariaInfo:'정보',
+        ariaHotB:'B 버튼 (2시): 짧게=배터리, 길게=GPS 수신', ariaHotCrown:'용두 (3시): 탭=단수 변경', ariaHotA:'A 버튼 (4시): 짧게=수신 결과, 길게=초고속 수신',
+        ariaLume:'야광', ariaZoom:'시계 배율', zoom1Title:'기본 크기 (1배)', zoom125Title:'1.25배 (다시 누르면 1x)', zoom15Title:'1.5배 (다시 누르면 1x)',
+        ariaSheetAdjust:'조작 시트', ariaSheetGuide:'가이드 시트', handleTitle:'위아래로 끌어 높이 조절',
+        ariaPlay:'재생', ariaPause:'일시정지', ariaPrev:'이전', ariaNext:'다음', ariaReset:'실시간으로 복귀', ariaSpeed:'시연 속도',
+        demoWord:'Demo', doneWord:'완료', localWord:'로컬', homeDefault:'서울/도쿄', secUnit:'초', statSync:'GPS 동기화', statPowerSave:'파워 세이브',
+        citySearchPh:'도시 코드·이름·UTC로 검색 (TYO, 뉴욕, +9)',
+        careWarnTitle:'온천·사우나 입욕 시 착용 금지', careWarnBody:'10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.',
+        careColTitle:'내 시계 컬렉션', wcNote:'시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.', watchRolex:'Rolex (예정)', watchAdd:'+ 시계 추가',
+        wcNoteAdd:'시계 추가 슬롯입니다. 새 시계를 등록하면 이 자리에 들어갑니다.', wcNoteEmpty:'이 슬롯은 아직 비어 있습니다. 시계를 추가할 때 여기에 붙입니다(데이터 구조만 준비됨).', wcNoteF950:'지금은 F950 한 개가 등록되어 있습니다. 추가 슬롯은 다음 시계를 위해 비워 두었습니다.',
+        careLocalTitle:'6시 로컬 타임 도시', careLocalHint:'시연에도 반영됨',
+        careCityTitle:'39도시 베젤 코드', careCityHint:'초침 위치 = 초', careCityMeta:'매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.',
+        careChkTitle:'관리 체크리스트', careChkHint:'자동 저장',
+        chk1T:'이달의 햇빛 일광욕 완충 (월 2회)', chk1D:'창가 직사광선 5~6시간', chk2T:'GPS 위성 시간·위치 정합', chk2D:'오사카·고베 현지 수신 완료', chk3T:'티타늄 밴드 미온수 세척', chk3D:'땀/먼지 헹구고 마른 천 건조',
+        careLastDone:'최근 완료', careNextDue:'다음 권장', careOverdue:'(지났어요)', careCycleWord:'주기', careDayUnit:'일', careNoRecord:'기록 없음 (체크하면 오늘 날짜가 찍힙니다)',
+        specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
+        localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
+        mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.'
       },
       en: {
         soonAlarm:'Notifications coming soon', soonSearch:'Search coming soon', soonStats:'Stats coming soon', soonSettings:'Settings coming soon',
@@ -1770,7 +2005,26 @@
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
         toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
-        ptrPull:'Pull to refresh', ptrRelease:'Release to refresh', ptrLoading:'Refreshing…'
+        ptrPull:'Pull to refresh', ptrRelease:'Release to refresh', ptrLoading:'Refreshing…',
+        ariaLang:'Language', ariaAlarm:'Notifications', ariaBack:'Back', ariaInfo:'Info',
+        ariaHotB:'B button (2 o’clock): short = battery, long = GPS sync', ariaHotCrown:'Crown (3 o’clock): tap = change position', ariaHotA:'A button (4 o’clock): short = RX result, long = rapid time sync',
+        ariaLume:'Lume', ariaZoom:'Watch zoom', zoom1Title:'Default size (1×)', zoom125Title:'1.25× (tap again for 1×)', zoom15Title:'1.5× (tap again for 1×)',
+        ariaSheetAdjust:'Adjust sheet', ariaSheetGuide:'Guide sheet', handleTitle:'Drag up or down to resize',
+        ariaPlay:'Play', ariaPause:'Pause', ariaPrev:'Previous', ariaNext:'Next', ariaReset:'Back to live', ariaSpeed:'Demo speed',
+        demoWord:'Demo', doneWord:'Done', localWord:'Local', homeDefault:'Seoul/Tokyo', secUnit:'s', statSync:'GPS SYNC', statPowerSave:'POWER SAVE',
+        citySearchPh:'Search city code, name, UTC (TYO, New York, +9)',
+        careWarnTitle:'Do not wear in hot springs or saunas', careWarnBody:'Water-resistant to 10 bar, but sulfur and hot steam degrade the gaskets. Be sure to take the watch off before bathing.',
+        careColTitle:'My collection', wcNote:'Switching the watch updates the header and demo for that watch.', watchRolex:'Rolex (soon)', watchAdd:'+ Add watch',
+        wcNoteAdd:'This is an add-watch slot. A new watch will appear here once registered.', wcNoteEmpty:'This slot is still empty. It will be used when adding a watch (data structure only).', wcNoteF950:'F950 is currently registered. Extra slots are reserved for the next watch.',
+        careLocalTitle:'6 o’clock local-time city', careLocalHint:'Applies to demo',
+        careCityTitle:'39-city bezel codes', careCityHint:'Second-hand position = seconds', careCityMeta:'Based on the 39 time-zone table on manual p.36–39. Zones without a code are shown by representative city.',
+        careChkTitle:'Care checklist', careChkHint:'Auto-saved',
+        chk1T:'Monthly sunlight charge (twice a month)', chk1D:'5–6 hours of direct sunlight by a window', chk2T:'GPS satellite time & position sync', chk2D:'Received on location in Osaka & Kobe', chk3T:'Warm-water rinse of titanium band', chk3D:'Rinse off sweat and dust, dry with a soft cloth',
+        careLastDone:'Last done', careNextDue:'Next due', careOverdue:'(overdue)', careCycleWord:'cycle', careDayUnit:'d', careNoRecord:'No record (checking stamps today’s date)',
+        specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
+        localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
+        mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.'
       },
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
@@ -1787,7 +2041,26 @@
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
         toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
-        ptrPull:'引いて更新', ptrRelease:'離して更新', ptrLoading:'更新中…'
+        ptrPull:'引いて更新', ptrRelease:'離して更新', ptrLoading:'更新中…',
+        ariaLang:'言語を選択', ariaAlarm:'通知', ariaBack:'戻る', ariaInfo:'情報',
+        ariaHotB:'Bボタン（2時）：短押し＝バッテリー、長押し＝GPS受信', ariaHotCrown:'リューズ（3時）：タップ＝段数切替', ariaHotA:'Aボタン（4時）：短押し＝受信結果、長押し＝高速時刻受信',
+        ariaLume:'夜光', ariaZoom:'時計の倍率', zoom1Title:'標準サイズ（1倍）', zoom125Title:'1.25倍（再タップで1×）', zoom15Title:'1.5倍（再タップで1×）',
+        ariaSheetAdjust:'操作シート', ariaSheetGuide:'ガイドシート', handleTitle:'上下にドラッグして高さ調整',
+        ariaPlay:'再生', ariaPause:'一時停止', ariaPrev:'前へ', ariaNext:'次へ', ariaReset:'ライブに戻る', ariaSpeed:'デモ速度',
+        demoWord:'デモ', doneWord:'完了', localWord:'ローカル', homeDefault:'ソウル/東京', secUnit:'秒', statSync:'GPS 同期', statPowerSave:'パワーセーブ',
+        citySearchPh:'都市コード・名前・UTCで検索 (TYO, ニューヨーク, +9)',
+        careWarnTitle:'温泉・サウナ入浴時は着用禁止', careWarnBody:'10気圧防水ですが、硫黄成分と熱い蒸気は防水パッキンを劣化させます。入浴前には必ず外してください。',
+        careColTitle:'マイコレクション', wcNote:'時計を切り替えるとヘッダー・デモがその時計基準に変わります。', watchRolex:'ロレックス (予定)', watchAdd:'+ 時計を追加',
+        wcNoteAdd:'時計追加スロットです。新しい時計を登録するとこの位置に入ります。', wcNoteEmpty:'このスロットはまだ空いています。時計を追加するときにここへ入ります（データ構造のみ準備済み）。', wcNoteF950:'現在はF950が1つ登録されています。追加スロットは次の時計用に空けてあります。',
+        careLocalTitle:'6時ローカルタイム都市', careLocalHint:'デモにも反映',
+        careCityTitle:'39都市ベゼルコード', careCityHint:'秒針位置＝秒', careCityMeta:'マニュアル p.36〜39の39タイムゾーン表に基づきます。コードのない地域は代表都市名で表示しています。',
+        careChkTitle:'メンテナンスチェックリスト', careChkHint:'自動保存',
+        chk1T:'毎月の日光充電（月2回）', chk1D:'窓辺で直射日光5〜6時間', chk2T:'GPS衛星の時刻・位置整合', chk2D:'大阪・神戸で現地受信済み', chk3T:'チタンバンドのぬるま湯洗浄', chk3D:'汗・汚れを洗い流し、乾いた布で拭く',
+        careLastDone:'前回完了', careNextDue:'次回目安', careOverdue:'(期限切れ)', careCycleWord:'周期', careDayUnit:'日', careNoRecord:'記録なし（チェックすると今日の日付が入ります）',
+        specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
+        localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
+        mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。'
       }
     };
     const COL_NAMES = {
@@ -1802,6 +2075,191 @@
     };
 
     const FEATX = {"en": {"GPS 위치+시간": ["B 2s", "Auto-receive current location time zone + time (30 s – 2 min)"], "초고속 시간 수신": ["A 2s", "Quickly sync time only in 3–30 seconds"], "윤초(Leap Second) 수신": ["A 7s", "Forced satellite receive incl. leap-second data (36 s – 13 min)"], "홈·로컬 교체": ["A+B ×1", "Instant swap between main watch and 6 o’clock dual time"], "39도시 수동 변경": ["Crown 2", "Select time zone by rotating crown at 2 in TME/LLI (second hand = city code)"], "수동 시각·달력": ["SET+Crown 2", "Press A to choose hour·min → date → year·month → weekday, then set with crown"], "서머타임 (DST)": ["Crown2 + A", "9 o’clock hand ON 210.5° / OFF 147° · hour hand ±1 h"], "UTC 모드": ["Crown 1 → UTC", "The 6 o’clock dual time always shows UTC"], "스톱워치 (CHR)": ["CHR+B/A", "B start·stop · A reset · 9 o’clock 1/20 s (while stopped) · 6 o’clock 24-hour dial"], "알람 확인·설정": ["ALM+A / Crown 2", "A shows ON 234° / OFF 216° · set time with crown at 2"], "알람 소리 테스트": ["ALM+B 2s", "Monitor function to preview the actual alarm sound"], "배터리 잔량 확인": ["TME+B ×1", "9 o’clock hand Lv.4 10.5°–Lv.0 108.5° · second hand = home city (TYO 21 s)"], "빛 발전량 (LLI)": ["LLI+B ×1", "Second hand shows light generation from 12 to 6 o’clock (Lv.0–6, 30° steps)"], "수신 결과 확인": ["TME+A ×1", "Second hand shows last RX result OK (17.6°) / NO (342.1°)"], "기준 위치 점검·보정": ["CHR+Crown2+A", "Check alignment: all hands at 12 (0) and function hand at 0.0"], "전체 공장초기화 (All Reset)": ["CHR+Crown2+AB 4s", "Reset all settings and enter home-position correction mode"], "자동 위성 수신": ["Auto", "No reception for 6+ days and 20 s of sunlight → receives time automatically"], "파워 세이브": ["Auto", "Stops hour·minute·second hands after long darkness (keeps internal time)"], "충전 경고 (2초 운침)": ["Auto", "When battery is low, the second hand ticks once every 2 seconds"], "롤오버 번호": ["SET+B 7s", "Check GPS week-number rollover generation · 2026 is gen 1"]}, "ja": {"GPS 위치+시간": ["B 2秒", "現在地のタイムゾーン＋時刻を自動受信 (30秒〜2分)"], "초고속 시간 수신": ["A 2秒", "3〜30秒で時刻だけを高速同期"], "윤초(Leap Second) 수신": ["A 7秒", "うるう秒データを含む強制衛星受信 (36秒〜13分)"], "홈·로컬 교체": ["A+B 1回", "メイン時計と6時デュアルタイムを即時入替"], "39도시 수동 변경": ["リューズ2段", "TME/LLIでリューズ2段回転でタイムゾーン選択 (秒針＝都市コード)"], "수동 시각·달력": ["SET+リューズ2段", "Aで時・分→日付→年・月→曜日を選び、リューズで調整"], "서머타임 (DST)": ["リューズ2段+A", "9時針 ON 210.5° / OFF 147°・時針 ±1時間"], "UTC 모드": ["リューズ1段 → UTC", "6時デュアルタイムは常にUTCを表示"], "스톱워치 (CHR)": ["CHR+B/A", "B スタート・ストップ／A リセット／9時 1/20秒(停止中)・6時 24時間計"], "알람 확인·설정": ["ALM+A / リューズ2段", "Aで ON 234° / OFF 216° 表示・リューズ2段で時刻設定"], "알람 소리 테스트": ["ALM+B 2秒", "モニター機能で実際のアラーム音をプレビュー"], "배터리 잔량 확인": ["TME+B 1回", "9時針 Lv.4 10.5°〜Lv.0 108.5°・秒針＝ホーム都市 (TYO 21秒)"], "빛 발전량 (LLI)": ["LLI+B 1回", "秒針が12時〜6時 (Lv.0〜6、30°間隔) で発電量を表示"], "수신 결과 확인": ["TME+A 1回", "秒針が直前の受信結果 OK(17.6°)/NO(342.1°) を表示"], "기준 위치 점검·보정": ["CHR+リューズ2段+A", "全針12時(0時)・機能針0.0の整列を検証"], "전체 공장초기화 (All Reset)": ["CHR+リューズ2段+AB 4秒", "全設定を初期化し基準位置補正モードへ"], "자동 위성 수신": ["自動", "6日以上未受信＋日光20秒 → 自動で時刻受信"], "파워 세이브": ["自動", "長時間暗いと時・分・秒針が自動停止 (内部時刻は保持)"], "충전 경고 (2초 운침)": ["自動", "電池切れ寸前で秒針が2秒ごとに1目盛り"], "롤오버 번호": ["SET+B 7秒", "GPS週番号の世代確認・2026年は第1世代"]}};
+
+    /* ══ v26: 시연 단계 캡션 60개 KO/EN/JA · 단계 상태 · 모드 · 도시명 번역 ══ */
+    const CAPS = {"en": {"gps": ["Step 1: In TME (or UTC) mode with the crown at 0, press and hold B (2 o’clock) for 2 seconds or more. The second hand moves to RX-GPS (1–2 o’clock, 46.5° = 7.75 s). Release to start reception.", "Step 2: Receives location (latitude/longitude) and time from 4 or more GPS satellites for 30 seconds to 2 minutes. The second hand stays at RX-GPS during reception.", "Step 3: When reception finishes, the second hand points to the newly set time zone (e.g. TYO = 21 s, 126°), then returns to showing seconds."], "rxtime": ["Step 1: In TME (or UTC) with the crown at 0, press and hold A (4 o’clock) for 2 seconds or more. The second hand moves to RX-TME (10–11 o’clock, 312° = −48°, 52 s).", "Step 2: In about 3–30 seconds it receives time and date; the second hand points to the result OK (17.6°, just right of 12), then returns to showing seconds."], "leap": ["Step 1: In TME (or UTC) with the crown at 0, hold A (4 o’clock) for 7 seconds or more. The second hand points to RX-TME (312°) and makes one more full turn.", "Step 2: When the second hand completes a turn and points to RX-TME (312°) again, release. Leap-second reception begins (about 36 s – 13 min).", "Step 3: When reception finishes, the second hand points to the result OK (17.6°), then returns to showing seconds."], "swap": ["Step 1: In TME (or LLI) with the crown at 0, briefly press A and B together once. A confirmation tone sounds and the time switches.", "Step 2: The main hour/minute hands and the 6 o’clock dual time cross-rotate to swap home and local time. The date and weekday also change to the new home time."], "world": ["Step 1: In TME (or LLI) mode, pull the crown to position 2. The second hand points to the current home city code (TYO, 21 s = 126°) and the 9 o’clock hand shows the DST setting.", "Step 2: Turn the crown to the desired city code (e.g. LON = 0 s, PAR = 2 s, NYC = 50 s). Press B to switch to local time-zone setting.", "Step 3: Push the crown back to position 0. The selected city’s time is applied and the second hand returns to showing seconds."], "setmode": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with SET.", "Step 2: Pull the crown to position 2; the second hand stops.", "Step 3: Press and hold A (4 o’clock) for 2 seconds or more; the minute hand moves slightly and time/calendar adjustment mode begins.", "Step 4: Each press of A cycles the target: hour·minute → date → year·month → weekday. Turn the crown to adjust (year·month is shown by the second hand) and push the crown in to 0 on the time signal.", "Step 5: Return the mode to TME; the second hand resumes showing seconds and you are done."], "dst": ["Step 1: In TME (or LLI) mode, pull the crown to position 2. The 9 o’clock function hand shows the home DST setting: ON = 210.5° (about 7 o’clock), OFF = 147° (about 5 o’clock).", "Step 2: Each press of A (4 o’clock) toggles DST ON/OFF. When ON, home time advances by 1 hour.", "Step 3: Press B (2 o’clock) to switch the target to local time (the minute hand moves slightly); use A to toggle local DST separately.", "Step 4: Push the crown back to position 0 to return to the time with the DST setting applied."], "utc": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with UTC.", "Step 2: Push the crown to position 0; the 6 o’clock dual time always shows UTC in 24-hour format. Home time, date and weekday stay unchanged."], "chrono": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with CHR.", "Step 2: Push the crown to position 0; the chronograph hands point to 0.00 s. (Pulling the crown stops and resets the measurement.)", "Step 3: Press B (2 o’clock) to start/stop! The main second hand shows chrono seconds and the 6 o’clock dual time shows chrono minutes·hours.", "Step 4: Press B again to stop. Only while stopped does the 9 o’clock function hand show 1/20 seconds (e.g. 0.35 s = 126°).", "Step 5: After stopping, press A (4 o’clock) to reset all chrono hands to 0.00."], "alarm": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with ALM.", "Step 2: Push the crown to position 0; the 6 o’clock dial shows the current alarm time (07:00) in 24-hour format.", "Step 3: Press A (4 o’clock); the second hand points to the current alarm setting: ON = 234° (39 s), OFF = 216° (36 s). After 10 seconds it returns to showing seconds automatically.", "Step 4: Pull the crown to position 2 and press A to toggle ALM ON/OFF. Turn the crown to set the alarm time, return the mode to TME and push the crown to position 0."], "almtest": ["Step 1: Pull the crown to position 1 to align the 3 o’clock mode hand with ALM, then push the crown to position 0.", "Step 2: Press and hold B (2 o’clock) for 2 seconds or more; the alarm monitor sounds so you can preview the chime.", "Step 3: Return the mode to TME to go back to the current time display."], "battery": ["Step 1: In TME (or UTC) with the crown at 0, briefly press B (2 o’clock) once. The 9 o’clock function hand points to charge Lv.4 (10.5°, full) and the second hand to the home city code (TYO = 21 s, 126°).", "Step 2: The levels are Lv.4 = 10.5° · Lv.3 = 35.5° · Lv.2 = 60° · Lv.1 = 84° · Lv.0 = 108.5°. Press B again or wait 10 seconds to return to showing seconds automatically."], "lli": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with LLI.", "Step 2: Push the crown to position 0; the 9 o’clock function hand points to the current charge level (power-reserve level).", "Step 3: Press B (2 o’clock); the second hand points to the light-generation level, from Lv.0 = 0° (12 o’clock) to Lv.6 = 180° (6 o’clock) in 30° steps, e.g. Lv.5 = 150° (5 o’clock). Returns automatically after 30 seconds."], "rxres": ["Step 1: In TME (or UTC) mode with the crown at 0, press A (4 o’clock) once; the second hand points to the last reception result. OK = 17.6° (just right of 12), NO = 342.1° (just left of 12).", "Step 2: The result is kept for the last 6 days, after which it shows NO. Press A again or wait 10 seconds to return to showing seconds automatically."], "refpos": ["Step 1: In CHR mode, pull the crown to position 2; the second hand, function hand and dual time move to the 0 position and stop. Then hold A (4 o’clock); all hands and the date move to the current home position.", "Step 2: If the home position is correct, push the crown to position 0 and return to TME. If not, use A to select the target (function hand·date → dual time → hour·minute → second) and correct it with the crown."], "allreset": ["Step 1: In CHR mode with the crown at position 2, press and hold A and B together for 4 seconds or more, then release.", "Step 2: On release, the alarm sounds and everything moves to the home position and resets — calendar: leap year January (second hand 5 s = 30°), world time: LON, reception result: NO, DST: OFF, alarm: OFF·0:00.", "Step 3: After the reset the watch enters home-position correction mode. Use A to choose the target, correct the home position with the crown, then set the world time again."], "autorx": ["Step 1 (auto): When all of these match, it receives by itself without any touch — ① no satellite signal for 6 days or more ② strong direct sunlight on the dial for 20 seconds or more ③ crown at 0 and mode TME (or UTC) ④ home time 06:00–18:00 ⑤ the second hand is not in 2-second tick.", "Step 2 (auto): The second hand moves to RX-TME (312°) and receives the time automatically. It stays there during reception.", "Step 3 (auto): When reception ends, the second hand briefly points to OK (17.6°), then returns to showing seconds. To turn off auto reception, set a mode other than TME·UTC."], "powersave": ["Step 1 (auto): If the dial stays dark for a long time, the hour, minute and second hands stop automatically. The internal circuit keeps running so the time and calendar stay accurate, and the alarm does not sound in this state.", "Step 2: Even with the hands stopped, time keeps passing. Power save does not operate while the crown is pulled to position 1 or 2.", "Step 3: When light starts generating power or a button is pressed, power save is released and the hands immediately return to the current time."], "chgwarn": ["Step 1 (auto): When the battery is nearly empty, the second hand moves one step every 2 seconds (2-second tick). The time and date remain accurate.", "Step 2: In this state satellite reception and position acquisition are unavailable; only charge check, world-time setting, manual time setting and all reset work. Charge right away in direct sunlight.", "Step 3: After 5 days without charging it stops completely. If more than 30 days pass after stopping, over-discharge protection prevents charging, so keep it in a place with light."], "rollover": ["Step 1: Pull the crown to position 1 to align the 3 o’clock mode hand with SET, then pull the crown to position 2; the second hand stops.", "Step 2: Holding B (2 o’clock) for 2 seconds or more shows the leap-year setting with the second·minute hands; holding for 7 seconds or more makes the second hand point to the current rollover number (0–5). In 2026 it is generation 1 (2019-07-04 – 2038-11-21).", "Step 3: The rollover number is normally updated automatically, so you do not need to check it in daily use. Return the mode to TME and push the crown to position 0 to finish."]}, "ja": {"gps": ["ステップ1：TME（またはUTC）モード・リューズ0段でBボタン（2時）を2秒以上長押しすると、秒針がRX-GPS（1〜2時、46.5°＝7.75秒）へ移動します。離すと受信が始まります。", "ステップ2：GPS衛星4機以上から位置（緯度・経度）と時刻を30秒〜2分間受信します。受信中は秒針がRX-GPSに留まります。", "ステップ3：受信が終わると秒針が新しく設定されたタイムゾーン（例：TYO＝21秒、126°）を指し、その後、秒表示に戻ります。"], "rxtime": ["ステップ1：TME（またはUTC）・リューズ0段でAボタン（4時）を2秒以上長押しすると、秒針がRX-TME（10〜11時、312°＝−48°、52秒）へ移動します。", "ステップ2：約3〜30秒で時刻・カレンダーを受信し、秒針が結果OK（17.6°＝12時のすぐ右）を指してから秒表示に戻ります。"], "leap": ["ステップ1：TME（またはUTC）・リューズ0段でAボタン（4時）を7秒以上長押しします。秒針がRX-TME（312°）を指した後、もう一周回転します。", "ステップ2：秒針が一周して再びRX-TME（312°）を指したら離します。うるう秒の受信が始まります（約36秒〜13分）。", "ステップ3：受信が終わると秒針が結果OK（17.6°）を指してから秒表示に戻ります。"], "swap": ["ステップ1：TME（またはLLI）・リューズ0段でA・Bボタンを同時に1回短く押します。確認音とともに時刻が切り替わります。", "ステップ2：メインの時・分針と6時のデュアルタイムが交差回転し、ホーム・ローカルの時刻が入れ替わります。日付・曜日も新しいホームタイム基準に変わります。"], "world": ["ステップ1：TME（またはLLI）モードでリューズを2段まで引くと、秒針が現在のホーム都市コード（TYO、21秒＝126°）を指し、9時針はサマータイム設定を示します。", "ステップ2：リューズを回して目的の都市コードに合わせます（例：LON＝0秒、PAR＝2秒、NYC＝50秒）。Bボタンを押すとローカルタイムゾーン設定に切り替わります。", "ステップ3：リューズを0段に押し戻すと、選んだ都市の時刻が適用され、秒針が秒表示に戻ります。"], "setmode": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をSETに合わせます。", "ステップ2：リューズを2段まで引くと秒針が止まります。", "ステップ3：Aボタン（4時）を2秒以上押し続けると分針がわずかに動き、時刻・カレンダー補正モードになります。", "ステップ4：Aボタンを押すたびに対象が時・分 → 日付 → 年・月 → 曜日 の順に変わります。リューズで合わせ（年・月は秒針で表示）、時報に合わせてリューズを0段に戻します。", "ステップ5：モードをTMEに戻すと秒針が秒表示に戻り、完了です。"], "dst": ["ステップ1：TME（またはLLI）モードでリューズを2段引くと、9時の機能針がホームタイムのサマータイム（DST）設定を示します。ON＝210.5°（約7時）、OFF＝147°（約5時）。", "ステップ2：Aボタン（4時）を押すたびにDST ON/OFFが切り替わります。ONならホームタイムの時刻が＋1時間になります。", "ステップ3：Bボタン（2時）を押すと対象がローカルタイムに変わり（分針がわずかに動く）、AボタンでローカルのDSTを個別に切り替えます。", "ステップ4：リューズを0段に戻すと、サマータイム設定が反映された時刻に戻ります。"], "utc": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をUTCに合わせます。", "ステップ2：リューズを0段に戻すと、6時のデュアルタイムは常にUTC時刻を24時間表示します。ホームタイム・日付・曜日はそのままです。"], "chrono": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をCHRに合わせます。", "ステップ2：リューズを0段に戻すと、クロノグラフ針が0.00秒を指します。（リューズを引くと計測は停止・リセットされます。）", "ステップ3：Bボタン（2時）でスタート／ストップ！メイン秒針はクロノ秒、6時のデュアルタイムはクロノ分・時を表示します。", "ステップ4：Bボタンをもう一度押すと停止します。停止中のみ9時の機能針が1/20秒を表示します（例：0.35秒＝126°）。", "ステップ5：停止後にAボタン（4時）を押すと、すべてのクロノ針が0.00にリセットされます。"], "alarm": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をALMに合わせます。", "ステップ2：リューズを0段に戻すと、6時ダイヤルが現在のアラーム時刻（07:00）を24時間形式で示します。", "ステップ3：Aボタン（4時）を押すと、秒針が現在のアラーム設定を指します。ON＝234°（39秒）、OFF＝216°（36秒）。10秒後に自動で秒表示に戻ります。", "ステップ4：リューズを2段引いてAボタンを押すとALM ON/OFFが切り替わります。リューズを回してアラーム時刻を合わせ、TMEモードに戻してリューズを0段に戻します。"], "almtest": ["ステップ1：リューズを1段引いて3時のモード針をALMに合わせ、リューズを0段に戻します。", "ステップ2：Bボタン（2時）を2秒以上長押しするとアラームモニター音が鳴り、ベルの音を事前に聞けます。", "ステップ3：モードをTMEに戻すと現在時刻の表示に戻ります。"], "battery": ["ステップ1：TME（またはUTC）・リューズ0段でBボタン（2時）を短く1回押すと、9時の機能針が残量Lv.4（10.5°、満充電）を、秒針がホーム都市コード（TYO＝21秒、126°）を指します。", "ステップ2：残量目盛りはLv.4＝10.5°・Lv.3＝35.5°・Lv.2＝60°・Lv.1＝84°・Lv.0＝108.5°です。Bをもう一度押すか10秒後に自動で秒表示に戻ります。"], "lli": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をLLIに合わせます。", "ステップ2：リューズを0段に戻すと、9時の機能針が現在の充電残量（パワーリザーブレベル）を指します。", "ステップ3：Bボタン（2時）を押すと、秒針が発電量レベルを指します。Lv.0＝0°（12時）からLv.6＝180°（6時）まで30°間隔、例：Lv.5＝150°（5時方向）。30秒後に自動復帰。"], "rxres": ["ステップ1：TME（またはUTC）モード・リューズ0段でAボタン（4時）を1回押すと、秒針が直前の受信結果を指します。OK＝17.6°（12時のすぐ右）、NO＝342.1°（12時のすぐ左）。", "ステップ2：結果は直近6日間保持され、その後はNOを指します。Aをもう一度押すか10秒後に自動で秒表示に戻ります。"], "refpos": ["ステップ1：CHRモードでリューズを2段引くと、秒針・機能針・デュアルタイムが0位置へ移動して止まります。続いてAボタン（4時）を長押しすると、すべての針と日付が現在の基準位置へ移動します。", "ステップ2：基準位置が合っていればリューズを0段に戻し、TMEに戻ります。ずれていればAボタンで対象（機能針・日付 → デュアルタイム → 時・分針 → 秒針）を選び、リューズで補正します。"], "allreset": ["ステップ1：CHRモードでリューズを2段引いた状態で、A・Bボタンを同時に4秒以上押してから離します。", "ステップ2：離すとアラーム音とともに基準位置へ移動し初期化されます — カレンダー：閏年1月（秒針5秒＝30°）、世界時：LON、受信結果：NO、DST：OFF、アラーム：OFF・0:00。", "ステップ3：初期化後は基準位置補正モードになります。Aボタンで対象を選び、リューズで基準位置を補正してから、続けて世界時（ワールドタイム）を再設定します。"], "autorx": ["ステップ1（自動）：次の条件がすべて揃うと、手を触れなくても自動で受信します — ①6日以上衛星信号を受けていない ②ダイヤルに強い直射日光が20秒以上当たっている ③リューズ0段・モードTME（またはUTC）④ホームタイムが06:00〜18:00 ⑤秒針が2秒運針でない。", "ステップ2（自動）：秒針がRX-TME（312°）へ移動し、時刻を自動受信します。受信中は秒針がその位置に留まります。", "ステップ3（自動）：受信が終わると秒針がOK（17.6°）をしばらく指してから秒表示に戻ります。自動受信を止めたいときは、モードをTME・UTC以外にします。"], "powersave": ["ステップ1（自動）：ダイヤルに長く光が当たらないと、時・分・秒針が自動で止まります。内部回路は動き続けるため時刻・カレンダーは正確に保たれ、この状態ではアラームも鳴りません。", "ステップ2：針が止まっていても時刻は進み続けています。リューズを1・2段に引くとパワーセーブは働きません。", "ステップ3：光を受けて発電が始まるかボタンを押すと、パワーセーブが解除され、針は現在時刻へすぐに戻ります。"], "chgwarn": ["ステップ1（自動）：電池がほぼ空になると、秒針が2秒ごとに1目盛りずつ動きます（2秒運針）。時刻・日付の表示は正確なままです。", "ステップ2：この状態では衛星受信・位置取得などは使えず、発電量確認・世界時設定・手動時刻合わせ・オールリセットだけが可能です。直射日光ですぐに充電してください。", "ステップ3：充電せずに5日経つと完全に止まります。止まってから30日を超えると過放電防止で充電できなくなるため、光の当たる場所に置いてください。"], "rollover": ["ステップ1：リューズを1段引いて3時のモード針をSETに合わせた後、リューズを2段まで引くと秒針が止まります。", "ステップ2：Bボタン（2時）を2秒以上押すと秒針・分針が閏年設定を、続けて7秒以上押すと秒針が現在のロールオーバー番号（0〜5）を指します。2026年現在は第1世代（2019-07-04〜2038-11-21）です。", "ステップ3：ロールオーバー番号は通常自動で更新されるため、普段見る必要はありません。モードをTMEに戻し、リューズを0段に戻して終わりです。"]}};
+    const STEP_ST = {"gps": ["holdB", "receiving", "done"], "rxtime": ["holdA", "done"], "leap": ["holdA7", "receiving", "done"], "swap": ["pressAB", "swapping"], "world": ["crown2", "selectCity", "crownPush"], "setmode": ["crown1", "crown2", "holdA", "selectTarget", "done"], "dst": ["crown2", "dstToggle", "pressB", "crownPush"], "utc": ["crown1", "crownPush"], "chrono": ["crown1", "crownPush", "pressB", "stopped", "reset"], "alarm": ["crown1", "crownPush", "pressA", "almToggle"], "almtest": ["crownPush", "holdB", "done"], "battery": ["pressB", "levelCheck"], "lli": ["crown1", "crownPush", "pressB"], "rxres": ["pressA", "done"], "refpos": ["crown2", "crownPush"], "allreset": ["holdAB", "done", "homePos"], "autorx": ["auto", "receiving", "done"], "powersave": ["auto", "sleeping", "waking"], "chgwarn": ["lowBattery", "tick", "needCharge"], "rollover": ["crown2", "pressB", "done"]};
+    const ST_I18N = {"ko": {"holdB": "B 2초 길게 누르기", "holdA": "A 2초 길게 누르기", "holdA7": "A 7초 길게 누르기", "receiving": "위성 신호 수신 중", "done": "완료", "pressAB": "A+B 동시에 짧게", "swapping": "홈·로컬 교체 중", "crown2": "용두 2단 뽑기", "selectCity": "도시 선택 중", "crownPush": "용두 0단으로 넣기", "crown1": "용두 1단 뽑기", "selectTarget": "보정 대상 선택", "dstToggle": "DST 전환", "pressB": "B 버튼 누르기", "pressA": "A 버튼 누르기", "stopped": "계측 정지", "reset": "크로노 리셋", "almToggle": "알람 ON/OFF", "levelCheck": "잔량 확인 중", "holdAB": "A+B 4초 길게 누르기", "homePos": "기준 위치 보정", "auto": "자동 동작", "sleeping": "파워 세이브 동작", "waking": "시각 표시 복귀", "lowBattery": "충전 경고", "tick": "2초 운침 중", "needCharge": "충전 필요"}, "en": {"holdB": "Hold B for 2 s", "holdA": "Hold A for 2 s", "holdA7": "Hold A for 7 s", "receiving": "Receiving satellite signal", "done": "Complete", "pressAB": "Press A+B together", "swapping": "Swapping home/local", "crown2": "Pull crown to 2", "selectCity": "Selecting city", "crownPush": "Push crown in", "crown1": "Pull crown to 1", "selectTarget": "Selecting target", "dstToggle": "Toggling DST", "pressB": "Press B", "pressA": "Press A", "stopped": "Measurement stopped", "reset": "Chrono reset", "almToggle": "Alarm ON/OFF", "levelCheck": "Checking battery level", "holdAB": "Hold A+B for 4 s", "homePos": "Home-position adjustment", "auto": "Automatic", "sleeping": "Power save active", "waking": "Returning to time", "lowBattery": "Charge warning", "tick": "2-second tick", "needCharge": "Charging needed"}, "ja": {"holdB": "Bを2秒長押し", "holdA": "Aを2秒長押し", "holdA7": "Aを7秒長押し", "receiving": "衛星信号を受信中", "done": "完了", "pressAB": "A+Bを同時に短押し", "swapping": "ホーム・ローカル入替中", "crown2": "リューズを2段引き", "selectCity": "都市を選択中", "crownPush": "リューズを0段に戻す", "crown1": "リューズを1段引き", "selectTarget": "補正対象を選択", "dstToggle": "DST切替", "pressB": "Bを押す", "pressA": "Aを押す", "stopped": "計測停止", "reset": "クロノリセット", "almToggle": "アラーム ON/OFF", "levelCheck": "残量確認中", "holdAB": "A+Bを4秒長押し", "homePos": "基準位置補正", "auto": "自動動作", "sleeping": "パワーセーブ作動", "waking": "時刻表示へ復帰", "lowBattery": "充電警告", "tick": "2秒運針中", "needCharge": "充電必要"}};
+    const MODE_I18N = {"en": {"7초 유지": "Hold 7 s", "SET 준비": "SET Ready", "SET 2단": "SET 2nd", "SET 보정": "SET Adjust", "SET 대상 선택": "SET Select", "DST 확인": "DST Check", "DST 전환": "DST Toggle", "DST 로컬": "DST Local", "UTC 준비": "UTC Ready", "CHR 준비": "CHR Ready", "CHR 계측": "CHR Running", "CHR 정지": "CHR Stopped", "CHR 리셋": "CHR Reset", "ALM 준비": "ALM Ready", "ALM 확인": "ALM Check", "ALM 상태": "ALM Status", "ALM 설정": "ALM Set", "LLI 준비": "LLI Ready", "TME · 복귀": "TME · Return", "RESET 완료": "RESET Done", "REF POS 보정": "REF POS Adjust", "AUTO RX 대기": "AUTO RX Standby", "TME 복귀": "TME Return", "2초 운침": "2 s Tick", "충전 필요": "Charge Needed", "롤오버 확인": "Rollover Check"}, "ja": {"7초 유지": "7秒長押し", "SET 준비": "SET 準備", "SET 2단": "SET 2段", "SET 보정": "SET 補正", "SET 대상 선택": "SET 対象選択", "DST 확인": "DST 確認", "DST 전환": "DST 切替", "DST 로컬": "DST ローカル", "UTC 준비": "UTC 準備", "CHR 준비": "CHR 準備", "CHR 계측": "CHR 計測", "CHR 정지": "CHR 停止", "CHR 리셋": "CHR リセット", "ALM 준비": "ALM 準備", "ALM 확인": "ALM 確認", "ALM 상태": "ALM 状態", "ALM 설정": "ALM 設定", "LLI 준비": "LLI 準備", "TME · 복귀": "TME · 復帰", "RESET 완료": "RESET 完了", "REF POS 보정": "REF POS 補正", "AUTO RX 대기": "AUTO RX 待機", "TME 복귀": "TME 復帰", "2초 운침": "2秒運針", "충전 필요": "充電必要", "롤오버 확인": "ロールオーバー確認"}};
+    const CITY_EN = {"런던": "London", "파리": "Paris", "아테네": "Athens", "리야드": "Riyadh", "테헤란": "Tehran", "두바이": "Dubai", "카불": "Kabul", "카라치": "Karachi", "델리": "Delhi", "카트만두": "Kathmandu", "다카": "Dhaka", "양곤": "Yangon", "방콕": "Bangkok", "베이징·홍콩": "Beijing · Hong Kong", "평양": "Pyongyang", "유클라": "Eucla", "도쿄(서울)": "Tokyo (Seoul)", "애들레이드": "Adelaide", "시드니": "Sydney", "로드하우섬": "Lord Howe Island", "누메아": "Nouméa", "오클랜드": "Auckland", "채템제도": "Chatham Islands", "누쿠알로파": "Nuku'alofa", "키리티마티": "Kiritimati", "베이커섬": "Baker Island", "미드웨이": "Midway", "호놀룰루": "Honolulu", "마르키즈제도": "Marquesas Islands", "앵커리지": "Anchorage", "로스앤젤레스": "Los Angeles", "덴버": "Denver", "시카고": "Chicago", "뉴욕": "New York", "마나우스": "Manaus", "세인트존스": "St. John's", "리우데자네이루": "Rio de Janeiro", "페르난두지노로냐": "Fernando de Noronha", "아조레스": "Azores", "서울/도쿄": "Seoul/Tokyo"};
+    const CITY_JA = {"런던": "ロンドン", "파리": "パリ", "아테네": "アテネ", "리야드": "リヤド", "테헤란": "テヘラン", "두바이": "ドバイ", "카불": "カブール", "카라치": "カラチ", "델리": "デリー", "카트만두": "カトマンズ", "다카": "ダッカ", "양곤": "ヤンゴン", "방콕": "バンコク", "베이징·홍콩": "北京・香港", "평양": "平壌", "유클라": "ユークラ", "도쿄(서울)": "東京（ソウル）", "애들레이드": "アデレード", "시드니": "シドニー", "로드하우섬": "ロードハウ島", "누메아": "ヌメア", "오클랜드": "オークランド", "채템제도": "チャタム諸島", "누쿠알로파": "ヌクアロファ", "키리티마티": "キリティマティ", "베이커섬": "ベーカー島", "미드웨이": "ミッドウェー", "호놀룰루": "ホノルル", "마르키즈제도": "マルキーズ諸島", "앵커리지": "アンカレッジ", "로스앤젤레스": "ロサンゼルス", "덴버": "デンバー", "시카고": "シカゴ", "뉴욕": "ニューヨーク", "마나우스": "マナウス", "세인트존스": "セントジョンズ", "리우데자네이루": "リオデジャネイロ", "페르난두지노로냐": "フェルナンド・デ・ノローニャ", "아조레스": "アゾレス", "서울/도쿄": "ソウル/東京"};
+    const STEP_FMT = {
+      ko: (i, n, s) => `${i}/${n} 단계${s ? ' · ' + s : ''}`,
+      en: (i, n, s) => `Step ${i}/${n}${s ? ' · ' + s : ''}`,
+      ja: (i, n, s) => `ステップ ${i}/${n}${s ? ' · ' + s : ''}`
+    };
+    function stepLabel(i, n, s) { return (STEP_FMT[lang] || STEP_FMT.ko)(i, n, s || ''); }
+    function findFeature(id) {
+      let found = null;
+      Object.values(FEATURES).forEach(arr => { const hit = arr.find(x => x.id === id); if (hit) found = hit; });
+      return found;
+    }
+    function demoTitleText(f) {
+      if (!f) return '';
+      const fx = FEATX[lang] && FEATX[lang][f.name];
+      return `${t('demoWord')}: ${tFeat(f.name)} · ${fx ? fx[0] : f.key}`;
+    }
+    function capOf(fid, i) {
+      if (i < 0 || !fid) return '';
+      const c = CAPS[lang] && CAPS[lang][fid];
+      if (c && c[i]) return c[i];
+      const f = findFeature(fid);
+      return f && f.steps[i] ? f.steps[i].cap : '';
+    }
+    function stepStatus(fid, i) {
+      const tok = STEP_ST[fid] && STEP_ST[fid][i];
+      if (!tok) return '';
+      return (ST_I18N[lang] && ST_I18N[lang][tok]) || ST_I18N.ko[tok] || tok;
+    }
+    function tMode(m) { if (!m || lang === 'ko') return m || ''; return (MODE_I18N[lang] && MODE_I18N[lang][m]) || m; }
+    function tCityName(name) {
+      if (!name || lang === 'ko') return name;
+      const map = lang === 'en' ? CITY_EN : CITY_JA;
+      return map[name] || name;
+    }
+
+    /* ── v26: 직접 조작 모드 캡션/로그 3언어 ── */
+    const MI = {
+      ko: {
+        state: (mode, crown, isHome, alm, dst) => `${mode} · 용두 ${crown}단 · ${isHome ? '홈' : '로컬'} · 알람 ${alm ? 'ON' : 'OFF'} · DST ${dst ? 'ON' : 'OFF'}`,
+        crown1Title: '용두 1단', crown1Cap: (m) => `초침이 30초에서 멈춥니다. 좌우 버튼으로 모드를 고르세요 — 현재 ${m}.`,
+        crown2Title: '용두 2단', crown2Cap: '모드에 따라 도시·DST·알람 시각을 바꿉니다. 다 맞추면 용두를 0단으로 밀어 넣으세요.',
+        crown0Title: '용두 0단', crown0Cap: 'A·B를 짧게/길게 눌러 실제 동작을 확인해 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.',
+        logCrownApply: (tg, code) => `용두 0단 → ${tg} ${code} 적용`,
+        modeTitle: (m) => `모드 · ${m}`,
+        modeDesc: (m) => ({ TME: '기본 시각 표시 (초침은 초, 9시는 요일)', CHR: '스톱워치 — B 시작·정지, A 리셋', ALM: '알람 — A로 ON/OFF, 용두 2단으로 시각', LLI: '빛 발전량 — B로 레벨 확인', SET: '수동 시각·달력 보정', UTC: '6시 듀얼타임을 UTC로 고정' }[m] || ''),
+        logMode: (m) => `용두 회전 → 모드 ${m}`,
+        crown0LockTitle: '용두 0단', crown0LockCap: '모드나 도시를 바꾸려면 용두를 1단·2단으로 빼야 합니다.',
+        cityTitle: (code, name) => `도시 · ${code} ${name}`,
+        cityCap: (off, sec, tg) => `${off} · 베젤 ${sec}초 위치. 용두를 0단으로 밀면 ${tg} 도시로 적용됩니다.`,
+        logCity: (code, off) => `용두 회전 → ${code} ${off}`,
+        alarmTimeTitle: '알람 시각', alarmTimeCap: (hhmm) => `${hhmm} 로 맞췄습니다. (6시 다이얼 24시간계)`,
+        setAdjustTitle: '수동 보정', setAdjustCap: (name, off) => `${name} 보정 중 · 분침 ${off >= 0 ? '+' : ''}${off}분`,
+        setTargets: ['시·분', '날짜', '연·월', '요일'],
+        chrCrown2Title: '용두 2단', chrCrown2Cap: 'CHR 모드의 용두 2단은 기준 위치 점검 상태입니다.',
+        abLockTitle: 'A+B 동시', abLockCap: 'TME(또는 LLI)·용두 0단에서만 홈·로컬을 바꿀 수 있습니다.',
+        swapTitle: '홈·로컬 교체', swapCap: (h, l) => `메인 시각과 6시 듀얼타임을 맞바꿨습니다 — 홈 ${h}, 로컬 ${l}.`, logSwap: 'A+B 동시 → 홈·로컬 교체',
+        crown1PressTitle: '용두 1단', crown1PressCap: '이 상태에서는 A·B가 동작하지 않습니다. 용두를 돌려 모드를 고르세요.',
+        chrStopTitle: 'CHR 정지', chrStopLog: (s) => `CHR 정지 ${s}초`, chrStopCap: (s) => `정지 ${s}초. 정지 중에는 9시 바늘이 1/20초를 가리킵니다. A를 누르면 리셋.`,
+        chrStartLog: 'CHR 시작', chrStartTitle: 'CHR 계측', chrStartCap: '스톱워치가 돌아갑니다. B로 정지, A로 리셋.',
+        chrRunTitle: 'CHR', chrRunCap: '돌아가는 중에는 리셋되지 않습니다. B로 먼저 정지하세요.',
+        chrResetLog: 'CHR 리셋', chrResetTitle: 'CHR 리셋', chrResetCap: '모든 크로노 바늘이 0.00으로 돌아갔습니다.',
+        almTitle: (on) => `알람 ${on ? 'ON' : 'OFF'}`, almLog: (on) => `알람 ${on ? 'ON' : 'OFF'}`, almCap: (on) => `초침이 ${on ? 'ON 234°(39초)' : 'OFF 216°(36초)'}를 가리킵니다.`,
+        almTimeTitle: '알람 시각', almTimeCap: (hhmm) => `${hhmm} · 6시 다이얼 24시간계. 용두 2단에서 시각을 바꿉니다.`,
+        setModeTitle: 'SET 모드', setModeCap: '용두 2단에서 A를 눌러 보정 대상(시·분→날짜→연·월→요일)을 골라 보세요.',
+        lliTitle: 'LLI · 빛 발전량 Lv.5', lliCap: '초침이 Lv.5(150° = 5시 방향)를 가리킵니다. Lv.0=12시, Lv.6=180°(6시)까지 30° 간격.', lliLog: 'B 짧게 → LLI Lv.5',
+        lliATitle: 'LLI', lliACap: 'A는 LLI 모드에서 동작하지 않습니다. B로 발전량을 확인하세요.',
+        rxResTitle: (r) => `수신 결과 · ${r}`,
+        rxResCap: (r) => r === 'OK' ? '초침이 직전 수신 결과 OK(17.6° = 12시 바로 오른쪽)를 가리킵니다. 6일이 지나면 NO가 됩니다.' : '초침이 직전 수신 결과 NO(342.1° = 12시 바로 왼쪽)를 가리킵니다. 6일이 지나면 NO가 됩니다.',
+        rxResLog: (r) => `A 짧게 → 수신 결과 ${r}`,
+        battTitle: '배터리 잔량 Lv.4', battCap: (code, sec) => `9시 바늘이 잔량 Lv.4(10.5° = 완충)를, 초침이 홈 도시 ${code}(${sec}초)를 가리킵니다.`, battLog: 'B 짧게 → 배터리 Lv.4',
+        rxTmeLog: 'A 길게 → RX-TME 수신', rxTmeTitle: 'RX-TME 수신 중', rxTmeCap: '초침이 RX-TME(312° = 52초)로 이동해 시간을 수신합니다.',
+        rxTmeDoneTitle: '수신 완료 · OK', rxTmeDoneCap: '시간·달력을 수신했습니다. 초침이 OK(17.6°)를 가리킵니다.', rxTmeDoneLog: 'RX-TME 완료 · OK',
+        rxGpsLog: 'B 길게 → RX-GPS 수신', rxGpsTitle: 'RX-GPS 수신 중', rxGpsCap: '초침이 RX-GPS(46.5° ≈ 7.8초)로 이동해 위성 4기 이상에서 위치와 시각을 받습니다.',
+        rxGpsDoneTitle: '위치 수신 완료 · TYO', rxGpsDoneCap: '수신한 위치의 타임존(서울·도쿄 +9 = 21초)을 초침이 가리킵니다. 이어 초 표시로 돌아갑니다.', rxGpsDoneLog: 'RX-GPS 완료 · TYO(+9)',
+        c2AlmLog: (on) => `ALM ${on ? 'ON' : 'OFF'}`, c2AlmTitle: (on) => `알람 ${on ? 'ON' : 'OFF'}`, c2AlmCap: (on) => on ? '알람을 켰습니다 (ON 234°).' : '알람을 껐습니다 (OFF 216°).',
+        targetTitle: '대상 전환', targetCap: (isHome) => `${isHome ? '홈 타임' : '로컬 타임'} 설정으로 바꿨습니다.`,
+        refMoveTitle: '기준 위치로 이동', refMoveCap: '모든 바늘이 저장된 기준 위치(0:00:00)로 이동했습니다.', refMoveLog: 'CHR+2단+A 길게 → 기준 위치',
+        refCheckTitle: '기준 위치 점검', refCheckCap: 'CHR+용두 2단은 기준 위치 점검 상태입니다. A를 길게 누르면 기준 위치로 이동합니다.',
+        setTargetTitle: (name) => `보정 대상 · ${name}`, setTargetCap: (name) => `A를 누를 때마다 시·분 → 날짜 → 연·월 → 요일 순으로 바뀝니다. 지금은 ${name} · 용두로 맞추세요.`, setTargetLog: (name) => `SET 대상 ${name}`,
+        dstLog: (tg, on) => `${tg} DST ${on ? 'ON' : 'OFF'}`, dstTitle: (on) => `DST ${on ? 'ON' : 'OFF'}`, dstCap: (on) => `9시 바늘이 ${on ? 'ON(210.5° ≈ 7시)' : 'OFF(147° ≈ 5시)'}를 가리킵니다. ${on ? '시각이 1시간 빨라집니다.' : ''}`,
+        dstTargetCap: (isHome, code, off) => `${isHome ? '홈' : '로컬'} 타임의 도시·DST를 바꿉니다. 현재 ${code} ${off}.`,
+        manualTitle: '직접 조작 모드', manualCap: '용두를 0→1→2단으로 뽑고 좌우 버튼으로 모드를 바꾼 뒤, A·B를 짧게/길게 눌러 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.', manualLog: '직접 조작 시작 · TME · 용두 0단'
+      },
+      en: {
+        state: (mode, crown, isHome, alm, dst) => `${mode} · Crown ${crown} · ${isHome ? 'Home' : 'Local'} · Alarm ${alm ? 'ON' : 'OFF'} · DST ${dst ? 'ON' : 'OFF'}`,
+        crown1Title: 'Crown 1', crown1Cap: (m) => `The second hand stops at 30 seconds. Use the left/right buttons to choose a mode — now ${m}.`,
+        crown2Title: 'Crown 2', crown2Cap: 'Changes the city, DST or alarm time depending on the mode. Push the crown back to 0 when done.',
+        crown0Title: 'Crown 0', crown0Cap: 'Short-press or long-press A·B to try real operations. You can also tap A, Crown and B directly on the watch.',
+        logCrownApply: (tg, code) => `Crown 0 → ${tg} ${code} applied`,
+        modeTitle: (m) => `Mode · ${m}`,
+        modeDesc: (m) => ({ TME: 'Basic time display (second hand = seconds, 9 o’clock = weekday)', CHR: 'Stopwatch — B start·stop, A reset', ALM: 'Alarm — A toggles ON/OFF, crown 2 sets time', LLI: 'Light generation — check level with B', SET: 'Manual time·calendar adjustment', UTC: '6 o’clock dual time fixed to UTC' }[m] || ''),
+        logMode: (m) => `Crown turn → mode ${m}`,
+        crown0LockTitle: 'Crown 0', crown0LockCap: 'To change the mode or city, pull the crown to 1 or 2.',
+        cityTitle: (code, name) => `City · ${code} ${name}`,
+        cityCap: (off, sec, tg) => `${off} · bezel ${sec} s position. Push the crown to 0 to apply as ${tg} city.`,
+        logCity: (code, off) => `Crown turn → ${code} ${off}`,
+        alarmTimeTitle: 'Alarm time', alarmTimeCap: (hhmm) => `${hhmm} set. (6 o’clock dial, 24-hour)`,
+        setAdjustTitle: 'Manual adjust', setAdjustCap: (name, off) => `Adjusting ${name} · minute hand ${off >= 0 ? '+' : ''}${off} min`,
+        setTargets: ['hour·min', 'date', 'year·month', 'weekday'],
+        chrCrown2Title: 'Crown 2', chrCrown2Cap: 'In CHR mode, crown position 2 is the home-position check state.',
+        abLockTitle: 'A+B together', abLockCap: 'Home and local can be swapped only in TME (or LLI) with the crown at 0.',
+        swapTitle: 'Home / Local swap', swapCap: (h, l) => `Swapped the main time and the 6 o’clock dual time — home ${h}, local ${l}.`, logSwap: 'A+B together → home/local swap',
+        crown1PressTitle: 'Crown 1', crown1PressCap: 'A and B do not work in this state. Turn the crown to choose a mode.',
+        chrStopTitle: 'CHR Stop', chrStopLog: (s) => `CHR stop ${s} s`, chrStopCap: (s) => `Stopped at ${s} s. While stopped, the 9 o’clock hand shows 1/20 seconds. Press A to reset.`,
+        chrStartLog: 'CHR start', chrStartTitle: 'CHR Running', chrStartCap: 'The stopwatch is running. B to stop, A to reset.',
+        chrRunTitle: 'CHR', chrRunCap: 'It cannot be reset while running. Stop it with B first.',
+        chrResetLog: 'CHR reset', chrResetTitle: 'CHR Reset', chrResetCap: 'All chrono hands returned to 0.00.',
+        almTitle: (on) => `Alarm ${on ? 'ON' : 'OFF'}`, almLog: (on) => `Alarm ${on ? 'ON' : 'OFF'}`, almCap: (on) => `The second hand points to ${on ? 'ON 234° (39 s)' : 'OFF 216° (36 s)'}.`,
+        almTimeTitle: 'Alarm time', almTimeCap: (hhmm) => `${hhmm} · 6 o’clock dial, 24-hour. Change the time with crown 2.`,
+        setModeTitle: 'SET mode', setModeCap: 'With the crown at 2, press A to pick the adjustment target (hour·min → date → year·month → weekday).',
+        lliTitle: 'LLI · Light generation Lv.5', lliCap: 'The second hand points to Lv.5 (150° = 5 o’clock). Lv.0 = 12 o’clock to Lv.6 = 180° (6 o’clock) in 30° steps.', lliLog: 'B short → LLI Lv.5',
+        lliATitle: 'LLI', lliACap: 'A does not work in LLI mode. Use B to check light generation.',
+        rxResTitle: (r) => `RX result · ${r}`,
+        rxResCap: (r) => r === 'OK' ? 'The second hand points to the last reception result OK (17.6°, just right of 12). After 6 days it shows NO.' : 'The second hand points to the last reception result NO (342.1°, just left of 12).',
+        rxResLog: (r) => `A short → RX result ${r}`,
+        battTitle: 'Battery Lv.4', battCap: (code, sec) => `The 9 o’clock hand points to charge Lv.4 (10.5° = full) and the second hand to the home city ${code} (${sec} s).`, battLog: 'B short → Battery Lv.4',
+        rxTmeLog: 'A long → RX-TME receive', rxTmeTitle: 'Receiving RX-TME', rxTmeCap: 'The second hand moves to RX-TME (312° = 52 s) and receives the time.',
+        rxTmeDoneTitle: 'Received · OK', rxTmeDoneCap: 'Time and date received. The second hand points to OK (17.6°).', rxTmeDoneLog: 'RX-TME complete · OK',
+        rxGpsLog: 'B long → RX-GPS receive', rxGpsTitle: 'Receiving RX-GPS', rxGpsCap: 'The second hand moves to RX-GPS (46.5° ≈ 7.8 s) and gets location and time from 4 or more satellites.',
+        rxGpsDoneTitle: 'Location received · TYO', rxGpsDoneCap: 'The second hand points to the received time zone (Seoul·Tokyo +9 = 21 s), then returns to showing seconds.', rxGpsDoneLog: 'RX-GPS complete · TYO(+9)',
+        c2AlmLog: (on) => `ALM ${on ? 'ON' : 'OFF'}`, c2AlmTitle: (on) => `Alarm ${on ? 'ON' : 'OFF'}`, c2AlmCap: (on) => on ? 'Alarm turned on (ON 234°).' : 'Alarm turned off (OFF 216°).',
+        targetTitle: 'Target switched', targetCap: (isHome) => `Switched to ${isHome ? 'home time' : 'local time'} setting.`,
+        refMoveTitle: 'Move to home position', refMoveCap: 'All hands moved to the stored home position (0:00:00).', refMoveLog: 'CHR + crown 2 + A long → home position',
+        refCheckTitle: 'Home-position check', refCheckCap: 'CHR with crown at 2 is the home-position check state. Hold A to move to the home position.',
+        setTargetTitle: (name) => `Adjust target · ${name}`, setTargetCap: (name) => `Each press of A cycles hour·min → date → year·month → weekday. Now: ${name} · adjust with the crown.`, setTargetLog: (name) => `SET target ${name}`,
+        dstLog: (tg, on) => `${tg} DST ${on ? 'ON' : 'OFF'}`, dstTitle: (on) => `DST ${on ? 'ON' : 'OFF'}`, dstCap: (on) => `The 9 o’clock hand points to ${on ? 'ON (210.5° ≈ 7 o’clock)' : 'OFF (147° ≈ 5 o’clock)'}.${on ? ' Time is 1 hour ahead.' : ''}`,
+        dstTargetCap: (isHome, code, off) => `Changing the city and DST of ${isHome ? 'home' : 'local'} time. Now ${code} ${off}.`,
+        manualTitle: 'Manual mode', manualCap: 'Pull the crown to 0→1→2, turn the crown to change modes, then short-press or long-press A·B. You can also tap A, Crown and B directly on the watch.', manualLog: 'Manual mode start · TME · Crown 0'
+      },
+      ja: {
+        state: (mode, crown, isHome, alm, dst) => `${mode}・リューズ${crown}段・${isHome ? 'ホーム' : 'ローカル'}・アラーム ${alm ? 'ON' : 'OFF'}・DST ${dst ? 'ON' : 'OFF'}`,
+        crown1Title: 'リューズ1段', crown1Cap: (m) => `秒針が30秒で止まります。左右のボタンでモードを選んでください — 現在 ${m}。`,
+        crown2Title: 'リューズ2段', crown2Cap: 'モードに応じて都市・DST・アラーム時刻を変えます。合わせ終わったらリューズを0段に押し戻してください。',
+        crown0Title: 'リューズ0段', crown0Cap: 'A・Bを短押し／長押しして実際の動作を確かめてみてください。時計のA・リューズ・Bを直接押しても操作できます。',
+        logCrownApply: (tg, code) => `リューズ0段 → ${tg} ${code} 適用`,
+        modeTitle: (m) => `モード・${m}`,
+        modeDesc: (m) => ({ TME: '基本時刻表示（秒針＝秒、9時＝曜日）', CHR: 'ストップウォッチ — B 開始・停止、A リセット', ALM: 'アラーム — AでON/OFF、リューズ2段で時刻', LLI: '発電量 — Bでレベル確認', SET: '手動時刻・カレンダー補正', UTC: '6時デュアルタイムをUTCに固定' }[m] || ''),
+        logMode: (m) => `リューズ回転 → モード ${m}`,
+        crown0LockTitle: 'リューズ0段', crown0LockCap: 'モードや都市を変えるには、リューズを1段・2段に引く必要があります。',
+        cityTitle: (code, name) => `都市・${code} ${name}`,
+        cityCap: (off, sec, tg) => `${off}・ベゼル ${sec}秒位置。リューズを0段に押し戻すと${tg}都市として適用されます。`,
+        logCity: (code, off) => `リューズ回転 → ${code} ${off}`,
+        alarmTimeTitle: 'アラーム時刻', alarmTimeCap: (hhmm) => `${hhmm} に合わせました。（6時ダイヤル24時間制）`,
+        setAdjustTitle: '手動補正', setAdjustCap: (name, off) => `${name} を補正中・分針 ${off >= 0 ? '+' : ''}${off}分`,
+        setTargets: ['時・分', '日付', '年・月', '曜日'],
+        chrCrown2Title: 'リューズ2段', chrCrown2Cap: 'CHRモードのリューズ2段は基準位置点検の状態です。',
+        abLockTitle: 'A＋B同時', abLockCap: 'TME（またはLLI）・リューズ0段でのみホーム・ローカルを入れ替えられます。',
+        swapTitle: 'ホーム・ローカル入替', swapCap: (h, l) => `メイン時刻と6時のデュアルタイムを入れ替えました — ホーム ${h}、ローカル ${l}。`, logSwap: 'A＋B同時 → ホーム・ローカル入替',
+        crown1PressTitle: 'リューズ1段', crown1PressCap: 'この状態ではA・Bは動作しません。リューズを回してモードを選んでください。',
+        chrStopTitle: 'CHR 停止', chrStopLog: (s) => `CHR 停止 ${s}秒`, chrStopCap: (s) => `停止 ${s}秒。停止中は9時針が1/20秒を指します。Aを押すとリセット。`,
+        chrStartLog: 'CHR 開始', chrStartTitle: 'CHR 計測', chrStartCap: 'ストップウォッチが動いています。Bで停止、Aでリセット。',
+        chrRunTitle: 'CHR', chrRunCap: '動作中はリセットできません。先にBで停止してください。',
+        chrResetLog: 'CHR リセット', chrResetTitle: 'CHR リセット', chrResetCap: 'すべてのクロノ針が0.00に戻りました。',
+        almTitle: (on) => `アラーム ${on ? 'ON' : 'OFF'}`, almLog: (on) => `アラーム ${on ? 'ON' : 'OFF'}`, almCap: (on) => `秒針が ${on ? 'ON 234°(39秒)' : 'OFF 216°(36秒)'} を指します。`,
+        almTimeTitle: 'アラーム時刻', almTimeCap: (hhmm) => `${hhmm}・6時ダイヤル24時間制。リューズ2段で時刻を変えます。`,
+        setModeTitle: 'SET モード', setModeCap: 'リューズ2段でAを押し、補正対象（時・分→日付→年・月→曜日）を選んでください。',
+        lliTitle: 'LLI・発電量 Lv.5', lliCap: '秒針がLv.5（150°＝5時方向）を指します。Lv.0＝12時、Lv.6＝180°（6時）まで30°間隔。', lliLog: 'B 短押し → LLI Lv.5',
+        lliATitle: 'LLI', lliACap: 'LLIモードではAは動作しません。Bで発電量を確認してください。',
+        rxResTitle: (r) => `受信結果・${r}`,
+        rxResCap: (r) => r === 'OK' ? '秒針が直前の受信結果OK（17.6°＝12時のすぐ右）を指します。6日経つとNOになります。' : '秒針が直前の受信結果NO（342.1°＝12時のすぐ左）を指します。',
+        rxResLog: (r) => `A 短押し → 受信結果 ${r}`,
+        battTitle: 'バッテリー残量 Lv.4', battCap: (code, sec) => `9時針が残量Lv.4（10.5°＝満充電）を、秒針がホーム都市 ${code}（${sec}秒）を指します。`, battLog: 'B 短押し → バッテリー Lv.4',
+        rxTmeLog: 'A 長押し → RX-TME 受信', rxTmeTitle: 'RX-TME 受信中', rxTmeCap: '秒針がRX-TME（312°＝52秒）へ移動し、時刻を受信します。',
+        rxTmeDoneTitle: '受信完了・OK', rxTmeDoneCap: '時刻・カレンダーを受信しました。秒針がOK（17.6°）を指します。', rxTmeDoneLog: 'RX-TME 完了・OK',
+        rxGpsLog: 'B 長押し → RX-GPS 受信', rxGpsTitle: 'RX-GPS 受信中', rxGpsCap: '秒針がRX-GPS（46.5°≈7.8秒）へ移動し、衛星4機以上から位置と時刻を受信します。',
+        rxGpsDoneTitle: '位置受信完了・TYO', rxGpsDoneCap: '受信したタイムゾーン（ソウル・東京 +9＝21秒）を秒針が指します。続いて秒表示に戻ります。', rxGpsDoneLog: 'RX-GPS 完了・TYO(+9)',
+        c2AlmLog: (on) => `ALM ${on ? 'ON' : 'OFF'}`, c2AlmTitle: (on) => `アラーム ${on ? 'ON' : 'OFF'}`, c2AlmCap: (on) => on ? 'アラームをオンにしました（ON 234°）。' : 'アラームをオフにしました（OFF 216°）。',
+        targetTitle: '対象切替', targetCap: (isHome) => `${isHome ? 'ホームタイム' : 'ローカルタイム'}設定に切り替えました。`,
+        refMoveTitle: '基準位置へ移動', refMoveCap: 'すべての針が保存された基準位置（0:00:00）へ移動しました。', refMoveLog: 'CHR＋2段＋A 長押し → 基準位置',
+        refCheckTitle: '基準位置点検', refCheckCap: 'CHR＋リューズ2段は基準位置点検の状態です。Aを長押しすると基準位置へ移動します。',
+        setTargetTitle: (name) => `補正対象・${name}`, setTargetCap: (name) => `Aを押すたびに時・分 → 日付 → 年・月 → 曜日 の順に変わります。今は ${name}・リューズで合わせてください。`, setTargetLog: (name) => `SET 対象 ${name}`,
+        dstLog: (tg, on) => `${tg} DST ${on ? 'ON' : 'OFF'}`, dstTitle: (on) => `DST ${on ? 'ON' : 'OFF'}`, dstCap: (on) => `9時針が ${on ? 'ON(210.5° ≈ 7時)' : 'OFF(147° ≈ 5時)'} を指します。${on ? '時刻が1時間進みます。' : ''}`,
+        dstTargetCap: (isHome, code, off) => `${isHome ? 'ホーム' : 'ローカル'}タイムの都市・DSTを変えます。現在 ${code} ${off}。`,
+        manualTitle: '直接操作モード', manualCap: 'リューズを0→1→2段に引き、左右ボタンでモードを変えてからA・Bを短押し／長押ししてみてください。時計のA・リューズ・Bを直接押しても操作できます。', manualLog: '直接操作スタート・TME・リューズ0段'
+      }
+    };
+    function mt(k, ...a) { const l = MI[lang] || MI.ko; const f = (l[k] !== undefined ? l[k] : MI.ko[k]); return typeof f === 'function' ? f(...a) : f; }
     let lang = 'ko';
     try { const sv = localStorage.getItem('wb_lang'); if (sv && I18N[sv]) lang = sv; } catch (e) {}
     function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.ko[k] || k; }
@@ -1817,30 +2275,63 @@
     function toggleLangPop() { const pop = document.getElementById('langPop'); if (pop) pop.classList.toggle('open'); }
     function applyLang() {
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-      const ph = document.getElementById('citySearch'); if (ph) ph.placeholder = lang === 'ko' ? '도시 코드·이름·UTC로 검색 (TYO, 뉴욕, +9)' : (lang === 'en' ? 'Search city code, name, UTC (TYO, New York, +9)' : '都市コード・名前・UTCで検索 (TYO, ニューヨーク, +9)');
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.dataset.i18nTitle)); });
+      const ph = document.getElementById('citySearch'); if (ph) ph.placeholder = t('citySearchPh');
       document.querySelectorAll('.lang-pop button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
       document.querySelectorAll('.col-item').forEach(el => { const n = el.querySelector('.col-name'); const id = el.dataset.id; if (n && COL_NAMES[lang] && COL_NAMES[lang][id]) n.textContent = COL_NAMES[lang][id]; });
       const csp = document.getElementById('crownStatePill'); if (csp) csp.textContent = t('crown' + crownStep);
       const ltx = document.querySelector('#lumeBtn .lume-tx'); if (ltx) ltx.textContent = lumeOn ? t('lumeOn') : t('lume');
+      const pills = (I18N[lang] && I18N[lang].localPills) || I18N.ko.localPills;
+      document.querySelectorAll('#cityPills .pill-tag').forEach((b, i) => { if (pills[i]) b.textContent = pills[i]; });
       const title = document.getElementById('demoTitle');
-      if (title && title.textContent === '실시간 시계 작동 중') title.textContent = t('liveTitle');
-      else if (title && !activeDemoId) title.textContent = t('liveTitle');
       const cap = document.getElementById('demoCaption');
-      if (cap && !activeDemoId) cap.textContent = t('liveCaption');
+      if (activeDemoId) {
+        const f = findFeature(activeDemoId);
+        if (f && title) title.textContent = demoTitleText(f);
+        if (cap) cap.textContent = capOf(activeDemoId, demoIndex);
+        const st = demoSteps[demoIndex];
+        if (st) modeBadge.textContent = 'MODE · ' + tMode(st.mode || 'TME');
+        if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+      } else {
+        if (title) title.textContent = t('liveTitle');
+        if (cap) cap.textContent = '';
+        if (demoStepPill) { demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE'; }
+        if (interactMode !== 'manual') modeBadge.textContent = 'MODE · TME';
+      }
       const badge = document.getElementById('hdrBadge'); if (badge) badge.textContent = document.body.classList.contains('view-guide') ? 'GUIDE' : 'ADJUST';
+      updatePlayAria();
       if (typeof renderFeatGrid === 'function') renderFeatGrid();
       if (typeof renderCityList === 'function') renderCityList(document.getElementById('citySearch') ? document.getElementById('citySearch').value : '');
-      if (typeof renderWatchCollection === 'function') renderWatchCollection();
+      if (typeof renderWatchSlots === 'function') renderWatchSlots();
+      if (typeof renderCareMeta === 'function') renderCareMeta();
+      if (typeof syncLocalUI === 'function') syncLocalUI();
+      const wn = document.getElementById('wcNote'); if (wn) wn.textContent = t(wn.dataset.note || 'wcNote');
+      if (interactMode === 'manual') {
+        mStateLine();
+        mCaption(mt('manualTitle'), mt('manualCap'));
+        if (!mLogLines.length) { const ml = document.getElementById('mLog'); if (ml) ml.textContent = t('mLogEmpty'); }
+      }
+      if (typeof updateLiveClocks === 'function') updateLiveClocks();
       const ptrEl = document.getElementById('ptr');
       if (ptrEl) {
         const ptrTx = document.getElementById('ptrTx');
         if (ptrTx) ptrTx.textContent = t(ptrEl.classList.contains('loading') ? 'ptrLoading' : (ptrEl.classList.contains('armed') ? 'ptrRelease' : 'ptrPull'));
       }
     }
-    /* 재생/일시정지 아이콘 상태 */
+    /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
+    function updatePlayAria() {
+      const b = document.getElementById('playPauseBtn');
+      if (!b) return;
+      const paused = b.classList.contains('paused');
+      const label = t(paused ? 'ariaPlay' : 'ariaPause');
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+      b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
     function setPlayIcon(paused) {
       const b = document.getElementById('playPauseBtn');
-      if (b) { b.classList.toggle('paused', !!paused); b.setAttribute('aria-label', paused ? 'Play' : 'Pause'); }
+      if (b) { b.classList.toggle('paused', !!paused); updatePlayAria(); }
     }
     /* ── 상태 변수 ── */
     let homeOffset = 9;
@@ -1918,7 +2409,7 @@
 
     /* 다중 시계 컬렉션 (앞으로 추가할 시계 자리) */
     const WATCHES = [
-      { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', ready: true },
+      { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', hero: 'ATTESA F950 · CC4000-59E', ready: true },
       { id: 'rolex', short: 'Rolex (예정)', brand: 'ROLEX', model: '컬렉션 슬롯 · 준비 중', ready: false },
       { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
     ];
@@ -2045,6 +2536,22 @@
     const UTC_H_ANG = (function () { const u = new Date(); return ((u.getUTCHours() % 24) + u.getUTCMinutes() / 60) * 15; })();
     const UTC_M_ANG = new Date().getUTCMinutes() * 6;
 
+    /* ── v26 A안: 첫 화면 모델 타이틀·골드 상태 배지 (실제 배터리 %·상태 연동) ── */
+    const BATTERY_PCT = 85;
+    function heroStatusWord() {
+      if (interactMode === 'manual') return mMode === 'TME' ? t('statSync') : mMode;
+      if (activeDemoId) {
+        const st = demoSteps[demoIndex];
+        if (st && (st.freeze || st.unfreeze || st.mode === 'POWER SAVE')) return t('statPowerSave');
+      }
+      if (handsFrozen) return t('statPowerSave');
+      return t('statSync');
+    }
+    function updateHeroStatus() {
+      const el = document.getElementById('heroStatusText');
+      if (el) el.textContent = `${heroStatusWord()} · ${BATTERY_PCT}%`;
+    }
+
     function updateLiveClocks() {
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
@@ -2054,13 +2561,14 @@
 
       hdrLiveTime.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}:${pad2(hDate.getSeconds())}`;
       digHM.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}`;
-      digZone.textContent = `${t('homeWord')}: ${homeName} (UTC${hOff >= 0 ? '+' + hOff : hOff})`;
-      localSummary.textContent = `${localName} ${pad2(lDate.getHours())}:${pad2(lDate.getMinutes())}`;
+      digZone.textContent = `${t('homeWord')}: ${tCityName(homeName)} (UTC${hOff >= 0 ? '+' + hOff : hOff})`;
+      localSummary.textContent = `${tCityName(localName)} ${pad2(lDate.getHours())}:${pad2(lDate.getMinutes())}`;
       almSummary.textContent = alarmOn ? 'ON (07:00)' : 'OFF';
       dstSummary.textContent = dstOn ? 'ON (+1h)' : 'OFF';
 
       const dateEl = document.getElementById('dateNum');
       if (dateEl) dateEl.textContent = hDate.getDate();
+      updateHeroStatus();
 
       if (handsFrozen) return;
       if (interactMode === 'manual') { updateManualHands(); return; }
@@ -2385,14 +2893,22 @@
     function renderFeatGrid() {
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
-      grid.innerHTML = list.map(f => { const fx = FEATX[lang] && FEATX[lang][f.name]; return `
-        <button class="feat-btn ${activeDemoId === f.id ? 'running' : ''}" onclick="startDemo('${f.id}')">
+      const sw = t('stepsWord');
+      grid.innerHTML = list.map(f => {
+        const fx = FEATX[lang] && FEATX[lang][f.name];
+        const n = (f.steps || []).length;
+        const isRun = activeDemoId === f.id;
+        const cur = isRun ? Math.min(n - 1, Math.max(0, demoIndex)) : -1;
+        const dots = (f.steps || []).map((_, i) => `<i class="${isRun && i === cur ? 'on' : ''}"></i>`).join('<b class="sdash"></b>');
+        const stxt = isRun ? stepLabel(cur + 1, n, stepStatus(f.id, cur)) : `${n} ${sw}`;
+        return `
+        <button class="feat-btn ${isRun ? 'running' : ''}" onclick="startDemo('${f.id}')">
           <div class="feat-top">
             <span class="feat-name">${tFeat(f.name)}</span>
             <span class="feat-key">${fx ? fx[0] : f.key}</span>
           </div>
           <div class="feat-desc">${fx ? fx[1] : f.desc}</div>
-          <div class="feat-stepdots">${(f.steps||[]).slice(0,6).map((_,i)=>`<i class="${activeDemoId===f.id&&i===Math.max(0,Math.min(demoSteps.length-1,demoIndex))?'on':''}"></i>`).join('')}<span>${(f.steps||[]).length} ${t('stepsWord')}</span></div>
+          <div class="feat-stepdots ${isRun ? 'live' : ''}"><span class="sdots">${dots}</span><span class="stxt">${stxt}</span></div>
         </button>
       `; }).join('');
     }
@@ -2409,7 +2925,7 @@
       overrideHands = true;
       lightHardware(st.hw || null);
       setCrownVisual(st.crown || 0);
-      modeBadge.textContent = `MODE · ${st.mode || 'TME'}`;
+      modeBadge.textContent = 'MODE · ' + tMode(st.mode || 'TME');
 
       if (st.mode && (st.mode.includes('SYNC') || st.mode.includes('RX-'))) hdrDot.classList.add('syncing');
       else hdrDot.classList.remove('syncing');
@@ -2489,7 +3005,8 @@
           scheduleNextStep();
         } else {
           // 시연 완료 후 1.4초 뒤 실시간 시계 복귀
-          demoStepPill.textContent = '완료';
+          demoStepPill.dataset.done = '1';
+          demoStepPill.textContent = t('doneWord');
           setTimeout(() => {
             if (demoIndex === demoSteps.length - 1 && !demoPaused) resetToLive();
           }, 1200 * speedMul);
@@ -2499,9 +3016,11 @@
 
     function showCurrentStep() {
       const st = demoSteps[demoIndex];
-      demoStepPill.textContent = `${demoIndex + 1} / ${demoSteps.length}`;
-      demoCaption.textContent = st.cap;
+      demoStepPill.dataset.done = '';
+      demoStepPill.textContent = 'LIVE';
+      demoCaption.textContent = capOf(activeDemoId, demoIndex);
       applyStep(st);
+      renderFeatGrid();
     }
 
     function startDemo(id) {
@@ -2519,7 +3038,7 @@
       demoIndex = 0;
       demoPaused = false;
       setPlayIcon(false);
-      { const fx = FEATX[lang] && FEATX[lang][found.name]; demoTitle.textContent = `${tFeat(found.name)} (${fx ? fx[0] : found.key})`; }
+      demoTitle.textContent = demoTitleText(found);
       renderFeatGrid();
       showCurrentStep();
       scheduleNextStep();
@@ -2572,8 +3091,9 @@
       mainSecHand.classList.add('hand-tick');
       modeBadge.textContent = 'MODE · TME';
       demoTitle.textContent = t('liveTitle');
+      demoStepPill.dataset.done = '';
       demoStepPill.textContent = 'LIVE';
-      demoCaption.textContent = t('liveCaption');
+      demoCaption.textContent = '';
       renderFeatGrid();
       updateLiveClocks();
     }
@@ -2733,6 +3253,7 @@
       updateLiveClocks();
       if (interactMode === 'manual') mStateLine();
     }
+    function cityDisplayName(c) { return lang === 'ko' ? c.name : tCityName(c.name); }
     function renderCityList(filter) {
       const box = document.getElementById('cityList');
       if (!box) return;
@@ -2742,6 +3263,7 @@
         if (!q) return true;
         return c.code.toLowerCase().includes(q)
           || c.name.toLowerCase().includes(q)
+          || cityDisplayName(c).toLowerCase().includes(q)
           || fmtOff(c.off).toLowerCase().includes(q)
           || String(c.off).includes(q);
       });
@@ -2752,8 +3274,8 @@
       box.innerHTML = rows.map(c => `
         <div class="city-row ${c.key === act ? 'active' : ''}" data-city="${c.key}" onclick="setLocalCity('${c.key}')">
           <span class="city-code">${c.code}</span>
-          <span class="city-name">${c.name}</span>
-          <span class="city-sec">${fmtOff(c.off)} · ${c.sec}초</span>
+          <span class="city-name">${cityDisplayName(c)}</span>
+          <span class="city-sec">${fmtOff(c.off)} · ${c.sec}${t('secUnit')}</span>
         </div>`).join('');
     }
 
@@ -2790,10 +3312,10 @@
         if (rec && rec.last) {
           const due = rec.next || addDaysISO(rec.last, def.interval);
           const late = due < todayISO();
-          el.innerHTML = `최근 완료 ${fmtShort(rec.last)} · 다음 권장 ${fmtShort(due)}`
-            + (late ? ' <span style="color:var(--amber);">(지났어요)</span>' : '');
+          el.innerHTML = `${t('careLastDone')} ${fmtShort(rec.last)} · ${t('careNextDue')} ${fmtShort(due)}`
+            + (late ? ` <span style="color:var(--amber);">${t('careOverdue')}</span>` : '');
         } else {
-          el.textContent = `${def.interval}일 주기 · 기록 없음 (체크하면 오늘 날짜가 찍힙니다)`;
+          el.textContent = `${def.interval}${t('careDayUnit')} ${t('careCycleWord')} · ${t('careNoRecord')}`;
         }
       });
     }
@@ -2825,18 +3347,20 @@
     function renderWatchSlots() {
       const box = document.getElementById('watchCollection');
       if (!box) return;
-      box.innerHTML = WATCHES.map(w => `
+      box.innerHTML = WATCHES.map(w => {
+        const nm = w.id === 'rolex' ? t('watchRolex') : (w.id === 'add' ? t('watchAdd') : w.short);
+        return `
         <div class="wc-slot ${w.id === activeWatchId ? 'active' : ''} ${w.ready ? '' : 'locked'}" onclick="selectWatch('${w.id}')">
-          <span class="wc-dot"></span>${w.short}
-        </div>`).join('');
+          <span class="wc-dot"></span>${nm}
+        </div>`;
+      }).join('');
     }
     function selectWatch(id) {
       const w = WATCHES.find(x => x.id === id);
       const note = document.getElementById('wcNote');
       if (!w || !w.ready) {
-        if (note) note.textContent = w && w.id === 'add'
-          ? '시계 추가 슬롯입니다. 새 시계를 등록하면 이 자리에 들어갑니다.'
-          : '이 슬롯은 아직 비어 있습니다. 시계를 추가할 때 여기에 붙입니다(데이터 구조만 준비됨).';
+        const key = w && w.id === 'add' ? 'wcNoteAdd' : 'wcNoteEmpty';
+        if (note) { note.dataset.note = key; note.textContent = t(key); }
         return;
       }
       activeWatchId = w.id;
@@ -2846,7 +3370,9 @@
       const b2 = document.querySelector('.hdr-brand .b2');
       if (b1) b1.textContent = w.brand;
       if (b2) b2.textContent = w.model;
-      if (note) note.textContent = '지금은 F950 한 개가 등록되어 있습니다. 추가 슬롯은 다음 시계를 위해 비워 두었습니다.';
+      const hm = document.getElementById('heroModel');
+      if (hm) hm.textContent = w.hero || w.short;
+      if (note) { note.dataset.note = 'wcNoteF950'; note.textContent = t('wcNoteF950'); }
     }
 
     /* 사진이 부분 디코드된 상태로 그려지는 경우를 막기 위해 로드 완료 후 한 번 강제 리페인트 */
@@ -2894,10 +3420,8 @@
     }
     function mStateLine() {
       const el = document.getElementById('mStateLine');
-      if (el) {
-        const dstNow = mTarget === 'home' ? dstOn : localDstOn;
-        el.textContent = `${mMode} · 용두 ${mCrown}단 · ${mTarget === 'home' ? '홈' : '로컬'} · 알람 ${alarmOn ? 'ON' : 'OFF'} · DST ${dstNow ? 'ON' : 'OFF'}`;
-      }
+      const dstNow = mTarget === 'home' ? dstOn : localDstOn;
+      if (el) el.textContent = mt('state', mMode, mCrown, mTarget === 'home', alarmOn, dstNow);
       const ml = document.getElementById('mModeLabel');
       if (ml) ml.textContent = mMode;
       modeBadge.textContent = `MODE · ${mMode}`;
@@ -2949,15 +3473,15 @@
         if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
           if (mTarget === 'home') applyCityToHome(mCity());
           else applyCityToLocal(mCity());
-          mLog('용두 0단 → ' + (mTarget === 'home' ? '홈' : '로컬') + ' ' + mCity().code + ' 적용');
+          mLog(mt('logCrownApply', t(mTarget === 'home' ? 'homeWord' : 'localWord'), mCity().code));
         }
       }
       if (n === 1) {
-        mCaption('용두 1단', `초침이 30초에서 멈춥니다. 좌우 버튼으로 모드를 고르세요 — 현재 ${mMode}.`);
+        mCaption(mt('crown1Title'), mt('crown1Cap', mMode));
       } else if (n === 2) {
-        mCaption('용두 2단', '모드에 따라 도시·DST·알람 시각을 바꿉니다. 다 맞추면 용두를 0단으로 밀어 넣으세요.');
+        mCaption(mt('crown2Title'), mt('crown2Cap'));
       } else {
-        mCaption('용두 0단', 'A·B를 짧게/길게 눌러 실제 동작을 확인해 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.');
+        mCaption(mt('crown0Title'), mt('crown0Cap'));
       }
       mStateLine();
       updateLiveClocks();
@@ -2970,29 +3494,30 @@
         mMode = M_MODES[(i + dir + M_MODES.length) % M_MODES.length];
         if (mMode !== 'CHR') mChronoReset();
         mSetMinOffset = 0;
-        mCaption(`모드 · ${mMode}`, M_MODE_DESC[mMode] || '');
-        mLog('용두 회전 → 모드 ' + mMode);
+        mCaption(mt('modeTitle', mMode), mt('modeDesc', mMode));
+        mLog(mt('logMode', mMode));
         mStateLine();
         updateLiveClocks();
         return;
       }
       if (mCrown !== 2) {
-        mCaption('용두 0단', '모드나 도시를 바꾸려면 용두를 1단·2단으로 빼야 합니다.');
+        mCaption(mt('crown0LockTitle'), mt('crown0LockCap'));
         return;
       }
       if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
         mCityIdx = (mCityIdx + dir + CITIES.length) % CITIES.length;
         const c = mCity();
-        mCaption(`도시 · ${c.code} ${c.name}`, `${fmtOff(c.off)} · 베젤 ${c.sec}초 위치. 용두를 0단으로 밀면 ${mTarget === 'home' ? '홈' : '로컬'} 도시로 적용됩니다.`);
-        mLog(`용두 회전 → ${c.code} ${fmtOff(c.off)}`);
+        mCaption(mt('cityTitle', c.code, cityDisplayName(c)), mt('cityCap', fmtOff(c.off), c.sec, t(mTarget === 'home' ? 'homeWord' : 'localWord')));
+        mLog(mt('logCity', c.code, fmtOff(c.off)));
       } else if (mMode === 'ALM') {
         mAlarmMin = (mAlarmMin + dir * 5 + 1440) % 1440;
-        mCaption('알람 시각', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)} 로 맞췄습니다. (6시 다이얼 24시간계)`);
+        mCaption(mt('alarmTimeTitle'), mt('alarmTimeCap', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)}`));
       } else if (mMode === 'SET') {
         mSetMinOffset += dir;
-        mCaption('수동 보정', `${['시·분', '날짜', '연·월', '요일'][mSetTarget]} 보정 중 · 분침 ${mSetMinOffset >= 0 ? '+' : ''}${mSetMinOffset}분`);
+        const names = mt('setTargets');
+        mCaption(mt('setAdjustTitle'), mt('setAdjustCap', names[mSetTarget], mSetMinOffset));
       } else {
-        mCaption('용두 2단', 'CHR 모드의 용두 2단은 기준 위치 점검 상태입니다.');
+        mCaption(mt('chrCrown2Title'), mt('chrCrown2Cap'));
       }
       updateLiveClocks();
     }
@@ -3001,19 +3526,19 @@
     function mPress(btn, isLong) {
       mReadout = null;
       if (btn === 'AB') {
-        if (mCrown !== 0) { mCaption('A+B 동시', 'TME(또는 LLI)·용두 0단에서만 홈·로컬을 바꿀 수 있습니다.'); return; }
+        if (mCrown !== 0) { mCaption(mt('abLockTitle'), mt('abLockCap')); return; }
         const tO = homeOffset; homeOffset = localOffset; localOffset = tO;
         const tN = homeName; homeName = localName; localName = tN;
         const tD = dstOn; dstOn = localDstOn; localDstOn = tD;
         const swapHit2 = CITIES.find(c => c.off === localOffset);
         if (swapHit2) localCityKey = swapHit2.key;
         saveState(); syncLocalUI();
-        mCaption('홈·로컬 교체', `메인 시각과 6시 듀얼타임을 맞바꿨습니다 — 홈 ${homeName}, 로컬 ${localName}.`);
-        mLog('A+B 동시 → 홈·로컬 교체');
+        mCaption(mt('swapTitle'), mt('swapCap', cityDisplayName(homeName), cityDisplayName(localName)));
+        mLog(mt('logSwap'));
         mStateLine(); updateLiveClocks();
         return;
       }
-      if (mCrown === 1) { mCaption('용두 1단', '이 상태에서는 A·B가 동작하지 않습니다. 용두를 돌려 모드를 고르세요.'); return; }
+      if (mCrown === 1) { mCaption(mt('crown1PressTitle'), mt('crown1PressCap')); return; }
       if (mCrown === 2) { mCrown2Press(btn, isLong); return; }
 
       if (mMode === 'CHR') {
@@ -3021,17 +3546,18 @@
           if (mChronoRun) {
             mChronoAccum += Date.now() - mChronoStart;
             mChronoRun = false;
-            mLog('CHR 정지 ' + (mChronoMs() / 1000).toFixed(2) + '초');
-            mCaption('CHR 정지', `정지 ${(mChronoMs() / 1000).toFixed(2)}초. 정지 중에는 9시 바늘이 1/20초를 가리킵니다. A를 누르면 리셋.`);
+            const sSec = (mChronoMs() / 1000).toFixed(2);
+            mLog(mt('chrStopLog', sSec));
+            mCaption(mt('chrStopTitle'), mt('chrStopCap', sSec));
           } else {
             mChronoStart = Date.now();
             mChronoRun = true;
-            mLog('CHR 시작');
-            mCaption('CHR 계측', '스톱워치가 돌아갑니다. B로 정지, A로 리셋.');
+            mLog(mt('chrStartLog'));
+            mCaption(mt('chrStartTitle'), mt('chrStartCap'));
           }
         } else {
-          if (mChronoRun) { mCaption('CHR', '돌아가는 중에는 리셋되지 않습니다. B로 먼저 정지하세요.'); }
-          else { mChronoReset(); mLog('CHR 리셋'); mCaption('CHR 리셋', '모든 크로노 바늘이 0.00으로 돌아갔습니다.'); }
+          if (mChronoRun) { mCaption(mt('chrRunTitle'), mt('chrRunCap')); }
+          else { mChronoReset(); mLog(mt('chrResetLog')); mCaption(mt('chrResetTitle'), mt('chrResetCap')); }
         }
         updateLiveClocks();
         return;
@@ -3040,27 +3566,27 @@
         if (btn === 'A') {
           alarmOn = !alarmOn;
           saveState();
-          mLog('알람 ' + (alarmOn ? 'ON' : 'OFF'));
-          mCaption('알람 ' + (alarmOn ? 'ON' : 'OFF'), `초침이 ${alarmOn ? 'ON 234°(39초)' : 'OFF 216°(36초)'}를 가리킵니다.`);
+          mLog(mt('almLog', alarmOn));
+          mCaption(mt('almTitle', alarmOn), mt('almCap', alarmOn));
           mStateLine();
         } else if (isLong) {
           mCaption(t('alarmMonTitle'), t('alarmMonCap'));
         } else {
-          mCaption('알람 시각', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)} · 6시 다이얼 24시간계. 용두 2단에서 시각을 바꿉니다.`);
+          mCaption(mt('almTimeTitle'), mt('almTimeCap', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)}`));
         }
         updateLiveClocks();
         return;
       }
       if (mMode === 'SET') {
-        mCaption('SET 모드', '용두 2단에서 A를 눌러 보정 대상(시·분→날짜→연·월→요일)을 골라 보세요.');
+        mCaption(mt('setModeTitle'), mt('setModeCap'));
         return;
       }
       if (mMode === 'LLI') {
         if (btn === 'B') {
-          mShowReadout(150, BATT_ANG[5] || 10.5, 8000, 'LLI · 빛 발전량 Lv.5', '초침이 Lv.5(150° = 5시 방향)를 가리킵니다. Lv.0=12시, Lv.6=180°(6시)까지 30° 간격.');
-          mLog('B 짧게 → LLI Lv.5');
+          mShowReadout(150, BATT_ANG[5] || 10.5, 8000, mt('lliTitle'), mt('lliCap'));
+          mLog(mt('lliLog'));
         } else {
-          mCaption('LLI', 'A는 LLI 모드에서 동작하지 않습니다. B로 발전량을 확인하세요.');
+          mCaption(mt('lliATitle'), mt('lliACap'));
         }
         return;
       }
@@ -3069,44 +3595,42 @@
         if (isLong) { mRxTme(); }
         else {
           const ang = mRxResult === 'OK' ? ANG.OK : ANG.NO;
-          mShowReadout(ang, homeDayAngle(), 8000, '수신 결과 · ' + mRxResult,
-            `초침이 직전 수신 결과 ${mRxResult === 'OK' ? 'OK(17.6° = 12시 바로 오른쪽)' : 'NO(342.1° = 12시 바로 왼쪽)'}를 가리킵니다. 6일이 지나면 NO가 됩니다.`);
-          mLog('A 짧게 → 수신 결과 ' + mRxResult);
+          mShowReadout(ang, homeDayAngle(), 8000, mt('rxResTitle', mRxResult), mt('rxResCap', mRxResult));
+          mLog(mt('rxResLog', mRxResult));
         }
       } else {
         if (isLong) { mRxGps(); }
         else {
-          mShowReadout(mCity().sec * 6, BATT_ANG[4], 8000, '배터리 잔량 Lv.4',
-            `9시 바늘이 잔량 Lv.4(10.5° = 완충)를, 초침이 홈 도시 ${mCity().code}(${mCity().sec}초)를 가리킵니다.`);
-          mLog('B 짧게 → 배터리 Lv.4');
+          mShowReadout(mCity().sec * 6, BATT_ANG[4], 8000, mt('battTitle'), mt('battCap', mCity().code, mCity().sec));
+          mLog(mt('battLog'));
         }
       }
     }
 
     function mRxTme() {
-      mLog('A 길게 → RX-TME 수신');
+      mLog(mt('rxTmeLog'));
       mReadout = { sec: ANG.RX_TME, until: Date.now() + 2200 };
-      mCaption('RX-TME 수신 중', '초침이 RX-TME(312° = 52초)로 이동해 시간을 수신합니다.');
+      mCaption(mt('rxTmeTitle'), mt('rxTmeCap'));
       updateLiveClocks();
       setTimeout(() => {
         if (interactMode !== 'manual') return;
         mRxResult = 'OK';
         mReadout = { sec: ANG.OK, s9: homeDayAngle(), until: Date.now() + 1800 };
-        mCaption('수신 완료 · OK', '시간·달력을 수신했습니다. 초침이 OK(17.6°)를 가리킵니다.');
-        mLog('RX-TME 완료 · OK');
+        mCaption(mt('rxTmeDoneTitle'), mt('rxTmeDoneCap'));
+        mLog(mt('rxTmeDoneLog'));
         updateLiveClocks();
       }, 2400);
     }
     function mRxGps() {
-      mLog('B 길게 → RX-GPS 수신');
+      mLog(mt('rxGpsLog'));
       mReadout = { sec: ANG.RX_GPS, until: Date.now() + 2600 };
-      mCaption('RX-GPS 수신 중', '초침이 RX-GPS(46.5° ≈ 7.8초)로 이동해 위성 4기 이상에서 위치와 시각을 받습니다.');
+      mCaption(mt('rxGpsTitle'), mt('rxGpsCap'));
       updateLiveClocks();
       setTimeout(() => {
         if (interactMode !== 'manual') return;
         mReadout = { sec: 126, until: Date.now() + 1800 };
-        mCaption('위치 수신 완료 · TYO', '수신한 위치의 타임존(서울·도쿄 +9 = 21초)을 초침이 가리킵니다. 이어 초 표시로 돌아갑니다.');
-        mLog('RX-GPS 완료 · TYO(+9)');
+        mCaption(mt('rxGpsDoneTitle'), mt('rxGpsDoneCap'));
+        mLog(mt('rxGpsDoneLog'));
         updateLiveClocks();
       }, 2800);
     }
@@ -3117,12 +3641,12 @@
         if (btn === 'A') {
           alarmOn = !alarmOn;
           saveState();
-          mLog('ALM ' + (alarmOn ? 'ON' : 'OFF'));
-          mCaption('알람 ' + (alarmOn ? 'ON' : 'OFF'), `알람을 ${alarmOn ? '켰습니다 (ON 234°)' : '껐습니다 (OFF 216°)'}.`);
+          mLog(mt('c2AlmLog', alarmOn));
+          mCaption(mt('c2AlmTitle', alarmOn), mt('c2AlmCap', alarmOn));
           mStateLine();
         } else {
           mTarget = mTarget === 'home' ? 'local' : 'home';
-          mCaption('대상 전환', `${mTarget === 'home' ? '홈 타임' : '로컬 타임'} 설정으로 바꿨습니다.`);
+          mCaption(mt('targetTitle'), mt('targetCap', mTarget === 'home'));
           mStateLine();
         }
         updateLiveClocks();
@@ -3131,10 +3655,10 @@
       if (mMode === 'CHR') {
         if (btn === 'A' && isLong) {
           mReadout = { sec: 0, s9: 0, until: Date.now() + 3000 };
-          mCaption('기준 위치로 이동', '모든 바늘이 저장된 기준 위치(0:00:00)로 이동했습니다.');
-          mLog('CHR+2단+A 길게 → 기준 위치');
+          mCaption(mt('refMoveTitle'), mt('refMoveCap'));
+          mLog(mt('refMoveLog'));
         } else {
-          mCaption('기준 위치 점검', 'CHR+용두 2단은 기준 위치 점검 상태입니다. A를 길게 누르면 기준 위치로 이동합니다.');
+          mCaption(mt('refCheckTitle'), mt('refCheckCap'));
         }
         updateLiveClocks();
         return;
@@ -3142,9 +3666,9 @@
       if (mMode === 'SET') {
         if (btn === 'A') {
           mSetTarget = (mSetTarget + 1) % 4;
-          const names = ['시·분', '날짜', '연·월', '요일'];
-          mCaption('보정 대상 · ' + names[mSetTarget], `A를 누를 때마다 시·분 → 날짜 → 연·월 → 요일 순으로 바뀝니다. 지금은 ${names[mSetTarget]} · 용두로 맞추세요.`);
-          mLog('SET 대상 ' + names[mSetTarget]);
+          const names = mt('setTargets');
+          mCaption(mt('setTargetTitle', names[mSetTarget]), mt('setTargetCap', names[mSetTarget]));
+          mLog(mt('setTargetLog', names[mSetTarget]));
         }
         updateLiveClocks();
         return;
@@ -3154,15 +3678,15 @@
         if (mTarget === 'home') dstOn = !dstOn; else localDstOn = !localDstOn;
         const on = mTarget === 'home' ? dstOn : localDstOn;
         saveState();
-        mLog((mTarget === 'home' ? '홈' : '로컬') + ' DST ' + (on ? 'ON' : 'OFF'));
-        mCaption('DST ' + (on ? 'ON' : 'OFF'), `9시 바늘이 ${on ? 'ON(210.5° ≈ 7시)' : 'OFF(147° ≈ 5시)'}를 가리킵니다. ${on ? '시각이 1시간 빨라집니다.' : ''}`);
+        mLog(mt('dstLog', t(mTarget === 'home' ? 'homeWord' : 'localWord'), on));
+        mCaption(mt('dstTitle', on), mt('dstCap', on));
         mStateLine();
       } else {
         mTarget = mTarget === 'home' ? 'local' : 'home';
         const off = mTarget === 'home' ? homeOffset : localOffset;
         const idx = CITIES.findIndex(c => c.off === off);
         if (idx >= 0) mCityIdx = idx;
-        mCaption('대상 전환', `${mTarget === 'home' ? '홈' : '로컬'} 타임의 도시·DST를 바꿉니다. 현재 ${mCity().code} ${fmtOff(mCity().off)}.`);
+        mCaption(mt('targetTitle'), mt('dstTargetCap', mTarget === 'home', mCity().code, fmtOff(mCity().off)));
         mStateLine();
       }
       updateLiveClocks();
@@ -3255,9 +3779,12 @@
         mainSecHand.classList.remove('hand-anim');
         mainSecHand.classList.add('hand-tick');
         modeBadge.textContent = 'MODE · TME';
-        mCaption('직접 조작 모드', '용두를 0→1→2단으로 뽑고 좌우 버튼으로 모드를 바꾼 뒤, A·B를 짧게/길게 눌러 보세요. 시계 위 A·용두·B를 직접 눌러도 됩니다.');
+        mLogLines = [];
+        const mlEl = document.getElementById('mLog');
+        if (mlEl) mlEl.innerHTML = '';
+        mCaption(mt('manualTitle'), mt('manualCap'));
         mStateLine();
-        mLog('직접 조작 시작 · TME · 용두 0단');
+        mLog(mt('manualLog'));
         updateLiveClocks();
       } else {
         if (panel) panel.hidden = true;
@@ -3422,6 +3949,8 @@
       proTimer = null;
       const modal = document.getElementById('proModal');
       if (modal) modal.classList.remove('open');
+      /* Pro 모달 종료 후 일시정지 아이콘 aria 상태 정상화 */
+      updatePlayAria();
     }
 
     /* Adjust 시트 직접 조작 버튼 (A·B·용두) — 핫스팟과 같은 짧게/길게 동작 */
