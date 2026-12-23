@@ -1093,6 +1093,7 @@
     /* 매팅 제거: 사각 이미지 경계를 방사형 마스크로 페더링 + 스포트라이트 */
     .watch-zone{background:radial-gradient(58% 48% at 50% 42%, rgba(96,108,122,.30) 0%, rgba(32,37,44,.10) 55%, rgba(16,18,21,0) 80%)}
     .watch-zoom-wrap{height:86%}
+    body.view-hero .watch-zoom-wrap{height:80%}
     .watch-stage img{
       -webkit-mask-image:radial-gradient(ellipse 49% 50% at 50% 48%, #000 62%, rgba(0,0,0,.72) 78%, rgba(0,0,0,.28) 90%, transparent 99%);
       mask-image:radial-gradient(ellipse 49% 50% at 50% 48%, #000 62%, rgba(0,0,0,.72) 78%, rgba(0,0,0,.28) 90%, transparent 99%);
@@ -1681,7 +1682,7 @@
         dcTitle:'直接操作', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
         spSlow:'遅い', spNormal:'普通', spFast:'速い', modeAuto:'自動デモ', modeManual:'直接操作', msHint:'A·B 短押し / 長押し',
         catSat:'衛星・時刻', catSet:'時計・設定', catMeasure:'計測・アラーム', catStatus:'状態・点検',
-        tabDemo:'機能デモ', tabCare:'マイウォッチ (39都市)', navHome:'ウォッチBOX', navSearch:'検索', navCollection:'コレクション', navStats:'統計', navSettings:'設定',
+        tabDemo:'機能デモ', tabCare:'マイウォッチ (39都市)', navHome:'ホーム', navSearch:'検索', navCollection:'コレクション', navStats:'統計', navSettings:'設定',
         crown0:'リューズ 0段 (基本)', crown1:'リューズ 1段 (モード)', crown2:'リューズ 2段 (都市)',
         liveTitle:'リアルタイム時計作動中', liveCaption:'下のカテゴリから機能を選ぶか、時計右側のA・リューズ・Bを直接押してください。',
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
@@ -1693,9 +1694,9 @@
     const COL_NAMES = {
       ko: { f950:'F950', seiko:'SPB143', sub:'서브마리너', moon:'문워치', royal:'로열 오크', carrera:'까레라' },
       en: { f950:'F950', seiko:'SPB143', sub:'Submariner', moon:'Moonwatch', royal:'Royal Oak', carrera:'Carrera' },
-      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カルレラ' }
+      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カレラ' }
     };
-    const PRO_NAME = { ko:{sub:'서브마리너',moon:'문워치',royal:'로열 오크',carrera:'까레라'}, en:{sub:'Submariner 126610LN',moon:'Speedmaster Moonwatch',royal:'Royal Oak 15500ST',carrera:'Carrera Chronograph'}, ja:{sub:'サブマリーナー 126610LN',moon:'スピードマスター ムーンウォッチ',royal:'ロイヤル オーク 15500ST',carrera:'カルレラ クロノグラフ'} };
+    const PRO_NAME = { ko:{sub:'서브마리너',moon:'문워치',royal:'로열 오크',carrera:'까레라'}, en:{sub:'Submariner 126610LN',moon:'Speedmaster Moonwatch',royal:'Royal Oak 15500ST',carrera:'Carrera Chronograph'}, ja:{sub:'サブマリーナー 126610LN',moon:'スピードマスター ムーンウォッチ',royal:'ロイヤル オーク 15500ST',carrera:'カレラ クロノグラフ'} };
     const FEATN = {
       en: { 'GPS 위치+시간':'GPS Position + Time','초고속 시간 수신':'Rapid Time Sync','윤초(Leap Second) 수신':'Leap Second Sync','홈·로컬 교체':'Home / Local Swap','39도시 수동 변경':'39-City Manual Select','수동 시각·달력':'Manual Time & Calendar','서머타임 (DST)':'Daylight Saving (DST)','UTC 모드':'UTC Mode','스톱워치 (CHR)':'Stopwatch (CHR)','알람 확인·설정':'Alarm Check & Set','알람 소리 테스트':'Alarm Sound Test','배터리 잔량 확인':'Battery Level','빛 발전량 (LLI)':'Light Generation (LLI)','수신 결과 확인':'RX Result Check','기준 위치 점검·보정':'Home Position Check','전체 공장초기화 (All Reset)':'All Reset','자동 위성 수신':'Auto Satellite Sync','파워 세이브':'Power Save','충전 경고 (2초 운침)':'Charge Warning (2s tick)','롤오버 번호':'Rollover Number' },
       ja: { 'GPS 위치+시간':'GPS 位置＋時刻','초고속 시간 수신':'高速時刻受信','윤초(Leap Second) 수신':'うるう秒受信','홈·로컬 교체':'ホーム・ローカル入替','39도시 수동 변경':'39都市 手動選択','수동 시각·달력':'手動時刻・カレンダー','서머타임 (DST)':'サマータイム (DST)','UTC 모드':'UTC モード','스톱워치 (CHR)':'ストップウォッチ (CHR)','알람 확인·설정':'アラーム確認・設定','알람 소리 테스트':'アラーム音テスト','배터리 잔량 확인':'バッテリー残量','빛 발전량 (LLI)':'発電量 (LLI)','수신 결과 확인':'受信結果確認','기준 위치 점검·보정':'基準位置 点検・補正','전체 공장초기화 (All Reset)':'全工場初期化 (All Reset)','자동 위성 수신':'自動衛星受信','파워 세이브':'パワーセーブ','충전 경고 (2초 운침)':'充電警告 (2秒運針)','롤오버 번호':'ロールオーバー番号' }
@@ -2414,7 +2415,7 @@
       demoIndex = 0;
       demoPaused = false;
       setPlayIcon(false);
-      demoTitle.textContent = `${tFeat(found.name)} (${found.key})`;
+      { const fx = FEATX[lang] && FEATX[lang][found.name]; demoTitle.textContent = `${tFeat(found.name)} (${fx ? fx[0] : found.key})`; }
       renderFeatGrid();
       showCurrentStep();
       scheduleNextStep();
