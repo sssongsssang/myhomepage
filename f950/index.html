@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=24">
+  <link rel="manifest" href="manifest.webmanifest?v=25">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
@@ -60,10 +60,70 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overscroll-behavior-y: none;
       background: var(--carbon);
       background-attachment: fixed;
     }
     button { font-family: inherit; }
+
+    /* ── 당겨서 새로고침 (Pull-to-Refresh) 상단 인디케이터 ── */
+    .ptr {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 10px);
+      left: 50%;
+      z-index: 210;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 14px 0 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(40, 45, 52, 0.92) 0%, rgba(18, 20, 24, 0.95) 100%);
+      border: 1px solid rgba(140, 149, 159, 0.38);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 0 0 1px rgba(217, 164, 65, 0.08);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(12px) saturate(120%);
+      color: #d7dde4;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -54px);
+      will-change: transform, opacity;
+      transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ptr-ico {
+      flex: 0 0 18px;
+      width: 18px; height: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #aab3bd;
+      transition: color 0.16s ease;
+    }
+    .ptr-ico svg {
+      width: 16px; height: 16px;
+      display: block;
+      transform: rotate(var(--ptr-rot, 0deg));
+    }
+    .ptr.armed {
+      border-color: rgba(217, 164, 65, 0.62);
+      color: #efe1bf;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 0 16px rgba(217, 164, 65, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(217, 164, 65, 0.18);
+    }
+    .ptr.armed .ptr-ico { color: var(--amber); }
+    .ptr.loading .ptr-ico { color: var(--amber); }
+    .ptr.loading .ptr-ico svg { animation: ptrSpin 0.85s linear infinite; }
+    .ptr.snap { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease; }
+    @keyframes ptrSpin { to { transform: rotate(360deg); } }
 
     /* ── 상단 헤더 ── */
     .wb-header {
@@ -495,6 +555,7 @@
       border-radius: 999px;
       background: rgba(140, 149, 159, 0.55);
       cursor: ns-resize;
+      touch-action: none;
       position: relative;
     }
     .sheet-handle::after {
@@ -1155,6 +1216,17 @@
 </head>
 <body class="view-hero">
 
+  <!-- 당겨서 새로고침 상단 인디케이터 (다크 카본 + 샴페인 골드) -->
+  <div class="ptr" id="ptr" role="status" aria-live="polite" aria-hidden="true">
+    <span class="ptr-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+    </span>
+    <span class="ptr-tx" id="ptrTx">당겨서 새로고침</span>
+  </div>
+
   <!-- 상단 헤더: 히어로에서는 "Watch Box", 시트(Adjust/Guide)에서는 뒤로가기 + 모델명 + 배지 -->
   <header class="wb-header">
     <div class="hdr-hero">
@@ -1656,7 +1728,8 @@
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
-        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계'
+        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
+        ptrPull:'당겨서 새로고침', ptrRelease:'놓으면 새로고침', ptrLoading:'새로고침 중…'
       },
       en: {
         soonAlarm:'Notifications coming soon', soonSearch:'Search coming soon', soonStats:'Stats coming soon', soonSettings:'Settings coming soon',
@@ -1672,7 +1745,8 @@
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
-        toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps'
+        toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
+        ptrPull:'Pull to refresh', ptrRelease:'Release to refresh', ptrLoading:'Refreshing…'
       },
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
@@ -1688,7 +1762,8 @@
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
-        toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ'
+        toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
+        ptrPull:'引いて更新', ptrRelease:'離して更新', ptrLoading:'更新中…'
       }
     };
     const COL_NAMES = {
@@ -1732,6 +1807,11 @@
       if (typeof renderFeatGrid === 'function') renderFeatGrid();
       if (typeof renderCityList === 'function') renderCityList(document.getElementById('citySearch') ? document.getElementById('citySearch').value : '');
       if (typeof renderWatchCollection === 'function') renderWatchCollection();
+      const ptrEl = document.getElementById('ptr');
+      if (ptrEl) {
+        const ptrTx = document.getElementById('ptrTx');
+        if (ptrTx) ptrTx.textContent = t(ptrEl.classList.contains('loading') ? 'ptrLoading' : (ptrEl.classList.contains('armed') ? 'ptrRelease' : 'ptrPull'));
+      }
     }
     /* 재생/일시정지 아이콘 상태 */
     function setPlayIcon(paused) {
@@ -3352,6 +3432,164 @@
       };
       bind('handleAdjust');
       bind('handleGuide');
+    })();
+
+    /* ── 당겨서 새로고침 (Pull-to-Refresh): 헤더·시계 영역에서 아래로 72px 이상 당기면 새 버전 불러오기 ── */
+    (function initPullToRefresh() {
+      const THRESHOLD = 72;
+      const MAX_PULL = 116;
+      const ptr = document.getElementById('ptr');
+      const ptrTx = document.getElementById('ptrTx');
+      if (!ptr || !ptrTx) return;
+      const BLOCK_SEL = '.sheet-handle, button, .hotspot, .hw-btn, .wc-slot, .cat-chips, .watch-collection, input, select, textarea, a, .lang-pop, .modal-card, .modal-backdrop';
+      let startX = 0, startY = 0, tracking = false, pulling = false, armed = false, loading = false, scrollEls = [], lastDy = 0, buzzed = false, snapTimer = 0;
+
+      function scrollableAncestors(el) {
+        const out = [];
+        while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
+          const cs = getComputedStyle(el);
+          const oy = cs.overflowY;
+          if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) out.push(el);
+          el = el.parentElement;
+        }
+        return out;
+      }
+      function anyScrolled() {
+        for (let i = 0; i < scrollEls.length; i++) if (scrollEls[i].scrollTop > 0) return true;
+        return false;
+      }
+
+      function paint(dy) {
+        const p = Math.min(1, dy / THRESHOLD);
+        const offset = Math.min(0, -54 + Math.min(dy, MAX_PULL) * (54 / THRESHOLD));
+        ptr.style.opacity = String(Math.min(1, dy / 20));
+        ptr.style.transform = 'translate(-50%, ' + offset.toFixed(1) + 'px)';
+        ptr.style.setProperty('--ptr-rot', Math.round(p * 215) + 'deg');
+        const nowArmed = dy >= THRESHOLD;
+        if (nowArmed !== armed) {
+          armed = nowArmed;
+          ptr.classList.toggle('armed', armed);
+          ptrTx.textContent = t(armed ? 'ptrRelease' : 'ptrPull');
+          if (armed && !buzzed) {
+            buzzed = true;
+            try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+          }
+        }
+      }
+
+      function resetIndicator() {
+        armed = false;
+        ptr.classList.remove('armed', 'loading');
+        ptr.classList.add('snap');
+        ptr.style.opacity = '0';
+        ptr.style.transform = 'translate(-50%, -54px)';
+        ptr.style.setProperty('--ptr-rot', '0deg');
+        ptr.setAttribute('aria-hidden', 'true');
+        ptrTx.textContent = t('ptrPull');
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => ptr.classList.remove('snap'), 260);
+      }
+
+      function cancelGesture() {
+        tracking = false;
+        pulling = false;
+        scrollEls = [];
+        lastDy = 0;
+        if (!loading) resetIndicator();
+      }
+
+      function triggerRefresh() {
+        loading = true;
+        armed = false;
+        ptr.classList.remove('armed', 'snap');
+        ptr.classList.add('loading');
+        ptr.style.opacity = '1';
+        ptr.style.transform = 'translate(-50%, 0px)';
+        ptr.style.setProperty('--ptr-rot', '0deg');
+        ptr.setAttribute('aria-hidden', 'false');
+        ptrTx.textContent = t('ptrLoading');
+        let fired = false;
+        const go = () => { if (fired) return; fired = true; window.location.reload(); };
+        const timer = setTimeout(go, 1200);
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
+            navigator.serviceWorker.getRegistration()
+              .then((reg) => (reg && reg.update ? reg.update() : null))
+              .catch(() => {})
+              .then(() => { clearTimeout(timer); setTimeout(go, 150); });
+          } else {
+            clearTimeout(timer);
+            setTimeout(go, 150);
+          }
+        } catch (err) {
+          clearTimeout(timer);
+          setTimeout(go, 150);
+        }
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (loading || tracking || e.touches.length !== 1) return;
+        const target = e.target;
+        if (!target || !target.closest) return;
+        if (target.closest(BLOCK_SEL)) return;
+        if (typeof watchZoom === 'number' && watchZoom > 1 && target.closest('.watch-zone')) return;
+        const scs = scrollableAncestors(target);
+        for (let i = 0; i < scs.length; i++) if (scs[i].scrollTop > 0) return;
+        tracking = true;
+        pulling = false;
+        armed = false;
+        buzzed = false;
+        scrollEls = scs;
+        lastDy = 0;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!tracking || loading) return;
+        if (e.touches.length !== 1) { cancelGesture(); return; }
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (!pulling) {
+          if (dy <= 0) {
+            if (dy < -10 || Math.abs(dx) > 10) tracking = false;
+            return;
+          }
+          if (Math.abs(dy) <= Math.abs(dx) * 1.4) {
+            if (Math.abs(dx) > 14) tracking = false;
+            return;
+          }
+          if (anyScrolled()) { tracking = false; return; }
+          pulling = true;
+          clearTimeout(snapTimer);
+          ptr.classList.remove('snap');
+          ptr.setAttribute('aria-hidden', 'false');
+        }
+        if (anyScrolled()) { cancelGesture(); return; }
+        if (dy <= 0) { lastDy = 0; paint(0); return; }
+        if (e.cancelable) e.preventDefault();
+        lastDy = dy;
+        paint(dy);
+      }, { passive: false });
+
+      document.addEventListener('touchend', () => {
+        if (!tracking) return;
+        const wasPulling = pulling;
+        const dy = lastDy;
+        tracking = false;
+        pulling = false;
+        scrollEls = [];
+        lastDy = 0;
+        if (!wasPulling) return;
+        if (dy >= THRESHOLD && !loading) triggerRefresh();
+        else resetIndicator();
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => {
+        if (!tracking && !pulling) return;
+        cancelGesture();
+      }, { passive: true });
     })();
 
     if ('serviceWorker' in navigator) {

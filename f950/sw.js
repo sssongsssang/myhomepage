@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v24';
+const CACHE_NAME = 'attesa-f950-v25';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const ASSETS = [
   './thumbs/moon.webp',
   './thumbs/royal.webp',
   './thumbs/carrera.webp',
-  './manifest.webmanifest?v=24'
+  './manifest.webmanifest?v=25'
 ];
 
 self.addEventListener('install', (e) => {
