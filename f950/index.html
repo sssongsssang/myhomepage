@@ -1146,6 +1146,10 @@
     .feat-stepdots i{width:5px;height:5px;border-radius:50%;background:rgba(140,149,159,.35);display:inline-block}
     .feat-stepdots i.on{background:#f0c15c;box-shadow:0 0 6px rgba(240,193,92,.8)}
     .warn-box svg{vertical-align:-2px;margin-right:2px}
+    .feat-scroll{scrollbar-width:none}
+    .feat-scroll::-webkit-scrollbar{width:0;height:0;display:none}
+    .watch-zone{background:radial-gradient(50% 42% at 50% 47%, rgba(92,104,118,.22) 0%, rgba(32,37,44,.08) 55%, rgba(16,18,21,0) 82%) !important}
+    .hero-section{background:var(--carbon) !important}
   </style>
 </head>
 <body class="view-hero">
@@ -1651,7 +1655,7 @@
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
-        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.'
+        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계'
       },
       en: {
         soonAlarm:'Notifications coming soon', soonSearch:'Search coming soon', soonStats:'Stats coming soon', soonSettings:'Settings coming soon',
@@ -1667,7 +1671,7 @@
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
-        toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.'
+        toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps'
       },
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
@@ -1683,7 +1687,7 @@
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
-        toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。'
+        toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ'
       }
     };
     const COL_NAMES = {
@@ -1761,45 +1765,45 @@
 
     /* F950 매뉴얼 p.36~39 「Table of time zones and representative places」 39개 시간대 */
     const CITIES = [
-      { off: 0, sec: 0, code: 'LON', name: '런던', flag: '🇬🇧' },
-      { off: 1, sec: 2, code: 'PAR', name: '파리', flag: '🇫🇷' },
-      { off: 2, sec: 4, code: 'ATH', name: '아테네', flag: '🇬🇷' },
-      { off: 3, sec: 6, code: 'RUH', name: '리야드', flag: '🇸🇦' },
-      { off: 3.5, sec: 7, code: '—', name: '테헤란', flag: '🇮🇷' },
-      { off: 4, sec: 8, code: 'DXB', name: '두바이', flag: '🇦🇪' },
-      { off: 4.5, sec: 9, code: '—', name: '카불', flag: '🇦🇫' },
-      { off: 5, sec: 10, code: 'KHI', name: '카라치', flag: '🇵🇰' },
-      { off: 5.5, sec: 12, code: 'DEL', name: '델리', flag: '🇮🇳' },
-      { off: 5.75, sec: 13, code: '—', name: '카트만두', flag: '🇳🇵' },
-      { off: 6, sec: 14, code: 'DAC', name: '다카', flag: '🇧🇩' },
-      { off: 6.5, sec: 15, code: '—', name: '양곤', flag: '🇲🇲' },
-      { off: 7, sec: 16, code: 'BKK', name: '방콕', flag: '🇹🇭' },
-      { off: 8, sec: 18, code: 'BJS', name: '베이징·홍콩', flag: '🇨🇳' },
-      { off: 8.5, sec: 19, code: '—', name: '평양', flag: '🇰🇵' },
-      { off: 8.75, sec: 20, code: '—', name: '유클라', flag: '🇦🇺' },
-      { off: 9, sec: 21, code: 'TYO', name: '도쿄(서울)', flag: '🇯🇵' },
-      { off: 9.5, sec: 23, code: 'ADL', name: '애들레이드', flag: '🇦🇺' },
-      { off: 10, sec: 25, code: 'SYD', name: '시드니', flag: '🇦🇺' },
-      { off: 10.5, sec: 26, code: '—', name: '로드하우섬', flag: '🇦🇺' },
-      { off: 11, sec: 27, code: 'NOU', name: '누메아', flag: '🇳🇨' },
-      { off: 12, sec: 29, code: 'AKL', name: '오클랜드', flag: '🇳🇿' },
-      { off: 12.75, sec: 31, code: '—', name: '채템제도', flag: '🇳🇿' },
-      { off: 13, sec: 32, code: 'TBU', name: '누쿠알로파', flag: '🇹🇴' },
-      { off: 14, sec: 34, code: 'CXI', name: '키리티마티', flag: '🇰🇮' },
-      { off: -12, sec: 36, code: '—', name: '베이커섬', flag: '🇺🇸' },
-      { off: -11, sec: 38, code: 'MDY', name: '미드웨이', flag: '🇺🇸' },
-      { off: -10, sec: 40, code: 'HNL', name: '호놀룰루', flag: '🇺🇸' },
-      { off: -9.5, sec: 41, code: '—', name: '마르키즈제도', flag: '🇵🇫' },
-      { off: -9, sec: 42, code: 'ANC', name: '앵커리지', flag: '🇺🇸' },
-      { off: -8, sec: 44, code: 'LAX', name: '로스앤젤레스', flag: '🇺🇸' },
-      { off: -7, sec: 46, code: 'DEN', name: '덴버', flag: '🇺🇸' },
-      { off: -6, sec: 48, code: 'CHI', name: '시카고', flag: '🇺🇸' },
-      { off: -5, sec: 50, code: 'NYC', name: '뉴욕', flag: '🇺🇸' },
-      { off: -4, sec: 52, code: 'MAO', name: '마나우스', flag: '🇧🇷' },
-      { off: -3.5, sec: 53, code: '—', name: '세인트존스', flag: '🇨🇦' },
-      { off: -3, sec: 54, code: 'RIO', name: '리우데자네이루', flag: '🇧🇷' },
-      { off: -2, sec: 56, code: 'FEN', name: '페르난두지노로냐', flag: '🇧🇷' },
-      { off: -1, sec: 58, code: 'PDL', name: '아조레스', flag: '🇵🇹' }
+      { off: 0, sec: 0, code: 'LON', name: '런던' },
+      { off: 1, sec: 2, code: 'PAR', name: '파리' },
+      { off: 2, sec: 4, code: 'ATH', name: '아테네' },
+      { off: 3, sec: 6, code: 'RUH', name: '리야드' },
+      { off: 3.5, sec: 7, code: '—', name: '테헤란' },
+      { off: 4, sec: 8, code: 'DXB', name: '두바이' },
+      { off: 4.5, sec: 9, code: '—', name: '카불' },
+      { off: 5, sec: 10, code: 'KHI', name: '카라치' },
+      { off: 5.5, sec: 12, code: 'DEL', name: '델리' },
+      { off: 5.75, sec: 13, code: '—', name: '카트만두' },
+      { off: 6, sec: 14, code: 'DAC', name: '다카' },
+      { off: 6.5, sec: 15, code: '—', name: '양곤' },
+      { off: 7, sec: 16, code: 'BKK', name: '방콕' },
+      { off: 8, sec: 18, code: 'BJS', name: '베이징·홍콩' },
+      { off: 8.5, sec: 19, code: '—', name: '평양' },
+      { off: 8.75, sec: 20, code: '—', name: '유클라' },
+      { off: 9, sec: 21, code: 'TYO', name: '도쿄(서울)' },
+      { off: 9.5, sec: 23, code: 'ADL', name: '애들레이드' },
+      { off: 10, sec: 25, code: 'SYD', name: '시드니' },
+      { off: 10.5, sec: 26, code: '—', name: '로드하우섬' },
+      { off: 11, sec: 27, code: 'NOU', name: '누메아' },
+      { off: 12, sec: 29, code: 'AKL', name: '오클랜드' },
+      { off: 12.75, sec: 31, code: '—', name: '채템제도' },
+      { off: 13, sec: 32, code: 'TBU', name: '누쿠알로파' },
+      { off: 14, sec: 34, code: 'CXI', name: '키리티마티' },
+      { off: -12, sec: 36, code: '—', name: '베이커섬' },
+      { off: -11, sec: 38, code: 'MDY', name: '미드웨이' },
+      { off: -10, sec: 40, code: 'HNL', name: '호놀룰루' },
+      { off: -9.5, sec: 41, code: '—', name: '마르키즈제도' },
+      { off: -9, sec: 42, code: 'ANC', name: '앵커리지' },
+      { off: -8, sec: 44, code: 'LAX', name: '로스앤젤레스' },
+      { off: -7, sec: 46, code: 'DEN', name: '덴버' },
+      { off: -6, sec: 48, code: 'CHI', name: '시카고' },
+      { off: -5, sec: 50, code: 'NYC', name: '뉴욕' },
+      { off: -4, sec: 52, code: 'MAO', name: '마나우스' },
+      { off: -3.5, sec: 53, code: '—', name: '세인트존스' },
+      { off: -3, sec: 54, code: 'RIO', name: '리우데자네이루' },
+      { off: -2, sec: 56, code: 'FEN', name: '페르난두지노로냐' },
+      { off: -1, sec: 58, code: 'PDL', name: '아조레스' }
     ].map(c => Object.assign({}, c, { key: c.code !== '—' ? c.code : 'z' + String(c.off).replace('.', '_') }));
 
     const fmtOff = (o) => `UTC${o >= 0 ? '+' : ''}${o}`;
@@ -2024,14 +2028,14 @@
         },
         {
           id: 'swap',
-          name: '⇄ 홈·로컬 교체',
+          name: '홈·로컬 교체',
           key: 'A+B 1회',
-          desc: '메인 시계 ↔ 6시 듀얼타임 즉시 스왑',
+          desc: '메인 시계 · 6시 듀얼타임 즉시 스왑',
           steps: [
             { hw: 'AB', crown: 0, mode: 'SWAP', sec: NOW_SEC_ANGLE, s9day: true, s3: ANG.MODE_TME, dur: 1400,
               cap: '1단계: TME(또는 LLI)·용두 0단에서 A·B 버튼을 동시에 짧게 한 번 누릅니다. 확인음과 함께 시각이 바뀝니다.' },
             { hw: null, crown: 0, mode: 'TME', action: 'swap', dur: 2100,
-              cap: '2단계: 메인 시·분침과 6시 듀얼타임이 교차 회전하며 홈⇄로컬 시각이 바뀝니다. 날짜·요일도 새 홈타임 기준으로 바뀝니다.' }
+              cap: '2단계: 메인 시·분침과 6시 듀얼타임이 교차 회전하며 홈·로컬 시각이 바뀝니다. 날짜·요일도 새 홈타임 기준으로 바뀝니다.' }
           ]
         }
       ],
@@ -2077,7 +2081,7 @@
             { hw: 'C', crown: 2, mode: 'DST 확인', sec: 126, s3: ANG.MODE_TME, s9dst: true, dur: 1700,
               cap: '1단계: TME(또는 LLI) 모드에서 용두를 2단 빼면 9시 기능 바늘이 홈 타임의 서머타임(DST) 설정을 보여줍니다. ON = 210.5°(약 7시), OFF = 147°(약 5시).' },
             { hw: 'A', crown: 2, mode: 'DST 전환', sec: 126, s3: ANG.MODE_TME, s9dst: true, action: 'dstToggle', dur: 1900,
-              cap: '2단계: A버튼(4시)을 누를 때마다 DST ON ↔ OFF가 바뀝니다. ON이면 홈 타임 시각이 +1시간 됩니다.' },
+              cap: '2단계: A버튼(4시)을 누를 때마다 DST ON / OFF가 바뀝니다. ON이면 홈 타임 시각이 +1시간 됩니다.' },
             { hw: 'B', crown: 2, mode: 'DST 로컬', sec: 126, s3: ANG.MODE_TME, s9dst: true, dur: 1600,
               cap: '3단계: B버튼(2시)을 누르면 대상이 로컬 타임으로 바뀌고(분침이 살짝 움직임), A버튼으로 로컬의 DST를 따로 켜고 끕니다.' },
             { hw: null, crown: 0, mode: 'TME', sec: NOW_SEC_ANGLE, s3: ANG.MODE_TME, s9day: true, dur: 1500,
@@ -2129,7 +2133,7 @@
             { hw: 'A', crown: 0, mode: 'ALM 상태', s3: ANG.MODE_ALM, s9day: true, s6h: 105, s6m: 0, secalm: true, dur: 1900,
               cap: '3단계: A버튼(4시)을 누르면 초침이 현재 알람 설정을 가리킵니다. ON = 234°(39초), OFF = 216°(36초). 10초 후 자동으로 초 표시로 돌아갑니다.' },
             { hw: 'A', crown: 2, mode: 'ALM 설정', s3: ANG.MODE_ALM, sec: 126, s9day: true, s6h: 105, s6m: 0, action: 'almToggle', secalm: true, dur: 2000,
-              cap: '4단계: 용두를 2단 빼고 A버튼을 누르면 ALM ON ↔ OFF가 바뀝니다. 용두를 돌려 알람 시각을 맞춘 뒤, TME 모드로 되돌리고 용두를 0단으로 넣습니다.' }
+              cap: '4단계: 용두를 2단 빼고 A버튼을 누르면 ALM ON / OFF가 바뀝니다. 용두를 돌려 알람 시각을 맞춘 뒤, TME 모드로 되돌리고 용두를 0단으로 넣습니다.' }
           ]
         },
         {
@@ -2281,7 +2285,7 @@
             <span class="feat-key">${f.key}</span>
           </div>
           <div class="feat-desc">${f.desc}</div>
-          <div class="feat-stepdots">${(f.steps||[]).slice(0,6).map((_,i)=>`<i class="${activeDemoId===f.id&&i===Math.max(0,Math.min(demoSteps.length-1,demoIndex))?'on':''}"></i>`).join('')}<span>${(f.steps||[]).length} steps</span></div>
+          <div class="feat-stepdots">${(f.steps||[]).slice(0,6).map((_,i)=>`<i class="${activeDemoId===f.id&&i===Math.max(0,Math.min(demoSteps.length-1,demoIndex))?'on':''}"></i>`).join('')}<span>${(f.steps||[]).length} ${t('stepsWord')}</span></div>
         </button>
       `).join('');
     }
