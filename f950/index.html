@@ -35,9 +35,9 @@
       --rose: #fb7185;
       --radius: 14px;
       --carbon:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 5px),
-        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.24) 0 2px, transparent 2px 5px),
-        linear-gradient(150deg, #1a1d21 0%, #121417 55%, #16191d 100%);
+        radial-gradient(125% 88% at 50% 36%, rgba(92, 100, 112, 0.20) 0%, rgba(16, 18, 21, 0) 62%),
+        url("carbon-twill.webp") 0 0 / 18px 18px repeat,
+        #101215;
       --brushed: linear-gradient(135deg, #8c959f 0%, #6e7681 38%, #99a2ac 62%, #6e7681 100%);
     }
 
@@ -1152,13 +1152,14 @@
     .hdr-badge, .wb-header{position:relative}
 
     /* 매팅 제거: 사각 이미지 경계를 방사형 마스크로 페더링 + 스포트라이트 */
-    .watch-zone{background:radial-gradient(58% 48% at 50% 42%, rgba(96,108,122,.30) 0%, rgba(32,37,44,.10) 55%, rgba(16,18,21,0) 80%)}
+    .watch-zone{background:radial-gradient(58% 48% at 50% 42%, rgba(96,108,122,.18) 0%, rgba(32,37,44,.06) 55%, rgba(16,18,21,0) 80%)}
     .watch-zoom-wrap{height:86%}
-    body.view-hero .watch-zoom-wrap{height:80%}
+    /* 히어로(v25): 시안 비율 — 케이스 좌우 카본 여백을 넉넉히 두고 브레이슬릿 위·아래가 모두 보이도록 */
+    body.view-hero .watch-zoom-wrap{height:min(94%, calc(77vw * 1484 / 1060))}
     .watch-stage img{
-      -webkit-mask-image:radial-gradient(ellipse 49% 50% at 50% 48%, #000 62%, rgba(0,0,0,.72) 78%, rgba(0,0,0,.28) 90%, transparent 99%);
-      mask-image:radial-gradient(ellipse 49% 50% at 50% 48%, #000 62%, rgba(0,0,0,.72) 78%, rgba(0,0,0,.28) 90%, transparent 99%);
-      filter:contrast(1.04) saturate(1.02);
+      -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
+      filter:brightness(1.05) contrast(1.05) saturate(1.02) drop-shadow(0 14px 22px rgba(0,0,0,.5));
     }
     /* 히어로: 핫스팟·라벨 완전 숨김 */
     body.view-hero .watch-hotspots, body.view-hero .hw-tag { display:none !important; }
@@ -1210,7 +1211,7 @@
     .warn-box svg{vertical-align:-2px;margin-right:2px}
     .feat-scroll{scrollbar-width:none}
     .feat-scroll::-webkit-scrollbar{width:0;height:0;display:none}
-    .watch-zone{background:radial-gradient(50% 42% at 50% 47%, rgba(92,104,118,.22) 0%, rgba(32,37,44,.08) 55%, rgba(16,18,21,0) 82%) !important}
+    .watch-zone{background:radial-gradient(50% 42% at 50% 47%, rgba(92,104,118,.14) 0%, rgba(32,37,44,.05) 55%, rgba(16,18,21,0) 82%) !important}
     .hero-section{background:var(--carbon) !important}
   </style>
 </head>
@@ -1265,7 +1266,7 @@
         <div class="watch-zone">
           <div class="watch-zoom-wrap" id="watchZoomWrap">
         <div class="watch-stage">
-          <img src="hero-clean.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
+          <img src="hero-watch.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
 
           <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
           <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
@@ -1294,6 +1295,23 @@
                 <stop offset="0%" stop-color="#d5dbe3"/>
                 <stop offset="42%" stop-color="#ffffff"/>
                 <stop offset="100%" stop-color="#c6cdd7"/>
+              </linearGradient>
+              <!-- v25: 실사감 있는 실버·메탈릭 시침/분침 (밝은 베벨 면 + 어두운 반대 면) -->
+              <linearGradient id="handBright" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="38%" stop-color="#f1f4f8"/>
+                <stop offset="72%" stop-color="#d3dae2"/>
+                <stop offset="100%" stop-color="#a3acb8"/>
+              </linearGradient>
+              <linearGradient id="handShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c3cbd5"/>
+                <stop offset="45%" stop-color="#939ca8"/>
+                <stop offset="100%" stop-color="#5c6470"/>
+              </linearGradient>
+              <linearGradient id="handEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3a414b"/>
+                <stop offset="50%" stop-color="#7e8792"/>
+                <stop offset="100%" stop-color="#2c323b"/>
               </linearGradient>
               <radialGradient id="capGrad" cx="36%" cy="30%" r="82%">
                 <stop offset="0%" stop-color="#ffffff"/>
@@ -1367,46 +1385,52 @@
             </g>
             <circle cx="485" cy="876" r="6.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
 
-            <!-- 3시 서브다이얼 (676,683): 앰버 포인트 모드 바늘 (실물 길이 ~72·가는 펜슬형) -->
+            <!-- 3시 서브다이얼 (676,683): 실버 화이트 모드 바늘 (실물 길이 ~72·가는 펜슬형) -->
             <circle cx="676" cy="683" r="8" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
             <g id="sub3Hand" class="hand-fast" transform="rotate(0 676 683)" filter="url(#subHandShadow)">
               <path d="M676 611 L679.1 632 L679.1 688 L677.8 694 L674.2 694 L672.9 688 L672.9 632 Z"
-                    fill="#f7b52b" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M676 620 L677.4 638 L677.4 684 L674.6 684 L674.6 638 Z" fill="#ffe08a" opacity="0.65"/>
-              <circle cx="676" cy="683" r="5.4" fill="#ffc244" stroke="#11141a" stroke-width="1.1"/>
+                    fill="#e6ebf1" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M676 620 L677.4 638 L677.4 684 L674.6 684 L674.6 638 Z" fill="#ffffff" opacity="0.55"/>
+              <circle cx="676" cy="683" r="5.4" fill="#f2f5f9" stroke="#11141a" stroke-width="1.1"/>
             </g>
 
-            <!-- 메인 시침 (485,678): 실물 비례(길이 ~198·폭 ~24)의 날씬한 펜슬형 건메탈·실버 베벨 + 가는 화이트 야광 띠 -->
+            <!-- 메인 시침 (485,678): v25 실물 비례(길이 ~212·폭 ~40)의 각진 실버 메탈릭 베벨 — 밝은 면 + 어두운 면 -->
             <g id="mainHourHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 480 L491.4 496 L497 518 L497.2 590 L495.6 640 L494.2 694 L475.8 694 L474.4 640 L472.8 590 L473 518 L478.6 496 Z"
-                    fill="url(#metalHand)" stroke="#0b0e13" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M485 500 L491.6 520 L491.6 594 L490.4 644 L485.8 660 L484.2 660 L479.6 644 L478.4 594 L478.4 520 Z"
-                    fill="url(#lumeGrad)" opacity="0.98"/>
-              <path d="M485 500 L485 646" stroke="rgba(255,255,255,0.35)" stroke-width="0.9"/>
-              <path d="M494.4 522 L493 632" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+              <path d="M485 466 L498 496 L505 548 L503 606 L500 652 L500 698 L470 698 L470 652 L467 606 L465 548 L472 496 Z"
+                    fill="url(#handEdge)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M485 474 L496.6 498 L503.2 548 L501.4 606 L498.8 652 L498.8 680 L485 680 Z"
+                    fill="url(#lumeGrad)"/>
+              <path d="M485 474 L473.4 498 L466.8 548 L468.6 606 L471.2 652 L471.2 680 L485 680 Z"
+                    fill="url(#handShade)"/>
+              <path d="M485 476 L485 676" stroke="#ffffff" stroke-width="1" opacity="0.55"/>
+              <path d="M485 466 L498 496 L505 548" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
             </g>
 
-            <!-- 메인 분침 (485,678): 실물 비례(길이 ~307·폭 ~24)의 롱 펜슬형 건메탈·실버 베벨 + 가는 화이트 야광 띠 -->
+            <!-- 메인 분침 (485,678): v25 실물 비례(길이 ~326·폭 ~38)의 롱 펜슬 실버 메탈릭 베벨 -->
             <g id="mainMinHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 371 L491.2 388 L497 412 L497.2 500 L496 580 L494.8 650 L494 694 L476 694 L475.2 650 L474 580 L472.8 500 L473 412 L478.8 388 Z"
-                    fill="url(#metalHand)" stroke="#0b0e13" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M485 392 L491.2 414 L491.2 502 L490 584 L488.6 650 L485 664 L481.4 650 L480 584 L478.8 502 L478.8 414 Z"
-                    fill="url(#lumeGrad)" opacity="0.98"/>
-              <path d="M485 392 L485 652" stroke="rgba(255,255,255,0.35)" stroke-width="0.9"/>
-              <path d="M494.3 416 L493 640" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+              <path d="M485 352 L497 380 L504 434 L503 520 L501 600 L500 660 L500 698 L470 698 L470 660 L469 600 L467 520 L466 434 L473 380 Z"
+                    fill="url(#handEdge)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M485 362 L495.6 384 L502.2 434 L501.4 520 L499.4 600 L498.4 660 L498.4 682 L485 682 Z"
+                    fill="url(#lumeGrad)"/>
+              <path d="M485 362 L474.4 384 L467.8 434 L468.6 520 L470.6 600 L471.6 660 L471.6 682 L485 682 Z"
+                    fill="url(#handShade)"/>
+              <path d="M485 364 L485 678" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+              <path d="M485 352 L497 380 L504 434" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
             </g>
 
-            <!-- 메인 초침 (485,678): 더 가늘고 날렵한 주황 니들 + 작은 창끝 -->
-            <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <line x1="485" y1="704" x2="485" y2="352" stroke="#f97316" stroke-width="2.3" stroke-linecap="round"/>
-              <path d="M485 324 L488.4 352 L486.4 368 L485 375 L483.6 368 L481.6 352 Z" fill="#fb8c2a" stroke="#c2410c" stroke-width="0.5" stroke-linejoin="round"/>
-              <rect x="482.6" y="698" width="4.8" height="16" rx="2.2" fill="#f97316"/>
+            <!-- 메인 초침 (485,678): 가늘고 정교한 실버·화이트 니들 -->
+            <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#subHandShadow)">
+              <line x1="485" y1="716" x2="485" y2="252" stroke="#0a0d12" stroke-width="4.4" stroke-linecap="round" opacity="0.85"/>
+              <line x1="485" y1="714" x2="485" y2="256" stroke="#eef2f7" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M485 238 L488.6 262 L485 268 L481.4 262 Z" fill="#f8fafc" stroke="#0b0e13" stroke-width="0.6" stroke-linejoin="round"/>
+              <rect x="482.9" y="696" width="4.2" height="18" rx="2" fill="#dfe5ec" stroke="#0b0e13" stroke-width="0.5"/>
             </g>
 
-            <!-- 센터 캡 -->
-            <circle cx="485" cy="678" r="16.5" fill="url(#capGrad)" stroke="#0e1116" stroke-width="2"/>
-            <circle cx="485" cy="678" r="5.2" fill="#2a3039"/>
-            <ellipse cx="480" cy="671" rx="5.4" ry="3.2" fill="#ffffff" opacity="0.5"/>
+            <!-- 센터 캡 (v25: 실버 광택 허브) -->
+            <circle cx="485" cy="678" r="19.5" fill="#0d1015" stroke="#05070a" stroke-width="1.5"/>
+            <circle cx="485" cy="678" r="17" fill="url(#capGrad)" stroke="#2b323c" stroke-width="1.2"/>
+            <circle cx="485" cy="678" r="6.2" fill="#232932" stroke="#0b0e13" stroke-width="1"/>
+            <ellipse cx="480" cy="670.5" rx="6" ry="3.4" fill="#ffffff" opacity="0.5"/>
           </svg>
 
           <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->

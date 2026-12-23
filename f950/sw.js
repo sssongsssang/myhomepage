@@ -2,6 +2,8 @@ const CACHE_NAME = 'attesa-f950-v25';
 const ASSETS = [
   './',
   './index.html',
+  './carbon-twill.webp',
+  './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
   './splash-watchbox-512.png',
