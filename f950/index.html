@@ -1700,6 +1700,8 @@
       en: { 'GPS 위치+시간':'GPS Position + Time','초고속 시간 수신':'Rapid Time Sync','윤초(Leap Second) 수신':'Leap Second Sync','홈·로컬 교체':'Home / Local Swap','39도시 수동 변경':'39-City Manual Select','수동 시각·달력':'Manual Time & Calendar','서머타임 (DST)':'Daylight Saving (DST)','UTC 모드':'UTC Mode','스톱워치 (CHR)':'Stopwatch (CHR)','알람 확인·설정':'Alarm Check & Set','알람 소리 테스트':'Alarm Sound Test','배터리 잔량 확인':'Battery Level','빛 발전량 (LLI)':'Light Generation (LLI)','수신 결과 확인':'RX Result Check','기준 위치 점검·보정':'Home Position Check','전체 공장초기화 (All Reset)':'All Reset','자동 위성 수신':'Auto Satellite Sync','파워 세이브':'Power Save','충전 경고 (2초 운침)':'Charge Warning (2s tick)','롤오버 번호':'Rollover Number' },
       ja: { 'GPS 위치+시간':'GPS 位置＋時刻','초고속 시간 수신':'高速時刻受信','윤초(Leap Second) 수신':'うるう秒受信','홈·로컬 교체':'ホーム・ローカル入替','39도시 수동 변경':'39都市 手動選択','수동 시각·달력':'手動時刻・カレンダー','서머타임 (DST)':'サマータイム (DST)','UTC 모드':'UTC モード','스톱워치 (CHR)':'ストップウォッチ (CHR)','알람 확인·설정':'アラーム確認・設定','알람 소리 테스트':'アラーム音テスト','배터리 잔량 확인':'バッテリー残量','빛 발전량 (LLI)':'発電量 (LLI)','수신 결과 확인':'受信結果確認','기준 위치 점검·보정':'基準位置 点検・補正','전체 공장초기화 (All Reset)':'全工場初期化 (All Reset)','자동 위성 수신':'自動衛星受信','파워 세이브':'パワーセーブ','충전 경고 (2초 운침)':'充電警告 (2秒運針)','롤오버 번호':'ロールオーバー番号' }
     };
+
+    const FEATX = {"en": {"GPS 위치+시간": ["B 2s", "Auto-receive current location time zone + time (30 s – 2 min)"], "초고속 시간 수신": ["A 2s", "Quickly sync time only in 3–30 seconds"], "윤초(Leap Second) 수신": ["A 7s", "Forced satellite receive incl. leap-second data (36 s – 13 min)"], "홈·로컬 교체": ["A+B ×1", "Instant swap between main watch and 6 o’clock dual time"], "39도시 수동 변경": ["Crown 2", "Select time zone by rotating crown at 2 in TME/LLI (second hand = city code)"], "수동 시각·달력": ["SET+Crown 2", "Press A to choose hour·min → date → year·month → weekday, then set with crown"], "서머타임 (DST)": ["Crown2 + A", "9 o’clock hand ON 210.5° / OFF 147° · hour hand ±1 h"], "UTC 모드": ["Crown 1 → UTC", "The 6 o’clock dual time always shows UTC"], "스톱워치 (CHR)": ["CHR+B/A", "B start·stop · A reset · 9 o’clock 1/20 s (while stopped) · 6 o’clock 24-hour dial"], "알람 확인·설정": ["ALM+A / Crown 2", "A shows ON 234° / OFF 216° · set time with crown at 2"], "알람 소리 테스트": ["ALM+B 2s", "Monitor function to preview the actual alarm sound"], "배터리 잔량 확인": ["TME+B ×1", "9 o’clock hand Lv.4 10.5°–Lv.0 108.5° · second hand = home city (TYO 21 s)"], "빛 발전량 (LLI)": ["LLI+B ×1", "Second hand shows light generation from 12 to 6 o’clock (Lv.0–6, 30° steps)"], "수신 결과 확인": ["TME+A ×1", "Second hand shows last RX result OK (17.6°) / NO (342.1°)"], "기준 위치 점검·보정": ["CHR+Crown2+A", "Check alignment: all hands at 12 (0) and function hand at 0.0"], "전체 공장초기화 (All Reset)": ["CHR+Crown2+AB 4s", "Reset all settings and enter home-position correction mode"], "자동 위성 수신": ["Auto", "No reception for 6+ days and 20 s of sunlight → receives time automatically"], "파워 세이브": ["Auto", "Stops hour·minute·second hands after long darkness (keeps internal time)"], "충전 경고 (2초 운침)": ["Auto", "When battery is low, the second hand ticks once every 2 seconds"], "롤오버 번호": ["SET+B 7s", "Check GPS week-number rollover generation · 2026 is gen 1"]}, "ja": {"GPS 위치+시간": ["B 2秒", "現在地のタイムゾーン＋時刻を自動受信 (30秒〜2分)"], "초고속 시간 수신": ["A 2秒", "3〜30秒で時刻だけを高速同期"], "윤초(Leap Second) 수신": ["A 7秒", "うるう秒データを含む強制衛星受信 (36秒〜13分)"], "홈·로컬 교체": ["A+B 1回", "メイン時計と6時デュアルタイムを即時入替"], "39도시 수동 변경": ["リューズ2段", "TME/LLIでリューズ2段回転でタイムゾーン選択 (秒針＝都市コード)"], "수동 시각·달력": ["SET+リューズ2段", "Aで時・分→日付→年・月→曜日を選び、リューズで調整"], "서머타임 (DST)": ["リューズ2段+A", "9時針 ON 210.5° / OFF 147°・時針 ±1時間"], "UTC 모드": ["リューズ1段 → UTC", "6時デュアルタイムは常にUTCを表示"], "스톱워치 (CHR)": ["CHR+B/A", "B スタート・ストップ／A リセット／9時 1/20秒(停止中)・6時 24時間計"], "알람 확인·설정": ["ALM+A / リューズ2段", "Aで ON 234° / OFF 216° 表示・リューズ2段で時刻設定"], "알람 소리 테스트": ["ALM+B 2秒", "モニター機能で実際のアラーム音をプレビュー"], "배터리 잔량 확인": ["TME+B 1回", "9時針 Lv.4 10.5°〜Lv.0 108.5°・秒針＝ホーム都市 (TYO 21秒)"], "빛 발전량 (LLI)": ["LLI+B 1回", "秒針が12時〜6時 (Lv.0〜6、30°間隔) で発電量を表示"], "수신 결과 확인": ["TME+A 1回", "秒針が直前の受信結果 OK(17.6°)/NO(342.1°) を表示"], "기준 위치 점검·보정": ["CHR+リューズ2段+A", "全針12時(0時)・機能針0.0の整列を検証"], "전체 공장초기화 (All Reset)": ["CHR+リューズ2段+AB 4秒", "全設定を初期化し基準位置補正モードへ"], "자동 위성 수신": ["自動", "6日以上未受信＋日光20秒 → 自動で時刻受信"], "파워 세이브": ["自動", "長時間暗いと時・分・秒針が自動停止 (内部時刻は保持)"], "충전 경고 (2초 운침)": ["自動", "電池切れ寸前で秒針が2秒ごとに1目盛り"], "롤오버 번호": ["SET+B 7秒", "GPS週番号の世代確認・2026年は第1世代"]}};
     let lang = 'ko';
     try { const sv = localStorage.getItem('wb_lang'); if (sv && I18N[sv]) lang = sv; } catch (e) {}
     function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.ko[k] || k; }
@@ -2278,16 +2280,16 @@
     function renderFeatGrid() {
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
-      grid.innerHTML = list.map(f => `
+      grid.innerHTML = list.map(f => { const fx = FEATX[lang] && FEATX[lang][f.name]; return `
         <button class="feat-btn ${activeDemoId === f.id ? 'running' : ''}" onclick="startDemo('${f.id}')">
           <div class="feat-top">
             <span class="feat-name">${tFeat(f.name)}</span>
-            <span class="feat-key">${f.key}</span>
+            <span class="feat-key">${fx ? fx[0] : f.key}</span>
           </div>
-          <div class="feat-desc">${f.desc}</div>
+          <div class="feat-desc">${fx ? fx[1] : f.desc}</div>
           <div class="feat-stepdots">${(f.steps||[]).slice(0,6).map((_,i)=>`<i class="${activeDemoId===f.id&&i===Math.max(0,Math.min(demoSteps.length-1,demoIndex))?'on':''}"></i>`).join('')}<span>${(f.steps||[]).length} ${t('stepsWord')}</span></div>
         </button>
-      `).join('');
+      `; }).join('');
     }
     renderFeatGrid();
 
@@ -2412,7 +2414,7 @@
       demoIndex = 0;
       demoPaused = false;
       setPlayIcon(false);
-      demoTitle.textContent = `${found.name} (${found.key})`;
+      demoTitle.textContent = `${tFeat(found.name)} (${found.key})`;
       renderFeatGrid();
       showCurrentStep();
       scheduleNextStep();
