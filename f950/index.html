@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=27">
+  <link rel="manifest" href="manifest.webmanifest?v=28">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
@@ -331,7 +331,6 @@
       font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(2px);
       transition: transform 0.12s, background 0.15s, box-shadow 0.2s, border-color 0.2s;
       z-index: 3;
     }
@@ -1172,12 +1171,32 @@
     /* 히어로: 핫스팟·라벨 완전 숨김 */
     body.view-hero .watch-hotspots, body.view-hero .hw-tag { display:none !important; }
     /* 시트 뷰: 핫스팟 버튼은 클릭 영역만 남기고 라벨은 단일 배지(hw-tag)만 표시 → 2중 겹침 제거 */
-    /* v27: 시트 뷰 핫스팟 원도 반투명 유리·시안/샴페인골드 채움으로 한눈에 보이게 */
-    body.view-adjust .hw-btn, body.view-guide .hw-btn{color:transparent !important;background:rgba(92,200,245,.24) !important;border-color:rgba(92,200,245,.8) !important;box-shadow:0 0 12px rgba(92,200,245,.45), inset 0 0 8px rgba(92,200,245,.28) !important;backdrop-filter:blur(1.5px) !important}
-    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown{background:rgba(217,164,65,.28) !important;border-color:rgba(240,193,92,.88) !important;box-shadow:0 0 12px rgba(217,164,65,.5), inset 0 0 8px rgba(217,164,65,.3) !important}
+    /* v28: 시트 뷰 핫스팟 원 — 원래의 얇은 테두리 원 1개만 남기고 안쪽에만 아주 연한 투명 색을 채운다.
+       v27의 backdrop-filter 흐림·바깥 글로우·inset 그림자(이중 원처럼 보이던 효과)는 모두 제거 → 실제 금속 버튼이 또렷이 비침 */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn{
+      color:transparent !important;
+      background:rgba(110,210,200,.14) !important;
+      border:1px solid rgba(110,210,200,.72) !important;
+      box-shadow:none !important;
+      -webkit-backdrop-filter:none !important;
+      backdrop-filter:none !important;
+    }
+    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown{
+      background:rgba(217,164,65,.14) !important;
+      border-color:rgba(240,193,92,.8) !important;
+    }
+    /* 눌렀을 때(lit) 피드백은 채움색만 살짝 진하게 — 글로우 없음 */
+    body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
+    body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active{
+      background:rgba(110,210,200,.30) !important;
+      box-shadow:none !important;
+    }
+    body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
+    body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active{
+      background:rgba(217,164,65,.30) !important;
+    }
     .hw-tag{font-size:9.5px;letter-spacing:.2px;background:rgba(18,21,25,.92);box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.5)}
-    .hw-tag::before{content:'';position:absolute;right:100%;top:50%;width:20px;height:1px;background:linear-gradient(90deg,rgba(140,149,159,0),rgba(140,149,159,.8))}
-    .hw-tag::after{content:'';position:absolute;right:calc(100% + 18px);top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#9aa3ae;box-shadow:0 0 6px rgba(154,163,174,.7)}
+    /* v28: 원 안까지 파고들던 리더선(::before)·중앙 회색 점(::after) 제거 — 핫스팟 원(얇은 테두리 1개)과 라벨만 깔끔하게 분리 */
 
     /* 히어로 3필: 3D 베젤 유리질감 */
     .hero-pill{border-radius:999px;background:linear-gradient(180deg, rgba(66,73,82,.92) 0%, rgba(38,43,50,.95) 46%, rgba(22,25,30,.96) 100%);border:1px solid rgba(140,149,159,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 2px rgba(0,0,0,.7), 0 3px 10px rgba(0,0,0,.45);text-shadow:0 1px 1px rgba(0,0,0,.6)}
@@ -1246,9 +1265,26 @@
       background: linear-gradient(180deg, #1b1e22 0%, #14161a 48%, #0c0e11 100%) !important;
       will-change: transform;
     }
-    /* v27: 시트 슬라이드 인(아래→위) 애니메이션 */
-    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    body.view-adjust #sheetAdjust, body.view-guide #sheetGuide { animation: sheetUp 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* v28: 시트 열기/닫기 슬라이드 — 클래스 기반 GPU transform(아래 100% ↔ 제자리 0) + opacity
+       기본(표시 직후 첫 프레임) = translate3d(0,100%,0) → double rAF 후 .sheet-open이면 위로 올라옴
+       .sheet-closing이면 다시 100% 아래로 내려간 뒤 view-hero로 전환 */
+    .sheet {
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .sheet.sheet-open {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease-out;
+    }
+    .sheet.sheet-closing {
+      transform: translate3d(0, 100%, 0);
+      opacity: 1;
+      transition: transform 0.34s cubic-bezier(0.32, 0, 0.67, 0);
+      pointer-events: none;
+    }
     .sheet.dragging { animation: none !important; transition: none !important; }
     .sheet::before {
       content: '';
@@ -1665,9 +1701,9 @@
             <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag" style="left:101%; top:24%;">B</span>
-          <span class="hw-tag" style="left:117%; top:44%;">Crown</span>
-          <span class="hw-tag" style="left:101%; top:60%;">A</span>
+          <span class="hw-tag" style="left:104.5%; top:25.6%;">B</span>
+          <span class="hw-tag" style="left:118%; top:43.8%;">Crown</span>
+          <span class="hw-tag" style="left:104.5%; top:59.2%;">A</span>
           </div>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
@@ -3232,6 +3268,7 @@
     })();
 
     function switchTab(id, idx) {
+      cancelSheetMotion(); /* v28: 시트 열림/닫힘/드래그 애니메이션 상태 정리 후 탭 전환 */
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       const pane = document.getElementById('tab-' + id);
@@ -3903,8 +3940,63 @@
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.add('view-' + v);
     }
+
+    /* v28: 시트 열기/닫기 애니메이션 상태
+       - sheetAnimToken: 열기/닫기/드래그가 겹쳐도 이전 rAF·transitionend 콜백이 무시되게 하는 토큰
+       - isClosing: 내려가는 동안의 중복 닫기/열기 가드 */
+    let sheetAnimToken = 0;
+    let isClosing = false;
+    let openingRaf = 0;
+    let closingTimer = 0;
+    const SHEET_CLOSE_MS = 340;
+
+    function currentSheetName() {
+      if (document.body.classList.contains('view-adjust')) return 'adjust';
+      if (document.body.classList.contains('view-guide')) return 'guide';
+      return null;
+    }
+    function sheetEl(name) { return document.getElementById(name === 'adjust' ? 'sheetAdjust' : 'sheetGuide'); }
+
+    /* 대기 중인 rAF·타이머·클래스·인라인 스타일을 모두 초기화 */
+    function resetSheetMotion() {
+      if (openingRaf) { cancelAnimationFrame(openingRaf); openingRaf = 0; }
+      if (closingTimer) { clearTimeout(closingTimer); closingTimer = 0; }
+      document.querySelectorAll('.sheet').forEach(el => {
+        el.classList.remove('sheet-open', 'sheet-closing', 'dragging');
+        el.style.transition = '';
+        el.style.transform = '';
+        el.style.animation = '';
+      });
+    }
+    /* 탭 전환 등으로 시트를 애니메이션 없이 떠날 때 */
+    function cancelSheetMotion() {
+      sheetAnimToken += 1;
+      isClosing = false;
+      resetSheetMotion();
+    }
+
     function openSheet(name) {
-      setView(name);
+      if (name !== 'adjust' && name !== 'guide') return;
+      const sheet = sheetEl(name);
+      if (!sheet) return;
+      /* 이미 같은 시트가 열려 있으면 다시 올리지 않고 상태만 갱신 */
+      const alreadyOpen = !isClosing && document.body.classList.contains('view-' + name) && sheet.classList.contains('sheet-open');
+      if (!alreadyOpen) {
+        const token = ++sheetAnimToken;
+        isClosing = false;
+        resetSheetMotion();
+        setView(name);
+        /* 시작 프레임(translate3d(0,100%,0))을 먼저 페인트한 뒤 다음 프레임에 .sheet-open → 끊김 없는 상승 */
+        void sheet.offsetWidth;
+        openingRaf = requestAnimationFrame(() => {
+          if (token !== sheetAnimToken || isClosing) return;
+          openingRaf = requestAnimationFrame(() => {
+            openingRaf = 0;
+            if (token !== sheetAnimToken || isClosing) return;
+            sheet.classList.add('sheet-open');
+          });
+        });
+      }
       const badge = document.getElementById('hdrBadge');
       if (badge) {
         badge.textContent = name === 'adjust' ? 'ADJUST' : 'GUIDE';
@@ -3915,12 +4007,56 @@
       const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    function closeSheet() {
-      const s = document.querySelector('.sheet.dragging'); if (s) s.classList.remove('dragging');
-      document.querySelectorAll('.sheet').forEach(el => { el.style.transition = ''; el.style.transform = ''; });
+
+    /* 닫힘 애니메이션 완료 → 히어로로 전환하고 시트 상태 정리 */
+    function finishSheetClose() {
+      resetSheetMotion();
+      isClosing = false;
       setView('hero');
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+    }
+
+    /* 시트를 아래(100%)로 부드럽게 내려 닫는다.
+       - 버튼(←) 등에서 호출: 시트 위 0 → 100% (0.34s)
+       - 드래그 후 호출(opts.fromDrag): 손가락이 놓은 위치에서 이어서 100%까지(opts.dur초) */
+    function dismissSheet(sheet, opts) {
+      opts = opts || {};
+      if (!sheet || isClosing) return;
+      const token = ++sheetAnimToken;
+      isClosing = true;
+      if (closingTimer) { clearTimeout(closingTimer); closingTimer = 0; }
+      const wasOpen = sheet.classList.contains('sheet-open');
+      const dur = typeof opts.dur === 'number' ? Math.max(0.14, Math.min(0.5, opts.dur)) : SHEET_CLOSE_MS / 1000;
+      sheet.classList.remove('dragging');
+      sheet.classList.remove('sheet-open');
+      sheet.classList.add('sheet-closing');
+      if (typeof opts.dur === 'number') {
+        sheet.style.transition = 'transform ' + dur.toFixed(2) + 's cubic-bezier(0.32, 0, 0.67, 0)';
+      } else {
+        sheet.style.transition = '';
+      }
+      sheet.style.transform = ''; /* .sheet-closing의 translate3d(0,100%,0)로 이동 */
+      if (!wasOpen && !opts.fromDrag) { finishSheetClose(); return; } /* 아직 올라오기 전에 닫히면 즉시 정리 */
+      const done = () => {
+        if (token !== sheetAnimToken) return;
+        if (closingTimer) { clearTimeout(closingTimer); closingTimer = 0; }
+        sheet.removeEventListener('transitionend', onEnd);
+        finishSheetClose();
+      };
+      const onEnd = (ev) => {
+        if (ev.target !== sheet || ev.propertyName !== 'transform') return;
+        done();
+      };
+      sheet.addEventListener('transitionend', onEnd);
+      closingTimer = setTimeout(done, Math.round(dur * 1000) + 150);
+    }
+
+    function closeSheet() {
+      const name = currentSheetName();
+      if (!name) { finishSheetClose(); return; } /* 시트가 아닌 화면(예: care)에서 호출 시 기존처럼 즉시 히어로 */
+      if (isClosing) return;
+      dismissSheet(sheetEl(name));
     }
 
     /* 컬렉션 바 6종: 무료 F950·세이코 SPB143(준비 중) / Pro 4종(5초 미리보기 후 잠금 모달) */
@@ -3990,61 +4126,178 @@
     bindHotspot(document.getElementById('dcB'), () => hotspotB(false), () => hotspotB(true));
     bindHotspot(document.getElementById('dcCrown'), () => hotspotCrown(false), () => hotspotCrown(true));
 
-    /* v27: 반화면 시트 — 핸들을 아래로 끌면 속도/임계치에 따라 부드럽게 닫힘, 미만이면 스프링 복귀 */
+    /* v28: 반화면 시트 끌어 내려 닫기 — 핸들(및 시트 상단 여백) + 본문 최상단(scrollTop<=0)에서 아래로 당기면
+       손가락을 1:1로 따라 내려오고, 임계치/속도 초과 시 이어서 부드럽게 닫힘 · 미달 시 제자리 복귀.
+       위로 올리는 제스처는 일반 스크롤에 맡기고, 가로 스와이프(.cat-chips)·탭 클릭은
+       방향 판정(|dy|>|dx|)과 잠금 최소 이동량(8px)으로 보호한다. */
     (function initSheetDrag() {
-      const bind = (handleId, sheetId) => {
-        const handle = document.getElementById(handleId);
-        const sheet = document.getElementById(sheetId);
-        if (!handle || !sheet) return;
-        let startY = 0, curDy = 0, lastY = 0, lastT = 0, vel = 0, dragging = false;
-        const down = (e) => {
-          if (dragging) return;
-          dragging = true;
-          startY = e.clientY; lastY = e.clientY; curDy = 0; vel = 0; lastT = performance.now();
-          sheet.classList.add('dragging');
-          sheet.style.animation = 'none';
-          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
-          e.preventDefault();
-        };
-        const move = (e) => {
-          if (!dragging) return;
-          const now = performance.now();
-          const dy = e.clientY - startY;
-          const dt = now - lastT;
-          if (dt > 0) { vel = (e.clientY - lastY) / dt; lastY = e.clientY; lastT = now; }
-          curDy = Math.max(0, dy);
-          sheet.style.transform = 'translateY(' + curDy.toFixed(1) + 'px)';
-        };
-        const finish = (closed) => {
-          dragging = false;
-          let done = false;
-          const h = sheet.getBoundingClientRect().height || 420;
-          const speed = Math.max(0.35, Math.min(1.6, Math.abs(vel)));
-          const dur = closed ? Math.max(0.16, Math.min(0.34, (h - curDy) / (speed * 1000))) : 0.38;
-          sheet.style.transition = 'transform ' + dur.toFixed(2) + 's cubic-bezier(0.22, 1, 0.36, 1)';
-          sheet.style.transform = closed ? 'translateY(' + (h + 60) + 'px)' : 'translateY(0px)';
-          const after = () => {
-            if (done) return; done = true;
-            sheet.removeEventListener('transitionend', after);
-            sheet.classList.remove('dragging');
-            sheet.style.transition = ''; sheet.style.animation = ''; sheet.style.transform = '';
-            if (closed) closeSheet();
-          };
-          sheet.addEventListener('transitionend', after);
-          setTimeout(after, Math.round(dur * 1000) + 90);
-        };
-        const up = () => {
-          if (!dragging) return;
-          const shouldClose = curDy > 110 || (vel > 0.55 && curDy > 24);
-          finish(shouldClose);
-        };
-        handle.addEventListener('pointerdown', down);
-        handle.addEventListener('pointermove', move);
-        handle.addEventListener('pointerup', up);
-        handle.addEventListener('pointercancel', up);
+      const EDGE = 8;             /* 본문 드래그 잠금 최소 이동량(px) */
+      const CLOSE_DIST = 110;     /* 이만큼 당기면 놓았을 때 닫힘 */
+      const FLICK_VEL = 0.6;      /* px/ms — 빠르게 튕길 때 */
+      const FLICK_MIN = 80;       /* 튕김 닫힘 최소 이동량(짧은 60px 당김은 항상 복귀) */
+
+      const findScroll = (target, sheet) => {
+        const out = [];
+        let el = target;
+        while (el && el !== sheet && el.nodeType === 1) {
+          const cs = getComputedStyle(el);
+          const oy = cs.overflowY;
+          if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight > el.clientHeight + 1) out.push(el);
+          el = el.parentElement;
+        }
+        return out;
       };
-      bind('handleAdjust', 'sheetAdjust');
-      bind('handleGuide', 'sheetGuide');
+      const allAtTop = (els) => { for (let i = 0; i < els.length; i++) if (els[i].scrollTop > 0) return false; return true; };
+
+      const setup = (sheet) => {
+        if (!sheet) return;
+        let active = false, dragging = false, fromHandle = false;
+        let startX = 0, startY = 0, lastY = 0, lastT = 0, vel = 0, curDy = 0;
+        let scrollEls = [];
+        let dragToken = 0;
+        let endTimer = 0;
+        let springEnd = null;
+
+        const clearInline = () => { sheet.style.transition = ''; sheet.style.transform = ''; sheet.style.animation = ''; };
+
+        const begin = (x, y, isHandle, target) => {
+          if (isClosing || !sheet.classList.contains('sheet-open')) return false;
+          if (endTimer) { clearTimeout(endTimer); endTimer = 0; }
+          if (springEnd) { sheet.removeEventListener('transitionend', springEnd); springEnd = null; }
+          fromHandle = isHandle;
+          if (!isHandle) {
+            scrollEls = findScroll(target, sheet);
+            if (!allAtTop(scrollEls)) return false;
+          } else {
+            scrollEls = [];
+          }
+          active = true; dragging = false;
+          startX = x; startY = y; lastY = y; lastT = performance.now(); vel = 0; curDy = 0;
+          dragToken = sheetAnimToken;
+          return true;
+        };
+
+        /* 반환 true면 이번 터치무브는 시트 드래그가 소비(기본 스크롤·바운스 막기) */
+        const move = (x, y) => {
+          if (!active) return false;
+          if (dragToken !== sheetAnimToken || isClosing) {
+            active = false; dragging = false;
+            sheet.classList.remove('dragging'); clearInline();
+            return false;
+          }
+          const dy = y - startY, dx = x - startX;
+          if (!dragging) {
+            if (dy <= 0) {
+              /* 위로 미는 제스처 → 일반 스크롤에 맡김 */
+              if (dy < -EDGE || Math.abs(dx) > EDGE) active = false;
+              return false;
+            }
+            if (!fromHandle) {
+              if (dy < EDGE) return false;
+              if (Math.abs(dx) > Math.abs(dy) * 0.9) { active = false; return false; } /* 가로 스와이프(.cat-chips) 보호 */
+              if (!allAtTop(scrollEls)) { active = false; return false; }
+            } else if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) { active = false; return false; }
+            dragging = true;
+            dragToken = sheetAnimToken;
+            sheet.classList.add('dragging');
+            sheet.style.transition = 'none';
+            sheet.style.animation = 'none';
+            lastY = y; lastT = performance.now(); vel = 0;
+          }
+          const now = performance.now();
+          const dt = now - lastT;
+          if (dt > 0) {
+            const inst = (y - lastY) / dt;
+            vel = vel * 0.35 + inst * 0.65;
+            lastY = y; lastT = now;
+          }
+          curDy = Math.max(0, y - startY);
+          sheet.style.transform = 'translate3d(0,' + curDy.toFixed(1) + 'px,0)';
+          return true;
+        };
+
+        const springBack = () => {
+          dragging = false;
+          sheet.classList.remove('dragging');
+          sheet.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+          sheet.style.transform = 'translate3d(0,0,0)';
+          const after = () => {
+            if (springEnd) { sheet.removeEventListener('transitionend', springEnd); springEnd = null; }
+            if (endTimer) { clearTimeout(endTimer); endTimer = 0; }
+            if (!dragging && !active) clearInline();
+          };
+          springEnd = (ev) => { if (ev.target === sheet && ev.propertyName === 'transform') after(); };
+          sheet.addEventListener('transitionend', springEnd);
+          endTimer = setTimeout(after, 470);
+        };
+
+        const finish = (cancelled) => {
+          if (!active && !dragging) return;
+          active = false;
+          if (!dragging) return;
+          dragging = false;
+          if (dragToken !== sheetAnimToken || isClosing) { sheet.classList.remove('dragging'); clearInline(); return; }
+          if (performance.now() - lastT > 90) vel = 0; /* 손을 멈춘 채 들면 속도 0 */
+          const shouldClose = !cancelled && (curDy > CLOSE_DIST || (vel > FLICK_VEL && curDy > FLICK_MIN));
+          if (!shouldClose) { springBack(); return; }
+          /* 놓은 속도·남은 거리에 맞춰 내려가는 시간을 정한다 */
+          const h = sheet.getBoundingClientRect().height || 480;
+          const remain = Math.max(40, h + 60 - curDy);
+          const speed = Math.max(0.5, Math.min(2.4, Math.abs(vel) || 0.9));
+          const dur = Math.max(0.18, Math.min(0.34, remain / (speed * 1000)));
+          dismissSheet(sheet, { fromDrag: true, dur: dur });
+        };
+
+        /* ── 터치: 핸들·시트 상단 여백·본문 최상단 모두 처리 ── */
+        sheet.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) { active = false; return; }
+          const target = e.target;
+          if (!target || !target.closest) return;
+          const body = target.closest('.sheet-body');
+          const handle = target.closest('.sheet-handle');
+          if (body && !sheet.contains(body)) return;
+          if (handle && !sheet.contains(handle)) return;
+          if (!body && !handle && target !== sheet) return; /* 핸들·본문 외(시트 상단 테두리 여백은 target===sheet) */
+          const isHandle = !!handle || !body;
+          const t = e.touches[0];
+          begin(t.clientX, t.clientY, isHandle, target);
+        }, { passive: true });
+
+        sheet.addEventListener('touchmove', (e) => {
+          if (!active) return;
+          if (e.touches.length !== 1) { finish(true); return; }
+          const t = e.touches[0];
+          if (move(t.clientX, t.clientY)) {
+            if (e.cancelable) e.preventDefault(); /* 배경·본문 스크롤 바운스와 겹치지 않게 */
+          }
+        }, { passive: false });
+
+        sheet.addEventListener('touchend', () => { finish(false); }, { passive: true });
+        sheet.addEventListener('touchcancel', () => { finish(true); }, { passive: true });
+
+        /* ── 마우스(데스크톱): 핸들 드래그 ── */
+        const handleEl = sheet.querySelector('.sheet-handle');
+        if (handleEl) {
+          handleEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch') return; /* 터치는 touch 이벤트로 일원화 */
+            if (!begin(e.clientX, e.clientY, true, handleEl)) return;
+            e.preventDefault();
+            try { handleEl.setPointerCapture(e.pointerId); } catch (err) {}
+            const onMove = (ev) => { if (move(ev.clientX, ev.clientY) && ev.cancelable) ev.preventDefault(); };
+            const onUp = () => {
+              handleEl.removeEventListener('pointermove', onMove);
+              handleEl.removeEventListener('pointerup', onUp);
+              handleEl.removeEventListener('pointercancel', onUp);
+              finish(false);
+            };
+            handleEl.addEventListener('pointermove', onMove);
+            handleEl.addEventListener('pointerup', onUp);
+            handleEl.addEventListener('pointercancel', onUp);
+          });
+        }
+      };
+      setup(document.getElementById('sheetAdjust'));
+      setup(document.getElementById('sheetGuide'));
     })();
 
     /* ── 당겨서 새로고침 (Pull-to-Refresh): 헤더·시계 영역에서 아래로 72px 이상 당기면 새 버전 불러오기 ── */
@@ -4054,7 +4307,9 @@
       const ptr = document.getElementById('ptr');
       const ptrTx = document.getElementById('ptrTx');
       if (!ptr || !ptrTx) return;
-      const BLOCK_SEL = '.sheet-handle, button, .hotspot, .hw-btn, .wc-slot, .cat-chips, .watch-collection, input, select, textarea, a, .lang-pop, .modal-card, .modal-backdrop';
+      const BLOCK_SEL = '.sheet, .sheet-body, .sheet-handle, button, .hotspot, .hw-btn, .wc-slot, .cat-chips, .watch-collection, input, select, textarea, a, .lang-pop, .modal-card, .modal-backdrop';
+      /* v28: 시트(Adjust/Guide/Care) 화면에서는 PTR을 절대 작동시키지 않는다 — 첫 화면(view-hero) PTR은 그대로 */
+      const inSheetView = () => document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide') || document.body.classList.contains('view-care');
       let startX = 0, startY = 0, tracking = false, pulling = false, armed = false, loading = false, scrollEls = [], lastDy = 0, buzzed = false, snapTimer = 0;
 
       function scrollableAncestors(el) {
@@ -4144,6 +4399,8 @@
         if (loading || tracking || e.touches.length !== 1) return;
         const target = e.target;
         if (!target || !target.closest) return;
+        if (inSheetView() || document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide')) return;
+        if (target.closest('.sheet')) return;
         if (target.closest(BLOCK_SEL)) return;
         if (typeof watchZoom === 'number' && watchZoom > 1 && target.closest('.watch-zone')) return;
         const scs = scrollableAncestors(target);
@@ -4160,6 +4417,7 @@
 
       document.addEventListener('touchmove', (e) => {
         if (!tracking || loading) return;
+        if (inSheetView() || (e.target && e.target.closest && e.target.closest('.sheet'))) { cancelGesture(); return; }
         if (e.touches.length !== 1) { cancelGesture(); return; }
         const touch = e.touches[0];
         const dx = touch.clientX - startX;
