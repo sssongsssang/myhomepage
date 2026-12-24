@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=26">
+  <link rel="manifest" href="manifest.webmanifest?v=27">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
@@ -142,8 +142,8 @@
       min-height: 38px;
     }
     .hdr-hero { display: none; }
-    body:not(.view-adjust):not(.view-guide) .hdr-hero { display: flex; }
-    body.view-adjust .hdr-sheet, body.view-guide .hdr-sheet { display: flex; }
+    body:not(.view-adjust):not(.view-guide):not(.view-care) .hdr-hero { display: flex; }
+    body.view-adjust .hdr-sheet, body.view-guide .hdr-sheet, body.view-care .hdr-sheet { display: flex; }
     .hdr-sheet { display: none; }
     .icon-btn {
       width: 32px; height: 32px;
@@ -232,11 +232,18 @@
       animation: fadeIn 0.16s ease-out;
     }
     #tab-care.tab-pane.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #tab-care .pad {
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 18px;
+      padding-bottom: 14px;
     }
+    #tab-care .sheet-tabs { flex: 0 0 auto; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     /* ── 시계 영역 (3뷰 공통 — 화면 상단에 고정되어 바늘이 계속 돈다) ── */
@@ -302,7 +309,8 @@
     .hand-instant { transition: none !important; }
 
     .hw-ind { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s; }
-    .hw-glow { opacity: 0; transition: opacity 0.2s; }
+    .hw-glow { opacity: 0; transition: opacity 0.2s; fill: rgba(92, 200, 245, 0.18); }
+    #hwGlowCrown { fill: rgba(251, 191, 36, 0.20); }
     .hw-glow.on { opacity: 1; animation: ringPulse 0.9s infinite alternate; }
     @keyframes ringPulse {
       from { stroke-opacity: 0.45; transform: scale(0.94); }
@@ -316,8 +324,8 @@
       width: 26px; height: 26px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(79, 209, 197, 0.1);
-      border: 1.2px solid rgba(140, 149, 159, 0.6);
+      background: rgba(92, 200, 245, 0.24);
+      border: 1.2px solid rgba(92, 200, 245, 0.72);
       color: #e6ebf0;
       font-size: 8.5px;
       font-weight: 800;
@@ -336,8 +344,8 @@
     .hw-btn.crown {
       width: 28px; height: 28px;
       font-size: 8px;
-      border-color: rgba(217, 164, 65, 0.65);
-      background: rgba(217, 164, 65, 0.1);
+      border-color: rgba(240, 193, 92, 0.8);
+      background: rgba(217, 164, 65, 0.26);
       color: #f3e6c8;
     }
     .hw-btn.crown.lit, .hw-btn.crown:active {
@@ -911,7 +919,7 @@
       background: linear-gradient(180deg, rgba(22, 25, 29, 0.96), rgba(14, 16, 19, 0.99));
       border-top: 1px solid rgba(140, 149, 159, 0.26);
     }
-    body.view-adjust nav.bottom-nav, body.view-guide nav.bottom-nav { display: none; }
+    body.view-adjust nav.bottom-nav, body.view-guide nav.bottom-nav, body.view-care nav.bottom-nav { display: none; }
     .nav-item {
       flex: 1 1 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -1164,7 +1172,9 @@
     /* 히어로: 핫스팟·라벨 완전 숨김 */
     body.view-hero .watch-hotspots, body.view-hero .hw-tag { display:none !important; }
     /* 시트 뷰: 핫스팟 버튼은 클릭 영역만 남기고 라벨은 단일 배지(hw-tag)만 표시 → 2중 겹침 제거 */
-    body.view-adjust .hw-btn, body.view-guide .hw-btn{color:transparent !important;background:transparent !important;border-color:transparent !important;box-shadow:none !important;backdrop-filter:none !important}
+    /* v27: 시트 뷰 핫스팟 원도 반투명 유리·시안/샴페인골드 채움으로 한눈에 보이게 */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn{color:transparent !important;background:rgba(92,200,245,.24) !important;border-color:rgba(92,200,245,.8) !important;box-shadow:0 0 12px rgba(92,200,245,.45), inset 0 0 8px rgba(92,200,245,.28) !important;backdrop-filter:blur(1.5px) !important}
+    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown{background:rgba(217,164,65,.28) !important;border-color:rgba(240,193,92,.88) !important;box-shadow:0 0 12px rgba(217,164,65,.5), inset 0 0 8px rgba(217,164,65,.3) !important}
     .hw-tag{font-size:9.5px;letter-spacing:.2px;background:rgba(18,21,25,.92);box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.5)}
     .hw-tag::before{content:'';position:absolute;right:100%;top:50%;width:20px;height:1px;background:linear-gradient(90deg,rgba(140,149,159,0),rgba(140,149,159,.8))}
     .hw-tag::after{content:'';position:absolute;right:calc(100% + 18px);top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#9aa3ae;box-shadow:0 0 6px rgba(154,163,174,.7)}
@@ -1215,25 +1225,31 @@
     .hero-section{background:var(--carbon) !important}
 
     /* ══ v26: Guide 시안 1:1 — 배경 분리 · 시트 실버 테두리 · Solid 아이콘 · 골드 강조 · 진행 도트 ══ */
-    /* 1) 히어로는 굵은 대각 카본 유지 / Adjust·Guide는 위 시계 영역을 매트 차콜로 분리하고 시트에만 카본 */
+    /* v27: 위아래 교체 — 위 시계 영역 = 대각 카본 트윌 / 아래 시트 = 매트 블랙 차콜 */
     body.view-adjust .hero-section,
     body.view-guide .hero-section {
-      background: linear-gradient(180deg, #0d0f12 0%, #14161a 100%) !important;
+      background: var(--carbon) !important;
     }
     body.view-adjust .watch-zone,
     body.view-guide .watch-zone {
-      background: radial-gradient(52% 44% at 50% 47%, rgba(74, 84, 96, 0.20) 0%, rgba(22, 25, 29, 0.06) 58%, rgba(13, 15, 18, 0) 82%) !important;
+      background: radial-gradient(50% 42% at 50% 47%, rgba(92, 104, 118, 0.14) 0%, rgba(32, 37, 44, 0.05) 55%, rgba(16, 18, 21, 0) 82%) !important;
     }
-    body.view-adjust .wb-header, body.view-guide .wb-header {
-      background: linear-gradient(180deg, #0d0f12 0%, #111418 100%);
-      border-bottom-color: rgba(140, 149, 159, 0.18);
+    body.view-adjust .wb-header, body.view-guide .wb-header, body.view-care .wb-header {
+      background: linear-gradient(180deg, #101215 0%, #0d0f12 100%);
+      border-bottom-color: rgba(140, 149, 159, 0.22);
     }
     /* 2) 시트 상단 둥근 실버 테두리 + 뚜렷한 손잡이 */
     .sheet {
       border-radius: 22px 22px 0 0;
       border-top: 1px solid rgba(180, 190, 200, 0.35);
       box-shadow: 0 -1px 0 rgba(255,255,255,0.10), 0 -12px 28px rgba(0,0,0,0.65);
+      background: linear-gradient(180deg, #1b1e22 0%, #14161a 48%, #0c0e11 100%) !important;
+      will-change: transform;
     }
+    /* v27: 시트 슬라이드 인(아래→위) 애니메이션 */
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    body.view-adjust #sheetAdjust, body.view-guide #sheetGuide { animation: sheetUp 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet.dragging { animation: none !important; transition: none !important; }
     .sheet::before {
       content: '';
       position: absolute;
@@ -1298,8 +1314,9 @@
     }
     .live-pill::before { width: 6px; height: 6px; background: #f6cf76; box-shadow: 0 0 8px rgba(246, 207, 118, 0.95); }
     .demo-title { font-size: 11.5px; font-weight: 600; color: #f4f6f8; letter-spacing: 0.1px; }
-    .demo-caption { font-size: 10.5px; line-height: 1.5; padding: 0 2px 7px; }
-    .demo-caption:empty { display: none; }
+    /* v27: 설명 슬롯 고정 높이(약 4줄) — 시연 전/중 버튼 Y좌표 변동 0px */
+    .demo-caption { font-size: 10.4px; line-height: 1.46; height: 62px; min-height: 62px; max-height: 62px; padding: 0 2px 6px; color: var(--text-sub); overflow-y: auto; scrollbar-width: none; }
+    .demo-caption::-webkit-scrollbar { display: none; }
     /* 5) 활성 카테고리 탭: 은은한 골드 그라데이션 + 실버-골드 테두리 */
     .cat-chip.active {
       background: linear-gradient(180deg, rgba(72,58,32,0.72), rgba(38,32,22,0.86));
@@ -1626,11 +1643,12 @@
             </g>
 
             <!-- 메인 초침 (485,678): 가늘고 정교한 실버·화이트 니들 -->
+            <!-- v27: 초침 길이를 분침(끝 y=352)보다 살짝 긴 y=332까지로 축소 · 카운터웨이트 균형 -->
             <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#subHandShadow)">
-              <line x1="485" y1="716" x2="485" y2="252" stroke="#0a0d12" stroke-width="4.4" stroke-linecap="round" opacity="0.85"/>
-              <line x1="485" y1="714" x2="485" y2="256" stroke="#eef2f7" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M485 238 L488.6 262 L485 268 L481.4 262 Z" fill="#f8fafc" stroke="#0b0e13" stroke-width="0.6" stroke-linejoin="round"/>
-              <rect x="482.9" y="696" width="4.2" height="18" rx="2" fill="#dfe5ec" stroke="#0b0e13" stroke-width="0.5"/>
+              <line x1="485" y1="708" x2="485" y2="352" stroke="#0a0d12" stroke-width="4.4" stroke-linecap="round" opacity="0.85"/>
+              <line x1="485" y1="706" x2="485" y2="356" stroke="#eef2f7" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M485 332 L488.4 356 L485 362 L481.6 356 Z" fill="#f8fafc" stroke="#0b0e13" stroke-width="0.6" stroke-linejoin="round"/>
+              <rect x="483" y="688" width="4" height="16" rx="2" fill="#dfe5ec" stroke="#0b0e13" stroke-width="0.5"/>
             </g>
 
             <!-- 센터 캡 (v25: 실버 광택 허브) -->
@@ -1648,7 +1666,7 @@
           </div>
         </div>
           <span class="hw-tag" style="left:101%; top:24%;">B</span>
-          <span class="hw-tag" style="left:108%; top:44%;">Crown</span>
+          <span class="hw-tag" style="left:117%; top:44%;">Crown</span>
           <span class="hw-tag" style="left:101%; top:60%;">A</span>
           </div>
         </div>
@@ -1823,11 +1841,6 @@
     <!-- 3. 내 시계 관리(컬렉션) 탭 -->
     <div id="tab-care" class="tab-pane">
       <div class="pad" style="padding-top:10px;">
-        <div class="sheet-tabs" style="border-top:none;background:transparent;padding:0 0 10px;">
-          <button class="st-btn" onclick="switchTab('demo', 0)" data-i18n="tabDemo">기능 시연</button>
-          <button class="st-btn active" onclick="switchTab('care', 2)" data-i18n="tabCare">내 시계 관리 (39도시)</button>
-        </div>
-
         <div class="warn-box">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="careWarnTitle">온천·사우나 입욕 시 착용 금지</span></strong><br>
           <span data-i18n="careWarnBody">10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.</span>
@@ -1907,6 +1920,10 @@
           </table>
         </div>
       </div>
+      <div class="sheet-tabs">
+        <button class="st-btn" onclick="openSheet('guide')" data-i18n="tabDemo">기능 시연</button>
+        <button class="st-btn active" onclick="switchTab('care', 2)" data-i18n="tabCare">내 시계 관리 (39도시)</button>
+      </div>
     </div>
 
   </main>
@@ -1965,6 +1982,7 @@
         tabDemo:'기능 시연', tabCare:'내 시계 관리 (39도시)', navHome:'시계함', navSearch:'검색', navCollection:'컬렉션', navStats:'통계', navSettings:'설정',
         crown0:'용두 0단 (기본)', crown1:'용두 1단 (모드)', crown2:'용두 2단 (도시)',
         liveTitle:'실시간 시계 작동 중', liveCaption:'아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.',
+        capIdle:'위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
@@ -2001,6 +2019,7 @@
         tabDemo:'Demo Guide', tabCare:'My Watch (39 Cities)', navHome:'Home', navSearch:'Search', navCollection:'Collection', navStats:'Stats', navSettings:'Settings',
         crown0:'Crown 0 (Default)', crown1:'Crown 1 (Mode)', crown2:'Crown 2 (City)',
         liveTitle:'Live watch running', liveCaption:'Pick a feature below, or tap A · Crown · B on the right side of the watch.',
+        capIdle:'Tap a feature card above to see the step-by-step instructions here.',
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
@@ -2037,6 +2056,7 @@
         tabDemo:'機能デモ', tabCare:'マイウォッチ (39都市)', navHome:'ホーム', navSearch:'検索', navCollection:'コレクション', navStats:'統計', navSettings:'設定',
         crown0:'リューズ 0段 (基本)', crown1:'リューズ 1段 (モード)', crown2:'リューズ 2段 (都市)',
         liveTitle:'リアルタイム時計作動中', liveCaption:'下のカテゴリから機能を選ぶか、時計右側のA・リューズ・Bを直接押してください。',
+        capIdle:'上の機能カードを押すと、手順の説明がここに表示されます。',
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
@@ -2295,7 +2315,7 @@
         if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
       } else {
         if (title) title.textContent = t('liveTitle');
-        if (cap) cap.textContent = '';
+        if (cap) cap.textContent = t('capIdle');
         if (demoStepPill) { demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE'; }
         if (interactMode !== 'manual') modeBadge.textContent = 'MODE · TME';
       }
@@ -3093,7 +3113,7 @@
       demoTitle.textContent = t('liveTitle');
       demoStepPill.dataset.done = '';
       demoStepPill.textContent = 'LIVE';
-      demoCaption.textContent = '';
+      demoCaption.textContent = t('capIdle');
       renderFeatGrid();
       updateLiveClocks();
     }
@@ -3221,6 +3241,8 @@
       if (navs[navIdx]) navs[navIdx].classList.add('active');
       if (id === 'care') {
         setView('care');
+        const badgeC = document.getElementById('hdrBadge');
+        if (badgeC) { badgeC.textContent = 'CARE'; badgeC.classList.add('guide'); }
         renderCityList(document.getElementById('citySearch') ? document.getElementById('citySearch').value : '');
         syncLocalUI();
         renderCareMeta();
@@ -3888,8 +3910,18 @@
         badge.textContent = name === 'adjust' ? 'ADJUST' : 'GUIDE';
         badge.classList.toggle('guide', name === 'guide');
       }
+      /* 기능 시연/가이드 화면으로 복귀 시 공통 탭/하단 바 유지 */
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    function closeSheet() { setView('hero'); }
+    function closeSheet() {
+      const s = document.querySelector('.sheet.dragging'); if (s) s.classList.remove('dragging');
+      document.querySelectorAll('.sheet').forEach(el => { el.style.transition = ''; el.style.transform = ''; });
+      setView('hero');
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+    }
 
     /* 컬렉션 바 6종: 무료 F950·세이코 SPB143(준비 중) / Pro 4종(5초 미리보기 후 잠금 모달) */
     const PRO_WATCHES = {
@@ -3958,33 +3990,61 @@
     bindHotspot(document.getElementById('dcB'), () => hotspotB(false), () => hotspotB(true));
     bindHotspot(document.getElementById('dcCrown'), () => hotspotCrown(false), () => hotspotCrown(true));
 
-    /* 반화면 시트 높이 드래그 조절 */
+    /* v27: 반화면 시트 — 핸들을 아래로 끌면 속도/임계치에 따라 부드럽게 닫힘, 미만이면 스프링 복귀 */
     (function initSheetDrag() {
-      const bind = (handleId) => {
+      const bind = (handleId, sheetId) => {
         const handle = document.getElementById(handleId);
-        if (!handle) return;
-        let startY = 0, startH = 0, dragging = false;
-        const getH = () => parseFloat(getComputedStyle(document.querySelector('.hero-section')).height) || 296;
+        const sheet = document.getElementById(sheetId);
+        if (!handle || !sheet) return;
+        let startY = 0, curDy = 0, lastY = 0, lastT = 0, vel = 0, dragging = false;
         const down = (e) => {
+          if (dragging) return;
           dragging = true;
-          startY = e.clientY;
-          startH = getH();
+          startY = e.clientY; lastY = e.clientY; curDy = 0; vel = 0; lastT = performance.now();
+          sheet.classList.add('dragging');
+          sheet.style.animation = 'none';
           try { handle.setPointerCapture(e.pointerId); } catch (err) {}
           e.preventDefault();
         };
         const move = (e) => {
           if (!dragging) return;
-          const h = Math.max(180, Math.min(430, startH + (e.clientY - startY)));
-          document.documentElement.style.setProperty('--watch-h', h + 'px');
+          const now = performance.now();
+          const dy = e.clientY - startY;
+          const dt = now - lastT;
+          if (dt > 0) { vel = (e.clientY - lastY) / dt; lastY = e.clientY; lastT = now; }
+          curDy = Math.max(0, dy);
+          sheet.style.transform = 'translateY(' + curDy.toFixed(1) + 'px)';
         };
-        const up = () => { dragging = false; };
+        const finish = (closed) => {
+          dragging = false;
+          let done = false;
+          const h = sheet.getBoundingClientRect().height || 420;
+          const speed = Math.max(0.35, Math.min(1.6, Math.abs(vel)));
+          const dur = closed ? Math.max(0.16, Math.min(0.34, (h - curDy) / (speed * 1000))) : 0.38;
+          sheet.style.transition = 'transform ' + dur.toFixed(2) + 's cubic-bezier(0.22, 1, 0.36, 1)';
+          sheet.style.transform = closed ? 'translateY(' + (h + 60) + 'px)' : 'translateY(0px)';
+          const after = () => {
+            if (done) return; done = true;
+            sheet.removeEventListener('transitionend', after);
+            sheet.classList.remove('dragging');
+            sheet.style.transition = ''; sheet.style.animation = ''; sheet.style.transform = '';
+            if (closed) closeSheet();
+          };
+          sheet.addEventListener('transitionend', after);
+          setTimeout(after, Math.round(dur * 1000) + 90);
+        };
+        const up = () => {
+          if (!dragging) return;
+          const shouldClose = curDy > 110 || (vel > 0.55 && curDy > 24);
+          finish(shouldClose);
+        };
         handle.addEventListener('pointerdown', down);
         handle.addEventListener('pointermove', move);
         handle.addEventListener('pointerup', up);
         handle.addEventListener('pointercancel', up);
       };
-      bind('handleAdjust');
-      bind('handleGuide');
+      bind('handleAdjust', 'sheetAdjust');
+      bind('handleGuide', 'sheetGuide');
     })();
 
     /* ── 당겨서 새로고침 (Pull-to-Refresh): 헤더·시계 영역에서 아래로 72px 이상 당기면 새 버전 불러오기 ── */
