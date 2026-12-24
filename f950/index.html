@@ -309,7 +309,8 @@
     .hand-instant { transition: none !important; }
 
     .hw-ind { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s; }
-    .hw-glow { opacity: 0; transition: opacity 0.2s; fill: rgba(92, 200, 245, 0.18); }
+    /* v28: ringPulse의 scale()이 SVG 원점(0,0) 기준이라 누를 때 글로우 원이 핫스팟에서 밀려나 '이중 원'처럼 보이던 문제 → 원 중심 기준으로 확대 */
+    .hw-glow { opacity: 0; transition: opacity 0.2s; fill: rgba(92, 200, 245, 0.18); transform-box: fill-box; transform-origin: center; }
     #hwGlowCrown { fill: rgba(251, 191, 36, 0.20); }
     .hw-glow.on { opacity: 1; animation: ringPulse 0.9s infinite alternate; }
     @keyframes ringPulse {
@@ -1613,14 +1614,14 @@
 
             <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowB" class="hw-glow" cx="932" cy="380" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
+              <circle id="hwGlowB" class="hw-glow" cx="940" cy="422" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
             </g>
             <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
-              <rect id="crownStem" x="956" y="641" width="12" height="18" rx="3" fill="#fbbf24" opacity="0"/>
-              <circle id="hwGlowCrown" class="hw-glow" cx="995" cy="650" r="34" fill="none" stroke="#fbbf24" stroke-width="3.4"/>
+              <rect id="crownStem" x="956" y="671" width="12" height="18" rx="3" fill="#fbbf24" opacity="0"/>
+              <circle id="hwGlowCrown" class="hw-glow" cx="1005" cy="680" r="34" fill="none" stroke="#fbbf24" stroke-width="3.4"/>
             </g>
             <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowA" class="hw-glow" cx="936" cy="878" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
+              <circle id="hwGlowA" class="hw-glow" cx="940" cy="940" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
             </g>
 
             <!-- 9시 서브다이얼 (296,690): 실물 비례(길이 ~74)의 가는 실버 펜슬 바늘 -->
@@ -1694,16 +1695,16 @@
             <ellipse cx="480" cy="670.5" rx="6" ry="3.4" fill="#ffffff" opacity="0.5"/>
           </svg>
 
-          <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 -->
+          <!-- 직접 터치 가능한 B(2시) / 용두(3시) / A(4시) 버튼 (v28: 원 중심을 실제 금속 버튼 위치에 맞춰 보정) -->
           <div class="watch-hotspots">
-            <button id="hotB" class="hw-btn" style="left:87.9%; top:25.6%;" aria-label="B버튼 (2시) 짧게=배터리, 길게=GPS 수신" data-i18n-aria="ariaHotB">B</button>
-            <button id="hotCrown" class="hw-btn crown" style="left:93.9%; top:43.8%;" aria-label="용두 (3시) 탭=단수 변경" data-i18n-aria="ariaHotCrown">Crown</button>
-            <button id="hotA" class="hw-btn" style="left:88.3%; top:59.2%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
+            <button id="hotB" class="hw-btn" style="left:88.7%; top:28.4%;" aria-label="B버튼 (2시) 짧게=배터리, 길게=GPS 수신" data-i18n-aria="ariaHotB">B</button>
+            <button id="hotCrown" class="hw-btn crown" style="left:94.8%; top:45.8%;" aria-label="용두 (3시) 탭=단수 변경" data-i18n-aria="ariaHotCrown">Crown</button>
+            <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag" style="left:104.5%; top:25.6%;">B</span>
-          <span class="hw-tag" style="left:118%; top:43.8%;">Crown</span>
-          <span class="hw-tag" style="left:104.5%; top:59.2%;">A</span>
+          <span class="hw-tag" style="left:105.7%; top:28.4%;">B</span>
+          <span class="hw-tag" style="left:118.6%; top:45.8%;">Crown</span>
+          <span class="hw-tag" style="left:105.7%; top:63.3%;">A</span>
           </div>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
@@ -2548,17 +2549,17 @@
         crownStem.setAttribute('opacity', '0');
         crownStem.setAttribute('width', '14');
         crownStatePill.textContent = t('crown0');
-        hotCrown.style.left = '93.9%';
+        hotCrown.style.left = '94.8%';
       } else if (step === 1) {
         crownStem.setAttribute('opacity', '0.9');
         crownStem.setAttribute('width', '20');
         crownStatePill.textContent = t('crown1');
-        hotCrown.style.left = '95.5%';
+        hotCrown.style.left = '96.4%';
       } else {
         crownStem.setAttribute('opacity', '1');
         crownStem.setAttribute('width', '28');
         crownStatePill.textContent = t('crown2');
-        hotCrown.style.left = '97.1%';
+        hotCrown.style.left = '98.0%';
       }
     }
 
