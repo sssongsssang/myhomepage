@@ -2395,7 +2395,7 @@
       const pills = (I18N[lang] && I18N[lang].localPills) || I18N.ko.localPills;
       document.querySelectorAll('#cityPills .pill-tag').forEach((b, i) => { if (pills[i]) b.textContent = pills[i]; });
       const title = document.getElementById('demoTitle');
-      const cap = document.getElementById('demoCaption');
+      const cap = demoCaption;
       if (activeDemoId) {
         const f = findFeature(activeDemoId);
         if (f && title) title.textContent = demoTitleText(f);
