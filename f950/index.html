@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=28">
+  <link rel="manifest" href="manifest.webmanifest?v=29">
+  <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
   <style>
@@ -35,9 +36,9 @@
       --rose: #fb7185;
       --radius: 14px;
       --carbon:
-        radial-gradient(125% 88% at 50% 36%, rgba(92, 100, 112, 0.20) 0%, rgba(16, 18, 21, 0) 62%),
-        url("carbon-twill.webp") 0 0 / 18px 18px repeat,
-        #101215;
+        repeating-linear-gradient(45deg, rgba(255,255,255,.056) 0 3px, rgba(0,0,0,0) 3px 6px, rgba(0,0,0,.33) 6px 9px, rgba(0,0,0,0) 9px 12px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 3px, rgba(0,0,0,0) 3px 6px, rgba(0,0,0,.25) 6px 9px, rgba(0,0,0,0) 9px 12px),
+        #16181b;
       --brushed: linear-gradient(135deg, #8c959f 0%, #6e7681 38%, #99a2ac 62%, #6e7681 100%);
     }
 
@@ -62,7 +63,6 @@
       overflow: hidden;
       overscroll-behavior-y: none;
       background: var(--carbon);
-      background-attachment: fixed;
     }
     button { font-family: inherit; }
 
@@ -229,8 +229,8 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow: hidden;
-      animation: fadeIn 0.16s ease-out;
     }
+    body.tab-switching .tab-pane.active { animation: fadeIn 0.16s ease-out; }
     #tab-care.tab-pane.active {
       display: flex;
       flex-direction: column;
@@ -255,9 +255,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background:
-        radial-gradient(120% 90% at 50% 42%, rgba(60, 68, 78, 0.35) 0%, rgba(16, 18, 21, 0) 62%),
-        var(--carbon);
+      background: transparent;
       transition: height 0.22s ease;
     }
     body.view-hero .hero-section {
@@ -274,13 +272,24 @@
       justify-content: center;
       overflow: hidden;
     }
+    .watch-zone::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 74%; height: 58%;
+      transform: translate(-50%, -46%);
+      background: radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, rgba(0,0,0,.26) 44%, rgba(0,0,0,0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
     .watch-zoom-wrap {
       position: relative;
       height: 100%;
       aspect-ratio: 1060 / 1484;
       transform-origin: center center;
-      will-change: transform;
+      z-index: 1;
     }
+    .watch-zoom-wrap.zoomed { will-change: transform; }
     .watch-stage {
       position: absolute;
       inset: 0;
@@ -292,8 +301,6 @@
       display: block;
       user-select: none;
       transition: filter 0.35s ease;
-      -webkit-mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 86%, transparent 100%);
-      mask-image: radial-gradient(ellipse 62% 55% at 50% 46%, #000 86%, transparent 100%);
     }
     .watch-overlay-svg {
       position: absolute;
@@ -310,8 +317,8 @@
 
     .hw-ind { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, fill 0.2s; }
     /* v28: ringPulse의 scale()이 SVG 원점(0,0) 기준이라 누를 때 글로우 원이 핫스팟에서 밀려나 '이중 원'처럼 보이던 문제 → 원 중심 기준으로 확대 */
-    .hw-glow { opacity: 0; transition: opacity 0.2s; fill: rgba(92, 200, 245, 0.18); transform-box: fill-box; transform-origin: center; }
-    #hwGlowCrown { fill: rgba(251, 191, 36, 0.20); }
+    .hw-glow { opacity: 0; transition: opacity 0.2s; fill: rgba(232, 200, 140, 0.20); transform-box: fill-box; transform-origin: center; }
+    #hwGlowCrown { fill: rgba(226, 233, 240, 0.20); }
     .hw-glow.on { opacity: 1; animation: ringPulse 0.9s infinite alternate; }
     @keyframes ringPulse {
       from { stroke-opacity: 0.45; transform: scale(0.94); }
@@ -325,8 +332,8 @@
       width: 26px; height: 26px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: rgba(92, 200, 245, 0.24);
-      border: 1.2px solid rgba(92, 200, 245, 0.72);
+      background: rgba(232, 200, 140, 0.16);
+      border: 1.2px solid rgba(236, 208, 152, 0.82);
       color: #e6ebf0;
       font-size: 8.5px;
       font-weight: 800;
@@ -337,20 +344,20 @@
     }
     .hw-btn:active, .hw-btn.lit {
       transform: translate(-50%, -50%) scale(1.12);
-      background: rgba(79, 209, 197, 0.34);
-      border-color: rgba(79, 209, 197, 0.9);
-      box-shadow: 0 0 14px rgba(79, 209, 197, 0.7);
+      background: rgba(232, 200, 140, 0.32);
+      border-color: rgba(246, 222, 172, 0.98);
+      box-shadow: 0 0 14px rgba(232, 200, 140, 0.6);
     }
     .hw-btn.crown {
       width: 28px; height: 28px;
       font-size: 8px;
-      border-color: rgba(240, 193, 92, 0.8);
-      background: rgba(217, 164, 65, 0.26);
-      color: #f3e6c8;
+      border-color: rgba(228, 235, 242, 0.88);
+      background: rgba(226, 233, 240, 0.12);
+      color: #eef3f8;
     }
     .hw-btn.crown.lit, .hw-btn.crown:active {
-      background: rgba(217, 164, 65, 0.36);
-      box-shadow: 0 0 14px rgba(217, 164, 65, 0.75);
+      background: rgba(226, 233, 240, 0.28);
+      box-shadow: 0 0 14px rgba(220, 228, 238, 0.55);
     }
     /* 시트 뷰: 핫스팟 옆 원형 라벨 (B · Crown · A) */
     .hw-tag {
@@ -770,7 +777,7 @@
       white-space: nowrap;
     }
     .ms-btn.active { background: rgba(79, 209, 197, 0.14); border-color: rgba(79, 209, 197, 0.5); color: #d9f7f2; }
-    .ms-hint { margin-left: auto; font-size: 9px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ms-hint { margin-left: auto; font-size: 9px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 7px; }
     .cat-chips {
       flex: 0 0 auto;
       display: flex; gap: 5px;
@@ -1167,34 +1174,39 @@
     .watch-stage img{
       -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
       mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
-      filter:brightness(1.05) contrast(1.05) saturate(1.02) drop-shadow(0 14px 22px rgba(0,0,0,.5));
+      filter:brightness(1.05) contrast(1.05);
     }
     /* 히어로: 핫스팟·라벨 완전 숨김 */
     body.view-hero .watch-hotspots, body.view-hero .hw-tag { display:none !important; }
     /* 시트 뷰: 핫스팟 버튼은 클릭 영역만 남기고 라벨은 단일 배지(hw-tag)만 표시 → 2중 겹침 제거 */
     /* v28: 시트 뷰 핫스팟 원 — 원래의 얇은 테두리 원 1개만 남기고 안쪽에만 아주 연한 투명 색을 채운다.
        v27의 backdrop-filter 흐림·바깥 글로우·inset 그림자(이중 원처럼 보이던 효과)는 모두 제거 → 실제 금속 버튼이 또렷이 비침 */
+    /* v29: 첨부4 시연 이미지처럼 — A/B = 따뜻한 샴페인 골드, Crown = 깔끔한 실버/화이트.
+       블러 없는 단일 얇은 링 + 연한 투명 채움 + 시연/활성 시에만 은은한 바깥 글로우 */
     body.view-adjust .hw-btn, body.view-guide .hw-btn{
       color:transparent !important;
-      background:rgba(110,210,200,.14) !important;
-      border:1px solid rgba(110,210,200,.72) !important;
-      box-shadow:none !important;
+      background:rgba(232,200,140,.13) !important;
+      border:1px solid rgba(236,208,152,.88) !important;
+      box-shadow:0 0 6px rgba(232,200,140,.16), inset 0 0 5px rgba(232,200,140,.10) !important;
       -webkit-backdrop-filter:none !important;
       backdrop-filter:none !important;
     }
     body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown{
-      background:rgba(217,164,65,.14) !important;
-      border-color:rgba(240,193,92,.8) !important;
+      background:rgba(226,233,240,.11) !important;
+      border-color:rgba(228,235,242,.9) !important;
+      box-shadow:0 0 6px rgba(220,228,238,.14), inset 0 0 5px rgba(220,228,238,.10) !important;
     }
-    /* 눌렀을 때(lit) 피드백은 채움색만 살짝 진하게 — 글로우 없음 */
     body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
     body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active{
-      background:rgba(110,210,200,.30) !important;
-      box-shadow:none !important;
+      background:rgba(232,200,140,.28) !important;
+      border-color:rgba(246,222,172,.98) !important;
+      box-shadow:0 0 14px rgba(232,200,140,.55), inset 0 0 7px rgba(232,200,140,.22) !important;
     }
     body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
     body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active{
-      background:rgba(217,164,65,.30) !important;
+      background:rgba(226,233,240,.26) !important;
+      border-color:rgba(240,245,250,.98) !important;
+      box-shadow:0 0 14px rgba(220,228,238,.5), inset 0 0 7px rgba(220,228,238,.2) !important;
     }
     .hw-tag{font-size:9.5px;letter-spacing:.2px;background:rgba(18,21,25,.92);box-shadow:0 0 0 1px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.5)}
     /* v28: 원 안까지 파고들던 리더선(::before)·중앙 회색 점(::after) 제거 — 핫스팟 원(얇은 테두리 1개)과 라벨만 깔끔하게 분리 */
@@ -1351,8 +1363,8 @@
     }
     .live-pill::before { width: 6px; height: 6px; background: #f6cf76; box-shadow: 0 0 8px rgba(246, 207, 118, 0.95); }
     .demo-title { font-size: 11.5px; font-weight: 600; color: #f4f6f8; letter-spacing: 0.1px; }
-    /* v27: 설명 슬롯 고정 높이(약 4줄) — 시연 전/중 버튼 Y좌표 변동 0px */
-    .demo-caption { font-size: 10.4px; line-height: 1.46; height: 62px; min-height: 62px; max-height: 62px; padding: 0 2px 6px; color: var(--text-sub); overflow-y: auto; scrollbar-width: none; }
+    /* v29: 시트 안 62px 설명 슬롯 삭제 → 왼쪽 미니멀 타이포(.left-note)로 이동 */
+    .demo-caption { display: none; }
     .demo-caption::-webkit-scrollbar { display: none; }
     /* 5) 활성 카테고리 탭: 은은한 골드 그라데이션 + 실버-골드 테두리 */
     .cat-chip.active {
@@ -1401,7 +1413,7 @@
     body.view-hero .watch-zone { flex: 1 1 auto; min-height: 0; }
     /* 1) 시계 축소 + 여유 있는 카본 여백 (A안 비율) */
     body.view-hero .watch-zoom-wrap { height: min(96%, calc(54vw * 1484 / 1060)); }
-    body.view-hero .watch-stage img { filter: brightness(1.04) contrast(1.05) saturate(1.0) drop-shadow(0 12px 22px rgba(0,0,0,.55)); }
+    body.view-hero .watch-stage img { filter: brightness(1.04) contrast(1.05); }
     /* 2) 시계 아래 타이틀 & 샴페인골드 상태 배지 */
     .hero-info { display: none; }
     body.view-hero .hero-info {
@@ -1464,6 +1476,43 @@
       box-shadow: 0 0 0 1.5px rgba(248, 222, 164, 0.95), 0 0 14px rgba(232, 196, 122, 0.70), 0 0 28px rgba(217, 164, 65, 0.38);
     }
     .col-name { font-size: 9px; }
+
+    /* ══ v29: 핫스팟 라벨 골드/실버 · 시계 왼쪽 은은한 설명 타이포 ══ */
+    .hw-tag.gold { border-color: rgba(236,208,152,.72); color: #f3e3c2; }
+    .hw-tag.silver { border-color: rgba(228,235,242,.7); color: #eef3f8; }
+    .left-note {
+      position: absolute;
+      left: 10px;
+      top: 16%;
+      width: 92px;
+      z-index: 5;
+      pointer-events: none;
+      text-align: left;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      color: #aab3be;
+    }
+    body.view-guide .left-note { opacity: 0.62; }
+    .hero-section.is-zoomed .left-note { opacity: 0 !important; }
+    .hero-section.is-zoomed .hw-tag { opacity: 0; }
+    .hw-tag { transition: opacity 0.18s ease; }
+    .ln-step {
+      font-size: 8px; font-weight: 700; letter-spacing: 1.2px;
+      color: #c9a35f;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .ln-title {
+      font-size: 11.5px; font-weight: 700; line-height: 1.32; letter-spacing: -0.1px;
+      color: #d6dce4;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .ln-body {
+      font-size: 8.8px; line-height: 1.5; font-weight: 500;
+      color: #98a2ad;
+      word-break: keep-all;
+    }
   </style>
 </head>
 <body class="view-hero">
@@ -1524,10 +1573,15 @@
     <div id="tab-demo" class="tab-pane active">
 
       <section class="hero-section">
+        <div class="left-note" id="leftNote" aria-hidden="true">
+          <div class="ln-step" id="lnStep">LIVE</div>
+          <div class="ln-title" id="lnTitle"></div>
+          <div class="ln-body" id="lnBody"></div>
+        </div>
         <div class="watch-zone">
           <div class="watch-zoom-wrap" id="watchZoomWrap">
         <div class="watch-stage">
-          <img src="hero-watch.webp" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
+          <img src="hero-watch.webp" fetchpriority="high" decoding="sync" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
 
           <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
           <svg class="watch-overlay-svg" viewBox="0 0 1060 1484">
@@ -1614,14 +1668,14 @@
 
             <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowB" class="hw-glow" cx="940" cy="422" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
+              <circle id="hwGlowB" class="hw-glow" cx="940" cy="422" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
             </g>
             <g id="hwVisCrown" class="hw-ind" transform="translate(0,0)">
-              <rect id="crownStem" x="956" y="671" width="12" height="18" rx="3" fill="#fbbf24" opacity="0"/>
-              <circle id="hwGlowCrown" class="hw-glow" cx="1005" cy="680" r="34" fill="none" stroke="#fbbf24" stroke-width="3.4"/>
+              <rect id="crownStem" x="956" y="671" width="12" height="18" rx="3" fill="#e8eef5" opacity="0"/>
+              <circle id="hwGlowCrown" class="hw-glow" cx="1005" cy="680" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
             </g>
             <g id="hwVisA" class="hw-ind" transform="translate(0,0)">
-              <circle id="hwGlowA" class="hw-glow" cx="940" cy="940" r="32" fill="none" stroke="#38bdf8" stroke-width="3.4"/>
+              <circle id="hwGlowA" class="hw-glow" cx="940" cy="940" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
             </g>
 
             <!-- 9시 서브다이얼 (296,690): 실물 비례(길이 ~74)의 가는 실버 펜슬 바늘 -->
@@ -1702,9 +1756,9 @@
             <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag" style="left:105.7%; top:28.4%;">B</span>
-          <span class="hw-tag" style="left:118.6%; top:45.8%;">Crown</span>
-          <span class="hw-tag" style="left:105.7%; top:63.3%;">A</span>
+          <span class="hw-tag gold" style="left:105.7%; top:28.4%;">B</span>
+          <span class="hw-tag silver" style="left:118.6%; top:45.8%;">Crown</span>
+          <span class="hw-tag gold" style="left:105.7%; top:63.3%;">A</span>
           </div>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
@@ -1798,7 +1852,6 @@
             <span class="live-pill" id="demoStepPill">LIVE</span>
             <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
           </div>
-          <div class="demo-caption" id="demoCaption"></div>
           <div class="ctrl-bar">
             <div class="ctrl-group">
               <button class="c-btn primary icon-only" id="playPauseBtn" onclick="togglePlayPause()" aria-label="일시정지" data-i18n-aria="ariaPause" aria-pressed="false" title="Pause" data-i18n-title="ariaPause"><svg class="ico-solid ic-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3"/></svg><svg class="ico-solid ic-play" viewBox="0 0 24 24"><path d="M7.2 4.4 19.6 12 7.2 19.6z"/></svg></button>
@@ -2347,12 +2400,14 @@
         const f = findFeature(activeDemoId);
         if (f && title) title.textContent = demoTitleText(f);
         if (cap) cap.textContent = capOf(activeDemoId, demoIndex);
+        setLeftNote(stepLabel(demoIndex + 1, demoSteps.length, ''), f ? tFeat(f.name) : '');
         const st = demoSteps[demoIndex];
         if (st) modeBadge.textContent = 'MODE · ' + tMode(st.mode || 'TME');
         if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
       } else {
         if (title) title.textContent = t('liveTitle');
         if (cap) cap.textContent = t('capIdle');
+        setLeftNote('LIVE', t('liveTitle'));
         if (demoStepPill) { demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE'; }
         if (interactMode !== 'manual') modeBadge.textContent = 'MODE · TME';
       }
@@ -2534,7 +2589,17 @@
     const crownStatePill = document.getElementById('crownStatePill');
     const demoTitle = document.getElementById('demoTitle');
     const demoStepPill = document.getElementById('demoStepPill');
-    const demoCaption = document.getElementById('demoCaption');
+    const lnStep = document.getElementById('lnStep');
+    const lnTitle = document.getElementById('lnTitle');
+    const lnBody = document.getElementById('lnBody');
+    const demoCaption = {
+      set textContent(v) { if (lnBody) lnBody.textContent = v; },
+      get textContent() { return lnBody ? lnBody.textContent : ''; }
+    };
+    function setLeftNote(stepTxt, titleTxt) {
+      if (lnStep) lnStep.textContent = stepTxt || '';
+      if (lnTitle) lnTitle.textContent = titleTxt || '';
+    }
     const playPauseBtn = document.getElementById('playPauseBtn');
 
     function pad2(n) { return String(n).padStart(2, '0'); }
@@ -3076,6 +3141,8 @@
       demoStepPill.dataset.done = '';
       demoStepPill.textContent = 'LIVE';
       demoCaption.textContent = capOf(activeDemoId, demoIndex);
+      const _lf = findFeature(activeDemoId);
+      setLeftNote(stepLabel(demoIndex + 1, demoSteps.length, ''), _lf ? tFeat(_lf.name) : '');
       applyStep(st);
       renderFeatGrid();
     }
@@ -3151,6 +3218,7 @@
       demoStepPill.dataset.done = '';
       demoStepPill.textContent = 'LIVE';
       demoCaption.textContent = t('capIdle');
+      setLeftNote('LIVE', t('liveTitle'));
       renderFeatGrid();
       updateLiveClocks();
     }
@@ -3270,6 +3338,9 @@
 
     function switchTab(id, idx) {
       cancelSheetMotion(); /* v28: 시트 열림/닫힘/드래그 애니메이션 상태 정리 후 탭 전환 */
+      document.body.classList.add('tab-switching');
+      clearTimeout(window.__tabAnimT);
+      window.__tabAnimT = setTimeout(() => document.body.classList.remove('tab-switching'), 240);
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       const pane = document.getElementById('tab-' + id);
@@ -3435,26 +3506,6 @@
       if (note) { note.dataset.note = 'wcNoteF950'; note.textContent = t('wcNoteF950'); }
     }
 
-    /* 사진이 부분 디코드된 상태로 그려지는 경우를 막기 위해 로드 완료 후 한 번 강제 리페인트 */
-    (function ensureHeroPaint() {
-      const heroImg = document.querySelector('.watch-stage img');
-      if (!heroImg) return;
-      let done = false;
-      const kick = () => {
-        if (done) return;
-        done = true;
-        // 사진이 부분 디코드된 채 굳는 경우를 깨기 위해 잠깐 몇 번 다시 그리게 한다
-        let n = 0;
-        const tag = setInterval(() => {
-          heroImg.style.visibility = n % 2 ? 'visible' : 'hidden';
-          if (++n > 5) { clearInterval(tag); heroImg.style.visibility = 'visible'; }
-        }, 120);
-      };
-      if (heroImg.complete && heroImg.naturalWidth) kick();
-      else heroImg.addEventListener('load', kick, { once: true });
-      if (heroImg.decode) heroImg.decode().then(kick).catch(() => {});
-    })();
-
     /* ══════════════════════════════════════════════════════════
        v22 — 직접 조작 모드 · 야광 · 자동 동작 · 저장 복원
        ══════════════════════════════════════════════════════════ */
@@ -3490,6 +3541,7 @@
     function mCaption(title, text) {
       demoTitle.textContent = title;
       demoCaption.textContent = text;
+      setLeftNote('MANUAL', title);
       demoStepPill.textContent = 'MANUAL';
     }
     function mShowReadout(sec, s9, ms, title, text) {
@@ -3920,6 +3972,8 @@
       renderCareMeta();
       syncLocalUI();
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'auto'));
+      setLeftNote('LIVE', t('liveTitle'));
+      if (lnBody) lnBody.textContent = t('capIdle');
       updateLiveClocks();
     })();
 
