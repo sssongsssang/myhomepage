@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=29">
+  <link rel="manifest" href="manifest.webmanifest?v=30">
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -1513,6 +1513,66 @@
       color: #98a2ad;
       word-break: keep-all;
     }
+
+    /* ══ v30: Step 2 — 세이코 프로스펙스 SPB143 (3핸즈 다이버 공통 엔진) ══ */
+    body:not(.watch-spb) .spb-only { display: none !important; }
+    body.watch-spb .f950-only { display: none !important; }
+    .spb-stage { display: none; }
+    body.watch-spb .spb-stage { display: block; }
+    body.watch-spb .watch-hotspots { display: none !important; }
+    .spb-svg {
+      width: 100%; height: 100%; display: block;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 4.5%, #000 95.5%, rgba(0,0,0,0) 100%);
+    }
+    .spb-svg .metal { transition: opacity 0.35s ease; }
+    .spb-svg .lume-el { fill: #e6e9d9; transition: fill 0.3s ease; }
+    body.watch-spb .hero-section.lume .spb-svg .metal { opacity: 0.18; }
+    body.watch-spb .hero-section.lume .spb-svg .lume-el {
+      fill: #c4ffe0; stroke: #8bffc0;
+      filter: drop-shadow(0 0 5px #7dffb0) drop-shadow(0 0 12px #2ede7e);
+    }
+    #spbBezelG { cursor: grab; pointer-events: auto; touch-action: none; }
+    #spbBezelG:active { cursor: grabbing; }
+    .spb-dc-row { margin-top: 7px; }
+
+    /* ══ v30 (13:37 피드백): Guide 4개 막대 고정 높이·균일 gap 6px + 카드 스냅 스크롤 ══ */
+    #sheetGuide .live-box {
+      height: 38px; min-height: 38px; max-height: 38px;
+      flex: 0 0 38px; box-sizing: border-box;
+      padding: 0 10px; margin: 0 0 6px;
+      align-items: center; overflow: hidden;
+    }
+    #sheetGuide .demo-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sheetGuide .ctrl-bar {
+      height: 36px; min-height: 36px; max-height: 36px;
+      flex: 0 0 36px; box-sizing: border-box;
+      margin: 0 0 6px; padding: 2px 6px; align-items: center;
+    }
+    #sheetGuide .mode-switch {
+      height: 28px; min-height: 28px; max-height: 28px;
+      flex: 0 0 28px; box-sizing: border-box;
+      margin: 0 0 6px; padding: 2px; align-items: center; overflow: hidden;
+    }
+    #sheetGuide .ms-btn { height: 22px; padding: 0 10px; line-height: 22px; box-sizing: border-box; }
+    #sheetGuide .cat-chips {
+      height: 30px; min-height: 30px; max-height: 30px;
+      flex: 0 0 30px; box-sizing: border-box;
+      margin: 0 0 6px; padding: 2px; align-items: center; overflow: hidden;
+    }
+    #sheetGuide .cat-chip {
+      height: 24px; padding: 0 4px; box-sizing: border-box;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #sheetGuide .feat-scroll {
+      scrollbar-gutter: stable;
+      scroll-snap-type: y proximity;
+      overscroll-behavior: contain;
+      padding-bottom: 6px;
+    }
+    #sheetGuide .feat-grid { gap: 6px; }
+    #sheetGuide .feat-btn { scroll-snap-align: start; }
+    #sheetGuide .feat-scroll::-webkit-scrollbar { width: 0; height: 0; }
   </style>
 </head>
 <body class="view-hero">
@@ -1580,7 +1640,7 @@
         </div>
         <div class="watch-zone">
           <div class="watch-zoom-wrap" id="watchZoomWrap">
-        <div class="watch-stage">
+        <div class="watch-stage f950-only">
           <img src="hero-watch.webp" fetchpriority="high" decoding="sync" onerror="this.onerror=null;this.src='hero-clean.png'" alt="Citizen Attesa CC4000-59E">
 
           <!-- 정밀 1060x1484 CC4000-59E 실물 오버레이 SVG: 메인 3침(주황 초침) + 9시/6시/3시 서브다이얼 + 날짜창 + 우측 B/용두/A -->
@@ -1756,9 +1816,71 @@
             <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag gold" style="left:105.7%; top:28.4%;">B</span>
-          <span class="hw-tag silver" style="left:118.6%; top:45.8%;">Crown</span>
-          <span class="hw-tag gold" style="left:105.7%; top:63.3%;">A</span>
+          <span class="hw-tag gold f950-only" style="left:105.7%; top:28.4%;">B</span>
+          <span class="hw-tag silver f950-only" style="left:118.6%; top:45.8%;">Crown</span>
+          <span class="hw-tag gold f950-only" style="left:105.7%; top:63.3%;">A</span>
+          <div class="watch-stage spb-stage" id="spbStage"><svg class="spb-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <linearGradient id="spbSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#f2f5f8"/><stop offset="28%" stop-color="#bcc5cf"/>
+    <stop offset="52%" stop-color="#8d97a3"/><stop offset="74%" stop-color="#d5dce4"/>
+    <stop offset="100%" stop-color="#6b7480"/>
+  </linearGradient>
+  <linearGradient id="spbSteelV" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#eef2f6"/><stop offset="45%" stop-color="#aab3be"/>
+    <stop offset="100%" stop-color="#69727e"/>
+  </linearGradient>
+  <linearGradient id="spbBrace" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#818b97"/><stop offset="18%" stop-color="#e3e8ee"/>
+    <stop offset="36%" stop-color="#a9b2bd"/><stop offset="62%" stop-color="#8b95a1"/>
+    <stop offset="84%" stop-color="#dfe5ec"/><stop offset="100%" stop-color="#737c88"/>
+  </linearGradient>
+  <radialGradient id="spbDial" cx="42%" cy="36%" r="78%">
+    <stop offset="0%" stop-color="#59626d"/><stop offset="34%" stop-color="#3a414a"/>
+    <stop offset="72%" stop-color="#1e2228"/><stop offset="100%" stop-color="#0d0f12"/>
+  </radialGradient>
+  <radialGradient id="spbBezel" cx="38%" cy="32%" r="80%">
+    <stop offset="0%" stop-color="#2f3338"/><stop offset="55%" stop-color="#191c20"/>
+    <stop offset="100%" stop-color="#0a0c0e"/>
+  </radialGradient>
+  <radialGradient id="spbCase" cx="36%" cy="28%" r="82%">
+    <stop offset="0%" stop-color="#f7f9fb"/><stop offset="38%" stop-color="#b4bdc8"/>
+    <stop offset="70%" stop-color="#7b8592"/><stop offset="100%" stop-color="#4c545f"/>
+  </radialGradient>
+  <radialGradient id="spbHilite" cx="34%" cy="24%" r="70%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="55%" stop-color="#ffffff" stop-opacity="0.02"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+</defs><g id="spbBracelet"><rect class="metal" x="447.2" y="2" width="165.6" height="54" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="447.2" y="2" width="165.6" height="10" rx="5" fill="#f1f4f8" opacity="0.35"/><rect class="metal" x="350.0" y="8" width="90.0" height="42" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="620.0" y="8" width="90.0" height="42" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="441.7" y="62" width="176.6" height="60" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="441.7" y="62" width="176.6" height="10" rx="5" fill="#f1f4f8" opacity="0.35"/><rect class="metal" x="338.0" y="68" width="96.0" height="48" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="626.0" y="68" width="96.0" height="48" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="437.1" y="128" width="185.8" height="62" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="437.1" y="128" width="185.8" height="10" rx="5" fill="#f1f4f8" opacity="0.35"/><rect class="metal" x="328.0" y="134" width="101.0" height="50" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="631.0" y="134" width="101.0" height="50" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="433.4" y="196" width="193.2" height="64" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="433.4" y="196" width="193.2" height="10" rx="5" fill="#f1f4f8" opacity="0.35"/><rect class="metal" x="320.0" y="202" width="105.0" height="52" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="635.0" y="202" width="105.0" height="52" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="430.6" y="266" width="198.7" height="70" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="430.6" y="266" width="198.7" height="10" rx="5" fill="#f1f4f8" opacity="0.35"/><rect class="metal" x="314.0" y="272" width="108.0" height="58" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="638.0" y="272" width="108.0" height="58" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="430.6" y="1148" width="198.7" height="62" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="430.6" y="1148" width="198.7" height="10" rx="5" fill="#f1f4f8" opacity="0.3"/><rect class="metal" x="314.0" y="1154" width="108.0" height="50" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="638.0" y="1154" width="108.0" height="50" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="433.4" y="1218" width="193.2" height="64" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="433.4" y="1218" width="193.2" height="10" rx="5" fill="#f1f4f8" opacity="0.3"/><rect class="metal" x="320.0" y="1224" width="105.0" height="52" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="635.0" y="1224" width="105.0" height="52" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="437.1" y="1290" width="185.8" height="60" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="437.1" y="1290" width="185.8" height="10" rx="5" fill="#f1f4f8" opacity="0.3"/><rect class="metal" x="328.0" y="1296" width="101.0" height="48" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="631.0" y="1296" width="101.0" height="48" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="441.7" y="1358" width="176.6" height="58" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="441.7" y="1358" width="176.6" height="10" rx="5" fill="#f1f4f8" opacity="0.3"/><rect class="metal" x="338.0" y="1364" width="96.0" height="46" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="626.0" y="1364" width="96.0" height="46" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="447.2" y="1424" width="165.6" height="56" rx="10" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="447.2" y="1424" width="165.6" height="10" rx="5" fill="#f1f4f8" opacity="0.3"/><rect class="metal" x="350.0" y="1430" width="90.0" height="44" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/><rect class="metal" x="620.0" y="1430" width="90.0" height="44" rx="9" fill="url(#spbBrace)" stroke="#1a1e24" stroke-width="2.5"/></g><g id="spbLugs">
+  <path class="metal" d="M286 478 L352 286 L468 300 L432 512 Z" fill="url(#spbSteelV)" stroke="#14171b" stroke-width="3"/>
+  <path class="metal" d="M774 478 L708 286 L592 300 L628 512 Z" fill="url(#spbSteelV)" stroke="#14171b" stroke-width="3"/>
+  <path class="metal" d="M286 902 L352 1094 L468 1080 L432 868 Z" fill="url(#spbSteelV)" stroke="#14171b" stroke-width="3"/>
+  <path class="metal" d="M774 902 L708 1094 L592 1080 L628 868 Z" fill="url(#spbSteelV)" stroke="#14171b" stroke-width="3"/>
+</g><g id="spbCrownG" transform="translate(0,0)">
+  <rect class="metal" x="946" y="664" width="46" height="52" rx="6" fill="url(#spbSteelV)" stroke="#11141a" stroke-width="2.5"/>
+  <rect class="metal" x="984" y="636" width="44" height="108" rx="12" fill="url(#spbSteel)" stroke="#11141a" stroke-width="2.5"/>
+  <line class="metal" x1="990" y1="642" x2="990" y2="738" stroke="#2a2f36" stroke-width="3"/><line class="metal" x1="997" y1="642" x2="997" y2="738" stroke="#2a2f36" stroke-width="3"/><line class="metal" x1="1004" y1="642" x2="1004" y2="738" stroke="#2a2f36" stroke-width="3"/><line class="metal" x1="1011" y1="642" x2="1011" y2="738" stroke="#2a2f36" stroke-width="3"/><line class="metal" x1="1018" y1="642" x2="1018" y2="738" stroke="#2a2f36" stroke-width="3"/><line class="metal" x1="1025" y1="642" x2="1025" y2="738" stroke="#2a2f36" stroke-width="3"/>
+  <rect class="metal" x="1004" y="640" width="6" height="100" rx="3" fill="#ffffff" opacity="0.35"/>
+</g><circle class="metal" cx="530" cy="690" r="440" fill="url(#spbCase)" stroke="#0b0d10" stroke-width="4"/><circle class="metal" cx="530" cy="690" r="430" fill="none" stroke="#f3f6f9" stroke-opacity="0.35" stroke-width="3"/><g id="spbBezelG" transform="rotate(0 530 690)"><circle class="metal" cx="530" cy="690" r="424" fill="url(#spbBezel)" stroke="#07090b" stroke-width="4"/><circle class="metal" cx="530" cy="690" r="326" fill="none" stroke="#3c424a" stroke-width="3"/><line class="metal" x1="530.0" y1="270.0" x2="530.0" y2="310.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="573.9" y1="272.3" x2="571.6" y2="294.2" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="617.3" y1="279.2" x2="612.7" y2="300.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="659.8" y1="290.6" x2="653.0" y2="311.5" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="700.8" y1="306.3" x2="691.9" y2="326.4" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="740.0" y1="326.3" x2="720.0" y2="360.9" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="776.9" y1="350.2" x2="763.9" y2="368.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="811.0" y1="377.9" x2="796.3" y2="394.2" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="842.1" y1="409.0" x2="825.8" y2="423.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="869.8" y1="443.1" x2="852.0" y2="456.1" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="893.7" y1="480.0" x2="859.1" y2="500.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="913.7" y1="519.2" x2="893.6" y2="528.1" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="929.4" y1="560.2" x2="908.5" y2="567.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="940.8" y1="602.7" x2="919.3" y2="607.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="947.7" y1="646.1" x2="925.8" y2="648.4" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="950.0" y1="690.0" x2="910.0" y2="690.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="947.7" y1="733.9" x2="925.8" y2="731.6" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="940.8" y1="777.3" x2="919.3" y2="772.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="929.4" y1="819.8" x2="908.5" y2="813.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="913.7" y1="860.8" x2="893.6" y2="851.9" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="893.7" y1="900.0" x2="859.1" y2="880.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="869.8" y1="936.9" x2="852.0" y2="923.9" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="842.1" y1="971.0" x2="825.8" y2="956.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="811.0" y1="1002.1" x2="796.3" y2="985.8" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="776.9" y1="1029.8" x2="763.9" y2="1012.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="740.0" y1="1053.7" x2="720.0" y2="1019.1" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="700.8" y1="1073.7" x2="691.9" y2="1053.6" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="659.8" y1="1089.4" x2="653.0" y2="1068.5" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="617.3" y1="1100.8" x2="612.7" y2="1079.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="573.9" y1="1107.7" x2="571.6" y2="1085.8" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="530.0" y1="1110.0" x2="530.0" y2="1070.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="486.1" y1="1107.7" x2="488.4" y2="1085.8" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="442.7" y1="1100.8" x2="447.3" y2="1079.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="400.2" y1="1089.4" x2="407.0" y2="1068.5" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="359.2" y1="1073.7" x2="368.1" y2="1053.6" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="320.0" y1="1053.7" x2="340.0" y2="1019.1" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="283.1" y1="1029.8" x2="296.1" y2="1012.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="249.0" y1="1002.1" x2="263.7" y2="985.8" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="217.9" y1="971.0" x2="234.2" y2="956.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="190.2" y1="936.9" x2="208.0" y2="923.9" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="166.3" y1="900.0" x2="200.9" y2="880.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="146.3" y1="860.8" x2="166.4" y2="851.9" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="130.6" y1="819.8" x2="151.5" y2="813.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="119.2" y1="777.3" x2="140.7" y2="772.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="112.3" y1="733.9" x2="134.2" y2="731.6" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="110.0" y1="690.0" x2="150.0" y2="690.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="112.3" y1="646.1" x2="134.2" y2="648.4" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="119.2" y1="602.7" x2="140.7" y2="607.3" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="130.6" y1="560.2" x2="151.5" y2="567.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="146.3" y1="519.2" x2="166.4" y2="528.1" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="166.3" y1="480.0" x2="200.9" y2="500.0" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="190.2" y1="443.1" x2="208.0" y2="456.1" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="217.9" y1="409.0" x2="234.2" y2="423.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="249.0" y1="377.9" x2="263.7" y2="394.2" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="283.1" y1="350.2" x2="296.1" y2="368.0" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="320.0" y1="326.3" x2="340.0" y2="360.9" stroke="#e8ecf1" stroke-width="9"/><line class="metal" x1="359.2" y1="306.3" x2="368.1" y2="326.4" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="400.2" y1="290.6" x2="407.0" y2="311.5" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="442.7" y1="279.2" x2="447.3" y2="300.7" stroke="#e8ecf1" stroke-width="5"/><line class="metal" x1="486.1" y1="272.3" x2="488.4" y2="294.2" stroke="#e8ecf1" stroke-width="5"/><text class="metal" x="829.6" y="517.0" text-anchor="middle" dominant-baseline="central" fill="#eef1f5" font-size="46" font-weight="800" font-family="Helvetica, Arial, sans-serif">10</text><text class="metal" x="829.6" y="863.0" text-anchor="middle" dominant-baseline="central" fill="#eef1f5" font-size="46" font-weight="800" font-family="Helvetica, Arial, sans-serif">20</text><text class="metal" x="530.0" y="1036.0" text-anchor="middle" dominant-baseline="central" fill="#eef1f5" font-size="46" font-weight="800" font-family="Helvetica, Arial, sans-serif">30</text><text class="metal" x="230.4" y="863.0" text-anchor="middle" dominant-baseline="central" fill="#eef1f5" font-size="46" font-weight="800" font-family="Helvetica, Arial, sans-serif">40</text><text class="metal" x="230.4" y="517.0" text-anchor="middle" dominant-baseline="central" fill="#eef1f5" font-size="46" font-weight="800" font-family="Helvetica, Arial, sans-serif">50</text><path class="metal" d="M530.0 300.0 L489.3 380.7 L570.7 380.7 Z" fill="#eef1f5"/><circle class="lume-el" cx="530.0" cy="344.0" r="17" stroke="#eef1f5" stroke-width="5"/></g><circle class="metal" cx="530" cy="690" r="318" fill="url(#spbDial)" stroke="#0a0c0e" stroke-width="3"/><line class="metal" x1="530.0" y1="374.0" x2="530.0" y2="396.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="563.0" y1="375.7" x2="561.8" y2="387.7" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="595.7" y1="380.9" x2="593.2" y2="392.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="627.6" y1="389.5" x2="623.9" y2="400.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="658.5" y1="401.3" x2="653.6" y2="412.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="688.0" y1="416.3" x2="677.0" y2="435.4" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="715.7" y1="434.4" x2="708.7" y2="444.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="741.4" y1="455.2" x2="733.4" y2="464.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="764.8" y1="478.6" x2="755.9" y2="486.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="785.6" y1="504.3" x2="775.9" y2="511.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="803.7" y1="532.0" x2="784.6" y2="543.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="818.7" y1="561.5" x2="807.7" y2="566.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="830.5" y1="592.4" x2="819.1" y2="596.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="839.1" y1="624.3" x2="827.4" y2="626.8" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="844.3" y1="657.0" x2="832.3" y2="658.2" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="846.0" y1="690.0" x2="824.0" y2="690.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="844.3" y1="723.0" x2="832.3" y2="721.8" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="839.1" y1="755.7" x2="827.4" y2="753.2" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="830.5" y1="787.6" x2="819.1" y2="783.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="818.7" y1="818.5" x2="807.7" y2="813.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="803.7" y1="848.0" x2="784.6" y2="837.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="785.6" y1="875.7" x2="775.9" y2="868.7" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="764.8" y1="901.4" x2="755.9" y2="893.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="741.4" y1="924.8" x2="733.4" y2="915.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="715.7" y1="945.6" x2="708.7" y2="935.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="688.0" y1="963.7" x2="677.0" y2="944.6" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="658.5" y1="978.7" x2="653.6" y2="967.7" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="627.6" y1="990.5" x2="623.9" y2="979.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="595.7" y1="999.1" x2="593.2" y2="987.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="563.0" y1="1004.3" x2="561.8" y2="992.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="530.0" y1="1006.0" x2="530.0" y2="984.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="497.0" y1="1004.3" x2="498.2" y2="992.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="464.3" y1="999.1" x2="466.8" y2="987.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="432.4" y1="990.5" x2="436.1" y2="979.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="401.5" y1="978.7" x2="406.4" y2="967.7" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="372.0" y1="963.7" x2="383.0" y2="944.6" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="344.3" y1="945.6" x2="351.3" y2="935.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="318.6" y1="924.8" x2="326.6" y2="915.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="295.2" y1="901.4" x2="304.1" y2="893.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="274.4" y1="875.7" x2="284.1" y2="868.7" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="256.3" y1="848.0" x2="275.4" y2="837.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="241.3" y1="818.5" x2="252.3" y2="813.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="229.5" y1="787.6" x2="240.9" y2="783.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="220.9" y1="755.7" x2="232.6" y2="753.2" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="215.7" y1="723.0" x2="227.7" y2="721.8" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="214.0" y1="690.0" x2="236.0" y2="690.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="215.7" y1="657.0" x2="227.7" y2="658.2" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="220.9" y1="624.3" x2="232.6" y2="626.8" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="229.5" y1="592.4" x2="240.9" y2="596.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="241.3" y1="561.5" x2="252.3" y2="566.4" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="256.3" y1="532.0" x2="275.4" y2="543.0" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="274.4" y1="504.3" x2="284.1" y2="511.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="295.2" y1="478.6" x2="304.1" y2="486.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="318.6" y1="455.2" x2="326.6" y2="464.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="344.3" y1="434.4" x2="351.3" y2="444.1" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="372.0" y1="416.3" x2="383.0" y2="435.4" stroke="#dfe5ec" stroke-width="5"/><line class="metal" x1="401.5" y1="401.3" x2="406.4" y2="412.3" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="432.4" y1="389.5" x2="436.1" y2="400.9" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="464.3" y1="380.9" x2="466.8" y2="392.6" stroke="#dfe5ec" stroke-width="3"/><line class="metal" x1="497.0" y1="375.7" x2="498.2" y2="387.7" stroke="#dfe5ec" stroke-width="3"/><g class="metal" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#e7ebef">
+  <text x="530" y="594" font-size="44" font-weight="800" letter-spacing="8">SEIKO</text>
+  <text x="530" y="634" font-size="20" font-weight="700" letter-spacing="6" fill="#c6ced8">PROSPEX</text>
+  <text x="530" y="794" font-size="19" font-weight="600" letter-spacing="3" fill="#c6ced8">DIVER'S 200m</text>
+  <text x="530" y="826" font-size="15" font-weight="600" letter-spacing="2" fill="#9aa4af">6R35-00A0</text>
+</g><g id="spbIdxMetal"><g transform="rotate(30 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(60 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(120 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(150 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(180 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(210 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(240 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(270 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(300 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(330 530 690)"><rect x="515.0" y="424" width="30" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g><g transform="rotate(360 530 690)"><rect x="505.0" y="424" width="50" height="86" rx="5" fill="url(#spbSteel)" stroke="#0a0c0f" stroke-width="2.5"/></g></g><g id="spbIdxLume"><g transform="rotate(30 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(60 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(120 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(150 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(180 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(210 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(240 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(270 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(300 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(330 530 690)"><rect class="lume-el" x="521.0" y="434" width="18" height="66" rx="4"/></g><g transform="rotate(360 530 690)"><rect class="lume-el" x="512.0" y="434" width="36" height="66" rx="4"/></g></g><g id="spbDateBox">
+  <rect class="metal" x="698" y="659" width="88" height="62" rx="6" fill="#0a0c0f" stroke="url(#spbSteel)" stroke-width="5"/>
+  <rect x="705" y="666" width="74" height="48" rx="3" fill="#e9edf2"/>
+  <text id="spbDate" x="742" y="691" text-anchor="middle" dominant-baseline="central" fill="#15181c" font-size="38" font-weight="800" font-family="Helvetica, Arial, sans-serif">25</text>
+</g><g id="spbHourHand" transform="rotate(0 530 690)">
+  <path class="metal" d="M510 724 L510 540 L519 500 L530 484 L541 500 L550 540 L550 724 Z" fill="url(#spbSteel)" stroke="#07090c" stroke-width="3"/>
+  <rect class="lume-el" x="518" y="512" width="24" height="150" rx="4"/>
+</g><g id="spbMinHand" transform="rotate(0 530 690)">
+  <path class="metal" d="M515 730 L515 478 L522 428 L530 414 L538 428 L545 478 L545 730 Z" fill="url(#spbSteel)" stroke="#07090c" stroke-width="3"/>
+  <rect class="lume-el" x="522" y="452" width="16" height="216" rx="3.5"/>
+</g><g id="spbSecHand" transform="rotate(0 530 690)">
+  <line class="metal" x1="530" y1="776" x2="530" y2="410" stroke="#eef2f7" stroke-width="5" stroke-linecap="round"/>
+  <rect class="metal" x="522" y="734" width="16" height="44" rx="4" fill="#dfe5ec"/>
+  <circle class="lume-el" cx="530" cy="458" r="10"/>
+</g><circle class="metal" cx="530" cy="690" r="24" fill="url(#spbCase)" stroke="#07090c" stroke-width="2.5"/>
+<circle class="metal" cx="530" cy="690" r="8" fill="#2a3038"/><circle cx="530" cy="690" r="318" fill="url(#spbHilite)" pointer-events="none"/></svg></div>
           </div>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
@@ -1816,7 +1938,7 @@
             <div class="hero-badge" id="modeBadge">MODE · TME</div>
             <div class="crown-pill" id="crownStatePill">용두 0단 (기본)</div>
           </div>
-          <div class="adj-grid">
+          <div class="adj-grid f950-only">
             <div class="adj-cell">
               <div class="adj-label" data-i18n="adjHome">홈 타임</div>
               <div class="adj-val" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
@@ -1834,13 +1956,42 @@
               <div class="adj-val"><span class="batt">85% (Lv.4)</span></div>
             </div>
           </div>
+          <div class="adj-grid spb-only" id="spbAdjGrid">
+            <div class="adj-cell">
+              <div class="adj-label" data-i18n="spbAdjBezel">회전 베젤</div>
+              <div class="adj-val" id="spbAdjBezel">0분 · 12시 핍 정렬</div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+              <div class="adj-val" id="spbAdjDate">12월 25일</div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+              <div class="adj-val" id="spbAdjCrownV">0단 · 잠금</div>
+            </div>
+            <div class="adj-cell">
+              <div class="adj-label" data-i18n="spbAdjWater">방수</div>
+              <div class="adj-val" data-i18n="spbAdjWaterV">200m 다이버</div>
+            </div>
+          </div>
           <div class="dc-title" data-i18n="dcTitle">직접 조작</div>
-          <div class="dc-row">
+          <div class="dc-row f950-only">
             <button class="dc-btn" id="dcA"><span class="dc-key">A</span><span data-i18n="dcShortLong">짧게·길게</span></button>
             <button class="dc-btn" id="dcB"><span class="dc-key">B</span><span data-i18n="dcShortLong">짧게·길게</span></button>
             <button class="dc-btn" id="dcCrown"><svg class="ico14" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="10" rx="1.6"/><path d="M10 9V6.5h4V9M9.5 6.5h5M12 3.2v1.6"/></svg><span data-i18n="dcCrownPull">용두 뽑기</span></button>
           </div>
-          <div class="adj-note" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
+          <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
+          <div class="dc-row spb-only" style="margin-top:10px;">
+            <button class="dc-btn" id="spbBezelBtn" onclick="SPB.bezelBy(1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="spbBezelTurn">베젤 1클릭</span></button>
+            <button class="dc-btn" id="spbCrownPullBtn" onclick="SPB.crownNext()"><svg class="ico14" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="10" rx="1.6"/><path d="M10 9V6.5h4V9M9.5 6.5h5M12 3.2v1.6"/></svg><span data-i18n="spbCrownPull">용두 뽑기</span></button>
+            <button class="dc-btn" id="spbSoundBtn" onclick="SPB.toggleSound()"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="spbSoundTx" data-i18n="spbSoundOn">소리 ON</span></button>
+          </div>
+          <div class="dc-row spb-only spb-dc-row">
+            <button class="dc-btn" id="spbCrownCCW" onclick="SPB.crownBy(-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+            <button class="dc-btn" id="spbCrownCW" onclick="SPB.crownBy(1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+            <button class="dc-btn" id="spbResetBtn" onclick="SPB.resetOffsets()"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">실시간 복귀</span></button>
+          </div>
+          <div class="adj-note spb-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀌고, 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
         </div>
       </section>
 
@@ -1868,7 +2019,7 @@
               </select>
             </label>
           </div>
-          <div class="mode-switch">
+          <div class="mode-switch f950-only">
             <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')"><svg class="ico12" viewBox="0 0 24 24"><path d="M8 5.5v13L19 12z"/></svg><span data-i18n="modeAuto">자동 시연</span></button>
             <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')"><svg class="ico12" viewBox="0 0 24 24"><line x1="5" y1="8" x2="19" y2="8"/><circle cx="10" cy="8" r="2"/><line x1="5" y1="16" x2="19" y2="16"/><circle cx="14" cy="16" r="2"/></svg><span data-i18n="modeManual">직접 조작</span></button>
             <span class="ms-hint" data-i18n="msHint">A·B 짧게 / 길게</span>
@@ -1931,7 +2082,11 @@
     <!-- 3. 내 시계 관리(컬렉션) 탭 -->
     <div id="tab-care" class="tab-pane">
       <div class="pad" style="padding-top:10px;">
-        <div class="warn-box">
+        <div class="warn-box spb-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="spbWarnTitle">용두를 0단까지 꼭 잠그세요</span></strong><br>
+          <span data-i18n="spbWarnBody">200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 온천·사우나의 유황과 뜨거운 김은 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 베젤 홈의 소금·모래를 털어내세요.</span>
+        </div>
+        <div class="warn-box f950-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="careWarnTitle">온천·사우나 입욕 시 착용 금지</span></strong><br>
           <span data-i18n="careWarnBody">10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.</span>
         </div>
@@ -1946,7 +2101,7 @@
           <div id="wcNote" class="care-meta" data-note="wcNote">시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.</div>
         </div>
 
-        <div class="panel-card">
+        <div class="panel-card f950-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg> <span data-i18n="careLocalTitle">6시 로컬 타임 도시</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careLocalHint">시연에도 반영됨</span>
@@ -1969,7 +2124,38 @@
           <div class="care-meta" data-i18n="careCityMeta">매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.</div>
         </div>
 
-        <div class="panel-card">
+        <div class="panel-card spb-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'spb_bezel')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="spbChk1T">베젤 회전 세척 (민물 헹굼)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk1D">소금·모래·먼지 제거 후 베젤을 돌려 물기 제거</div>
+              <div class="care-meta" id="careMeta_spb_bezel"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'spb_water')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="spbChk2T">패킹·방수 점검 (용두 잠금 확인)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk2D">용두 나사·개스킷 상태 확인, 필요 시 오버홀</div>
+              <div class="care-meta" id="careMeta_spb_water"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'spb_clean')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="spbChk3T">브레이슬릿 미온수 세척</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk3D">땀·소금기 헹구고 마른 천으로 건조</div>
+              <div class="care-meta" id="careMeta_spb_clean"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+
+        <div class="panel-card f950-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
@@ -2000,7 +2186,17 @@
           </div>
         </div>
 
-        <div class="panel-card">
+        <div class="panel-card spb-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="spbSpecTitle">SPB143 (6R35) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="spbSpecMoveV">Cal. 6R35 오토매틱 (70시간 파워리저브)</td></tr>
+            <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="spbSpecAccV">일오차 +25 ~ -15초</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="spbSpecMatV">스테인리스 40.5mm / 사파이어</td></tr>
+            <tr><td data-i18n="specWRL">방수 / 야광</td><td data-i18n="spbSpecWRV">200m 다이버 / LumiBrite</td></tr>
+          </table>
+        </div>
+
+        <div class="panel-card f950-only">
           <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="specTitle">CC4000-59E (Cal. F950) 스펙</span></span></div>
           <table class="spec-table">
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="specMoveV">Cal. F950 (비수신 시 월 ±5초)</td></tr>
@@ -2076,7 +2272,7 @@
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
-        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'세이코 SPB143 — 준비 중입니다 (무료 예정)', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
+        toastF950:'지금 착용 중인 F950입니다', toastSeiko:'지금 착용 중인 세이코 SPB143입니다', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
         ptrPull:'당겨서 새로고침', ptrRelease:'놓으면 새로고침', ptrLoading:'새로고침 중…',
         ariaLang:'언어 선택', ariaAlarm:'알림', ariaBack:'뒤로 가기', ariaInfo:'정보',
         ariaHotB:'B 버튼 (2시): 짧게=배터리, 길게=GPS 수신', ariaHotCrown:'용두 (3시): 탭=단수 변경', ariaHotA:'A 버튼 (4시): 짧게=수신 결과, 길게=초고속 수신',
@@ -2096,7 +2292,7 @@
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
-        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.'
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀌고, 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 온천·사우나의 유황과 뜨거운 김은 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 베젤 홈의 소금·모래를 털어내세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱 (70시간 파워리저브)', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ -15초', spbSpecMatV:'스테인리스 40.5mm / 사파이어', spbSpecWRV:'200m 다이버 / LumiBrite', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다'
       },
       en: {
         soonAlarm:'Notifications coming soon', soonSearch:'Search coming soon', soonStats:'Stats coming soon', soonSettings:'Settings coming soon',
@@ -2113,7 +2309,7 @@
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
-        toastF950:'F950 is the watch on your wrist now', toastSeiko:'Seiko SPB143 — coming soon (free)', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
+        toastF950:'F950 is the watch on your wrist now', toastSeiko:'SPB143 is the watch on your wrist now', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
         ptrPull:'Pull to refresh', ptrRelease:'Release to refresh', ptrLoading:'Refreshing…',
         ariaLang:'Language', ariaAlarm:'Notifications', ariaBack:'Back', ariaInfo:'Info',
         ariaHotB:'B button (2 o’clock): short = battery, long = GPS sync', ariaHotCrown:'Crown (3 o’clock): tap = change position', ariaHotA:'A button (4 o’clock): short = RX result, long = rapid time sync',
@@ -2133,7 +2329,7 @@
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
-        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.'
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel turns counter-clockwise only, 120 clicks (1 click = 3°, 1 minute = 2 clicks). Align the luminous 12 o’clock pip with the minute hand — the minutes it has moved past the pip are the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time), then use the turn buttons to adjust the date and time.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Sulfur and hot steam in hot springs or saunas degrade the gaskets, so take the watch off before bathing. After sea water or swimming, rinse with fresh water and clear salt and sand from the bezel grooves.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic (70 h power reserve)', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day', spbSpecMatV:'Stainless steel 40.5 mm / sapphire', spbSpecWRV:'200 m diver / LumiBrite', toastSeikoActive:'SPB143 is the watch on your wrist now'
       },
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
@@ -2150,7 +2346,7 @@
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
-        toastF950:'現在着用中のF950です', toastSeiko:'セイコー SPB143 — 準備中です（無料予定）', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
+        toastF950:'現在着用中のF950です', toastSeiko:'現在着用中のセイコー SPB143です', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
         ptrPull:'引いて更新', ptrRelease:'離して更新', ptrLoading:'更新中…',
         ariaLang:'言語を選択', ariaAlarm:'通知', ariaBack:'戻る', ariaInfo:'情報',
         ariaHotB:'Bボタン（2時）：短押し＝バッテリー、長押し＝GPS受信', ariaHotCrown:'リューズ（3時）：タップ＝段数切替', ariaHotA:'Aボタン（4時）：短押し＝受信結果、長押し＝高速時刻受信',
@@ -2170,7 +2366,7 @@
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
-        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。'
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ120クリック回転します（1クリック＝3°、1分＝2クリック）。12時の夜光ピップを分針に合わせると、その後に分針が進んだ分が経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わり、1・2段で回転ボタンにより日付・時刻を調整します。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。温泉・サウナの硫黄と熱い蒸気はパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は真水で洗い流し、ベゼルの溝の塩や砂を落としてください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（パワーリザーブ70時間）', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒', spbSpecMatV:'ステンレス 40.5mm / サファイア', spbSpecWRV:'200m ダイバー / ルミブライト', toastSeikoActive:'現在着用中のセイコー SPB143です'
       }
     };
     const COL_NAMES = {
@@ -2425,6 +2621,7 @@
         if (!mLogLines.length) { const ml = document.getElementById('mLog'); if (ml) ml.textContent = t('mLogEmpty'); }
       }
       if (typeof updateLiveClocks === 'function') updateLiveClocks();
+      if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.onLang();
       const ptrEl = document.getElementById('ptr');
       if (ptrEl) {
         const ptrTx = document.getElementById('ptrTx');
@@ -2522,6 +2719,7 @@
     /* 다중 시계 컬렉션 (앞으로 추가할 시계 자리) */
     const WATCHES = [
       { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', hero: 'ATTESA F950 · CC4000-59E', ready: true },
+      { id: 'seiko', short: 'Seiko SPB143', brand: 'SEIKO PROSPEX', model: 'SPB143 · 6R35 Diver 200m', hero: 'PROSPEX SPB143 · 6R35', ready: true },
       { id: 'rolex', short: 'Rolex (예정)', brand: 'ROLEX', model: '컬렉션 슬롯 · 준비 중', ready: false },
       { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
     ];
@@ -2675,6 +2873,7 @@
     }
 
     function updateLiveClocks() {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -3013,6 +3212,7 @@
     };
 
     function renderFeatGrid() {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -3148,6 +3348,7 @@
     }
 
     function startDemo(id) {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -3169,6 +3370,7 @@
     }
 
     function togglePlayPause() {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -3181,6 +3383,7 @@
     }
 
     function stepDemo(delta) {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
@@ -3194,10 +3397,12 @@
       speedMul = mul;
       document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
 
     function resetToLive() {
+      if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.resetLive(); return; }
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -3306,7 +3511,7 @@
       const start = (e) => {
         if (watchZoom <= 1) return;
         if (typeof e.button === 'number' && e.button !== 0) return;
-        if (e.target && e.target.closest && e.target.closest('.watch-hotspots')) return;
+        if (e.target && e.target.closest && (e.target.closest('.watch-hotspots') || e.target.closest('#spbBezelG'))) return;
         dragging = true;
         sx = e.clientX; sy = e.clientY;
         ox = panX; oy = panY;
@@ -3414,7 +3619,10 @@
     const CARE_DEFS = [
       { key: 'sun', interval: 15 },
       { key: 'gps', interval: 30 },
-      { key: 'clean', interval: 30 }
+      { key: 'clean', interval: 30 },
+      { key: 'spb_bezel', interval: 30 },
+      { key: 'spb_water', interval: 90 },
+      { key: 'spb_clean', interval: 30 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -3464,12 +3672,12 @@
       saveCareLog(log);
       renderCareMeta();
     }
-    ['sun', 'gps', 'clean'].forEach((k, i) => {
+    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_clean'].forEach((k) => {
       try {
         const v = localStorage.getItem('f950_care_' + k);
         if (v !== null) {
-          const rows = document.querySelectorAll('#tab-care .check-row');
-          if (rows[i]) rows[i].classList.toggle('done', v === '1');
+          const row = document.querySelector('#tab-care .check-row[onclick*="' + k + '"]');
+          if (row) row.classList.toggle('done', v === '1');
         }
       } catch (e) {}
     });
@@ -3494,15 +3702,7 @@
         if (note) { note.dataset.note = key; note.textContent = t(key); }
         return;
       }
-      activeWatchId = w.id;
-      saveState();
-      renderWatchSlots();
-      const b1 = document.querySelector('.hdr-brand .b1');
-      const b2 = document.querySelector('.hdr-brand .b2');
-      if (b1) b1.textContent = w.brand;
-      if (b2) b2.textContent = w.model;
-      const hm = document.getElementById('heroModel');
-      if (hm) hm.textContent = w.hero || w.short;
+      setActiveWatch(w.id);
       if (note) { note.dataset.note = 'wcNoteF950'; note.textContent = t('wcNoteF950'); }
     }
 
@@ -3864,6 +4064,7 @@
     }
 
     function setInteractMode(mode) {
+      if (activeWatchId === 'seiko' && mode === 'manual') return;
       interactMode = mode;
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       const panel = document.getElementById('manualPanel');
@@ -3937,6 +4138,7 @@
       const hbtn = document.getElementById('heroLumeBtn');
       if (hbtn) hbtn.classList.toggle('on', lumeOn);
       if (lumeOn) buildLumeIndices();
+      if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.syncLume(lumeOn);
     }
 
     /* ── 충전 경고: 2초 운침 시연 ── */
@@ -3960,6 +4162,532 @@
       chgTimer = setInterval(tick, 2000);
     }
 
+    /* ══════════════════════════════════════════════════════════
+       v30 — Step 2: 3핸즈 다이버 공통 엔진 (세이코 프로스펙스 SPB143)
+       · 120클릭 단방향(반시계) 회전 베젤 · 12시 야광 핍 경과시간
+       · 용두 0/1/2단(1단 날짜 · 2단 시각 + 해킹) · LumiBrite · 6진동(6bps) 초침
+       · Step 3 서브마리너도 이 엔진(DIVER) 설정만 바꿔 재사용
+       ══════════════════════════════════════════════════════════ */
+    const SPB_I18N = {
+      ko: {
+        liveTitle: 'SPB143 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
+        heroStatus: 'DIVER 200M · 70H', crown0: '용두 0단 (잠금)', crown1: '용두 1단 (날짜)', crown2: '용두 2단 (시각)',
+        crownS0: '0단 · 잠금', crownS1: '1단 · 날짜 조정', crownS2: '2단 · 시각 조정',
+        elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 핍 정렬',
+        soundOn: '소리 ON', soundOff: '소리 OFF', crown0Locked: '용두 0단에서는 회전해도 바뀌지 않습니다. 용두를 1·2단으로 뽑아 주세요.',
+        demoWord: 'Demo', modeAuto: '6R35 · AUTO',
+        monthFmt: (m, d) => `${m}월 ${d}일`,
+        featN: { spbElapsed: '경과시간 측정', spbZero: '베젤 12시 정렬', spbDate: '용두 1단 · 날짜 조정', spbTime: '용두 2단 · 시각 조정', spbLume: 'LumiBrite 야광', spbCrown0: '용두 잠금 (0단)' },
+        featX: {
+          spbElapsed: ['베젤 반시계', '12시 야광 핍을 분침에 맞추고, 분침이 지난 눈금을 읽습니다'],
+          spbZero: ['120클릭', '단방향 베젤을 0클릭(12시)으로 되돌려 정렬합니다'],
+          spbDate: ['용두 1단', '용두를 1단 뽑고 회전해 날짜를 맞춥니다'],
+          spbTime: ['용두 2단', '초침이 멈추고 용두 회전으로 1분 단위로 맞춥니다'],
+          spbLume: ['야광', '인덱스·시분초침·베젤 12시 핍이 발광합니다'],
+          spbCrown0: ['용두 0단', '200m 방수를 위해 용두를 끝까지 잠급니다']
+        },
+        caps: {
+          spbElapsed: [
+            '1단계: 용두 0단(잠금) 상태에서 검정 베젤을 반시계 방향으로 돌려 12시 야광 핍을 현재 분침 위치에 맞춥니다.',
+            '2단계: 베젤은 단방향(반시계) 120클릭입니다. 한 클릭에 3°씩 딸깍 소리·진동과 함께 움직입니다.',
+            '3단계: 시간이 지나면 분침이 핍을 지나갑니다. 핍부터 분침까지 분 눈금을 세면 그 사이 흐른 경과 시간입니다.'
+          ],
+          spbZero: [
+            '1단계: 베젤을 반시계로 60클릭(180°) 돌려 30분 지점을 12시에 맞춥니다.',
+            '2단계: 시계 방향으로는 돌아가지 않습니다 — 단방향 베젤. 다시 60클릭 더 돌리면 12시 핍이 제자리로 돌아옵니다.'
+          ],
+          spbDate: [
+            '1단계: 용두를 1단으로 뽑습니다. 날짜창은 아직 오늘 날짜 그대로이고 시계는 계속 작동합니다.',
+            '2단계: 용두를 시계 방향으로 한 칸 돌리면 날짜가 하루씩 넘어갑니다. 3칸 돌려 3일 뒤로 맞춰 봅니다.',
+            '3단계: 용두를 0단으로 밀어 넣고 잠급니다. 날짜 조정이 적용되었습니다.'
+          ],
+          spbTime: [
+            '1단계: 용두를 2단으로 뽑습니다. 해킹 기능으로 초침이 12시에서 멈춥니다.',
+            '2단계: 용두를 돌려 시·분침을 맞춥니다. 한 칸에 1분(30°)씩 움직입니다.',
+            '3단계: 정확한 시각에 용두를 0단으로 밀어 넣고 잠급니다. 초침이 다시 6진동(1초에 6번)으로 흐릅니다.'
+          ],
+          spbLume: [
+            '1단계: 야광을 켜면 다이얼이 어두워지고 인덱스 12개와 시·분침의 야광 도료가 녹색으로 빛납니다.',
+            '2단계: 초침 끝의 야광 점과 베젤 12시 핍도 함께 빛납니다 — 어두운 수중에서도 시간과 경과 시간을 읽을 수 있습니다.',
+            '3단계: 밝은 빛으로 충전하면 다시 빛을 냅니다. LumiBrite는 태양광·실내 조명에서 충전됩니다.'
+          ],
+          spbCrown0: [
+            '1단계: 용두를 0단에서 시계 방향으로 돌려 나사가 조여질 때까지 꽉 잠급니다.',
+            '2단계: 200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 입수 전에는 반드시 잠금을 확인하세요.'
+          ]
+        }
+      },
+      en: {
+        liveTitle: 'SPB143 running live', capIdle: 'Tap a feature card above to see the step-by-step instructions here.',
+        heroStatus: 'DIVER 200M · 70H', crown0: 'Crown 0 (Locked)', crown1: 'Crown 1 (Date)', crown2: 'Crown 2 (Time)',
+        crownS0: '0 · Locked', crownS1: '1 · Date set', crownS2: '2 · Time set',
+        elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · pip at 12',
+        soundOn: 'Sound ON', soundOff: 'Sound OFF', crown0Locked: 'Turning the crown at position 0 changes nothing. Pull it to position 1 or 2.',
+        demoWord: 'Demo', modeAuto: '6R35 · AUTO',
+        monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
+        featN: { spbElapsed: 'Elapsed-time measurement', spbZero: 'Align bezel to 12', spbDate: 'Crown 1 · Date setting', spbTime: 'Crown 2 · Time setting', spbLume: 'LumiBrite lume', spbCrown0: 'Crown locked (position 0)' },
+        featX: {
+          spbElapsed: ['Bezel CCW', 'Align the luminous 12 o’clock pip with the minute hand and read the minutes it has passed'],
+          spbZero: ['120 clicks', 'Return the unidirectional bezel to 0 clicks (12 o’clock)'],
+          spbDate: ['Crown 1', 'Pull the crown to position 1 and turn it to set the date'],
+          spbTime: ['Crown 2', 'The seconds hand hacks and the crown sets time in one-minute steps'],
+          spbLume: ['Lume', 'Indices, hour · minute · second hands and the bezel pip glow'],
+          spbCrown0: ['Crown 0', 'Screw the crown fully in to keep 200 m water resistance']
+        },
+        caps: {
+          spbElapsed: [
+            'Step 1: With the crown at 0 (locked), turn the black bezel counter-clockwise until the luminous pip at 12 o’clock points at the current minute hand.',
+            'Step 2: The bezel is unidirectional (counter-clockwise) with 120 clicks. Each click moves 3° with a click sound and vibration.',
+            'Step 3: As time passes the minute hand moves past the pip. Count the minute marks from the pip to the minute hand — that is the elapsed time.'
+          ],
+          spbZero: [
+            'Step 1: Turn the bezel counter-clockwise 60 clicks (180°) to bring the 30-minute mark to 12 o’clock.',
+            'Step 2: It will not turn clockwise — unidirectional bezel. 60 more clicks return the 12 o’clock pip to its home position.'
+          ],
+          spbDate: [
+            'Step 1: Pull the crown out to position 1. The date window still shows today and the watch keeps running.',
+            'Step 2: Turn the crown clockwise one click per day. Three clicks moves the date forward three days.',
+            'Step 3: Push the crown back to position 0 and lock it. The date setting is applied.'
+          ],
+          spbTime: [
+            'Step 1: Pull the crown out to position 2. Hacking stops the seconds hand at 12 o’clock.',
+            'Step 2: Turn the crown to set the hour and minute hands — one click is one minute (30°).',
+            'Step 3: At the exact time, push the crown back to position 0 and lock it. The seconds hand resumes its 6-beat sweep.'
+          ],
+          spbLume: [
+            'Step 1: Turn on Lume — the dial dims and the lume on the 12 indices and the hour and minute hands glows green.',
+            'Step 2: The lume dot near the tip of the seconds hand and the bezel pip at 12 o’clock glow too, so time and elapsed time stay readable in the dark.',
+            'Step 3: LumiBrite recharges from sunlight or indoor light and glows again.'
+          ],
+          spbCrown0: [
+            'Step 1: With the crown at position 0, turn it clockwise until the threads tighten fully.',
+            'Step 2: 200 m diver’s water resistance holds only while the crown is locked. Always check before entering the water.'
+          ]
+        }
+      },
+      ja: {
+        liveTitle: 'SPB143 リアルタイム作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
+        heroStatus: 'DIVER 200M · 70H', crown0: 'リューズ 0段（ロック）', crown1: 'リューズ 1段（日付）', crown2: 'リューズ 2段（時刻）',
+        crownS0: '0段・ロック', crownS1: '1段・日付調整', crownS2: '2段・時刻調整',
+        elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時ピップ一致',
+        soundOn: 'サウンド ON', soundOff: 'サウンド OFF', crown0Locked: 'リューズ0段では回しても変わりません。1・2段に引いてください。',
+        demoWord: 'デモ', modeAuto: '6R35 · AUTO',
+        monthFmt: (m, d) => `${m}月${d}日`,
+        featN: { spbElapsed: '経過時間の計測', spbZero: 'ベゼル12時合わせ', spbDate: 'リューズ1段・日付合わせ', spbTime: 'リューズ2段・時刻合わせ', spbLume: 'ルミブライト夜光', spbCrown0: 'リューズのロック（0段）' },
+        featX: {
+          spbElapsed: ['ベゼル反時計回り', '12時の夜光ピップを分針に合わせ、分針が進んだ目盛りを読みます'],
+          spbZero: ['120クリック', '一方向ベゼルを0クリック（12時）に戻して揃えます'],
+          spbDate: ['リューズ1段', 'リューズを1段引いて回し、日付を合わせます'],
+          spbTime: ['リューズ2段', '秒針が止まり、リューズ回転で1分刻みに時刻を合わせます'],
+          spbLume: ['夜光', 'インデックス・時分秒針・ベゼル12時ピップが発光します'],
+          spbCrown0: ['リューズ0段', '200m防水を保つためリューズを最後まで締めます']
+        },
+        caps: {
+          spbElapsed: [
+            'ステップ1：リューズ0段（ロック）のまま、黒いベゼルを反時計回りに回し、12時の夜光ピップを今の分針の位置に合わせます。',
+            'ステップ2：ベゼルは反時計回り120クリックの一方向回転です。1クリックで3°ずつ、クリック音と振動とともに動きます。',
+            'ステップ3：時間が経つと分針がピップを越えて進みます。ピップから分針までの分目盛りが経過時間です。'
+          ],
+          spbZero: [
+            'ステップ1：ベゼルを反時計回りに60クリック（180°）回し、30分の目盛りを12時に合わせます。',
+            'ステップ2：時計回りには戻りません — 一方向ベゼルです。さらに60クリック回すと12時のピップが元の位置に戻ります。'
+          ],
+          spbDate: [
+            'ステップ1：リューズを1段引きます。日付窓は今日のままで、時計は動き続けます。',
+            'ステップ2：リューズを時計回りに1クリックで1日進みます。3クリックで3日後に合わせてみます。',
+            'ステップ3：リューズを0段に押し込んで締めます。日付の調整が反映されました。'
+          ],
+          spbTime: [
+            'ステップ1：リューズを2段引きます。ハック機能で秒針が12時で止まります。',
+            'ステップ2：リューズを回して時・分針を合わせます。1クリックで1分（30°）ずつ動きます。',
+            'ステップ3：正確な時刻にリューズを0段に押し込んで締めます。秒針が6振動（1秒に6回）で再び動き出します。'
+          ],
+          spbLume: [
+            'ステップ1：夜光をオンにするとダイヤルが暗くなり、12個のインデックスと時・分針の夜光が緑色に光ります。',
+            'ステップ2：秒針先端の夜光点とベゼル12時のピップも光り、暗い水中でも時刻と経過時間が読めます。',
+            'ステップ3：ルミブライトは太陽光や室内灯で充電され、再び光ります。'
+          ],
+          spbCrown0: [
+            'ステップ1：リューズを0段で時計回りに回し、ねじが締まるまでしっかり締めます。',
+            'ステップ2：200mダイバー防水はリューズが締まっているときだけ保たれます。入水前には必ずロックを確認してください。'
+          ]
+        }
+      }
+    };
+
+    /* 3핸즈 다이버 공통 기능 카탈로그 — Step 3 서브마리너도 같은 id/스텝 구조를 재사용 */
+    const SPB_FEATURES = {
+      sat: [
+        { id: 'spbElapsed', key: 'Bezel CCW', steps: [
+          { crown: 0, bezel: 0, lume: false, dur: 1700 },
+          { crown: 0, bezel: 24, lume: false, dur: 1900 },
+          { crown: 0, bezel: 24, lume: false, dur: 2100 }
+        ] },
+        { id: 'spbZero', key: '120 clicks', steps: [
+          { crown: 0, bezel: 60, lume: false, dur: 1800 },
+          { crown: 0, bezel: 0, lume: false, dur: 1800 }
+        ] }
+      ],
+      set: [
+        { id: 'spbDate', key: 'Crown 1', steps: [
+          { crown: 1, dateBy: 0, dur: 1700 },
+          { crown: 1, dateBy: 3, dur: 2000 },
+          { crown: 0, dateBy: 0, dur: 1700 }
+        ] },
+        { id: 'spbTime', key: 'Crown 2', steps: [
+          { crown: 2, timeBy: 0, dur: 1600 },
+          { crown: 2, timeBy: 17, dur: 2100 },
+          { crown: 0, timeBy: 0, dur: 1700 }
+        ] }
+      ],
+      measure: [
+        { id: 'spbLume', key: 'Lume', steps: [
+          { lume: true, dur: 2200 },
+          { lume: true, dur: 2200 },
+          { lume: false, dur: 1700 }
+        ] }
+      ],
+      status: [
+        { id: 'spbCrown0', key: 'Crown 0', steps: [
+          { crown: 0, dur: 1900 },
+          { crown: 0, dur: 1900 }
+        ] }
+      ]
+    };
+
+    const SPB = (function () {
+      const CX = 530, CY = 690;
+      const st = {
+        bezelClicks: 0,   // 반시계 클릭 수 (1클릭 = 3°, 120클릭 = 360°)
+        crownPos: 0,      // 0 잠금 · 1 날짜 · 2 시각(해킹)
+        dateAdd: 0,       // 날짜 보정(일)
+        timeAddMin: 0,    // 시각 보정(분)
+        lume: false,
+        sound: true,
+        active: false
+      };
+      let els = {}, raf = 0, lastBeat = -1, dragReady = false;
+      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let audioCtx = null;
+
+      function q(id) { return document.getElementById(id); }
+      function L() { return SPB_I18N[lang] || SPB_I18N.ko; }
+      function T(k) { const l = L(); return l[k] !== undefined ? l[k] : (SPB_I18N.ko[k] || k); }
+      function tFeatN(name) { const f = L().featN; return (f && f[name]) || name; }
+      function tFeatX(name) { const f = L().featX; return (f && f[name]) || SPB_I18N.ko.featX[name]; }
+      function capOf(id, i) { const c = L().caps && L().caps[id]; return (c && c[i]) || (SPB_I18N.ko.caps[id] && SPB_I18N.ko.caps[id][i]) || ''; }
+      function findFeat(id) {
+        let hit = null;
+        Object.values(SPB_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
+        return hit;
+      }
+      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
+
+      function cache() {
+        els = {
+          svg: document.querySelector('#spbStage .spb-svg'),
+          bezel: q('spbBezelG'), h: q('spbHourHand'), m: q('spbMinHand'), s: q('spbSecHand'),
+          date: q('spbDate'), crown: q('spbCrownG'),
+          adjBezel: q('spbAdjBezel'), adjDate: q('spbAdjDate'), adjCrown: q('spbAdjCrownV'),
+          digHM: q('digHM'), modeBadge: q('modeBadge'), crownPill: q('crownStatePill'),
+          soundTx: q('spbSoundTx'), heroStatus: q('heroStatusText')
+        };
+      }
+
+      function clickFeedback() {
+        if (!st.sound) return;
+        try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) {}
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t0 = audioCtx.currentTime;
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(2300, t0);
+          g.gain.setValueAtTime(0.045, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.022);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.03);
+        } catch (e) {}
+      }
+
+      function paint() {
+        if (!els.svg) return;
+        const d = nowDate();
+        const dd = new Date(d.getTime() + st.dateAdd * 86400000);
+        const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
+        const hacked = st.crownPos === 2;
+        const ss = hacked ? 0 : ssRaw;
+        const hh = d.getHours(), mm = d.getMinutes();
+        const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
+        const mAng = mm * 6 + ss * 0.1;
+        const sAng = hacked ? 0 : Math.floor(ssRaw * 6); // 6진동: 1초에 6번, 1°씩 스텝
+        if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
+        if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
+        if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);
+        if (els.bezel) els.bezel.setAttribute('transform', `rotate(${-st.bezelClicks * 3} ${CX} ${CY})`);
+        if (els.crown) els.crown.setAttribute('transform', `translate(${st.crownPos * 16},0)`);
+        if (els.date) els.date.textContent = String(dd.getDate());
+      }
+
+      function elapsedText() {
+        if (!st.bezelClicks) return T('bezelZero');
+        const d = nowDate();
+        const minAng = (d.getMinutes() + d.getSeconds() / 60) * 6;
+        const pipAng = (360 - st.bezelClicks * 3) % 360;
+        const diff = (minAng - pipAng + 360) % 360;
+        const mins = Math.round(diff / 6);
+        return `${T('elapsedWord')} ${mins}${T('minUnit')} · ${st.bezelClicks}${T('clickUnit')}`;
+      }
+
+      function renderAdjust() {
+        if (activeWatchId !== 'seiko') return;
+        const d = nowDate();
+        const dd = new Date(d.getTime() + st.dateAdd * 86400000);
+        if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? 'CROWN · SET' : (st.crownPos === 1 ? 'CROWN · DATE' : T('modeAuto'));
+        if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
+        if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos);
+        if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
+        if (els.adjBezel) els.adjBezel.textContent = elapsedText();
+        if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
+        if (els.heroStatus) els.heroStatus.textContent = T('heroStatus');
+      }
+
+      function loop() {
+        if (!st.active) return;
+        const d = new Date();
+        const beat = Math.floor((d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000) * 6);
+        if (beat !== lastBeat) {
+          lastBeat = beat;
+          paint();
+          if (d.getSeconds() !== loop._sec) { loop._sec = d.getSeconds(); renderAdjust(); }
+        }
+        raf = requestAnimationFrame(loop);
+      }
+      function startLoop() { stopLoop(); lastBeat = -1; raf = requestAnimationFrame(loop); }
+      function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+      /* ── 베젤: 120클릭 단방향(반시계) ── */
+      function mod120(n) { return ((Math.round(n) % 120) + 120) % 120; }
+      function setBezel(clicks, silent) {
+        const prev = st.bezelClicks;
+        st.bezelClicks = mod120(clicks);
+        if (!silent && st.bezelClicks !== prev) clickFeedback();
+        paint(); renderAdjust();
+        return st.bezelClicks;
+      }
+      function bezelBy(delta) {
+        // 반시계(+)만 허용. 시계 방향(-)은 단방향 베젤이라 무시
+        if (!st.active) return;
+        if (delta <= 0) return;
+        setBezel(st.bezelClicks + delta);
+      }
+      function initBezelDrag() {
+        if (dragReady) return;
+        const bez = q('spbBezelG');
+        if (!bez) return;
+        dragReady = true;
+        let dragging = false, lastAng = 0, acc = 0, pid = null;
+        const angOf = (e) => {
+          const svg = els.svg || bez.ownerSVGElement;
+          if (!svg || !svg.createSVGPoint) return 0;
+          const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+          const m = svg.getScreenCTM(); if (!m) return 0;
+          const p = pt.matrixTransform(m.inverse());
+          return Math.atan2(p.x - CX, -(p.y - CY)) * 180 / Math.PI; // 12시=0°, 시계 방향 +
+        };
+        bez.addEventListener('pointerdown', (e) => {
+          if (!st.active) return;
+          e.stopPropagation(); e.preventDefault();
+          dragging = true; pid = e.pointerId; lastAng = angOf(e); acc = 0;
+          try { bez.setPointerCapture(pid); } catch (err) {}
+        });
+        bez.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== pid) return;
+          const a = angOf(e);
+          let d = a - lastAng;
+          if (d > 180) d -= 360; if (d < -180) d += 360;
+          lastAng = a;
+          acc += -d;                       // 반시계 = 각도 감소 = 클릭 +
+          if (acc < 0) acc = 0;            // 시계 방향(되돌리기)은 단방향 베젤이라 반영하지 않음
+          while (acc >= 3) { acc -= 3; bezelBy(1); }
+        });
+        const end = () => { if (!dragging) return; dragging = false; acc = 0; try { if (pid != null && bez.releasePointerCapture) bez.releasePointerCapture(pid); } catch (err) {} pid = null; };
+        bez.addEventListener('pointerup', end);
+        bez.addEventListener('pointercancel', end);
+      }
+
+      /* ── 용두: 0/1/2단 ── */
+      function setCrown(pos, silent) {
+        st.crownPos = ((pos % 3) + 3) % 3;
+        if (!silent) clickFeedback();
+        paint(); renderAdjust();
+        return st.crownPos;
+      }
+      function crownNext() { if (!st.active) return; setCrown(st.crownPos + 1); }
+      function crownBy(dir) {
+        if (!st.active) return;
+        if (st.crownPos === 0) { toast(T('crown0Locked')); return; }
+        if (st.crownPos === 1) st.dateAdd += dir;      // 1단: 날짜
+        else st.timeAddMin += dir;                     // 2단: 시각(분)
+        clickFeedback();
+        paint(); renderAdjust();
+      }
+      function resetOffsets() {
+        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0;
+        paint(); renderAdjust();
+      }
+      function toggleSound() {
+        st.sound = !st.sound;
+        if (st.sound) clickFeedback();
+        renderAdjust();
+      }
+      function syncLume(on) { st.lume = !!on; }
+      function setLumeVisual(on) {
+        st.lume = !!on;
+        const hero = document.querySelector('.hero-section');
+        if (hero) hero.classList.toggle('lume', !!on);
+        const btn = document.getElementById('lumeBtn');
+        if (btn) {
+          btn.classList.toggle('on', !!on);
+          const tx = btn.querySelector('.lume-tx'); if (tx) tx.textContent = on ? t('lumeOn') : t('lume');
+        }
+        const hbtn = document.getElementById('heroLumeBtn'); if (hbtn) hbtn.classList.toggle('on', !!on);
+        lumeOn = !!on;
+      }
+
+      /* ── 기능 카드 렌더 ── */
+      function renderFeatGrid() {
+        const grid = document.getElementById('featGrid'); if (!grid) return;
+        const list = SPB_FEATURES[activeCat] || [];
+        const sw = t('stepsWord');
+        grid.innerHTML = list.map(f => {
+          const fx = tFeatX(f.id);
+          const nm = tFeatN(f.id);
+          const n = f.steps.length;
+          const isRun = demoId === f.id;
+          const cur = isRun ? Math.min(n - 1, Math.max(0, demoIdx)) : -1;
+          const dots = f.steps.map((_, i) => `<i class="${isRun && i === cur ? 'on' : ''}"></i>`).join('<b class="sdash"></b>');
+          const stxt = isRun ? stepLabel(cur + 1, n, '') : `${n} ${sw}`;
+          return `
+          <button class="feat-btn ${isRun ? 'running' : ''}" onclick="startDemo('${f.id}')">
+            <div class="feat-top">
+              <span class="feat-name">${nm}</span>
+              <span class="feat-key">${fx ? fx[0] : f.key}</span>
+            </div>
+            <div class="feat-desc">${fx ? fx[1] : ''}</div>
+            <div class="feat-stepdots ${isRun ? 'live' : ''}"><span class="sdots">${dots}</span><span class="stxt">${stxt}</span></div>
+          </button>`;
+        }).join('');
+      }
+
+      /* ── 시연 엔진 ── */
+      function showStep() {
+        const f = findFeat(demoId); const stp = demoSteps[demoIdx]; if (!f || !stp) return;
+        applyStep(stp);
+        demoStepPill.dataset.done = '';
+        demoStepPill.textContent = 'LIVE';
+        const fx = tFeatX(f.id);
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoCaption.textContent = capOf(demoId, demoIdx);
+        setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
+        renderFeatGrid();
+      }
+      function schedule() {
+        clearTimeout(demoT);
+        if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
+        const stp = demoSteps[demoIdx];
+        demoT = setTimeout(() => {
+          if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
+          else {
+            demoStepPill.dataset.done = '1'; demoStepPill.textContent = t('doneWord');
+            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+          }
+        }, (stp.dur || 1600) * speedMul);
+      }
+      function applyStep(stp) {
+        if (typeof stp.crown === 'number') st.crownPos = stp.crown;
+        if (typeof stp.bezel === 'number') st.bezelClicks = mod120(stp.bezel);
+        if (stp.dateBy) st.dateAdd += stp.dateBy;
+        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
+        if (stp.crown !== undefined || stp.bezel !== undefined || stp.dateBy || stp.timeBy) clickFeedback();
+        paint(); renderAdjust();
+      }
+      function startDemo(id) {
+        const f = findFeat(id); if (!f) return;
+        clearTimeout(demoT);
+        demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
+        setPlayIcon(false);
+        showStep(); schedule();
+      }
+      function togglePlayPause() {
+        if (!demoId) return;
+        demoPaused = !demoPaused; setPlayIcon(demoPaused);
+        if (demoPaused) clearTimeout(demoT); else schedule();
+      }
+      function stepDemo(delta) {
+        if (!demoId || !demoSteps.length) return;
+        clearTimeout(demoT);
+        demoPaused = true; setPlayIcon(true);
+        demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
+        showStep();
+      }
+      function stopDemo() { clearTimeout(demoT); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; }
+      function setSpeed() { if (demoId && !demoPaused) schedule(); }
+
+      function resetLive() {
+        clearTimeout(demoT);
+        demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
+        setPlayIcon(false);
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
+        setLumeVisual(false);
+        demoTitle.textContent = T('liveTitle');
+        demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE';
+        demoCaption.textContent = T('capIdle');
+        setLeftNote('LIVE', T('liveTitle'));
+        renderFeatGrid(); renderAdjust(); paint();
+      }
+
+      function onLang() {
+        if (!st.active) return;
+        const f = demoId ? findFeat(demoId) : null;
+        if (f) {
+          const fx = tFeatX(f.id);
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoCaption.textContent = capOf(demoId, demoIdx);
+          setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
+        } else {
+          demoTitle.textContent = T('liveTitle');
+          demoCaption.textContent = T('capIdle');
+          setLeftNote('LIVE', T('liveTitle'));
+          if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+        }
+        renderFeatGrid(); renderAdjust();
+      }
+
+      function activate() {
+        if (!els.svg) cache();
+        st.active = true;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
+        initBezelDrag();
+        startLoop();
+        resetLive();
+      }
+      function deactivate() {
+        st.active = false; stopLoop(); stopDemo();
+      }
+      function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
+
+      return {
+        ready: true,
+        activate, deactivate, onSecond, onLang,
+        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive,
+        bezelBy, setBezel, crownNext, crownBy, setCrown, resetOffsets, toggleSound, syncLume, findFeat, capOf,
+        tFeatN, tFeatX,
+        getState: () => Object.assign({}, st)
+      };
+    })();
+
     /* ── 초기화: 저장값 복원 + UI ── */
     (function initV22() {
       loadState();
@@ -3975,6 +4703,7 @@
       setLeftNote('LIVE', t('liveTitle'));
       if (lnBody) lnBody.textContent = t('capIdle');
       updateLiveClocks();
+      if (typeof applyWatchUI === 'function') applyWatchUI();
     })();
 
     /* ══════════════════════════════════════════════════════════
@@ -3991,9 +4720,17 @@
     }
 
     const VIEW_CLASSES = ['view-hero', 'view-adjust', 'view-guide', 'view-care'];
+    function resetWatchZoomToDefault() {
+      watchZoom = 1; panX = 0; panY = 0;
+      if (typeof watchZoomWrap !== 'undefined' && watchZoomWrap) watchZoomWrap.style.transition = '';
+      document.querySelectorAll('.zoom-pill button').forEach(b => b.classList.toggle('active', Number(b.dataset.zoom) === 1));
+      applyZoomTransform();
+    }
     function setView(v) {
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.add('view-' + v);
+      /* v30: 홈(hero)에는 배율 컨트롤이 없으므로 hero로 돌아올 때는 항상 1x·팬 0으로 되돌린다 */
+      if (v === 'hero') resetWatchZoomToDefault();
     }
 
     /* v28: 시트 열기/닫기 애니메이션 상태
@@ -4122,9 +4859,63 @@
       carrera: '까레라'
     };
     function tapCollection(id) {
-      if (id === 'f950') { toast(t('toastF950')); return; }
-      if (id === 'seiko') { toast(t('toastSeiko')); return; }
+      if (id === 'f950' || id === 'seiko') {
+        if (activeWatchId === id) { toast(t(id === 'seiko' ? 'toastSeiko' : 'toastF950')); return; }
+        setActiveWatch(id);
+        return;
+      }
       if (PRO_WATCHES[id]) startProPreview(id);
+    }
+    /* v30: 시계 전환 — F950 상태(16기능·48단계·설정)는 그대로 보존하고 화면만 바꾼다 */
+    function setActiveWatch(id) {
+      if (id !== 'f950' && id !== 'seiko') return;
+      clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
+      if (typeof SPB !== 'undefined') SPB.stopDemo();
+      cancelSheetMotion(); isClosing = false;
+      VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
+      document.body.classList.add('view-hero');
+      activeWatchId = id;
+      saveState();
+      applyWatchUI();
+    }
+    function applyWatchUI() {
+      if (typeof SPB === 'undefined' || !SPB.ready) return;
+      const spb = activeWatchId === 'seiko';
+      document.body.classList.toggle('watch-spb', spb);
+      document.body.classList.toggle('watch-f950', !spb);
+      document.querySelectorAll('.col-item').forEach(el => el.classList.toggle('active', el.dataset.id === activeWatchId));
+      const w = WATCHES.find(x => x.id === activeWatchId) || WATCHES[0];
+      const b1 = document.querySelector('.hdr-brand .b1'), b2 = document.querySelector('.hdr-brand .b2');
+      if (b1) b1.textContent = w.brand;
+      if (b2) b2.textContent = w.model;
+      const hsT1 = document.querySelector('.hdr-sheet .t1');
+      if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : 'Citizen Attesa F950';
+      const hm = document.getElementById('heroModel');
+      if (hm) hm.textContent = w.hero || w.short;
+      try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : 'Watch Box — CITIZEN ATTESA F950'; } catch (e) {}
+      const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume', 'spbCatSpec'] : ['catSat', 'catSet', 'catMeasure', 'catStatus'];
+      document.querySelectorAll('.cat-chip').forEach((c, i) => {
+        const sp = c.querySelector('span'); if (sp && catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); }
+      });
+      document.querySelectorAll('.sheet-tabs .st-btn').forEach(b => {
+        if (!/tabCare/.test(b.dataset.i18n || '')) return;
+        b.dataset.i18n = spb ? 'tabCareShort' : 'tabCare';
+        b.textContent = t(b.dataset.i18n);
+      });
+      if (spb) {
+        handsFrozen = false; overrideHands = false;
+        lightHardware(null);
+        if (interactMode === 'manual') setInteractMode('auto');
+        SPB.activate();
+        renderWatchSlots();
+      } else {
+        SPB.deactivate();
+        if (interactMode === 'manual') setInteractMode('auto');
+        document.querySelectorAll('.cat-chip span').forEach((sp, i) => { if (catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); } });
+        resetToLive();
+        setCrownVisual(0);
+        renderWatchSlots();
+      }
     }
     let proTimer = null;
     function startProPreview(id) {
