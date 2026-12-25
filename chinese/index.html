@@ -367,12 +367,12 @@ try{
     <div class="msg" id="msg">불러오는 중…</div>
 
     <section id="s1" hidden>
-      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 접기</button><button class="all" id="toggleKoDlg" type="button">해석 접기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
+      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="toggleKoDlg" type="button">해석 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
       <div id="dialogue"></div>
     </section>
 
     <section id="s3" hidden>
-      <h2><span class="n">2</span>해석 <span class="tools"><button class="all" id="toggleTr" type="button">해석 접기</button></span></h2>
+      <h2><span class="n">2</span>해석 <span class="tools"><button class="all" id="toggleTr" type="button">해석 보기</button></span></h2>
       <div id="translation"></div>
     </section>
 
@@ -738,7 +738,7 @@ try{
     var b = $('togglePy');
     if (b){
       b.classList.toggle('on', showPinyin);
-      b.textContent = showPinyin ? '병음 보기' : '병음 접기';
+      b.textContent = showPinyin ? '병음 접기' : '병음 보기';
     }
     Array.prototype.forEach.call($('dialogue').querySelectorAll('.line-py'), function(el){
       el.hidden = !showPinyin;
@@ -748,7 +748,7 @@ try{
     var b = $('toggleKoDlg');
     if (b){
       b.classList.toggle('on', showKoDlg);
-      b.textContent = showKoDlg ? '해석 보기' : '해석 접기';
+      b.textContent = showKoDlg ? '해석 접기' : '해석 보기';
     }
     Array.prototype.forEach.call($('dialogue').querySelectorAll('.line-ko'), function(el){
       el.hidden = !showKoDlg;
@@ -758,7 +758,7 @@ try{
     var b = $('toggleTr');
     if (b){
       b.classList.toggle('on', showTranslation);
-      b.textContent = showTranslation ? '해석 보기' : '해석 접기';
+      b.textContent = showTranslation ? '해석 접기' : '해석 보기';
     }
     if ($('translation')) $('translation').hidden = !showTranslation;
   }
