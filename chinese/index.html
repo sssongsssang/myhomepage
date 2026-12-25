@@ -954,6 +954,7 @@ try{
       $('msg').textContent = '아직 리포트가 없어요.';
       return;
     }
+    D = data;
     latest = data.today || data.latest.date;
     mergeSaved(data.saved);
     var saved = '';
