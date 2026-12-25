@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v30';
+const CACHE_NAME = 'attesa-f950-v31';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,7 @@ const ASSETS = [
   './thumbs/moon.webp',
   './thumbs/royal.webp',
   './thumbs/carrera.webp',
-  './manifest.webmanifest?v=30'
+  './manifest.webmanifest?v=31'
 ];
 
 self.addEventListener('install', (e) => {
@@ -35,10 +35,12 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-/* v29: 정적 에셋 Cache-First + 백그라운드 갱신(Stale-While-Revalidate)
-   - 캐시가 있으면 즉시 그대로 응답(첫 페인트 때 재도착·재페인팅으로 인한 깜빡임 제거)
-   - 동시에 네트워크에서 새 사본을 받아 다음 방문용으로 조용히 갱신
-   - 캐시에 없는 첫 요청만 네트워크를 기다리고, 내비게이션 실패 시 캐시된 index.html로 폴백 */
+/* v31: 하이브리드 전략 — 배포 직후 한 번에 최신 화면 + 시계 깜빡임 0
+   - HTML / 내비게이션(req.mode === 'navigate' 또는 index.html): Network-First
+     · 네트워크에서 항상 최신 HTML을 받아 즉시 표시(+캐시 갱신), 오프라인/실패 시에만 캐시 폴백
+     · v30에서 Cache-First라 새 버전이 두 번째 방문에야 보이던 문제 해결
+   - 정적 이미지·아이콘·썸네일(*.webp, *.png, *.svg): Cache-First + 백그라운드 갱신(SWR)
+     · 캐시가 있으면 즉시 그대로 응답 → 첫 페인트 때 재도착·재페인팅으로 인한 깜빡임 0 */
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -46,15 +48,36 @@ self.addEventListener('fetch', (e) => {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
 
+  const path = url.pathname;
+  const isHtml = req.mode === 'navigate' || /\/f950\/(index\.html)?$/.test(path);
+
+  if (isHtml) {
+    /* Network-First: HTML은 항상 네트워크 우선, 실패(오프라인) 시 캐시 폴백 */
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res && res.ok && res.type === 'basic') {
+          cache.put('./index.html', res.clone()).catch(() => {});
+        }
+        return res;
+      } catch (err) {
+        const cached = await cache.match('./index.html');
+        if (cached) return cached;
+        return Response.error();
+      }
+    })());
+    return;
+  }
+
+  /* 정적 에셋(이미지·아이콘·매니페스트 등): Cache-First + Stale-While-Revalidate */
   e.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const isNav = req.mode === 'navigate';
-    let cached = await cache.match(req, { ignoreSearch: true });
-    if (!cached && isNav) cached = await cache.match('./index.html');
+    const cached = await cache.match(req, { ignoreSearch: false }) || await cache.match(req, { ignoreSearch: true });
 
     const network = fetch(req).then((res) => {
       if (res && res.ok && res.type === 'basic') {
-        cache.put(isNav ? './index.html' : req, res.clone()).catch(() => {});
+        cache.put(req, res.clone()).catch(() => {});
       }
       return res;
     }).catch(() => null);
@@ -65,6 +88,6 @@ self.addEventListener('fetch', (e) => {
     }
     const fresh = await network;
     if (fresh) return fresh;
-    return (await cache.match('./index.html')) || Response.error();
+    return Response.error();
   })());
 });

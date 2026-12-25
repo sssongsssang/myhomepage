@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=30">
+  <link rel="manifest" href="manifest.webmanifest?v=31">
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -61,69 +61,13 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      overscroll-behavior-y: none;
+      /* v31: view-hero에서는 안드로이드/크롬 기본 네이티브 PTR이 동작하도록 auto, 시트 뷰(view-adjust/guide/care)에서만 none */
+      overscroll-behavior-y: auto;
       background: var(--carbon);
     }
+    html { overscroll-behavior-y: auto; }
+    body.view-adjust, body.view-guide, body.view-care { overscroll-behavior-y: none; }
     button { font-family: inherit; }
-
-    /* ── 당겨서 새로고침 (Pull-to-Refresh) 상단 인디케이터 ── */
-    .ptr {
-      position: fixed;
-      top: calc(env(safe-area-inset-top) + 10px);
-      left: 50%;
-      z-index: 210;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 32px;
-      padding: 0 14px 0 9px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(40, 45, 52, 0.92) 0%, rgba(18, 20, 24, 0.95) 100%);
-      border: 1px solid rgba(140, 149, 159, 0.38);
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        inset 0 0 0 1px rgba(217, 164, 65, 0.08);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
-      backdrop-filter: blur(12px) saturate(120%);
-      color: #d7dde4;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.25px;
-      line-height: 1;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, -54px);
-      will-change: transform, opacity;
-      transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .ptr-ico {
-      flex: 0 0 18px;
-      width: 18px; height: 18px;
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #aab3bd;
-      transition: color 0.16s ease;
-    }
-    .ptr-ico svg {
-      width: 16px; height: 16px;
-      display: block;
-      transform: rotate(var(--ptr-rot, 0deg));
-    }
-    .ptr.armed {
-      border-color: rgba(217, 164, 65, 0.62);
-      color: #efe1bf;
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
-        0 0 16px rgba(217, 164, 65, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 0 0 1px rgba(217, 164, 65, 0.18);
-    }
-    .ptr.armed .ptr-ico { color: var(--amber); }
-    .ptr.loading .ptr-ico { color: var(--amber); }
-    .ptr.loading .ptr-ico svg { animation: ptrSpin 0.85s linear infinite; }
-    .ptr.snap { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease; }
-    @keyframes ptrSpin { to { transform: rotate(360deg); } }
 
     /* ── 상단 헤더 ── */
     .wb-header {
@@ -1573,6 +1517,215 @@
     #sheetGuide .feat-grid { gap: 6px; }
     #sheetGuide .feat-btn { scroll-snap-align: start; }
     #sheetGuide .feat-scroll::-webkit-scrollbar { width: 0; height: 0; }
+
+    /* ══════════════════════════════════════════════════════════════
+       v31 (2026-12-25): 시안 1:1 색감 — 샴페인-브론즈·브러시드 건메탈 팔레트,
+       핫스팟 발광 링 + 지시선 + 원형 배지, 균일 카드 높이, 시계 FLIP 전환
+       ══════════════════════════════════════════════════════════════ */
+    /* 0) view-hero는 네이티브 PTR 허용(세로 스크롤 제스처), 시트 뷰는 차단 */
+    body.view-hero .hero-section, body.view-hero .watch-zone { touch-action: pan-y; }
+
+    /* 1) 시계 톤 — hero-watch.webp 자체 톤매핑(그림자 리프트 + 하이라이트 압축)과 함께 CSS 필터 제거 */
+    .watch-stage img { filter: none; }
+    body.view-hero .watch-stage img { filter: none; }
+    /* 시계 뒤 은은한 중앙 원형 웜 티타늄 스포트라이트(경계선 0) */
+    .watch-zone, body.view-adjust .watch-zone, body.view-guide .watch-zone {
+      background: radial-gradient(54% 46% at 50% 47%, rgba(150, 140, 122, 0.16) 0%, rgba(86, 84, 78, 0.06) 54%, rgba(16, 18, 21, 0) 82%) !important;
+    }
+    .watch-zone::before {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.18) 46%, rgba(0, 0, 0, 0) 74%) !important;
+    }
+
+    /* 2) 핫스팟 — B·A 샴페인 골드 발광 링 / Crown 실버-화이트 발광 링 */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn {
+      color: transparent !important;
+      background: radial-gradient(circle at 50% 46%, rgba(240, 214, 166, 0.16) 0%, rgba(232, 200, 140, 0.10) 62%, rgba(232, 200, 140, 0.06) 100%) !important;
+      border: 1.5px solid rgba(242, 218, 174, 0.92) !important;
+      box-shadow: 0 0 5px rgba(240, 208, 150, 0.42), 0 0 12px rgba(228, 186, 116, 0.16), inset 0 0 6px rgba(240, 214, 166, 0.16) !important;
+    }
+    body.view-adjust .hw-btn::before, body.view-guide .hw-btn::before {
+      content: ''; position: absolute; inset: -11px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 208, 150, 0.03) 0%, rgba(240, 208, 150, 0.07) 42%, rgba(240, 210, 156, 0.24) 56%, rgba(236, 198, 132, 0.13) 68%, rgba(232, 192, 128, 0.04) 84%, rgba(232, 192, 128, 0) 100%);
+      pointer-events: none; z-index: -1;
+    }
+    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown {
+      background: radial-gradient(circle at 50% 46%, rgba(226, 233, 240, 0.14) 0%, rgba(220, 228, 236, 0.09) 62%, rgba(220, 228, 236, 0.05) 100%) !important;
+      border-color: rgba(232, 238, 244, 0.92) !important;
+      box-shadow: 0 0 5px rgba(222, 232, 242, 0.40), 0 0 12px rgba(200, 214, 230, 0.16), inset 0 0 6px rgba(226, 233, 240, 0.14) !important;
+    }
+    body.view-adjust .hw-btn.crown::before, body.view-guide .hw-btn.crown::before {
+      background: radial-gradient(circle, rgba(224, 232, 242, 0.03) 0%, rgba(224, 232, 242, 0.06) 42%, rgba(228, 236, 246, 0.22) 56%, rgba(214, 226, 240, 0.12) 68%, rgba(210, 222, 236, 0.04) 84%, rgba(210, 222, 236, 0) 100%);
+    }
+    body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
+    body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active {
+      background: radial-gradient(circle at 50% 46%, rgba(246, 222, 174, 0.34) 0%, rgba(232, 200, 140, 0.24) 70%, rgba(232, 200, 140, 0.16) 100%) !important;
+      border-color: rgba(250, 228, 186, 0.98) !important;
+      box-shadow: 0 0 10px rgba(240, 208, 150, 0.70), 0 0 24px rgba(232, 186, 116, 0.40), inset 0 0 8px rgba(240, 214, 166, 0.26) !important;
+    }
+    body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
+    body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active {
+      background: radial-gradient(circle at 50% 46%, rgba(232, 240, 248, 0.30) 0%, rgba(220, 228, 236, 0.20) 70%, rgba(220, 228, 236, 0.14) 100%) !important;
+      border-color: rgba(242, 246, 250, 0.98) !important;
+      box-shadow: 0 0 10px rgba(222, 232, 242, 0.66), 0 0 24px rgba(200, 214, 230, 0.38), inset 0 0 8px rgba(226, 233, 240, 0.24) !important;
+    }
+    /* 지시선(링 → 배지) */
+    .hw-leader { transition: opacity 0.18s ease; }
+    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group { display: none !important; }
+    .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
+    /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
+    .hw-tag {
+      min-width: 24px; height: 24px; padding: 0; border-radius: 50%;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1px;
+      transition: opacity 0.18s ease;
+    }
+    .hw-tag.gold {
+      border: 1.5px solid rgba(200, 178, 148, 0.95) !important;
+      background: radial-gradient(circle at 50% 38%, rgba(122, 105, 80, 0.96) 0%, rgba(96, 82, 63, 0.96) 100%) !important;
+      color: #f0e7da !important;
+      box-shadow: 0 0 10px rgba(226, 186, 124, 0.26), inset 0 1px 0 rgba(255, 236, 208, 0.18), 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+    }
+    .hw-tag.silver {
+      border: 1.5px solid rgba(150, 156, 165, 0.92) !important;
+      background: radial-gradient(circle at 50% 38%, rgba(64, 68, 76, 0.96) 0%, rgba(47, 51, 58, 0.96) 100%) !important;
+      color: #c9ccd1 !important;
+      box-shadow: 0 0 10px rgba(180, 190, 200, 0.14), 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+    }
+    .hw-tag.crown-label {
+      min-width: 0; height: auto; padding: 0; border: none !important; border-radius: 0;
+      background: transparent !important; box-shadow: none !important;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.2px;
+      color: #aeb2b9 !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3) 시트 UI 팔레트 — 헤더 GUIDE 캡슐 · LIVE 바 · 컨트롤 · 카테고리 · 기능 카드 */
+    .hdr-badge, .hdr-badge.guide {
+      color: #cdd1d6 !important;
+      background: linear-gradient(180deg, rgba(72, 78, 86, 0.92) 0%, rgba(46, 51, 58, 0.94) 100%) !important;
+      border: 1px solid rgba(156, 164, 174, 0.55) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    }
+    /* LIVE 바: 차분한 샴페인-브론즈 */
+    .live-box {
+      border: 1px solid rgba(200, 176, 138, 0.74) !important;
+      background: linear-gradient(180deg, rgba(64, 58, 48, 0.88) 0%, rgba(48, 45, 38, 0.92) 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.18), inset 0 0 0 1px rgba(190, 164, 124, 0.06), 0 0 14px rgba(190, 150, 95, 0.10) !important;
+    }
+    .live-pill {
+      color: #e3bd88 !important;
+      background: linear-gradient(180deg, rgba(140, 108, 66, 0.62) 0%, rgba(104, 80, 50, 0.68) 100%) !important;
+      border: 1px solid rgba(196, 166, 124, 0.82) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.22) !important;
+    }
+    .live-pill::before { background: #e0b681 !important; box-shadow: 0 0 6px rgba(224, 182, 129, 0.85) !important; }
+    .demo-title { color: #f1f2f3 !important; }
+    /* 컨트롤 바: 브러시드 다크 건메탈 베벨 */
+    .ctrl-bar {
+      background: linear-gradient(180deg, rgba(37, 41, 47, 0.96) 0%, rgba(32, 35, 41, 0.96) 52%, rgba(29, 32, 37, 0.96) 100%) !important;
+      border: 1px solid rgba(150, 160, 174, 0.28) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+    }
+    .ctrl-bar .speed-select, .speed-select {
+      background: linear-gradient(180deg, rgba(54, 59, 66, 0.94) 0%, rgba(40, 44, 50, 0.96) 100%) !important;
+      border: 1px solid rgba(150, 160, 172, 0.46) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+      color: #c5ccd4 !important;
+    }
+    .speed-select select { color: #d3d9df !important; }
+    /* 모드 스위치 */
+    .mode-switch {
+      border: 1px solid rgba(150, 160, 174, 0.26) !important;
+      background: linear-gradient(180deg, rgba(36, 40, 46, 0.84), rgba(26, 29, 34, 0.88)) !important;
+    }
+    .ms-btn { color: #8d96a1; }
+    .ms-btn.active {
+      background: linear-gradient(180deg, rgba(80, 86, 92, 0.94) 0%, rgba(72, 66, 54, 0.96) 100%) !important;
+      border-color: rgba(190, 170, 140, 0.58) !important;
+      color: #f3eee4 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -6px 8px -6px rgba(200, 165, 110, 0.25) !important;
+    }
+    /* 카테고리 칩 */
+    .cat-chips {
+      border: 1px solid rgba(150, 160, 174, 0.26) !important;
+      background: linear-gradient(180deg, rgba(31, 35, 40, 0.92), rgba(27, 30, 35, 0.94)) !important;
+    }
+    .cat-chip { color: #8b939d !important; }
+    .cat-chip.active {
+      background: linear-gradient(180deg, #4c5157 0%, #3d4247 42%, #47443b 100%) !important;
+      border-color: rgba(186, 168, 140, 0.50) !important;
+      color: #f4f2ec !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 -7px 9px -6px rgba(206, 168, 112, 0.30), 0 0 12px rgba(186, 150, 95, 0.12) !important;
+    }
+    /* 기능 카드: 전 탭 균일 고정 높이 68px + 타이트한 내부 간격 */
+    .feat-btn {
+      height: 68px !important; min-height: 68px !important; max-height: 68px !important;
+      box-sizing: border-box; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 7px 12px 7px 15px !important;
+      background: linear-gradient(180deg, rgba(35, 38, 43, 0.94) 0%, rgba(27, 30, 35, 0.96) 100%) !important;
+      border: 1px solid rgba(130, 140, 154, 0.26) !important;
+      border-top-color: rgba(168, 178, 192, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+      border-radius: 12px;
+    }
+    .feat-btn .feat-top { min-width: 0; flex: 0 0 auto; }
+    .feat-btn .feat-top .feat-name {
+      display: block !important; min-width: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.2; font-size: 12.5px; font-weight: 700; color: #f2f4f6;
+    }
+    .feat-btn .feat-key { padding: 1px 6px !important; line-height: 1.3 !important; font-size: 9px !important; font-weight: 800; color: #c3cad2 !important; border: 1px solid rgba(150, 160, 172, 0.45) !important; border-radius: 6px !important; background: rgba(255, 255, 255, 0.03) !important; box-shadow: none !important; }
+    .feat-btn .feat-desc {
+      flex: 0 0 auto; margin-top: 2px !important;
+      font-size: 10.5px !important; line-height: 1.25 !important; color: #98a1ab !important;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .feat-btn .feat-stepdots { flex: 0 0 auto; margin-top: 3px !important; height: 12px; line-height: 1; font-size: 9px !important; color: #8d96a1 !important; }
+    .feat-btn .feat-stepdots .sdots { height: 12px; }
+    .feat-btn .feat-stepdots i { width: 5px !important; height: 5px !important; background: rgba(140, 149, 159, 0.5); }
+    /* 활성(시연 중) 카드: 왼쪽 골드 발광 바 + 웜 앰비언트 */
+    .feat-btn.running {
+      border-color: rgba(200, 174, 138, 0.50) !important;
+      border-top-color: rgba(214, 190, 152, 0.56) !important;
+      background:
+        linear-gradient(90deg, rgba(150, 120, 80, 0.34) 0%, rgba(86, 74, 56, 0.42) 14%, rgba(52, 50, 46, 0.72) 38%, rgba(44, 46, 49, 0.90) 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.14), inset 14px 0 20px -14px rgba(224, 180, 120, 0.42), 0 0 14px rgba(200, 160, 100, 0.10) !important;
+    }
+    .feat-btn.running::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      border-radius: 12px 0 0 12px;
+      background: linear-gradient(180deg, #9c8462 0%, #e8c08a 34%, #f7d19d 52%, #ddb782 72%, #937c60 100%) !important;
+      box-shadow: 0 0 12px rgba(236, 196, 133, 0.72) !important;
+    }
+    .feat-btn.running .feat-name { color: #f6f2e9 !important; }
+    .feat-btn.running .feat-desc { color: #b9b4a8 !important; }
+    .feat-btn.running .feat-stepdots { color: #a59e90 !important; }
+    .feat-btn.running .feat-key {
+      border-color: rgba(198, 172, 136, 0.72) !important;
+      color: #e9ca93 !important;
+      background: rgba(150, 120, 80, 0.20) !important;
+      box-shadow: none !important;
+    }
+    .feat-btn.running .feat-stepdots i.on { background: #e9c58c !important; box-shadow: 0 0 7px rgba(233, 197, 140, 0.9) !important; }
+
+    /* 시트 조작/관리 패널의 청록(teal) 포인트 → 샴페인-브론즈·건메탈 통일 */
+    .hero-badge {
+      color: #d5dae0; background: rgba(70, 76, 84, 0.55); border-color: rgba(156, 164, 174, 0.5);
+    }
+    .dc-btn:active, .dc-btn.lit { border-color: rgba(200, 174, 138, 0.72); background: rgba(150, 120, 80, 0.20); }
+    .seg button.active { background: rgba(150, 120, 80, 0.28); color: #f3e7d2; }
+    .mbtn:active { background: rgba(150, 120, 80, 0.22); }
+    .mbtn.a, .mbtn.b { border-color: rgba(190, 168, 136, 0.5); }
+    .check-row.done .check-box { background: rgba(150, 120, 80, 0.30); border-color: rgba(200, 174, 138, 0.72); color: #f3e7d2; }
+    .pill-tag.active { background: rgba(150, 120, 80, 0.22); border-color: rgba(200, 174, 138, 0.58); color: #f3e7d2; }
+    .city-row.active { background: rgba(150, 120, 80, 0.18); }
+    .wc-slot.active { background: rgba(150, 120, 80, 0.18); border-color: rgba(200, 174, 138, 0.55); color: #fff; }
+    .wc-slot.active .wc-dot { background: #e0b681; box-shadow: 0 0 6px #e0b681; }
+
+    /* 4) 시계 FLIP 전환: 전환 중에만 clip 해제·will-change */
+    .hero-section.watch-morph, .hero-section.watch-morph .watch-zone { overflow: visible !important; }
+    .watch-zoom-wrap.is-morphing { will-change: transform; z-index: 6; }
   </style>
 </head>
 <body class="view-hero">
@@ -1580,24 +1733,14 @@
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="icoSilver" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="45%" stop-color="#d3dae2"/>
-        <stop offset="100%" stop-color="#8d97a4"/>
+        <stop offset="0%" stop-color="#e2e7ec"/>
+        <stop offset="45%" stop-color="#aeb6c0"/>
+        <stop offset="100%" stop-color="#79838f"/>
       </linearGradient>
     </defs>
   </svg>
 
   <!-- 당겨서 새로고침 상단 인디케이터 (다크 카본 + 샴페인 골드) -->
-  <div class="ptr" id="ptr" role="status" aria-live="polite" aria-hidden="true">
-    <span class="ptr-ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="23 4 23 10 17 10"></polyline>
-        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-      </svg>
-    </span>
-    <span class="ptr-tx" id="ptrTx">당겨서 새로고침</span>
-  </div>
-
   <!-- 상단 헤더: 히어로에서는 "Watch Box", 시트(Adjust/Guide)에서는 뒤로가기 + 모델명 + 배지 -->
   <header class="wb-header">
     <div class="hdr-hero">
@@ -1726,6 +1869,11 @@
                     style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.4px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;">16</text>
             </g>
 
+            <!-- v31: B·A 핫스팟 지시선 (발광 링 가장자리 → 원형 배지 가장자리). B=샴페인 골드 / A=실버 그레이 -->
+            <g id="hwLeaders" class="hw-leader-group">
+              <line id="hwLeaderB" class="hw-leader gold" x1="1011.8" y1="389.6" x2="1070.5" y2="363.0" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              <line id="hwLeaderA" class="hw-leader silver" x1="1012.5" y1="970.9" x2="1071.7" y2="996.1" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+            </g>
             <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
               <circle id="hwGlowB" class="hw-glow" cx="940" cy="422" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
@@ -1816,9 +1964,9 @@
             <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag gold f950-only" style="left:105.7%; top:28.4%;">B</span>
-          <span class="hw-tag silver f950-only" style="left:118.6%; top:45.8%;">Crown</span>
-          <span class="hw-tag gold f950-only" style="left:105.7%; top:63.3%;">A</span>
+          <span class="hw-tag gold f950-only" style="left:107.3%; top:22.4%;">B</span>
+          <span class="hw-tag silver crown-label f950-only" style="left:111.5%; top:45.8%;">Crown</span>
+          <span class="hw-tag silver f950-only" style="left:107.4%; top:69.0%;">A</span>
           <div class="watch-stage spb-stage" id="spbStage"><svg class="spb-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <linearGradient id="spbSteel" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#f2f5f8"/><stop offset="28%" stop-color="#bcc5cf"/>
@@ -2273,7 +2421,7 @@
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
         proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
         toastF950:'지금 착용 중인 F950입니다', toastSeiko:'지금 착용 중인 세이코 SPB143입니다', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
-        ptrPull:'당겨서 새로고침', ptrRelease:'놓으면 새로고침', ptrLoading:'새로고침 중…',
+       
         ariaLang:'언어 선택', ariaAlarm:'알림', ariaBack:'뒤로 가기', ariaInfo:'정보',
         ariaHotB:'B 버튼 (2시): 짧게=배터리, 길게=GPS 수신', ariaHotCrown:'용두 (3시): 탭=단수 변경', ariaHotA:'A 버튼 (4시): 짧게=수신 결과, 길게=초고속 수신',
         ariaLume:'야광', ariaZoom:'시계 배율', zoom1Title:'기본 크기 (1배)', zoom125Title:'1.25배 (다시 누르면 1x)', zoom15Title:'1.5배 (다시 누르면 1x)',
@@ -2310,7 +2458,7 @@
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
         proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
         toastF950:'F950 is the watch on your wrist now', toastSeiko:'SPB143 is the watch on your wrist now', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
-        ptrPull:'Pull to refresh', ptrRelease:'Release to refresh', ptrLoading:'Refreshing…',
+       
         ariaLang:'Language', ariaAlarm:'Notifications', ariaBack:'Back', ariaInfo:'Info',
         ariaHotB:'B button (2 o’clock): short = battery, long = GPS sync', ariaHotCrown:'Crown (3 o’clock): tap = change position', ariaHotA:'A button (4 o’clock): short = RX result, long = rapid time sync',
         ariaLume:'Lume', ariaZoom:'Watch zoom', zoom1Title:'Default size (1×)', zoom125Title:'1.25× (tap again for 1×)', zoom15Title:'1.5× (tap again for 1×)',
@@ -2347,7 +2495,7 @@
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
         proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
         toastF950:'現在着用中のF950です', toastSeiko:'現在着用中のセイコー SPB143です', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
-        ptrPull:'引いて更新', ptrRelease:'離して更新', ptrLoading:'更新中…',
+       
         ariaLang:'言語を選択', ariaAlarm:'通知', ariaBack:'戻る', ariaInfo:'情報',
         ariaHotB:'Bボタン（2時）：短押し＝バッテリー、長押し＝GPS受信', ariaHotCrown:'リューズ（3時）：タップ＝段数切替', ariaHotA:'Aボタン（4時）：短押し＝受信結果、長押し＝高速時刻受信',
         ariaLume:'夜光', ariaZoom:'時計の倍率', zoom1Title:'標準サイズ（1倍）', zoom125Title:'1.25倍（再タップで1×）', zoom15Title:'1.5倍（再タップで1×）',
@@ -2622,11 +2770,6 @@
       }
       if (typeof updateLiveClocks === 'function') updateLiveClocks();
       if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.onLang();
-      const ptrEl = document.getElementById('ptr');
-      if (ptrEl) {
-        const ptrTx = document.getElementById('ptrTx');
-        if (ptrTx) ptrTx.textContent = t(ptrEl.classList.contains('loading') ? 'ptrLoading' : (ptrEl.classList.contains('armed') ? 'ptrRelease' : 'ptrPull'));
-      }
     }
     /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
     function updatePlayAria() {
@@ -4108,22 +4251,38 @@
     }
 
     /* ── 야광 보기 ── */
+    /* v31: hero-watch.webp(1060×1484)에서 12개 시 인덱스의 실제 중심·방향·길이·두께를 픽셀 실측
+       - 2·4·8시는 긴 인덱스(길이 ~77), 3·9시는 서브다이얼 옆 짧은 사각 인덱스(길이 ~33), 6시는 서브다이얼 자리라 인덱스 없음
+       - 각 인덱스의 실제 중심 (x,y) 와 PCA로 측정한 방향 a(12시=0, 시계방향)로 rect를 그대로 올려 똑같이 발광 */
+    const LUME_IDX = [
+      { x: 485.0, y: 379.2, a: 0.5,   len: 62,   w: 26 },   /* 12시 */
+      { x: 637.0, y: 418.0, a: 29.5,  len: 63,   w: 26 },   /* 1시 */
+      { x: 742.5, y: 531.5, a: 58.6,  len: 78,   w: 27 },   /* 2시 */
+      { x: 804.9, y: 679.6, a: 88.4,  len: 33,   w: 26 },   /* 3시 (짧은 사각) */
+      { x: 742.8, y: 829.4, a: 119.1, len: 77,   w: 27 },   /* 4시 */
+      { x: 629.7, y: 930.1, a: 150.6, len: 64,   w: 27 },   /* 5시 */
+      null,                                                 /* 6시 — 6시 서브다이얼 자리 */
+      { x: 335.3, y: 947.8, a: 210.4, len: 63,   w: 27 },   /* 7시 */
+      { x: 228.8, y: 836.3, a: 239.5, len: 77,   w: 27 },   /* 8시 */
+      { x: 165.8, y: 688.1, a: 267.8, len: 34.5, w: 26 },   /* 9시 (짧은 사각) */
+      { x: 221.9, y: 535.2, a: 299.1, len: 62,   w: 27 },   /* 10시 */
+      { x: 332.9, y: 421.9, a: 329.5, len: 61.5, w: 27 }    /* 11시 */
+    ];
     function buildLumeIndices() {
       const g = document.getElementById('lumeIdx');
       if (!g || g.childElementCount) return;
-      const cx = 485, cy = 678, r1 = 236, r2 = 272;
-      for (let i = 0; i < 12; i++) {
-        const a = i * 30 * Math.PI / 180;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', (cx + Math.sin(a) * r1).toFixed(1));
-        line.setAttribute('y1', (cy - Math.cos(a) * r1).toFixed(1));
-        line.setAttribute('x2', (cx + Math.sin(a) * r2).toFixed(1));
-        line.setAttribute('y2', (cy - Math.cos(a) * r2).toFixed(1));
-        line.setAttribute('stroke', '#b6ffd2');
-        line.setAttribute('stroke-width', i % 3 === 0 ? '14' : '10');
-        line.setAttribute('stroke-linecap', 'round');
-        g.appendChild(line);
-      }
+      LUME_IDX.forEach(idx => {
+        if (!idx) return;
+        const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        r.setAttribute('x', (idx.x - idx.w / 2).toFixed(1));
+        r.setAttribute('y', (idx.y - idx.len / 2).toFixed(1));
+        r.setAttribute('width', String(idx.w));
+        r.setAttribute('height', String(idx.len));
+        r.setAttribute('rx', '3');
+        r.setAttribute('transform', 'rotate(' + idx.a + ' ' + idx.x + ' ' + idx.y + ')');
+        r.setAttribute('fill', '#b6ffd2');
+        g.appendChild(r);
+      });
     }
     function toggleLume() {
       lumeOn = !lumeOn;
@@ -4729,8 +4888,47 @@
     function setView(v) {
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.add('view-' + v);
+      /* v31: 네이티브 당겨서 새로고침 — hero는 auto(허용), 시트 뷰는 none(차단). body·html 양쪽에 동기화 */
+      try { document.documentElement.style.overscrollBehaviorY = (v === 'hero') ? 'auto' : 'none'; } catch (e) {}
       /* v30: 홈(hero)에는 배율 컨트롤이 없으므로 hero로 돌아올 때는 항상 1x·팬 0으로 되돌린다 */
       if (v === 'hero') resetWatchZoomToDefault();
+    }
+
+    /* ── v31: 시계 위치·크기 부드러운 전환(FLIP) — 시트 열기 0.42s / 닫기 0.34s 와 같은 곡선으로 시계가 미끄러지듯 이동 ── */
+    let watchMorphTimer = 0;
+    let closingWatchRect = null;
+    let closingWatchDur = 340;
+    function captureWatchRect() {
+      const w = document.getElementById('watchZoomWrap');
+      return w ? w.getBoundingClientRect() : null;
+    }
+    function runWatchMorph(fromRect, dur, easing) {
+      const w = document.getElementById('watchZoomWrap');
+      const hs = document.querySelector('.hero-section');
+      if (!w || !hs || !fromRect || !fromRect.width || !fromRect.height) return;
+      const to = w.getBoundingClientRect();
+      if (!to.width || !to.height) return;
+      const scale = fromRect.width / to.width;
+      const dx = (fromRect.left + fromRect.width / 2) - (to.left + to.width / 2);
+      const dy = (fromRect.top + fromRect.height / 2) - (to.top + to.height / 2);
+      if (Math.abs(scale - 1) < 0.002 && Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+      clearTimeout(watchMorphTimer);
+      hs.classList.add('watch-morph');
+      w.classList.add('is-morphing');
+      w.style.transition = 'none';
+      w.style.transformOrigin = '50% 50%';
+      w.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
+      void w.offsetWidth;
+      w.style.transition = 'transform ' + (dur / 1000).toFixed(3) + 's ' + (easing || 'cubic-bezier(0.22, 1, 0.36, 1)');
+      w.style.transform = 'translate3d(0,0,0) scale(1)';
+      watchMorphTimer = setTimeout(() => {
+        w.style.transition = '';
+        w.style.transformOrigin = '';
+        w.style.transform = '';
+        w.classList.remove('is-morphing');
+        hs.classList.remove('watch-morph');
+        if (typeof applyZoomTransform === 'function') applyZoomTransform();
+      }, dur + 70);
     }
 
     /* v28: 시트 열기/닫기 애니메이션 상태
@@ -4764,6 +4962,8 @@
     function cancelSheetMotion() {
       sheetAnimToken += 1;
       isClosing = false;
+      closingWatchRect = null;
+      closingWatchDur = 340;
       resetSheetMotion();
     }
 
@@ -4777,7 +4977,9 @@
         const token = ++sheetAnimToken;
         isClosing = false;
         resetSheetMotion();
+        const fromRect = captureWatchRect(); /* v31: hero의 시계 위치·크기를 먼저 기억 */
         setView(name);
+        runWatchMorph(fromRect, 420, 'cubic-bezier(0.22, 1, 0.36, 1)'); /* 시트 상승과 동일한 타이밍·곡선 */
         /* 시작 프레임(translate3d(0,100%,0))을 먼저 페인트한 뒤 다음 프레임에 .sheet-open → 끊김 없는 상승 */
         void sheet.offsetWidth;
         openingRaf = requestAnimationFrame(() => {
@@ -4804,9 +5006,14 @@
     function finishSheetClose() {
       resetSheetMotion();
       isClosing = false;
+      const fromRect = closingWatchRect;
+      const dur = closingWatchDur;
+      closingWatchRect = null;
+      closingWatchDur = 340;
       setView('hero');
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+      if (fromRect) runWatchMorph(fromRect, dur, 'cubic-bezier(0.32, 0, 0.67, 0)'); /* 시트 닫힘과 같은 곡선으로 hero로 복귀 */
     }
 
     /* 시트를 아래(100%)로 부드럽게 내려 닫는다.
@@ -4818,8 +5025,10 @@
       const token = ++sheetAnimToken;
       isClosing = true;
       if (closingTimer) { clearTimeout(closingTimer); closingTimer = 0; }
+      closingWatchRect = captureWatchRect(); /* v31: 닫힘 시작 시점의 시계 위치를 기억 → 닫힘이 끝나면 hero로 부드럽게 FLIP */
       const wasOpen = sheet.classList.contains('sheet-open');
       const dur = typeof opts.dur === 'number' ? Math.max(0.14, Math.min(0.5, opts.dur)) : SHEET_CLOSE_MS / 1000;
+      closingWatchDur = Math.round(dur * 1000);
       sheet.classList.remove('dragging');
       sheet.classList.remove('sheet-open');
       sheet.classList.add('sheet-closing');
@@ -5146,171 +5355,19 @@
       setup(document.getElementById('sheetGuide'));
     })();
 
-    /* ── 당겨서 새로고침 (Pull-to-Refresh): 헤더·시계 영역에서 아래로 72px 이상 당기면 새 버전 불러오기 ── */
-    (function initPullToRefresh() {
-      const THRESHOLD = 72;
-      const MAX_PULL = 116;
-      const ptr = document.getElementById('ptr');
-      const ptrTx = document.getElementById('ptrTx');
-      if (!ptr || !ptrTx) return;
-      const BLOCK_SEL = '.sheet, .sheet-body, .sheet-handle, button, .hotspot, .hw-btn, .wc-slot, .cat-chips, .watch-collection, input, select, textarea, a, .lang-pop, .modal-card, .modal-backdrop';
-      /* v28: 시트(Adjust/Guide/Care) 화면에서는 PTR을 절대 작동시키지 않는다 — 첫 화면(view-hero) PTR은 그대로 */
-      const inSheetView = () => document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide') || document.body.classList.contains('view-care');
-      let startX = 0, startY = 0, tracking = false, pulling = false, armed = false, loading = false, scrollEls = [], lastDy = 0, buzzed = false, snapTimer = 0;
-
-      function scrollableAncestors(el) {
-        const out = [];
-        while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
-          const cs = getComputedStyle(el);
-          const oy = cs.overflowY;
-          if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) out.push(el);
-          el = el.parentElement;
-        }
-        return out;
-      }
-      function anyScrolled() {
-        for (let i = 0; i < scrollEls.length; i++) if (scrollEls[i].scrollTop > 0) return true;
-        return false;
-      }
-
-      function paint(dy) {
-        const p = Math.min(1, dy / THRESHOLD);
-        const offset = Math.min(0, -54 + Math.min(dy, MAX_PULL) * (54 / THRESHOLD));
-        ptr.style.opacity = String(Math.min(1, dy / 20));
-        ptr.style.transform = 'translate(-50%, ' + offset.toFixed(1) + 'px)';
-        ptr.style.setProperty('--ptr-rot', Math.round(p * 215) + 'deg');
-        const nowArmed = dy >= THRESHOLD;
-        if (nowArmed !== armed) {
-          armed = nowArmed;
-          ptr.classList.toggle('armed', armed);
-          ptrTx.textContent = t(armed ? 'ptrRelease' : 'ptrPull');
-          if (armed && !buzzed) {
-            buzzed = true;
-            try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
-          }
-        }
-      }
-
-      function resetIndicator() {
-        armed = false;
-        ptr.classList.remove('armed', 'loading');
-        ptr.classList.add('snap');
-        ptr.style.opacity = '0';
-        ptr.style.transform = 'translate(-50%, -54px)';
-        ptr.style.setProperty('--ptr-rot', '0deg');
-        ptr.setAttribute('aria-hidden', 'true');
-        ptrTx.textContent = t('ptrPull');
-        clearTimeout(snapTimer);
-        snapTimer = setTimeout(() => ptr.classList.remove('snap'), 260);
-      }
-
-      function cancelGesture() {
-        tracking = false;
-        pulling = false;
-        scrollEls = [];
-        lastDy = 0;
-        if (!loading) resetIndicator();
-      }
-
-      function triggerRefresh() {
-        loading = true;
-        armed = false;
-        ptr.classList.remove('armed', 'snap');
-        ptr.classList.add('loading');
-        ptr.style.opacity = '1';
-        ptr.style.transform = 'translate(-50%, 0px)';
-        ptr.style.setProperty('--ptr-rot', '0deg');
-        ptr.setAttribute('aria-hidden', 'false');
-        ptrTx.textContent = t('ptrLoading');
-        let fired = false;
-        const go = () => { if (fired) return; fired = true; window.location.reload(); };
-        const timer = setTimeout(go, 1200);
-        try {
-          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
-            navigator.serviceWorker.getRegistration()
-              .then((reg) => (reg && reg.update ? reg.update() : null))
-              .catch(() => {})
-              .then(() => { clearTimeout(timer); setTimeout(go, 150); });
-          } else {
-            clearTimeout(timer);
-            setTimeout(go, 150);
-          }
-        } catch (err) {
-          clearTimeout(timer);
-          setTimeout(go, 150);
-        }
-      }
-
-      document.addEventListener('touchstart', (e) => {
-        if (loading || tracking || e.touches.length !== 1) return;
-        const target = e.target;
-        if (!target || !target.closest) return;
-        if (inSheetView() || document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide')) return;
-        if (target.closest('.sheet')) return;
-        if (target.closest(BLOCK_SEL)) return;
-        if (typeof watchZoom === 'number' && watchZoom > 1 && target.closest('.watch-zone')) return;
-        const scs = scrollableAncestors(target);
-        for (let i = 0; i < scs.length; i++) if (scs[i].scrollTop > 0) return;
-        tracking = true;
-        pulling = false;
-        armed = false;
-        buzzed = false;
-        scrollEls = scs;
-        lastDy = 0;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-      }, { passive: true });
-
-      document.addEventListener('touchmove', (e) => {
-        if (!tracking || loading) return;
-        if (inSheetView() || (e.target && e.target.closest && e.target.closest('.sheet'))) { cancelGesture(); return; }
-        if (e.touches.length !== 1) { cancelGesture(); return; }
-        const touch = e.touches[0];
-        const dx = touch.clientX - startX;
-        const dy = touch.clientY - startY;
-        if (!pulling) {
-          if (dy <= 0) {
-            if (dy < -10 || Math.abs(dx) > 10) tracking = false;
-            return;
-          }
-          if (Math.abs(dy) <= Math.abs(dx) * 1.4) {
-            if (Math.abs(dx) > 14) tracking = false;
-            return;
-          }
-          if (anyScrolled()) { tracking = false; return; }
-          pulling = true;
-          clearTimeout(snapTimer);
-          ptr.classList.remove('snap');
-          ptr.setAttribute('aria-hidden', 'false');
-        }
-        if (anyScrolled()) { cancelGesture(); return; }
-        if (dy <= 0) { lastDy = 0; paint(0); return; }
-        if (e.cancelable) e.preventDefault();
-        lastDy = dy;
-        paint(dy);
-      }, { passive: false });
-
-      document.addEventListener('touchend', () => {
-        if (!tracking) return;
-        const wasPulling = pulling;
-        const dy = lastDy;
-        tracking = false;
-        pulling = false;
-        scrollEls = [];
-        lastDy = 0;
-        if (!wasPulling) return;
-        if (dy >= THRESHOLD && !loading) triggerRefresh();
-        else resetIndicator();
-      }, { passive: true });
-
-      document.addEventListener('touchcancel', () => {
-        if (!tracking && !pulling) return;
-        cancelGesture();
-      }, { passive: true });
-    })();
-
+    /* v31: 커스텀 당겨서 새로고침(initPullToRefresh) 제거 — view-hero는 크롬/안드로이드 기본 네이티브 PTR 사용,
+       시트 뷰(view-adjust/guide/care)는 CSS overscroll-behavior-y:none 으로 차단 */
+    /* v31: SW 하이브리드 — HTML은 Network-First(배포 직후 한 번에 최신), 이미지·아이콘은 Cache-First(SWR, 깜빡임 0)
+       새 SW가 제어권을 가져오면(업데이트) 한 번만 새로고침해 최신 HTML을 즉시 반영 */
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      const hadController = !!navigator.serviceWorker.controller;
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
     }
 
     /* 초기 언어 적용 */
