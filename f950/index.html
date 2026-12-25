@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=32">
+  <link rel="manifest" href="manifest.webmanifest?v=33">
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -1799,6 +1799,21 @@
     }
     .settings-card .seg button.active { background: rgba(150, 120, 80, 0.30); color: #f3e7d2; }
     .settings-card .modal-actions { margin-top: 16px; }
+
+    /* ══════════════════════════════════════════════════════════════
+       v33 (2026-12-25): SPB143 우측 조작부 핫스팟(Bezel · Crown) —
+       F950과 동일 토큰(샴페인 골드/실버 얇은 리더선 · 발광 링 · hw-tag 라벨)
+       ══════════════════════════════════════════════════════════════ */
+    .spb-hotspots { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+    .spb-hotspots .hw-btn { pointer-events: auto; }
+    body.view-hero .spb-hotspots { display: none !important; }
+    /* Bezel: 글자가 들어가는 골드 알약형 배지 (F950 B 배지와 같은 골드 토큰) */
+    .hw-tag.wide { min-width: 0; width: auto; padding: 0 7px; border-radius: 999px; font-size: 10.5px; letter-spacing: .1px; }
+    /* SPB 리더선 그룹: hero 숨김 · 확대(1.25x/1.5x) 시 페이드아웃 (F950 hw-leader-group과 동일) */
+    body.view-hero .spb-leader-group { display: none !important; }
+    .spb-leader-group { transition: opacity 0.18s ease; }
+    .hero-section.is-zoomed .spb-leader-group { opacity: 0; }
+    #spbGlowCrown { fill: rgba(226, 233, 240, 0.20); }
   </style>
 </head>
 <body class="view-hero">
@@ -2062,8 +2077,21 @@
               </g>
               <image class="spb-photo" id="spbHub" href="spb143-hub.webp" x="508.5" y="668.5" width="43" height="43"/>
               <text id="spbDate" x="763.3" y="697" text-anchor="middle" dominant-baseline="central" fill="#171717" font-size="44" font-weight="700" letter-spacing="-1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">25</text>
+              <!-- v33: 우측 조작부(Bezel·Crown) 발광 링 · 리더선 — F950 hwGlow/hwLeader와 동일 토큰 -->
+              <circle id="spbGlowBezel" class="hw-glow" cx="833" cy="478" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <circle id="spbGlowCrown" class="hw-glow" cx="990" cy="698.5" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+              <g id="spbHwLeaders" class="spb-leader-group">
+                <line id="spbLeaderBezel" class="hw-leader gold" x1="904.9" y1="445.4" x2="963.1" y2="418.9" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              </g>
             </svg>
             <div class="spb-wind-glow" aria-hidden="true"></div>
+            <!-- v33: 오른쪽 조작부 핫스팟 2개 (Bezel 2시 방향 베젤 톱니 · Crown 3시 스크류다운 용두) -->
+            <div class="spb-hotspots">
+              <button id="spbHotBezel" class="hw-btn" style="left:78.6%; top:32.2%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
+              <button id="spbHotCrown" class="hw-btn crown" style="left:93.4%; top:47.1%;" aria-label="용두 (3시): 짧게=1단 날짜 조정, 길게=2단 시각 조정" data-i18n-aria="ariaHotCrownSpb"></button>
+            </div>
+            <span class="hw-tag gold wide spb-only" style="left:97.2%; top:26.2%;">Bezel</span>
+            <span class="hw-tag silver crown-label spb-only" style="left:114.2%; top:47.1%;">Crown</span>
           </div>
           </div>
         </div>
@@ -2493,6 +2521,7 @@
        
         ariaLang:'언어 선택', ariaAlarm:'알림', ariaBack:'뒤로 가기', ariaInfo:'정보',
         ariaHotB:'B 버튼 (2시): 짧게=배터리, 길게=GPS 수신', ariaHotCrown:'용두 (3시): 탭=단수 변경', ariaHotA:'A 버튼 (4시): 짧게=수신 결과, 길게=초고속 수신',
+        ariaHotBezel:'베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬', ariaHotCrownSpb:'용두 (3시): 짧게=1단 날짜 조정, 길게=2단 시각 조정',
         ariaLume:'야광', ariaZoom:'시계 배율', zoom1Title:'기본 크기 (1배)', zoom125Title:'1.25배 (다시 누르면 1x)', zoom15Title:'1.5배 (다시 누르면 1x)',
         ariaSheetAdjust:'조작 시트', ariaSheetGuide:'가이드 시트', handleTitle:'위아래로 끌어 높이 조절',
         ariaPlay:'재생', ariaPause:'일시정지', ariaPrev:'이전', ariaNext:'다음', ariaReset:'실시간으로 복귀', ariaSpeed:'시연 속도',
@@ -2530,6 +2559,7 @@
        
         ariaLang:'Language', ariaAlarm:'Notifications', ariaBack:'Back', ariaInfo:'Info',
         ariaHotB:'B button (2 o’clock): short = battery, long = GPS sync', ariaHotCrown:'Crown (3 o’clock): tap = change position', ariaHotA:'A button (4 o’clock): short = RX result, long = rapid time sync',
+        ariaHotBezel:'Bezel (2 o’clock side): short = elapsed-time measurement, long = align the 12 o’clock pip', ariaHotCrownSpb:'Crown (3 o’clock): short = position 1 date setting, long = position 2 time setting',
         ariaLume:'Lume', ariaZoom:'Watch zoom', zoom1Title:'Default size (1×)', zoom125Title:'1.25× (tap again for 1×)', zoom15Title:'1.5× (tap again for 1×)',
         ariaSheetAdjust:'Adjust sheet', ariaSheetGuide:'Guide sheet', handleTitle:'Drag up or down to resize',
         ariaPlay:'Play', ariaPause:'Pause', ariaPrev:'Previous', ariaNext:'Next', ariaReset:'Back to live', ariaSpeed:'Demo speed',
@@ -2567,6 +2597,7 @@
        
         ariaLang:'言語を選択', ariaAlarm:'通知', ariaBack:'戻る', ariaInfo:'情報',
         ariaHotB:'Bボタン（2時）：短押し＝バッテリー、長押し＝GPS受信', ariaHotCrown:'リューズ（3時）：タップ＝段数切替', ariaHotA:'Aボタン（4時）：短押し＝受信結果、長押し＝高速時刻受信',
+        ariaHotBezel:'ベゼル（2時方向）：短押し＝経過時間計測、長押し＝12時ピップ合わせ', ariaHotCrownSpb:'リューズ（3時）：短押し＝1段 日付合わせ、長押し＝2段 時刻合わせ',
         ariaLume:'夜光', ariaZoom:'時計の倍率', zoom1Title:'標準サイズ（1倍）', zoom125Title:'1.25倍（再タップで1×）', zoom15Title:'1.5倍（再タップで1×）',
         ariaSheetAdjust:'操作シート', ariaSheetGuide:'ガイドシート', handleTitle:'上下にドラッグして高さ調整',
         ariaPlay:'再生', ariaPause:'一時停止', ariaPrev:'前へ', ariaNext:'次へ', ariaReset:'ライブに戻る', ariaSpeed:'デモ速度',
@@ -3745,7 +3776,7 @@
       const start = (e) => {
         if (watchZoom <= 1) return;
         if (typeof e.button === 'number' && e.button !== 0) return;
-        if (e.target && e.target.closest && (e.target.closest('.watch-hotspots') || e.target.closest('#spbBezelG'))) return;
+        if (e.target && e.target.closest && (e.target.closest('.watch-hotspots') || e.target.closest('.spb-hotspots') || e.target.closest('#spbBezelG'))) return;
         dragging = true;
         sx = e.clientX; sy = e.clientY;
         ox = panX; oy = panY;
@@ -4668,8 +4699,47 @@
           date: q('spbDate'), crown: q('spbCrownG'),
           adjBezel: q('spbAdjBezel'), adjDate: q('spbAdjDate'), adjCrown: q('spbAdjCrownV'),
           digHM: q('digHM'), modeBadge: q('modeBadge'), crownPill: q('crownStatePill'),
-          soundTx: q('spbSoundTx'), heroStatus: q('heroStatusText')
+          soundTx: q('spbSoundTx'), heroStatus: q('heroStatusText'),
+          hotBezel: q('spbHotBezel'), hotCrown: q('spbHotCrown'), glowBezel: q('spbGlowBezel'), glowCrown: q('spbGlowCrown')
         };
+      }
+
+      /* ── v33: 우측 조작부 핫스팟(Bezel · Crown) 펄스 글로우 ── */
+      let hotTimer = 0;
+      function setHot(which) {
+        const hb = els.hotBezel || q('spbHotBezel'), hc = els.hotCrown || q('spbHotCrown');
+        const gb = els.glowBezel || q('spbGlowBezel'), gc = els.glowCrown || q('spbGlowCrown');
+        if (hb) hb.classList.toggle('lit', which === 'bezel');
+        if (hc) hc.classList.toggle('lit', which === 'crown');
+        if (gb) gb.classList.toggle('on', which === 'bezel');
+        if (gc) gc.classList.toggle('on', which === 'crown');
+        st.hot = which || null;
+      }
+      function flashHot(which, ms) {
+        clearTimeout(hotTimer);
+        setHot(which);
+        hotTimer = setTimeout(() => { if (!demoId) setHot(null); }, ms || 700);
+      }
+      function catOf(id) {
+        for (const k in SPB_FEATURES) { if (SPB_FEATURES[k].some(x => x.id === id)) return k; }
+        return null;
+      }
+      function startFromHot(id) {
+        const c = catOf(id);
+        if (c) {
+          const btn = document.querySelector('.cat-chip[data-cat="' + c + '"]');
+          if (btn && typeof selectCat === 'function') selectCat(c, btn);
+        }
+        startDemo(id);
+      }
+      function hotBezel(long) { if (!st.active) return; startFromHot(long ? 'spbZero' : 'spbElapsed'); }
+      function hotCrown(long) { if (!st.active) return; startFromHot(long ? 'spbTime' : 'spbDate'); }
+      function initHotspotBind() {
+        const hb = q('spbHotBezel'), hc = q('spbHotCrown');
+        if (!hb || !hc || hb.dataset.bound === '1') return;
+        hb.dataset.bound = '1'; hc.dataset.bound = '1';
+        bindHotspot(hb, () => hotBezel(false), () => hotBezel(true));
+        bindHotspot(hc, () => hotCrown(false), () => hotCrown(true));
       }
 
       function clickFeedback() {
@@ -4757,6 +4827,7 @@
         if (!st.active) return;
         if (delta <= 0) return;
         setBezel(st.bezelClicks + delta);
+        flashHot('bezel');
       }
       function initBezelDrag() {
         if (dragReady) return;
@@ -4796,7 +4867,7 @@
       /* ── 용두: 0/1/2단 ── */
       function setCrown(pos, silent) {
         st.crownPos = ((pos % 3) + 3) % 3;
-        if (!silent) clickFeedback();
+        if (!silent) { clickFeedback(); flashHot('crown'); }
         paint(); renderAdjust();
         return st.crownPos;
       }
@@ -4808,10 +4879,12 @@
         if (st.crownPos === 1) st.dateAdd += (dir < 0 ? 1 : -1);   // 1단: 반시계 = 날짜 +1일
         else st.timeAddMin += dir;                                  // 2단: 시계 방향 = 바늘 전진
         clickFeedback();
+        flashHot('crown');
         paint(); renderAdjust();
       }
       function resetOffsets() {
         st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0;
+        clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust();
       }
       function toggleSound() {
@@ -4890,6 +4963,12 @@
         if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
         const stageEl = document.getElementById('spbStage');
         if (stageEl) stageEl.classList.toggle('winding', !!stp.wind);
+        /* v33: 시연 단계에 맞는 오른쪽 핫스팟 링 펄스 — 베젤 회전=Bezel / 용두(1·2단·태엽·잠금)=Crown */
+        let hot = null;
+        if (typeof stp.bezel === 'number') hot = 'bezel';
+        else if (typeof stp.crown === 'number' || stp.wind) hot = 'crown';
+        clearTimeout(hotTimer);
+        setHot(hot);
         if (stp.crown !== undefined || stp.bezel !== undefined || stp.dateBy || stp.timeBy || stp.wind) clickFeedback();
         paint(); renderAdjust();
       }
@@ -4912,15 +4991,17 @@
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
         clearTimeout(demoT);
+        clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
         st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
         setLumeVisual(false);
+        setHot(null);
         { const se = document.getElementById('spbStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
         demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE';
@@ -4951,11 +5032,13 @@
         st.active = true;
         st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
         initBezelDrag();
+        initHotspotBind();
         startLoop();
         resetLive();
       }
       function deactivate() {
         st.active = false; stopLoop(); stopDemo();
+        clearTimeout(hotTimer); setHot(null);
         { const se = document.getElementById('spbStage'); if (se) se.classList.remove('winding'); }
       }
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
@@ -4965,7 +5048,7 @@
         activate, deactivate, onSecond, onLang,
         renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive,
         bezelBy, setBezel, crownNext, crownBy, setCrown, resetOffsets, toggleSound, syncLume, findFeat, capOf,
-        tFeatN, tFeatX,
+        tFeatN, tFeatX, setHot, flashHot, catOf, hotBezel, hotCrown,
         getState: () => Object.assign({}, st)
       };
     })();
