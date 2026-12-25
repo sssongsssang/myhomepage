@@ -599,12 +599,12 @@ try{
   }
   function parseLevel(lv){
     var s = String(lv || '');
-    if (/중고급|중상급/.test(s)) return { tier: 3, label: '중고급' };
+    /* 긴 라벨부터 검사한다: '고급'은 '중고급'에, '중급'은 '초중급'에 부분 일치하므로 */
+    if (/중상급|중고급|B2/i.test(s)) return { tier: 4, label: '중상급' };
     if (/고급|C1|C2/i.test(s)) return { tier: 5, label: '고급' };
-    if (/중상급|B2/i.test(s)) return { tier: 4, label: '중상급' };
-    if (/중급|B1/i.test(s)) return { tier: 3, label: '중급' };
     if (/초중급|초급\+|A2/i.test(s)) return { tier: 2, label: '초중급' };
     if (/초급|A1|입문/i.test(s)) return { tier: 1, label: '초급' };
+    if (/중급|B1/i.test(s)) return { tier: 3, label: '중급' };
     return { tier: 3, label: '중급' };
   }
   function chipDate(s){
