@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=34">
+  <link rel="manifest" href="manifest.webmanifest?v=35">
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -1820,6 +1820,134 @@
        ══════════════════════════════════════════════════════════════ */
     .f950-reset-row { margin-top: 7px; }
     .dc-btn.reset-live { height: 36px; color: #eadcc0; border-color: rgba(200, 174, 138, 0.42); }
+
+    /* ══════════════════════════════════════════════════════════════
+       v35 (Step 2.5): 하단 5탭 활성 골드 · 전용 컬렉션(브랜드→모델) · 검색 · 통계
+       ══════════════════════════════════════════════════════════════ */
+    /* 보조 탭(컬렉션·검색·통계): 루트 스크롤(body.view-hero)을 그대로 두고 하단 탭바만 화면 아래 고정 */
+    body.view-hero.tab-aux nav.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; }
+    .nav-item { position: relative; border-radius: 12px; transition: color 0.18s ease; }
+    .nav-item.active { color: #f2dcb2; }
+    .nav-item.active svg { stroke: #f2dcb2; }
+    .nav-item.active::after {
+      content: ""; position: absolute; inset: 1px 8%; border-radius: 12px;
+      border: 1px solid rgba(233, 207, 164, 0.62);
+      background: linear-gradient(180deg, rgba(233, 207, 164, 0.16), rgba(233, 207, 164, 0.04));
+      box-shadow: 0 0 14px rgba(233, 207, 164, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .nav-item.active svg, .nav-item.active span { position: relative; z-index: 1; }
+
+    /* 컬렉션·검색·통계: body.view-hero(루트 스크롤·네이티브 PTR 허용) 그대로 쓰고 뷰 안에서 자연 스크롤 */
+    #tab-collection.tab-pane.active, #tab-search.tab-pane.active, #tab-stats.tab-pane.active {
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 92px;
+    }
+    .v35-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 2px 2px 10px; }
+    .v35-title { font-size: 19px; font-weight: 800; letter-spacing: -0.2px; color: #f6f8fa; }
+    .v35-count { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+    /* 브랜드 필터 칩 (가로 스크롤) */
+    .brand-chips { display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 12px; margin: 0 -2px; }
+    .brand-chips::-webkit-scrollbar { display: none; }
+    .brand-chip {
+      flex: 0 0 auto; height: 32px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--text-sub); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+      cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .brand-chip.active {
+      color: #f6e3bd; border-color: rgba(233, 207, 164, 0.72);
+      background: linear-gradient(180deg, rgba(233, 207, 164, 0.2), rgba(233, 207, 164, 0.06));
+      box-shadow: 0 0 14px rgba(233, 207, 164, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 모델 카드 그리드 (2열) */
+    .model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .wbc-card {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      width: 100%; padding: 11px 9px 12px; border-radius: 16px; text-align: center;
+      font-family: inherit; color: var(--text); cursor: pointer;
+      background: linear-gradient(180deg, rgba(31, 35, 41, 0.92), rgba(19, 22, 26, 0.96));
+      border: 1px solid rgba(140, 149, 159, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 16px rgba(0, 0, 0, 0.32);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wbc-card:active { transform: scale(0.975); }
+    .wbc-card.wearing {
+      border-color: rgba(233, 207, 164, 0.74);
+      background: linear-gradient(180deg, rgba(56, 47, 31, 0.74), rgba(24, 22, 19, 0.96));
+      box-shadow: 0 0 22px rgba(233, 207, 164, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .wbc-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 16px; }
+    .wbc-brand { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wbc-card.wearing .wbc-brand { color: #e6cfa3; }
+    .wbc-type { flex: 0 0 auto; font-size: 8px; font-weight: 800; letter-spacing: 0.5px; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(140, 149, 159, 0.42); color: var(--text-sub); }
+    .wbc-type.free { color: #9ff0bb; border-color: rgba(74, 222, 128, 0.42); background: rgba(74, 222, 128, 0.08); }
+    .wbc-type.pro { color: #b9c1cb; background: rgba(140, 149, 159, 0.1); }
+    .wbc-thumb {
+      position: relative; width: 98px; height: 98px; margin: 6px 0 4px; border-radius: 50%; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #2b3138, #0a0c0f 78%);
+      border: 1px solid rgba(140, 149, 159, 0.34);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.62);
+    }
+    .wbc-card.wearing .wbc-thumb { border-color: rgba(233, 207, 164, 0.62); box-shadow: 0 0 16px rgba(233, 207, 164, 0.18), inset 0 0 18px rgba(0, 0, 0, 0.62); }
+    .wbc-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -48%); pointer-events: none; }
+    .wbc-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.1px; line-height: 1.22; color: #f3f5f8; margin-top: 3px; }
+    .wbc-meta { font-size: 9px; line-height: 1.35; color: var(--text-dim); font-variant-numeric: tabular-nums; word-break: break-word; }
+    .wbc-badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; margin-top: 6px; padding: 0 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.3px; border: 1px solid transparent; white-space: nowrap; }
+    .wbc-badge.wearing { color: #f6e3bd; background: rgba(233, 207, 164, 0.17); border-color: rgba(233, 207, 164, 0.58); }
+    .wbc-badge.free { color: #9ff0bb; background: rgba(74, 222, 128, 0.12); border-color: rgba(74, 222, 128, 0.42); }
+    .wbc-badge.pro { color: #b9c1cb; background: rgba(140, 149, 159, 0.14); border-color: rgba(140, 149, 159, 0.38); }
+    .wbc-badge svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    /* 검색 */
+    .srch-box { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; margin-bottom: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); }
+    .srch-box:focus-within { border-color: rgba(233, 207, 164, 0.58); box-shadow: 0 0 0 1px rgba(233, 207, 164, 0.14); }
+    .srch-box svg { width: 16px; height: 16px; flex: 0 0 auto; stroke: var(--text-dim); fill: none; stroke-width: 1.8; stroke-linecap: round; }
+    .srch-box input { flex: 1 1 auto; min-width: 0; background: transparent; border: none; outline: none; color: var(--text); font-size: 13px; font-family: inherit; }
+    .srch-box input::-webkit-search-cancel-button { display: none; }
+    .srch-box input::placeholder { color: var(--text-dim); }
+    .srch-list { display: flex; flex-direction: column; gap: 8px; }
+    .src-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 14px; text-align: left; font-family: inherit; color: var(--text); cursor: pointer;
+      background: linear-gradient(180deg, rgba(31, 35, 41, 0.9), rgba(19, 22, 26, 0.95)); border: 1px solid rgba(140, 149, 159, 0.22); }
+    .src-row:active { transform: scale(0.99); }
+    .src-row.wearing { border-color: rgba(233, 207, 164, 0.62); }
+    .src-thumb { position: relative; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2b3138, #0a0c0f 78%); border: 1px solid rgba(140, 149, 159, 0.3); }
+    .src-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -48%); pointer-events: none; }
+    .src-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .src-brand { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .src-name { font-size: 13px; font-weight: 800; color: #f3f5f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .src-meta { font-size: 9.5px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .src-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 800; border: 1px solid transparent; white-space: nowrap; }
+    .srch-empty { text-align: center; color: var(--text-dim); font-size: 12px; padding: 28px 0 10px; line-height: 1.6; }
+
+    /* 통계 */
+    .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .stat-tile { padding: 12px 6px 10px; border-radius: 14px; text-align: center; background: linear-gradient(180deg, rgba(31, 35, 41, 0.9), rgba(19, 22, 26, 0.95)); border: 1px solid rgba(140, 149, 159, 0.24); }
+    .stat-num { font-size: 24px; font-weight: 800; line-height: 1.1; color: #f3f5f8; font-variant-numeric: tabular-nums; }
+    .stat-tile.free .stat-num { color: #9ff0bb; }
+    .stat-tile.pro .stat-num { color: #f2dcb2; }
+    .stat-lbl { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-dim); }
+    .stat-now { display: flex; align-items: center; gap: 10px; }
+    .stat-now .src-thumb { flex-basis: 54px; width: 54px; height: 54px; }
+    .stat-now-info { flex: 1 1 auto; min-width: 0; }
+    .stat-now-name { font-size: 14px; font-weight: 800; color: #f3f5f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-now-meta { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+    .stat-ev { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid rgba(140, 149, 159, 0.12); }
+    .stat-ev:last-child { border-bottom: none; padding-bottom: 2px; }
+    .stat-ev .src-thumb { flex-basis: 34px; width: 34px; height: 34px; }
+    .stat-ev-name { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; color: #eef1f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-ev-kind { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 800; border: 1px solid transparent; }
+    .stat-ev-kind.wear { color: #f6e3bd; background: rgba(233, 207, 164, 0.14); border-color: rgba(233, 207, 164, 0.45); }
+    .stat-ev-kind.view { color: #b9c1cb; background: rgba(140, 149, 159, 0.12); border-color: rgba(140, 149, 159, 0.34); }
+    .stat-ev-time { flex: 0 0 auto; font-size: 10px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stat-empty { font-size: 11px; line-height: 1.6; color: var(--text-dim); padding: 4px 0 2px; }
+    .stat-bar-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+    .stat-bar-name { flex: 0 0 42%; min-width: 0; font-size: 11px; font-weight: 700; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-bar-track { display: block; flex: 1 1 auto; height: 7px; border-radius: 999px; background: rgba(140, 149, 159, 0.16); overflow: hidden; }
+    .stat-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(233, 207, 164, 0.85), rgba(242, 220, 178, 0.55)); }
+    .stat-bar-num { flex: 0 0 auto; width: 20px; text-align: right; font-size: 11px; font-weight: 800; color: #f3f5f8; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="view-hero">
@@ -2439,27 +2567,59 @@
       </div>
     </div>
 
+    <!-- v35: 전용 컬렉션 (브랜드 필터 → 모델 카드 그리드 · 데이터는 COLLECTION 배열) -->
+    <div id="tab-collection" class="tab-pane">
+      <div class="v35-head">
+        <div class="v35-title" data-i18n="colTitle">내 컬렉션</div>
+        <div class="v35-count" id="colCount"></div>
+      </div>
+      <div class="brand-chips" id="brandChips" role="tablist"></div>
+      <div class="model-grid" id="modelGrid"></div>
+    </div>
+
+    <!-- v35: 검색 (6종 모델·브랜드·레퍼런스·칼리버 실시간 필터) -->
+    <div id="tab-search" class="tab-pane">
+      <div class="v35-head">
+        <div class="v35-title" data-i18n="navSearch">검색</div>
+        <div class="v35-count" id="srchCount"></div>
+      </div>
+      <div class="srch-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input id="srchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="검색" data-i18n-aria="navSearch" oninput="setSearchQuery(this.value)">
+      </div>
+      <div class="srch-list" id="srchList"></div>
+    </div>
+
+    <!-- v35: 통계 (보유/무료/Pro 현황 + 최근 착용·확인 요약 · 로컬 저장 wb_recent_v1) -->
+    <div id="tab-stats" class="tab-pane">
+      <div class="v35-head">
+        <div class="v35-title" data-i18n="navStats">통계</div>
+        <div class="v35-count" id="statsCount"></div>
+      </div>
+      <div id="statsBody"></div>
+    </div>
+
   </main>
 
-  <!-- 하단 5아이콘 탭바 (시계함 활성 + 준비 중 슬롯) -->
+  <!-- 하단 5아이콘 탭바: 시계함 · 검색 · 컬렉션 · 통계 · 설정 (v35: 전 탭 실제 화면 연결 · 활성 골드) -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-nav="demo" onclick="switchTab('demo', 0)">
+    <button class="nav-item active" data-nav="demo" onclick="switchTab('demo', 0)" aria-label="시계함" data-i18n-aria="navHome">
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
       <span data-i18n="navHome">시계함</span>
     </button>
-    <button class="nav-item" data-nav="search" onclick="toast(t('soonSearch'))">
+    <button class="nav-item" data-nav="search" onclick="switchTab('search', 1)" aria-label="검색" data-i18n-aria="navSearch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <span data-i18n="navSearch">검색</span>
     </button>
-    <button class="nav-item" data-nav="care" onclick="switchTab('care', 2)">
+    <button class="nav-item" data-nav="collection" onclick="switchTab('collection', 2)" aria-label="컬렉션" data-i18n-aria="navCollection">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 8v4l2.5 1.5"/></svg>
       <span data-i18n="navCollection">컬렉션</span>
     </button>
-    <button class="nav-item" data-nav="stats" onclick="toast(t('soonStats'))">
+    <button class="nav-item" data-nav="stats" onclick="switchTab('stats', 3)" aria-label="통계" data-i18n-aria="navStats">
       <svg viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="19" y1="20" x2="19" y2="10"/></svg>
       <span data-i18n="navStats">통계</span>
     </button>
-    <button class="nav-item" data-nav="settings" onclick="openSettings()">
+    <button class="nav-item" data-nav="settings" onclick="openSettings()" aria-label="설정" data-i18n-aria="navSettings">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
       <span data-i18n="navSettings">설정</span>
     </button>
@@ -2525,7 +2685,7 @@
         capIdle:'위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
-        proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143(준비 중)입니다.', close:'닫기',
+        proLockTitle:'Pro 전용', proLockEyebrow:'PRO 전용 컬렉션', proLockText:'Pro로 업그레이드하면 열리는 컬렉션입니다. 무료 컬렉션은 F950과 세이코 SPB143입니다.', close:'닫기',
         toastF950:'지금 착용 중인 F950입니다', toastSeiko:'지금 착용 중인 세이코 SPB143입니다', alarmMonTitle:'알람 모니터', alarmMonCap:'알람음이 울립니다 — 실제 벨소리 미리 듣기.', stepsWord:'단계',
        
         ariaLang:'언어 선택', ariaAlarm:'알림', ariaBack:'뒤로 가기', ariaInfo:'정보',
@@ -2547,7 +2707,10 @@
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
-        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀝니다. 잠금 풀기·날짜 조정은 반시계, 잠금·태엽 감기는 시계 방향이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX 설정', setTitle:'화면 설정', setIconSize:'아이콘 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어'
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀝니다. 잠금 풀기·날짜 조정은 반시계, 잠금·태엽 감기는 시계 방향이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX 설정', setTitle:'화면 설정', setIconSize:'아이콘 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
+        colTitle:'내 컬렉션', colCountFmt:'{n}종', colAll:'전체', colFree:'무료', colWearing:'착용 중',
+        searchPh:'모델·브랜드·레퍼런스·칼리버 검색', searchEmpty:'검색 결과가 없습니다',
+        statsNow:'현재 착용 중', statsRecent:'최근 착용·확인', statWear:'착용', statView:'미리보기', statsToday:'오늘', statsWears:'착용 횟수', statsEmpty:'아직 기록이 없습니다. 시계를 착용하거나 컬렉션에서 미리보기를 열어 보세요.'
       },
       en: {
         soonAlarm:'Notifications coming soon', soonSearch:'Search coming soon', soonStats:'Stats coming soon', soonSettings:'Settings coming soon',
@@ -2563,7 +2726,7 @@
         capIdle:'Tap a feature card above to see the step-by-step instructions here.',
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
-        proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143 (coming soon).', close:'Close',
+        proLockTitle:'Pro only', proLockEyebrow:'PRO COLLECTION', proLockText:'Upgrade to Pro to unlock this collection. Free collection: F950 and Seiko SPB143.', close:'Close',
         toastF950:'F950 is the watch on your wrist now', toastSeiko:'SPB143 is the watch on your wrist now', alarmMonTitle:'Alarm Monitor', alarmMonCap:'The alarm sounds — preview the actual chime.', stepsWord:'steps',
        
         ariaLang:'Language', ariaAlarm:'Notifications', ariaBack:'Back', ariaInfo:'Info',
@@ -2585,7 +2748,10 @@
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
-        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time). Unlock and set the date counter-clockwise; lock and wind clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX SETTINGS', setTitle:'Display settings', setIconSize:'Icon size', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language'
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time). Unlock and set the date counter-clockwise; lock and wind clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX SETTINGS', setTitle:'Display settings', setIconSize:'Icon size', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
+        colTitle:'My Collection', colCountFmt:'{n} watches', colAll:'All', colFree:'Free', colWearing:'Wearing',
+        searchPh:'Search model, brand, reference, caliber', searchEmpty:'No results found',
+        statsNow:'Wearing now', statsRecent:'Recent wear & preview', statWear:'Worn', statView:'Preview', statsToday:'Today', statsWears:'Wears', statsEmpty:'No history yet. Wear a watch or open a preview from the collection.'
       },
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
@@ -2601,7 +2767,7 @@
         capIdle:'上の機能カードを押すと、手順の説明がここに表示されます。',
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
-        proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143（準備中）です。', close:'閉じる',
+        proLockTitle:'Pro専用', proLockEyebrow:'PRO 専用コレクション', proLockText:'Proにアップグレードすると解放されるコレクションです。無料コレクションはF950とセイコー SPB143です。', close:'閉じる',
         toastF950:'現在着用中のF950です', toastSeiko:'現在着用中のセイコー SPB143です', alarmMonTitle:'アラームモニター', alarmMonCap:'アラームが鳴ります — 実際の音をプレビュー。', stepsWord:'ステップ',
        
         ariaLang:'言語を選択', ariaAlarm:'通知', ariaBack:'戻る', ariaInfo:'情報',
@@ -2623,7 +2789,10 @@
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
-        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わります。ロック解除・日付調整は反時計回り、ロック・手巻きは時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX 設定', setTitle:'画面設定', setIconSize:'アイコンサイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語'
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わります。ロック解除・日付調整は反時計回り、ロック・手巻きは時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX 設定', setTitle:'画面設定', setIconSize:'アイコンサイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
+        colTitle:'マイコレクション', colCountFmt:'{n}本', colAll:'すべて', colFree:'無料', colWearing:'着用中',
+        searchPh:'モデル・ブランド・型番・キャリバーで検索', searchEmpty:'検索結果がありません',
+        statsNow:'現在着用中', statsRecent:'最近の着用・確認', statWear:'着用', statView:'プレビュー', statsToday:'今日', statsWears:'着用回数', statsEmpty:'まだ記録がありません。時計を着用するか、コレクションでプレビューを開いてみてください。'
       }
     };
     const COL_NAMES = {
@@ -2880,6 +3049,7 @@
         if (!mLogLines.length) { const ml = document.getElementById('mLog'); if (ml) ml.textContent = t('mLogEmpty'); }
       }
       if (typeof updateLiveClocks === 'function') updateLiveClocks();
+      if (typeof refreshV35I18N === 'function') refreshV35I18N();
       if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.onLang();
     }
     /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
@@ -3856,18 +4026,27 @@
       watchZoomWrap.addEventListener('pointerleave', end);
     })();
 
+    /* v35: 하단 5탭 인덱스 — 시계함(0) · 검색(1) · 컬렉션(2) · 통계(3) · 설정(모달, 열 때 강조) */
+    const TAB_NAV_IDX = { demo: 0, search: 1, collection: 2, stats: 3 };
+    function setNavActive(idx) {
+      document.querySelectorAll('.bottom-nav .nav-item').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    function syncNavToPane() {
+      const p = document.querySelector('.tab-pane.active');
+      const id = p ? p.id.replace('tab-', '') : 'demo';
+      setNavActive(id === 'care' ? 0 : (TAB_NAV_IDX[id] !== undefined ? TAB_NAV_IDX[id] : 0));
+    }
     function switchTab(id, idx) {
       cancelSheetMotion(); /* v28: 시트 열림/닫힘/드래그 애니메이션 상태 정리 후 탭 전환 */
       document.body.classList.add('tab-switching');
       clearTimeout(window.__tabAnimT);
       window.__tabAnimT = setTimeout(() => document.body.classList.remove('tab-switching'), 240);
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       const pane = document.getElementById('tab-' + id);
-      if (pane) pane.classList.add('active');
-      const navs = document.querySelectorAll('.bottom-nav .nav-item');
-      const navIdx = id === 'care' ? 2 : 0;
-      if (navs[navIdx]) navs[navIdx].classList.add('active');
+      if (!pane) return;
+      pane.classList.add('active');
+      /* v35: care(내 시계 관리 39도시)는 가이드 시트 하위 화면 → 하단 탭은 홈(시계함) 유지 */
+      setNavActive(id === 'care' ? 0 : (TAB_NAV_IDX[id] !== undefined ? TAB_NAV_IDX[id] : 0));
       if (id === 'care') {
         if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive(); /* v34: 시트를 벗어나면 시연 중단 + 실제 상태 복원 */
         setView('care');
@@ -3879,9 +4058,15 @@
         renderWatchSlots();
       } else {
         if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive(); /* v34: 시트를 벗어나면 시연 중단 + 실제 상태 복원 */
-        setView('hero');
+        setView('hero'); /* v35: 컬렉션·검색·통계도 view-hero(루트 스크롤·네이티브 PTR 허용) 위에서 동작 */
+        document.body.classList.toggle('tab-aux', id === 'collection' || id === 'search' || id === 'stats');
+        /* v35: 전용 컬렉션·검색·통계는 진입할 때마다 최신 상태(착용 중·언어·기록)로 다시 그린다 */
+        if (id === 'collection' && typeof renderCollection === 'function') renderCollection();
+        if (id === 'search' && typeof renderSearch === 'function') { const si = document.getElementById('srchInput'); if (si) si.value = srchQuery; renderSearch(); }
+        if (id === 'stats' && typeof renderStats === 'function') renderStats();
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
+      pane.scrollTop = 0;
     }
 
     /* ── 로컬 도시 · 탭 연동 ── */
@@ -5126,10 +5311,12 @@
       if (!m) return;
       document.querySelectorAll('#uiLangSeg [data-lang-opt]').forEach(b => b.classList.toggle('active', b.dataset.langOpt === lang));
       m.classList.add('open');
+      if (typeof setNavActive === 'function') setNavActive(4); /* v35: 설정 모달을 여는 동안 하단 설정 탭(5번째) 골드 강조 */
     }
     function closeSettings() {
       const m = document.getElementById('settingsModal');
       if (m) m.classList.remove('open');
+      if (typeof syncNavToPane === 'function') syncNavToPane();
     }
     initUISize();
 
@@ -5173,6 +5360,7 @@
     }
     function setView(v) {
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
+      if (v !== 'hero') document.body.classList.remove('tab-aux'); /* v35: 시트 뷰에서는 보조 탭 고정 규칙 해제 */
       document.body.classList.add('view-' + v);
       /* v31: 네이티브 당겨서 새로고침 — hero는 auto(허용), 시트 뷰는 none(차단). body·html 양쪽에 동기화 */
       /* v32: view-hero에서는 루트 스크롤러(html/body)를 열어 안드로이드 크롬 기본 PTR 스피너가 뜨게 한다 */
@@ -5311,6 +5499,7 @@
       setView('hero');
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+      if (typeof setNavActive === 'function') setNavActive(0); /* v35: 시트 닫힘 → 시계함 탭 활성 */
       if (fromRect) runWatchMorph(fromRect, dur, 'cubic-bezier(0.32, 0, 0.67, 0)'); /* 시트 닫힘과 같은 곡선으로 hero로 복귀 */
     }
 
@@ -5382,9 +5571,11 @@
       if (typeof SPB !== 'undefined') SPB.stopDemo();
       cancelSheetMotion(); isClosing = false;
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
+      document.body.classList.remove('tab-aux');
       document.body.classList.add('view-hero');
       activeWatchId = id;
       saveState();
+      if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); /* v35: 통계용 착용 기록(별도 키 wb_recent_v1) */
       applyWatchUI();
     }
     function applyWatchUI() {
@@ -5437,6 +5628,7 @@
       const eyebrow = document.getElementById('pmEyebrow');
       const btn = document.getElementById('pmClose');
       if (!modal) return;
+      if (typeof logWatchEvent === 'function') logWatchEvent(id, 'view'); /* v35: 통계용 확인 기록 */
       clearInterval(proTimer);
       let left = 5;
       modal.classList.add('open');
@@ -5670,9 +5862,204 @@
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
     }
 
+    /* ══════════════════════════════════════════════════════════════════
+       v35 — Step 2.5: 전용 컬렉션(브랜드 → 모델) · 검색 · 통계 · 하단 5탭
+       - COLLECTION_BRANDS / COLLECTION 배열에 항목만 추가하면
+         브랜드 필터 · 모델 카드 · 검색 · 통계가 자동으로 함께 늘어난다.
+       ══════════════════════════════════════════════════════════════════ */
+    const COLLECTION_BRANDS = [
+      { key: 'citizen', label: 'CITIZEN' },
+      { key: 'seiko',   label: 'SEIKO' },
+      { key: 'rolex',   label: 'ROLEX' },
+      { key: 'omega',   label: 'OMEGA' },
+      { key: 'ap',      label: 'AP' },
+      { key: 'tag',     label: 'TAG Heuer' }
+    ];
+    const COLLECTION = [
+      { id: 'f950', brand: 'citizen', brandName: 'CITIZEN ATTESA', thumb: 'thumbs/f950.webp', ref: 'CC4000-59E', cal: 'Cal. F950', free: true,
+        name: { ko: 'Attesa F950', en: 'Attesa F950', ja: 'Attesa F950' },
+        kw: 'attesa f950 citizen cc4000 cc4000-59e eco-drive radio gps 시티즌 아테사 シチズン アテッサ' },
+      { id: 'seiko', brand: 'seiko', brandName: 'SEIKO PROSPEX', thumb: 'thumbs/seiko.webp', ref: 'SPB143', cal: 'Cal. 6R35', free: true,
+        name: { ko: 'Seiko SPB143', en: 'Seiko SPB143', ja: 'セイコー SPB143' },
+        kw: 'seiko prospex spb143 6r35 diver 200m 세이코 프로스펙스 セイコー プロスペックス' },
+      { id: 'sub', brand: 'rolex', brandName: 'ROLEX', thumb: 'thumbs/sub.webp', ref: '126610LN', cal: 'Cal. 3235', free: false,
+        name: { ko: '서브마리너 126610LN', en: 'Submariner 126610LN', ja: 'サブマリーナー 126610LN' },
+        kw: 'rolex submariner date 126610ln 3235 롤렉스 서브마리너 ロレックス サブマリーナー' },
+      { id: 'moon', brand: 'omega', brandName: 'OMEGA', thumb: 'thumbs/moon.webp', ref: '310.30.42.50.01.002', cal: 'Cal. 3861', free: false,
+        name: { ko: '스피드마스터 문워치', en: 'Speedmaster Moonwatch', ja: 'スピードマスター ムーンウォッチ' },
+        kw: 'omega speedmaster moonwatch 3861 310.30.42.50.01.002 오메가 문워치 オメガ スピードマスター' },
+      { id: 'royal', brand: 'ap', brandName: 'AUDEMARS PIGUET', thumb: 'thumbs/royal.webp', ref: '15500ST', cal: 'Cal. 4302', free: false,
+        name: { ko: '로열 오크 15500ST', en: 'Royal Oak 15500ST', ja: 'ロイヤル オーク 15500ST' },
+        kw: 'audemars piguet ap royal oak 15500st 4302 오데마 피게 로열 오크 オーデマ ピゲ ロイヤル オーク' },
+      { id: 'carrera', brand: 'tag', brandName: 'TAG HEUER', thumb: 'thumbs/carrera.webp', ref: 'CBN2A1B', cal: 'Cal. Heuer 02', free: false,
+        name: { ko: '까레라 크로노그래프', en: 'Carrera Chronograph', ja: 'カレラ クロノグラフ' },
+        kw: 'tag heuer carrera chronograph heuer 02 cbn2a1b 태그호이어 까레라 タグ・ホイヤー カレラ' }
+    ];
+    const RECENT_KEY = 'wb_recent_v1';   /* 최근 착용·확인 기록(로컬) */
+    let colBrand = 'all';
+    let srchQuery = '';
+    const COL_LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></svg>';
+
+    function colModelById(id) { for (let i = 0; i < COLLECTION.length; i++) if (COLLECTION[i].id === id) return COLLECTION[i]; return null; }
+    function colName(m) { return (m.name && m.name[lang]) || m.name.ko; }
+    function colStatusOf(m) { return (m.free && m.id === activeWatchId) ? 'wearing' : (m.free ? 'free' : 'pro'); }
+    function colStatusText(m) { const s = colStatusOf(m); return s === 'wearing' ? t('colWearing') : (s === 'free' ? t('colFree') : 'PRO'); }
+    function colTypeText(m) { return m.free ? t('colFree') : 'PRO'; }
+    function colCountText(n) { return t('colCountFmt').replace('{n}', n); }
+    function colHay(m) {
+      const parts = [m.id, m.brand, m.brandName, m.ref, m.cal, m.kw || ''];
+      Object.keys(m.name || {}).forEach(k => parts.push(m.name[k]));
+      return parts.join(' ').toLowerCase();
+    }
+
+    /* 컬렉션: 브랜드 칩 + 모델 카드(2열) */
+    function renderCollection() {
+      const chips = document.getElementById('brandChips'), grid = document.getElementById('modelGrid');
+      if (!chips || !grid) return;
+      const brands = [{ key: 'all', label: t('colAll') }].concat(COLLECTION_BRANDS.map(b => ({ key: b.key, label: b.label })));
+      if (!brands.some(b => b.key === colBrand)) colBrand = 'all';
+      chips.innerHTML = brands.map(b =>
+        `<button type="button" class="brand-chip${b.key === colBrand ? ' active' : ''}" data-brand="${b.key}" role="tab" aria-selected="${b.key === colBrand}" onclick="setBrandFilter('${b.key}')">${b.label}</button>`
+      ).join('');
+      const models = colBrand === 'all' ? COLLECTION : COLLECTION.filter(m => m.brand === colBrand);
+      grid.innerHTML = models.map(m => {
+        const st = colStatusOf(m);
+        return `<button type="button" class="wbc-card${st === 'wearing' ? ' wearing' : ''}" data-id="${m.id}" data-status="${st}" onclick="pickModel('${m.id}')">`
+          + `<span class="wbc-top"><span class="wbc-brand">${m.brandName}</span><span class="wbc-type ${m.free ? 'free' : 'pro'}">${colTypeText(m)}</span></span>`
+          + `<span class="wbc-thumb"><img src="${m.thumb}" alt="${colName(m)}" loading="lazy" decoding="async"></span>`
+          + `<span class="wbc-name">${colName(m)}</span>`
+          + `<span class="wbc-meta">${m.ref} · ${m.cal}</span>`
+          + `<span class="wbc-badge ${st}">${st === 'pro' ? COL_LOCK_SVG : ''}${colStatusText(m)}</span>`
+          + `</button>`;
+      }).join('');
+      const cnt = document.getElementById('colCount'); if (cnt) cnt.textContent = colCountText(models.length);
+    }
+    function setBrandFilter(key) { colBrand = key; renderCollection(); }
+
+    /* 검색: 6종 모델·브랜드·레퍼런스·칼리버 실시간 필터(3언어 이름 + 별칭 kw 포함) */
+    function renderSearch() {
+      const listEl = document.getElementById('srchList'); if (!listEl) return;
+      const q = (srchQuery || '').trim().toLowerCase();
+      const res = q ? COLLECTION.filter(m => colHay(m).indexOf(q) !== -1) : COLLECTION.slice();
+      const cnt = document.getElementById('srchCount'); if (cnt) cnt.textContent = colCountText(res.length);
+      if (!res.length) { listEl.innerHTML = `<div class="srch-empty">${t('searchEmpty')}</div>`; return; }
+      listEl.innerHTML = res.map(m => {
+        const st = colStatusOf(m);
+        return `<button type="button" class="src-row${st === 'wearing' ? ' wearing' : ''}" data-id="${m.id}" data-status="${st}" onclick="pickModel('${m.id}')">`
+          + `<span class="src-thumb"><img src="${m.thumb}" alt="" loading="lazy" decoding="async"></span>`
+          + `<span class="src-info"><span class="src-brand">${m.brandName}</span><span class="src-name">${colName(m)}</span><span class="src-meta">${m.ref} · ${m.cal} · ${colTypeText(m)}</span></span>`
+          + `<span class="wbc-badge ${st}" style="margin-top:0">${st === 'pro' ? COL_LOCK_SVG : ''}${colStatusText(m)}</span>`
+          + `</button>`;
+      }).join('');
+    }
+    function setSearchQuery(v) { srchQuery = v || ''; renderSearch(); }
+
+    function loadWatchEvents() {
+      try {
+        const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        return Array.isArray(a) ? a.filter(e => e && typeof e.id === 'string' && typeof e.t === 'number') : [];
+      } catch (e) { return []; }
+    }
+    function logWatchEvent(id, kind) {
+      if (!colModelById(id)) return;
+      try {
+        const ev = loadWatchEvents();
+        const last = ev[0], now = Date.now();
+        if (last && last.id === id && last.kind === kind && now - last.t < 8000) return; /* 8초 내 같은 기록 중복 방지 */
+        ev.unshift({ id: id, kind: kind, t: now });
+        localStorage.setItem(RECENT_KEY, JSON.stringify(ev.slice(0, 24)));
+      } catch (e) {}
+      const sp = document.getElementById('tab-stats');
+      if (sp && sp.classList.contains('active')) renderStats();
+    }
+    function fmtEventTime(ts) {
+      const d = new Date(ts), now = new Date();
+      const hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      const same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      if (same) return t('statsToday') + ' ' + hm;
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm;
+    }
+
+    /* 통계: 보유/무료/Pro 현황 · 현재 착용 중 · 최근 착용·확인 · 착용 횟수 (로컬 저장 기반) */
+    function renderStats() {
+      const box = document.getElementById('statsBody'); if (!box) return;
+      const total = COLLECTION.length;
+      const freeN = COLLECTION.filter(m => m.free).length;
+      const proN = total - freeN;
+      const cur = colModelById(activeWatchId) || COLLECTION[0];
+      const curSt = colStatusOf(cur);
+      const ev = loadWatchEvents();
+      const recent = ev.filter(e => !!colModelById(e.id)).slice(0, 6);
+      const wears = {};
+      ev.forEach(e => { if (e.kind === 'wear' && colModelById(e.id)) wears[e.id] = (wears[e.id] || 0) + 1; });
+      const wearRows = Object.keys(wears).sort((a, b) => wears[b] - wears[a]);
+      const maxW = wearRows.length ? wears[wearRows[0]] : 1;
+      const cnt = document.getElementById('statsCount'); if (cnt) cnt.textContent = colCountText(total);
+
+      let html = '<div class="stat-tiles">'
+        + `<div class="stat-tile"><div class="stat-num">${total}</div><div class="stat-lbl">${t('colAll')}</div></div>`
+        + `<div class="stat-tile free"><div class="stat-num">${freeN}</div><div class="stat-lbl">${t('colFree')}</div></div>`
+        + `<div class="stat-tile pro"><div class="stat-num">${proN}</div><div class="stat-lbl">PRO</div></div>`
+        + '</div>';
+
+      html += '<div class="panel-card"><div class="sec-title"><span>' + t('statsNow') + '</span></div>'
+        + '<div class="stat-now">'
+        + `<span class="src-thumb"><img src="${cur.thumb}" alt="" loading="lazy"></span>`
+        + `<div class="stat-now-info"><div class="stat-now-name">${colName(cur)}</div><div class="stat-now-meta">${cur.brandName} · ${cur.ref} · ${cur.cal}</div></div>`
+        + `<span class="wbc-badge ${curSt}" style="margin-top:0">${curSt === 'pro' ? COL_LOCK_SVG : ''}${colStatusText(cur)}</span>`
+        + '</div></div>';
+
+      html += '<div class="panel-card"><div class="sec-title"><span>' + t('statsRecent') + '</span></div>';
+      if (!recent.length) {
+        html += `<div class="stat-empty">${t('statsEmpty')}</div>`;
+      } else {
+        html += recent.map(e => {
+          const m = colModelById(e.id);
+          const isWear = e.kind === 'wear';
+          return `<div class="stat-ev" data-id="${m.id}" data-kind="${isWear ? 'wear' : 'view'}">`
+            + `<span class="src-thumb"><img src="${m.thumb}" alt="" loading="lazy"></span>`
+            + `<span class="stat-ev-name">${colName(m)}</span>`
+            + `<span class="stat-ev-kind ${isWear ? 'wear' : 'view'}">${isWear ? t('statWear') : t('statView')}</span>`
+            + `<span class="stat-ev-time">${fmtEventTime(e.t)}</span></div>`;
+        }).join('');
+      }
+      html += '</div>';
+
+      if (wearRows.length) {
+        html += '<div class="panel-card"><div class="sec-title"><span>' + t('statsWears') + '</span></div>'
+          + wearRows.map(id => {
+            const m = colModelById(id);
+            const w = Math.max(6, Math.round((wears[id] / maxW) * 100));
+            return `<div class="stat-bar-row" data-id="${id}"><span class="stat-bar-name">${colName(m)}</span>`
+              + `<span class="stat-bar-track"><span class="stat-bar-fill" style="width:${w}%"></span></span>`
+              + `<span class="stat-bar-num">${wears[id]}</span></div>`;
+          }).join('') + '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    /* 무료 모델 탭: 즉시 전환 + 시계함(홈)으로 이동 / Pro 모델 탭: 기존 미리보기·잠금 모달 */
+    function pickModel(id) {
+      const m = colModelById(id); if (!m) return;
+      if (m.free) {
+        if (activeWatchId === id) toast(t(id === 'seiko' ? 'toastSeikoActive' : 'toastF950'));
+        else setActiveWatch(id);
+        switchTab('demo', 0);
+      } else {
+        startProPreview(id);
+      }
+    }
+
+    function refreshV35I18N() {
+      const inp = document.getElementById('srchInput'); if (inp) inp.placeholder = t('searchPh');
+      renderCollection(); renderSearch(); renderStats();
+    }
+
     /* 초기 언어 적용 */
     document.addEventListener('click', (e) => { const pop = document.getElementById('langPop'); if (pop && pop.classList.contains('open') && !e.target.closest('#langPop') && !e.target.closest('.icon-btn')) pop.classList.remove('open'); });
     (function initLang(){ try { applyLang(); } catch (e) {} })();
+    /* v35: 컬렉션·검색·통계 첫 렌더 + 현재 착용 시계 기록 */
+    (function initV35(){ try { logWatchEvent(activeWatchId, 'wear'); renderCollection(); renderSearch(); renderStats(); } catch (e) {} })();
   </script>
 </body>
 </html>
