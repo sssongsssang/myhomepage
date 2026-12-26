@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=35">
+  <link rel="manifest" href="manifest.webmanifest?v=36">
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -1459,7 +1459,8 @@
     }
 
     /* ══ v30/v32: Step 2 — 세이코 프로스펙스 SPB143 (실사 사진 레이어 + 3핸즈 다이버 엔진) ══ */
-    body:not(.watch-spb) .spb-only { display: none !important; }
+    body:not(.watch-spb):not(.watch-sub) .spb-only { display: none !important; }
+    body.watch-sub .spb143-only { display: none !important; }
     body.watch-spb .f950-only { display: none !important; }
     .spb-stage { display: none; }
     body.watch-spb .spb-stage { display: block; }
@@ -1493,6 +1494,51 @@
     body.watch-spb #spbStage.winding .spb-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
     @keyframes spbWindPulse { from { transform: scale(0.92); opacity: 0.55; } to { transform: scale(1.08); opacity: 1; } }
     .spb-dc-row { margin-top: 7px; }
+    /* ══ v36: Step 3 — 롤렉스 서브마리너 데이트 126610LN (실사 레이어 + 4단 크라운 다이버 엔진) ══ */
+    body.watch-sub .f950-only { display: none !important; }
+    body.watch-sub .spb-stage { display: none; }
+    .sub-stage { display: none; }
+    body.watch-sub .sub-stage { display: block; }
+    body.watch-sub .watch-hotspots { display: none !important; }
+    body:not(.watch-sub) .sub-only { display: none !important; }
+    #subStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #subStage > img.sub-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .sub-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .sub-svg .sub-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .sub-svg .sub-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #subBezelG { cursor: grab; pointer-events: auto; touch-action: none; }
+    #subBezelG:active { cursor: grabbing; }
+    #subDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #161616; }
+    body.watch-sub .hero-section.lume #subStage > img.sub-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-sub .hero-section.lume .sub-svg .sub-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-sub .hero-section.lume #subStage > img.sub-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #6fd8ff) drop-shadow(0 0 9px #2b9fe6) !important;
+    }
+    body.watch-sub .hero-section.lume .sub-svg .sub-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #7fe2ff) drop-shadow(0 0 7px #2b9fe6);
+    }
+    .sub-wind-glow {
+      position: absolute; left: 86.4%; top: 46.3%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-sub #subStage.winding .sub-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    /* v36: Pro 실동작 미리보기 배지 (5초 카운트다운) */
+    .sub-prev-badge {
+      position: fixed; left: 50%; top: 56px; transform: translate(-50%, -8px);
+      z-index: 60; display: none; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(64, 58, 48, 0.94) 0%, rgba(40, 37, 32, 0.96) 100%);
+      border: 1px solid rgba(200, 176, 138, 0.8);
+      color: #f0dfc2; font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+      box-shadow: 0 0 14px rgba(190, 150, 95, 0.25), 0 4px 12px rgba(0, 0, 0, 0.5);
+      opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none;
+    }
+    .sub-prev-badge.show { display: inline-flex; opacity: 1; transform: translate(-50%, 0); }
+
 
     /* ══ v30 (13:37 피드백): Guide 4개 막대 고정 높이·균일 gap 6px + 카드 스냅 스크롤 ══ */
     #sheetGuide .live-box {
@@ -1584,7 +1630,7 @@
     }
     /* 지시선(링 → 배지) */
     .hw-leader { transition: opacity 0.18s ease; }
-    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group { display: none !important; }
+    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group { display: none !important; }
     .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
     /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
     .hw-tag {
@@ -2227,6 +2273,43 @@
             <span class="hw-tag gold wide spb-only" style="left:97.2%; top:26.2%;">Bezel</span>
             <span class="hw-tag silver crown-label spb-only" style="left:114.2%; top:47.1%;">Crown</span>
           </div>
+          <div class="watch-stage sub-stage" id="subStage">
+            <img class="sub-base" src="sub-body.webp" alt="Rolex Submariner Date 126610LN" fetchpriority="high" decoding="sync">
+            <img class="sub-lume-dial" src="sub-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
+            <svg class="sub-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g id="subBezelG" transform="rotate(0 530 690)">
+                <image class="sub-photo" href="sub-bezel.webp" x="180" y="340" width="700" height="700"/>
+                <image class="sub-lume-el sub-lume-bezel" href="sub-lume-bezel.webp" x="180" y="340" width="700" height="700"/>
+              </g>
+              <image class="sub-photo" href="sub-cyclops.webp" x="575.9" y="581.4" width="216" height="216"/>
+              <text id="subDate" x="682.5" y="697.2" text-anchor="middle" dominant-baseline="central" font-size="50" textLength="66" lengthAdjust="spacingAndGlyphs">26</text>
+              <g id="subHourHand" transform="rotate(0 530 690)">
+                <image class="sub-photo" href="sub-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+                <image class="sub-lume-el sub-lume-hand" href="sub-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="subMinHand" transform="rotate(0 530 690)">
+                <image class="sub-photo" href="sub-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+                <image class="sub-lume-el sub-lume-hand" href="sub-lume-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="subSecHand" transform="rotate(0 530 690)">
+                <image class="sub-photo" href="sub-hand-second.webp" x="210" y="370" width="640" height="640"/>
+                <image class="sub-lume-el sub-lume-hand" href="sub-lume-hand-second.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <image class="sub-photo" id="subHub" href="sub-hub.webp" x="512.5" y="672.5" width="35" height="35"/>
+              <circle id="subGlowBezel" class="hw-glow" cx="792" cy="506" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <circle id="subGlowCrown" class="hw-glow" cx="909" cy="690" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+              <g id="subHwLeaders" class="spb-leader-group">
+                <line id="subLeaderBezel" class="hw-leader gold" x1="863" y1="471" x2="920" y2="443" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              </g>
+            </svg>
+            <div class="sub-wind-glow" aria-hidden="true"></div>
+            <div class="spb-hotspots">
+              <button id="subHotBezel" class="hw-btn" style="left:74.7%; top:34.1%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
+              <button id="subHotCrown" class="hw-btn crown" style="left:85.8%; top:46.5%;" aria-label="용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정" data-i18n-aria="ariaHotCrownSub"></button>
+            </div>
+            <span class="hw-tag gold wide sub-only" style="left:97.2%; top:26.2%;">Bezel</span>
+            <span class="hw-tag silver crown-label sub-only" style="left:106.0%; top:46.5%;">Crown</span>
+          </div>
           </div>
         </div>
         <!-- 시트 뷰 하단: 야광 알약 · 1x/1.25x/1.5x 배율 알약 -->
@@ -2317,7 +2400,7 @@
             </div>
             <div class="adj-cell">
               <div class="adj-label" data-i18n="spbAdjWater">방수</div>
-              <div class="adj-val" data-i18n="spbAdjWaterV">200m 다이버</div>
+              <div class="adj-val"><span class="spb143-only" data-i18n="spbAdjWaterV">200m 다이버</span><span class="sub-only" data-i18n="subAdjWaterV">300m · 트리플록</span></div>
             </div>
           </div>
           <div class="dc-title" data-i18n="dcTitle">직접 조작</div>
@@ -2331,16 +2414,17 @@
           </div>
           <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
           <div class="dc-row spb-only" style="margin-top:10px;">
-            <button class="dc-btn" id="spbBezelBtn" onclick="SPB.bezelBy(1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="spbBezelTurn">베젤 1클릭</span></button>
-            <button class="dc-btn" id="spbCrownPullBtn" onclick="SPB.crownNext()"><svg class="ico14" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="10" rx="1.6"/><path d="M10 9V6.5h4V9M9.5 6.5h5M12 3.2v1.6"/></svg><span data-i18n="spbCrownPull">용두 뽑기</span></button>
-            <button class="dc-btn" id="spbSoundBtn" onclick="SPB.toggleSound()"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="spbSoundTx" data-i18n="spbSoundOn">소리 ON</span></button>
+            <button class="dc-btn" id="spbBezelBtn" onclick="diverCall('bezelBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="spbBezelTurn">베젤 1클릭</span></button>
+            <button class="dc-btn" id="spbCrownPullBtn" onclick="diverCall('crownNext')"><svg class="ico14" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="10" rx="1.6"/><path d="M10 9V6.5h4V9M9.5 6.5h5M12 3.2v1.6"/></svg><span data-i18n="spbCrownPull">용두 뽑기</span></button>
+            <button class="dc-btn" id="spbSoundBtn" onclick="diverCall('toggleSound')"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="spbSoundTx" data-i18n="spbSoundOn">소리 ON</span></button>
           </div>
           <div class="dc-row spb-only spb-dc-row">
-            <button class="dc-btn" id="spbCrownCCW" onclick="SPB.crownBy(-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
-            <button class="dc-btn" id="spbCrownCW" onclick="SPB.crownBy(1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
-            <button class="dc-btn" id="spbResetBtn" onclick="SPB.resetOffsets()"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">실시간 복귀</span></button>
+            <button class="dc-btn" id="spbCrownCCW" onclick="diverCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+            <button class="dc-btn" id="spbCrownCW" onclick="diverCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+            <button class="dc-btn" id="spbResetBtn" onclick="diverCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">실시간 복귀</span></button>
           </div>
-          <div class="adj-note spb-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀌고, 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
+          <div class="adj-note spb-only spb143-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀌고, 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
+          <div class="adj-note sub-only" data-i18n="subAdjNote">베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.</div>
         </div>
       </section>
 
@@ -2427,9 +2511,13 @@
     <!-- 3. 내 시계 관리(컬렉션) 탭 -->
     <div id="tab-care" class="tab-pane">
       <div class="pad" style="padding-top:10px;">
-        <div class="warn-box spb-only">
+        <div class="warn-box spb-only spb143-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="spbWarnTitle">용두를 0단까지 꼭 잠그세요</span></strong><br>
           <span data-i18n="spbWarnBody">200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 온천·사우나의 유황과 뜨거운 김은 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 베젤 홈의 소금·모래를 털어내세요.</span>
+        </div>
+        <div class="warn-box sub-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="subWarnTitle">용두를 0단까지 꼭 잠그세요</span></strong><br>
+          <span data-i18n="subWarnBody">300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.</span>
         </div>
         <div class="warn-box f950-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="careWarnTitle">온천·사우나 입욕 시 착용 금지</span></strong><br>
@@ -2469,7 +2557,7 @@
           <div class="care-meta" data-i18n="careCityMeta">매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.</div>
         </div>
 
-        <div class="panel-card spb-only">
+        <div class="panel-card spb-only spb143-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
@@ -2508,6 +2596,41 @@
           </div>
         </div>
 
+        <div class="panel-card sub-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'sub_crown')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="subChk1T">용두 잠금 확인 (트리플록)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk1D">세척·입수 전에 용두가 0단으로 잠겨 있는지 확인</div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'sub_rinse')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="subChk2T">바닷물 헹굼 (민물)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk2D">바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거</div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'sub_clean')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="subChk3T">비눗물·부드러운 브러시 세척</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk3D">케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기</div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" onclick="toggleCareCheck(this, 'sub_service')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="subChk4T">정기 서비스 점검 (공식 리테일러·서비스센터)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk4D">Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장</div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+
         <div class="panel-card f950-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
@@ -2539,7 +2662,7 @@
           </div>
         </div>
 
-        <div class="panel-card spb-only">
+        <div class="panel-card spb-only spb143-only">
           <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="spbSpecTitle">SPB143 (6R35) 스펙</span></span></div>
           <table class="spec-table">
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="spbSpecMoveV">Cal. 6R35 오토매틱 (70시간 파워리저브)</td></tr>
@@ -2548,6 +2671,18 @@
             <tr><td data-i18n="specWRL">방수 / 야광</td><td data-i18n="spbSpecWRV">200m 다이버 / LumiBrite</td></tr>
             <tr><td data-i18n="spbSpecVibL">진동수 · 보석</td><td data-i18n="spbSpecVibV">21,600회/시 (6진동/초) · 24석</td></tr>
             <tr><td data-i18n="spbSpecEtcL">기타</td><td data-i18n="spbSpecEtcV">스크류다운 용두 · 케이스백 · 180g · 러그 20mm</td></tr>
+          </table>
+        </div>
+
+        <div class="panel-card sub-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="subSpecTitle">Submariner Date (126610LN) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="subSpecMoveV">Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간</td></tr>
+            <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="subSpecAccV">슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="subSpecMatV">오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈</td></tr>
+            <tr><td data-i18n="subSpecWRL">방수 / 야광</td><td data-i18n="subSpecWRV">300m(1,000ft) / 크로마라이트 (푸른빛)</td></tr>
+            <tr><td data-i18n="subSpecBezelL">베젤 · 용두</td><td data-i18n="subSpecBezelV">세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두</td></tr>
+            <tr><td data-i18n="subSpecBraceL">브레이슬릿</td><td data-i18n="subSpecBraceV">오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)</td></tr>
           </table>
         </div>
 
@@ -2624,6 +2759,9 @@
       <span data-i18n="navSettings">설정</span>
     </button>
   </nav>
+
+  <!-- v36: Pro 실동작 미리보기 5초 배지 -->
+  <div id="subPrevBadge" class="sub-prev-badge" role="status" aria-live="polite"></div>
 
   <!-- Pro 미리보기 · 잠금 안내 모달 -->
   <div class="modal-backdrop" id="proModal" role="dialog" aria-modal="true">
@@ -2707,7 +2845,7 @@
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
-        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀝니다. 잠금 풀기·날짜 조정은 반시계, 잠금·태엽 감기는 시계 방향이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX 설정', setTitle:'화면 설정', setIconSize:'아이콘 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀝니다. 잠금 풀기·날짜 조정은 반시계, 잠금·태엽 감기는 시계 방향이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'시각·날짜', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'정기 서비스 점검 (공식 리테일러·서비스센터)', subChk4D:'Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX 설정', setTitle:'화면 설정', setIconSize:'아이콘 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
         colTitle:'내 컬렉션', colCountFmt:'{n}종', colAll:'전체', colFree:'무료', colWearing:'착용 중',
         searchPh:'모델·브랜드·레퍼런스·칼리버 검색', searchEmpty:'검색 결과가 없습니다',
         statsNow:'현재 착용 중', statsRecent:'최근 착용·확인', statWear:'착용', statView:'미리보기', statsToday:'오늘', statsWears:'착용 횟수', statsEmpty:'아직 기록이 없습니다. 시계를 착용하거나 컬렉션에서 미리보기를 열어 보세요.'
@@ -2748,7 +2886,7 @@
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
-        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time). Unlock and set the date counter-clockwise; lock and wind clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX SETTINGS', setTitle:'Display settings', setIconSize:'Icon size', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time). Unlock and set the date counter-clockwise; lock and wind clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Tap the crown to cycle position 0 (screwed down) → 1 (manual winding) → 2 (date) → 3 (time); use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Time · Date', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Periodic service (Official Rolex Retailer / Service Centre)', subChk4D:'Rolex recommends periodic servicing by an Official Rolex Retailer or Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX SETTINGS', setTitle:'Display settings', setIconSize:'Icon size', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
         colTitle:'My Collection', colCountFmt:'{n} watches', colAll:'All', colFree:'Free', colWearing:'Wearing',
         searchPh:'Search model, brand, reference, caliber', searchEmpty:'No results found',
         statsNow:'Wearing now', statsRecent:'Recent wear & preview', statWear:'Worn', statView:'Preview', statsToday:'Today', statsWears:'Wears', statsEmpty:'No history yet. Wear a watch or open a preview from the collection.'
@@ -2789,7 +2927,7 @@
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
-        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わります。ロック解除・日付調整は反時計回り、ロック・手巻きは時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX 設定', setTitle:'画面設定', setIconSize:'アイコンサイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わります。ロック解除・日付調整は反時計回り、ロック・手巻きは時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズはタップで0段（ねじ込み）→1段（手巻き）→2段（日付）→3段（時刻）の順に切り替わり、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'時刻・日付', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'定期点検（正規販売店・サービスセンター）', subChk4D:'ロレックスは定期的に正規販売店またはサービスセンターでの点検を勧めています', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX 設定', setTitle:'画面設定', setIconSize:'アイコンサイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
         colTitle:'マイコレクション', colCountFmt:'{n}本', colAll:'すべて', colFree:'無料', colWearing:'着用中',
         searchPh:'モデル・ブランド・型番・キャリバーで検索', searchEmpty:'検索結果がありません',
         statsNow:'現在着用中', statsRecent:'最近の着用・確認', statWear:'着用', statView:'プレビュー', statsToday:'今日', statsWears:'着用回数', statsEmpty:'まだ記録がありません。時計を着用するか、コレクションでプレビューを開いてみてください。'
@@ -3051,6 +3189,7 @@
       if (typeof updateLiveClocks === 'function') updateLiveClocks();
       if (typeof refreshV35I18N === 'function') refreshV35I18N();
       if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.onLang();
+      if (typeof SUB !== 'undefined' && activeWatchId === 'sub') SUB.onLang();
     }
     /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
     function updatePlayAria() {
@@ -3144,7 +3283,7 @@
     const WATCHES = [
       { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', hero: 'ATTESA F950 · CC4000-59E', ready: true },
       { id: 'seiko', short: 'Seiko SPB143', brand: 'SEIKO PROSPEX', model: 'SPB143 · 6R35 Diver 200m', hero: 'PROSPEX SPB143 · 6R35', ready: true },
-      { id: 'rolex', short: 'Rolex (예정)', brand: 'ROLEX', model: '컬렉션 슬롯 · 준비 중', ready: false },
+      { id: 'sub', short: 'Submariner 126610LN', brand: 'ROLEX', model: 'Submariner Date · 126610LN · 3235', hero: 'SUBMARINER 126610LN · 3235', ready: true },
       { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
     ];
 
@@ -3161,7 +3300,7 @@
         if (typeof s.dstOn === 'boolean') dstOn = s.dstOn;
         if (typeof s.localDstOn === 'boolean') localDstOn = s.localDstOn;
         if (typeof s.localCityKey === 'string') localCityKey = s.localCityKey;
-        if (typeof s.watchId === 'string') activeWatchId = s.watchId;
+        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko')) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
     }
     function saveState() {
@@ -3195,7 +3334,7 @@
     }
     /* v34: 현재 시각 복귀 — 오염된 홈/로컬·DST·알람 설정을 기본값으로 1탭 복원 */
     function resetF950Defaults() {
-      if (activeWatchId === 'seiko') return;
+      if (activeWatchId === 'seiko' || activeWatchId === 'sub') return;
       if (activeDemoId || demoSavedState) resetToLive();
       demoSavedState = null;
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
@@ -3340,6 +3479,7 @@
 
     function updateLiveClocks() {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.onSecond(); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -3679,6 +3819,7 @@
 
     function renderFeatGrid() {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.renderFeatGrid(); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -3812,6 +3953,7 @@
 
     function startDemo(id) {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.startDemo(id); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -3835,6 +3977,7 @@
 
     function togglePlayPause() {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.togglePlayPause(); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -3848,6 +3991,7 @@
 
     function stepDemo(delta) {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.stepDemo(delta); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
@@ -3862,6 +4006,7 @@
       document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.setSpeed(mul); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -3887,6 +4032,7 @@
 
     function resetToLive() {
       if (activeWatchId === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) { SPB.resetLive(); return; }
+      if (activeWatchId === 'sub' && typeof SUB !== 'undefined' && SUB.ready) { SUB.resetLive(); return; }
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -4038,6 +4184,7 @@
     }
     function switchTab(id, idx) {
       cancelSheetMotion(); /* v28: 시트 열림/닫힘/드래그 애니메이션 상태 정리 후 탭 전환 */
+      if (id !== 'demo' && typeof subPreview !== 'undefined' && subPreview) endSubPreview(true); /* v36: 다른 탭으로 나가면 미리보기 종료·복귀 */
       document.body.classList.add('tab-switching');
       clearTimeout(window.__tabAnimT);
       window.__tabAnimT = setTimeout(() => document.body.classList.remove('tab-switching'), 240);
@@ -4124,7 +4271,11 @@
       { key: 'clean', interval: 30 },
       { key: 'spb_bezel', interval: 30 },
       { key: 'spb_water', interval: 90 },
-      { key: 'spb_clean', interval: 30 }
+      { key: 'spb_clean', interval: 30 },
+      { key: 'sub_crown', interval: 30 },
+      { key: 'sub_rinse', interval: 30 },
+      { key: 'sub_clean', interval: 30 },
+      { key: 'sub_service', interval: 180 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -4174,7 +4325,7 @@
       saveCareLog(log);
       renderCareMeta();
     }
-    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_clean'].forEach((k) => {
+    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_clean', 'sub_crown', 'sub_rinse', 'sub_clean', 'sub_service'].forEach((k) => {
       try {
         const v = localStorage.getItem('f950_care_' + k);
         if (v !== null) {
@@ -4204,6 +4355,7 @@
         if (note) { note.dataset.note = key; note.textContent = t(key); }
         return;
       }
+      if (w.id === 'sub') { startSubPreview(); return; } /* v36: 서브마리너는 5초 실동작 미리보기 → Pro 잠금 */
       setActiveWatch(w.id);
       if (note) { note.dataset.note = 'wcNoteF950'; note.textContent = t('wcNoteF950'); }
     }
@@ -4566,7 +4718,7 @@
     }
 
     function setInteractMode(mode) {
-      if (activeWatchId === 'seiko' && mode === 'manual') return;
+      if ((activeWatchId === 'seiko' || activeWatchId === 'sub') && mode === 'manual') return;
       interactMode = mode;
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       const panel = document.getElementById('manualPanel');
@@ -4658,6 +4810,7 @@
       if (hbtn) hbtn.classList.toggle('on', lumeOn);
       if (lumeOn) buildLumeIndices();
       if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.syncLume(lumeOn);
+      if (typeof SUB !== 'undefined' && activeWatchId === 'sub') SUB.syncLume(lumeOn);
     }
 
     /* ── 충전 경고: 2초 운침 시연 ── */
@@ -5291,6 +5444,692 @@
       };
     })();
 
+
+    /* ══════════════════════════════════════════════════════════
+       v36 — Step 3: 롤렉스 서브마리너 데이트 126610LN (Cal. 3235)
+       · 공식 사용안내서(IMR-SUB-EN-20) 1:1 — 용두 0/1/2/3단
+         (0 잠금 · 1 수동 감기 · 2 날짜 빠른 조정 · 3 시각/스톱세컨즈)
+       · 60분 단방향(반시계) 세라크롬 베젤 · 크로마라이트(푸른빛) · 300m(1,000ft) 방수
+       · Pro 컬렉션(무료 아님) — 5초 실동작 미리보기 전용 엔진
+       ══════════════════════════════════════════════════════════ */
+    const SUB_I18N = {
+      ko: {
+        liveTitle: '서브마리너 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
+        heroStatus: '300M · 70H',
+        crown0: '용두 0단 (잠금)', crown1: '용두 1단 (수동 감기)', crown2: '용두 2단 (날짜)', crown3: '용두 3단 (시각)',
+        crownS0: '0단 · 잠금', crownS1: '1단 · 수동 감기', crownS2: '2단 · 날짜 조정', crownS3: '3단 · 시각 조정',
+        elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 삼각형 정렬',
+        soundOn: '소리 ON', soundOff: '소리 OFF',
+        crown0Locked: '용두가 0단(잠금)입니다. 반시계 방향으로 풀어 1단에서 태엽을 감거나, 2·3단으로 뽑아 날짜·시각을 맞춥니다.',
+        noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 1단에서 시계 방향으로 돌리세요.',
+        noDateCCW: '날짜는 2단에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
+        turnUnit: '바퀴',
+        demoWord: 'Demo', modeAuto: '3235 · AUTO',
+        monthFmt: (m, d) => `${m}월 ${d}일`,
+        previewBadge: (n) => `Pro 미리보기 · ${n}초`,
+        featN: {
+          subElapsed: '경과시간 측정', subZero: '베젤 12시 정렬',
+          subTime: '3단 · 시각 맞추기 (해킹)', subDate: '2단 · 날짜 맞추기',
+          subWind: '1단 · 수동 태엽 감기', subInitOrder: '처음 맞추는 순서 A→B→C',
+          subLume: '크로마라이트 야광', subCrown0: '트리플록 용두 풀기·잠금'
+        },
+        featX: {
+          subElapsed: ['베젤 반시계 회전', '삼각형 마크(야광 캡슐)를 분침에 맞추고, 분침이 가리키는 눈금으로 잠수 시간을 읽습니다'],
+          subZero: ['60분 눈금', '단방향 베젤을 12시(0분) 위치로 되돌려 정렬합니다'],
+          subTime: ['3단 · 초침 정지', '3단으로 뽑아 초침을 멈추고, 날짜가 바뀌는 순간을 자정으로 삼아 시각을 맞춥니다'],
+          subDate: ['2단 · 시계 방향', '2단에서 시계 방향으로 돌려 날짜를 맞춥니다 (반대 방향은 효과 없음, 시계는 계속 작동)'],
+          subWind: ['1단 · 시계 방향', '잠금을 풀고 1단에서 시계 방향으로 천천히 돌려 태엽을 감습니다 (최소 25바퀴)'],
+          subInitOrder: ['A 감기 → B 시각 → C 날짜', '처음 착용 전: 1단 수동 감기 → 자정 날짜 변화를 확인하며 시각 설정 → 날짜 설정'],
+          subLume: ['크로마라이트', '인덱스·시·분·초침·베젤 12시 캡슐이 푸른빛으로 빛납니다'],
+          subCrown0: ['반시계 풀기 · 시계 방향 잠금', '조작 후 1단으로 돌려 놓고 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다']
+        },
+        caps: {
+          subElapsed: [
+            '1단계: 용두가 0단(잠금)인 상태에서 베젤을 반시계 방향으로 돌려, 12시 삼각형 눈금 안의 야광 캡슐을 현재 분침 위치에 맞춥니다. 잠수 시작 시각이 표시됩니다.',
+            '2단계: 베젤은 반시계 방향으로만 도는 단방향입니다 — 안전을 위해 시계 방향으로는 돌아가지 않습니다. 60분 눈금은 0.5분 칸까지 120클릭으로 나뉩니다(공식 안내서에 클릭 수 표기는 없음 · 1클릭 3°).',
+            '3단계: 시간이 지나면 분침이 삼각형 마크를 지나갑니다. 분침이 가리키는 세라크롬 인서트의 눈금이 경과 시간(잠수 시간)입니다. 베젤이 실수로 돌아가도 잠수 시간은 줄어들 뿐 늘어나지 않습니다.'
+          ],
+          subZero: [
+            '1단계: 베젤을 반시계로 60클릭(180°) 돌려 30분 눈금을 12시에 맞춥니다.',
+            '2단계: 시계 방향으로는 돌아가지 않습니다 — 단방향 베젤. 60클릭 더 돌리면 12시 삼각형 캡슐이 제자리로 돌아옵니다.'
+          ],
+          subTime: [
+            '1단계: 용두를 반시계로 완전히 풀고, 3단(두 번째 홈)까지 뽑습니다. 초침이 그 자리에서 멈춰 초 단위로 정확히 맞출 수 있습니다.',
+            '2단계: 용두는 어느 방향으로 돌려도 시·분침이 움직입니다. 시침이 12시를 가리킬 때 날짜가 바뀌면 그 순간이 자정(오전 0시)입니다 — 오전·오후를 헷갈리지 않도록 이 점을 기준으로 맞춥니다.',
+            '3단계: 시각을 맞춘 뒤 용두를 1단으로 돌려 넣고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다(0단). 물속에서 용두를 풀지 마세요.'
+          ],
+          subDate: [
+            '1단계: 용두를 풀어 2단(첫 번째 홈)으로 뽑습니다. 이 상태에서도 시계는 계속 작동합니다.',
+            '2단계: 용두를 시계 방향으로 돌려 날짜를 맞춥니다. 반시계 방향으로는 날짜가 바뀌지 않습니다. 공식 안내서에는 날짜 변경 금지 시간대가 따로 적혀 있지 않으며, 처음 맞출 때는 자정 확인(시각)을 먼저 한 뒤 날짜를 맞추는 순서를 권합니다.',
+            '3단계: 날짜를 맞춘 뒤 1단으로 돌려 넣고, 가볍게 누르며 시계 방향으로 잠급니다.'
+          ],
+          subWind: [
+            '1단계: 용두 나사를 반시계 방향으로 완전히 풀어 1단 상태로 둡니다. 이때 용두를 시계 방향으로 돌리면 태엽이 감기고, 반시계 방향으로는 감기지 않습니다.',
+            '2단계: 처음 착용하거나 멈춘 시계는 최소 25바퀴 이상 감아야 충분히 감립니다. 그 뒤로는 착용 중 손목 움직임(양방향 회전 로터)으로 자동으로 감깁니다.',
+            '3단계: 태엽을 끝까지 감으면 파워리저브는 약 70시간입니다. 감은 뒤 용두를 0단까지 잠그면 300m 방수가 유지됩니다.'
+          ],
+          subInitOrder: [
+            'A. 먼저 1단에서 수동으로 태엽을 감습니다(시계 방향, 최소 25바퀴).',
+            'B. 3단으로 뽑아 시침을 12시로 옮겨 날짜가 넘어가는 순간을 확인하고(그 순간이 자정), 그 기준으로 시각을 맞춥니다.',
+            'C. 2단으로 돌려 시계 방향으로 날짜를 맞추고, 용두를 0단까지 잠급니다.'
+          ],
+          subLume: [
+            '1단계: 야광을 켜면 다이얼이 어두워지고, 인덱스(삼각형·원형·사각형)와 바늘의 크로마라이트 도료가 푸른빛으로 빛납니다.',
+            '2단계: 시침(메르세데스)·분침·초침의 야광부와, 베젤 12시 삼각형 안의 야광 캡슐까지 함께 빛나 어두운 물속에서도 시간과 경과 시간을 읽을 수 있습니다.',
+            '3단계: 크로마라이트는 빛을 저장했다가 어두워지면 서서히 푸르게 빛나는 도료(알루미늄·스트론튬·디스프로슘·유로퓸)입니다. Rolex에 따르면 최대 8시간까지 균일하게 빛납니다.'
+          ],
+          subCrown0: [
+            '1단계: 용두는 트리플록(Triplock) 3중 방수 시스템의 스크류다운 방식입니다. 잠금을 풀 때는 반시계 방향으로 나사를 풉니다. 물속에서는 절대 풀지 마세요.',
+            '2단계: 조작이 끝나면 용두를 1단으로 돌려 넣고, 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다.',
+            '3단계: 300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 세척 전에도 용두가 잠겨 있는지 먼저 확인합니다.'
+          ]
+        }
+      },
+      en: {
+        liveTitle: 'Submariner running live', capIdle: 'Tap a feature card above to see the step-by-step instructions here.',
+        heroStatus: '300M · 70H',
+        crown0: 'Crown 0 (Screwed down)', crown1: 'Crown 1 (Manual winding)', crown2: 'Crown 2 (Date)', crown3: 'Crown 3 (Time)',
+        crownS0: '0 · Screwed down', crownS1: '1 · Manual winding', crownS2: '2 · Date setting', crownS3: '3 · Time setting',
+        elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · triangle at 12',
+        soundOn: 'Sound ON', soundOff: 'Sound OFF',
+        crown0Locked: 'The crown is at position 0 (screwed down). Unscrew it counter-clockwise to wind at position 1, or pull to positions 2 and 3 to set the date and time.',
+        noWind: 'Turning counter-clockwise does not wind the watch. At position 1 turn it clockwise.',
+        noDateCCW: 'The date changes only when turned clockwise at position 2. Turning counter-clockwise has no effect.',
+        turnUnit: ' turns',
+        demoWord: 'Demo', modeAuto: '3235 · AUTO',
+        monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
+        previewBadge: (n) => `Pro preview · ${n}s`,
+        featN: {
+          subElapsed: 'Elapsed-time measurement', subZero: 'Align bezel to 12',
+          subTime: 'Position 3 · Time setting (hacking)', subDate: 'Position 2 · Date setting',
+          subWind: 'Position 1 · Manual winding', subInitOrder: 'Initial setting A → B → C',
+          subLume: 'Chromalight lume', subCrown0: 'Triplock crown: unscrew & lock'
+        },
+        featX: {
+          subElapsed: ['Bezel CCW', 'Turn the bezel until the triangle (luminous capsule) is opposite the minute hand and read the elapsed time on the insert'],
+          subZero: ['60-minute scale', 'Return the unidirectional bezel to 12 o’clock (0 minutes)'],
+          subTime: ['Position 3 · stop-seconds', 'Pull to position 3 to stop the seconds hand; use the midnight date change to tell a.m. from p.m.'],
+          subDate: ['Position 2 · clockwise', 'Turn clockwise at position 2 to set the date (the other way has no effect; the watch keeps running)'],
+          subWind: ['Position 1 · clockwise', 'Unscrew, then turn clockwise at position 1 to wind the mainspring (at least 25 turns)'],
+          subInitOrder: ['A wind → B time → C date', 'Before first wear: wind at position 1 → set the time using the midnight date change → set the date'],
+          subLume: ['Chromalight', 'Indices, hour, minute and second hands and the bezel capsule glow blue'],
+          subCrown0: ['CCW to unscrew · CW to screw down', 'After use return to position 1, press lightly toward the case and screw down clockwise']
+        },
+        caps: {
+          subElapsed: [
+            'Step 1: With the crown at position 0 (screwed down), turn the bezel counter-clockwise until the triangle on the graduation (with its luminous capsule) is opposite the minute hand. This marks the start of the dive.',
+            'Step 2: The bezel turns counter-clockwise only — for safety it will not turn clockwise. The 60-minute scale is divided into 120 clicks of half a minute (the official user guide gives no click count; 1 click = 3°).',
+            'Step 3: As time passes the minute hand moves past the triangle. The graduation on the Cerachrom insert it points to is the elapsed dive time. If the bezel is knocked, it can only shorten the dive time, never lengthen it.'
+          ],
+          subZero: [
+            'Step 1: Turn the bezel counter-clockwise 60 clicks (180°) to bring the 30-minute mark to 12 o’clock.',
+            'Step 2: It does not turn clockwise — unidirectional bezel. 60 more clicks bring the 12 o’clock triangle capsule home.'
+          ],
+          subTime: [
+            'Step 1: Unscrew the crown completely, then pull it out to position 3 (second notch). The seconds hand stops so you can set the time to the precise second.',
+            'Step 2: Turn the crown in either direction to move the hour and minute hands. Move the hour hand to 12 o’clock — if the date changes, that is midnight (a.m.).',
+            'Step 3: Return the crown to position 1, apply light pressure toward the case and screw it down clockwise (position 0). Never unscrew the crown underwater.'
+          ],
+          subDate: [
+            'Step 1: Unscrew the crown and pull it out to position 2 (first notch). The watch keeps running during this operation.',
+            'Step 2: Turn the crown clockwise to set the date. Turning it the other way has no effect. The official user guide names no time window in which date setting is forbidden; for initial setting it advises noting the midnight date change (time) first, then setting the date.',
+            'Step 3: Push the crown back to position 1, apply light pressure and screw it down clockwise.'
+          ],
+          subWind: [
+            'Step 1: Unscrew the crown completely so it is at position 1. Turning the crown clockwise winds the watch; turning the other direction has no effect.',
+            'Step 2: When wearing the watch for the first time or after it has stopped, wind it at least 25 turns for adequate partial winding. It is then wound automatically by wrist movement via the bidirectional Perpetual rotor.',
+            'Step 3: Fully wound, the power reserve is approximately 70 hours. After winding, screw the crown down to position 0 to keep 300 m water resistance.'
+          ],
+          subInitOrder: [
+            'A. Wind the watch manually at position 1 (clockwise, at least 25 turns).',
+            'B. Note the date change at midnight, then set the time at position 3.',
+            'C. Set the date clockwise at position 2, then screw the crown down to position 0.'
+          ],
+          subLume: [
+            'Step 1: Turn on Lume — the dial dims and the Chromalight on the indices (triangles, circles, rectangles) and hands glows blue.',
+            'Step 2: The lume on the Mercedes hour hand, minute hand and seconds hand, and the luminous capsule in the bezel triangle at 12 o’clock glow too, so time and elapsed time stay readable in the dark.',
+            'Step 3: Chromalight (aluminium, strontium, dysprosium and europium) stores light and releases it slowly as a blue glow. Rolex states it lasts up to eight hours.'
+          ],
+          subCrown0: [
+            'Step 1: The winding crown is screw-down with the Triplock triple waterproofness system. Unscrew it counter-clockwise to unlock. Never unscrew the crown underwater.',
+            'Step 2: After use, return the crown to position 1, apply light pressure toward the case and screw it down clockwise until tight.',
+            'Step 3: 300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Check the crown is screwed down before cleaning too.'
+          ]
+        }
+      },
+      ja: {
+        liveTitle: 'サブマリーナー リアルタイム作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
+        heroStatus: '300M · 70H',
+        crown0: 'リューズ 0段（ねじ込み）', crown1: 'リューズ 1段（手巻き）', crown2: 'リューズ 2段（日付）', crown3: 'リューズ 3段（時刻）',
+        crownS0: '0段・ロック', crownS1: '1段・手巻き', crownS2: '2段・日付調整', crownS3: '3段・時刻調整',
+        elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時三角マーク一致',
+        soundOn: 'サウンド ON', soundOff: 'サウンド OFF',
+        crown0Locked: 'リューズは0段（ねじ込み）です。反時計回りに緩めて1段でゼンマイを巻くか、2・3段に引いて日付・時刻を合わせます。',
+        noWind: '反時計回りではゼンマイは巻かれません。1段で時計回りに回してください。',
+        noDateCCW: '日付は2段で時計回りに回したときだけ変わります。反時計回りは効果がありません。',
+        turnUnit: '回転',
+        demoWord: 'デモ', modeAuto: '3235 · AUTO',
+        monthFmt: (m, d) => `${m}月${d}日`,
+        previewBadge: (n) => `Pro プレビュー · ${n}秒`,
+        featN: {
+          subElapsed: '経過時間の計測', subZero: 'ベゼル12時合わせ',
+          subTime: '3段・時刻合わせ（秒針停止）', subDate: '2段・日付合わせ',
+          subWind: '1段・手巻き', subInitOrder: '初回設定 A→B→C',
+          subLume: 'クロマライト夜光', subCrown0: 'トライロック リューズの解除・ロック'
+        },
+        featX: {
+          subElapsed: ['ベゼル反時計回り', '三角形の目盛り（夜光カプセル）を分針に合わせ、分針が指すインサートの目盛りで経過時間を読みます'],
+          subZero: ['60分目盛り', '一方向ベゼルを12時（0分）の位置に戻して揃えます'],
+          subTime: ['3段・秒針停止', '3段に引いて秒針を止め、日付が変わる瞬間を0時として午前・午後を合わせます'],
+          subDate: ['2段・時計回り', '2段で時計回りに回して日付を合わせます（逆方向は無効・時計は動き続けます）'],
+          subWind: ['1段・時計回り', 'ねじを緩め、1段で時計回りにゆっくり回してゼンマイを巻きます（最低25回）'],
+          subInitOrder: ['A 手巻き → B 時刻 → C 日付', '初めて装着する前に：1段で手巻き → 0時の日付変化を見ながら3段で時刻設定 → 2段で日付設定'],
+          subLume: ['クロマライト', 'インデックス・時分秒針・ベゼル12時のカプセルが青く光ります'],
+          subCrown0: ['反時計で解除・時計回りでロック', '使った後は1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます']
+        },
+        caps: {
+          subElapsed: [
+            'ステップ1：リューズ0段（ねじ込み）のまま、ベゼルを反時計回りに回し、12時の三角形の目盛り（夜光カプセル付き）を今の分針の位置に合わせます。これが潜水開始時刻です。',
+            'ステップ2：ベゼルは反時計回りにのみ回る一方向式です（安全のため時計回りには回りません）。60分目盛りは0.5分刻みで120クリックです（公式取扱説明書にクリック数の記載はありません・1クリック3°）。',
+            'ステップ3：時間が経つと分針が三角形のマークを越えて進みます。分針が指すセラクロム インサートの目盛りが経過時間（潜水時間）です。ベゼルが誤って動いても潜水時間は短くなる方向にのみ変わります。'
+          ],
+          subZero: [
+            'ステップ1：ベゼルを反時計回りに60クリック（180°）回し、30分の目盛りを12時に合わせます。',
+            'ステップ2：時計回りには戻りません — 一方向ベゼルです。さらに60クリック回すと12時の三角形カプセルが元の位置に戻ります。'
+          ],
+          subTime: [
+            'ステップ1：リューズを完全に緩め、3段（2つ目のノッチ）まで引き出します。秒針がその場で止まり、秒単位で正確に時刻を合わせられます。',
+            'ステップ2：リューズはどちらの方向に回しても時針・分針が動きます。時針が12時を指すときに日付が変われば、その瞬間が0時（午前）です。午前・午後の迷いを避けるため、この点を基準に合わせます。',
+            'ステップ3：時刻を合わせたらリューズを1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます（0段）。水中ではリューズを緩めないでください。'
+          ],
+          subDate: [
+            'ステップ1：リューズを緩めて2段（1つ目のノッチ）へ引き出します。この状態でも時計は動き続けます。',
+            'ステップ2：リューズを時計回りに回して日付を合わせます。反時計回りでは日付は変わりません。公式取扱説明書には日付変更の禁止時間帯の記載はありません。初めて合わせるときは、まず0時（日付が変わる瞬間）を確認して時刻を合わせ、そのあと日付を合わせる順序が勧められています。',
+            'ステップ3：日付を合わせたらリューズを1段に戻し、軽く押しながら時計回りに締めます。'
+          ],
+          subWind: [
+            'ステップ1：リューズのねじを反時計回りに完全に緩め、1段の状態にします。このときリューズを時計回りに回すとゼンマイが巻かれ、反時計回りでは巻かれません。',
+            'ステップ2：初めて装着するときや止まった時計は、十分に巻くために最低25回以上巻きます。その後は装着中の腕の動き（両方向回転のローター）で自動的に巻かれます。',
+            'ステップ3：最後まで巻いたときのパワーリザーブは約70時間です。巻いたあとはリューズを0段まで締めると300m防水が保たれます。'
+          ],
+          subInitOrder: [
+            'A. まず1段で手巻きします（時計回り・最低25回）。',
+            'B. 3段に引き、時針を12時に動かして日付が変わる瞬間（0時）を確認し、それを基準に時刻を合わせます。',
+            'C. 2段にして時計回りで日付を合わせ、リューズを0段まで締めます。'
+          ],
+          subLume: [
+            'ステップ1：夜光をオンにするとダイヤルが暗くなり、インデックス（三角形・円形・長方形）と針のクロマライトが青く光ります。',
+            'ステップ2：時針（メルセデス）・分針・秒針の夜光部と、ベゼル12時の三角形の中の夜光カプセルも一緒に光り、暗い水中でも時刻と経過時間が読めます。',
+            'ステップ3：クロマライトは光を蓄えて暗くなると徐々に青く光る塗料（アルミニウム・ストロンチウム・ジスプロシウム・ユウロピウム）です。ロレックスによると最長8時間、均一に光ります。'
+          ],
+          subCrown0: [
+            'ステップ1：リューズはトライロック（Triplock）3重防水システムのスクリューダウン式です。ロックを外すときは反時計回りにねじを緩めます。水中では絶対に緩めないでください。',
+            'ステップ2：操作が終わったらリューズを1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます。',
+            'ステップ3：300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。洗浄の前にもリューズが締まっているか確認します。'
+          ]
+        }
+      }
+    };
+
+    /* 4단 크라운 다이버 기능 카탈로그 — 공식 안내서(Submariner Date) 1:1 */
+    const SUB_FEATURES = {
+      sat: [
+        { id: 'subElapsed', key: 'Bezel CCW', steps: [
+          { crown: 0, bezel: 0, lume: false, dur: 1700 },
+          { crown: 0, bezel: 24, lume: false, dur: 1900 },
+          { crown: 0, bezel: 24, lume: false, dur: 2100 }
+        ] },
+        { id: 'subZero', key: '60-minute', steps: [
+          { crown: 0, bezel: 60, lume: false, dur: 1800 },
+          { crown: 0, bezel: 0, lume: false, dur: 1800 }
+        ] }
+      ],
+      set: [
+        { id: 'subTime', key: 'Crown 3', steps: [
+          { crown: 3, timeBy: 0, dur: 1600 },
+          { crown: 3, timeBy: 17, dur: 2200 },
+          { crown: 0, timeBy: 0, dur: 1800 }
+        ] },
+        { id: 'subDate', key: 'Crown 2', steps: [
+          { crown: 2, dateBy: 0, dur: 1800 },
+          { crown: 2, dateBy: 1, dur: 2000 },
+          { crown: 0, dateBy: 0, dur: 1800 }
+        ] },
+        { id: 'subWind', key: 'Crown 1', steps: [
+          { crown: 1, wind: true, dur: 2000 },
+          { crown: 1, wind: true, dur: 2200 },
+          { crown: 1, wind: true, dur: 2400 }
+        ] },
+        { id: 'subInitOrder', key: 'A → B → C', steps: [
+          { crown: 1, wind: true, dur: 1900 },
+          { crown: 3, timeBy: 17, dur: 2200 },
+          { crown: 2, dateBy: 1, dur: 2000 }
+        ] }
+      ],
+      measure: [
+        { id: 'subLume', key: 'Chromalight', steps: [
+          { lume: true, dur: 2200 },
+          { lume: true, dur: 2200 },
+          { lume: false, dur: 1700 }
+        ] }
+      ],
+      status: [
+        { id: 'subCrown0', key: 'Triplock', steps: [
+          { crown: 0, dur: 2000 },
+          { crown: 0, dur: 2200 },
+          { crown: 0, dur: 2000 }
+        ] }
+      ]
+    };
+
+    const SUB = (function () {
+      const CX = 530, CY = 690;
+      const st = {
+        bezelClicks: 0,   // 반시계 클릭 수 (1클릭 = 3°, 120클릭 = 360°)
+        crownPos: 0,      // 0 잠금(스크류다운) · 1 수동 감기 · 2 날짜 · 3 시각(스톱세컨즈)
+        dateAdd: 0,       // 날짜 보정(일)
+        timeAddMin: 0,    // 시각 보정(분)
+        windTurns: 0,     // 1단 수동 감기 횟수
+        lume: false,
+        sound: true,
+        active: false
+      };
+      let els = {}, raf = 0, lastBeat = -1, dragReady = false;
+      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let audioCtx = null;
+
+      function q(id) { return document.getElementById(id); }
+      function L() { return SUB_I18N[lang] || SUB_I18N.ko; }
+      function T(k) { const l = L(); return l[k] !== undefined ? l[k] : (SUB_I18N.ko[k] || k); }
+      function tFeatN(name) { const f = L().featN; return (f && f[name]) || name; }
+      function tFeatX(name) { const f = L().featX; return (f && f[name]) || SUB_I18N.ko.featX[name]; }
+      function capOf(id, i) { const c = L().caps && L().caps[id]; return (c && c[i]) || (SUB_I18N.ko.caps[id] && SUB_I18N.ko.caps[id][i]) || ''; }
+      function findFeat(id) {
+        let hit = null;
+        Object.values(SUB_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
+        return hit;
+      }
+      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
+
+      function cache() {
+        els = {
+          svg: document.querySelector('#subStage .sub-svg'),
+          bezel: q('subBezelG'), h: q('subHourHand'), m: q('subMinHand'), s: q('subSecHand'),
+          date: q('subDate'),
+          adjBezel: q('spbAdjBezel'), adjDate: q('spbAdjDate'), adjCrown: q('spbAdjCrownV'),
+          digHM: q('digHM'), modeBadge: q('modeBadge'), crownPill: q('crownStatePill'),
+          soundTx: q('spbSoundTx'), heroStatus: q('heroStatusText'),
+          hotBezel: q('subHotBezel'), hotCrown: q('subHotCrown'), glowBezel: q('subGlowBezel'), glowCrown: q('subGlowCrown')
+        };
+      }
+
+      /* 우측 조작부 핫스팟(Bezel · Crown) 펄스 글로우 — SPB143과 동일 */
+      let hotTimer = 0;
+      function setHot(which) {
+        const hb = q('subHotBezel'), hc = q('subHotCrown');
+        const gb = q('subGlowBezel'), gc = q('subGlowCrown');
+        if (hb) hb.classList.toggle('lit', which === 'bezel');
+        if (hc) hc.classList.toggle('lit', which === 'crown');
+        if (gb) gb.classList.toggle('on', which === 'bezel');
+        if (gc) gc.classList.toggle('on', which === 'crown');
+        st.hot = which || null;
+      }
+      function flashHot(which, ms) {
+        clearTimeout(hotTimer);
+        setHot(which);
+        hotTimer = setTimeout(() => { if (!demoId) setHot(null); }, ms || 700);
+      }
+      function catOf(id) {
+        for (const k in SUB_FEATURES) { if (SUB_FEATURES[k].some(x => x.id === id)) return k; }
+        return null;
+      }
+      function startFromHot(id) {
+        const c = catOf(id);
+        if (c) {
+          const btn = document.querySelector('.cat-chip[data-cat="' + c + '"]');
+          if (btn && typeof selectCat === 'function') selectCat(c, btn);
+        }
+        startDemo(id);
+      }
+      function hotBezel(long) { if (!st.active) return; startFromHot(long ? 'subZero' : 'subElapsed'); }
+      function hotCrown(long) { if (!st.active) return; startFromHot(long ? 'subTime' : 'subDate'); }
+      function initHotspotBind() {
+        const hb = q('subHotBezel'), hc = q('subHotCrown');
+        if (!hb || !hc || hb.dataset.bound === '1') return;
+        hb.dataset.bound = '1'; hc.dataset.bound = '1';
+        bindHotspot(hb, () => hotBezel(false), () => hotBezel(true));
+        bindHotspot(hc, () => hotCrown(false), () => hotCrown(true));
+      }
+
+      function clickFeedback() {
+        if (!st.sound) return;
+        try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) {}
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const t0 = audioCtx.currentTime;
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(2300, t0);
+          g.gain.setValueAtTime(0.045, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.022);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.03);
+        } catch (e) {}
+      }
+
+      function paint() {
+        if (!els.svg) return;
+        const d = nowDate();
+        const dd = new Date(d.getTime() + st.dateAdd * 86400000);
+        const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
+        const hacked = st.crownPos === 3;         /* 3단: 스톱세컨즈(초침 정지) */
+        const ss = hacked ? 0 : ssRaw;
+        const hh = d.getHours(), mm = d.getMinutes();
+        const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
+        const mAng = mm * 6 + ss * 0.1;
+        const sAng = hacked ? 0 : Math.floor(ssRaw * 8) * 0.75;   /* 8스텝/초(하이비트) 초침 */
+        if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
+        if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
+        if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);
+        if (els.bezel) els.bezel.setAttribute('transform', `rotate(${-st.bezelClicks * 3} ${CX} ${CY})`);
+        if (els.date) {
+          const txt = String(dd.getDate());
+          if (els.date.textContent !== txt) {
+            els.date.textContent = txt;
+            els.date.setAttribute('textLength', txt.length > 1 ? '66' : '36');
+          }
+        }
+      }
+
+      function elapsedText() {
+        if (!st.bezelClicks) return T('bezelZero');
+        const d = nowDate();
+        const minAng = (d.getMinutes() + d.getSeconds() / 60) * 6;
+        const pipAng = (360 - st.bezelClicks * 3) % 360;
+        const diff = (minAng - pipAng + 360) % 360;
+        const mins = Math.round(diff / 6);
+        return `${T('elapsedWord')} ${mins}${T('minUnit')} · ${st.bezelClicks}${T('clickUnit')}`;
+      }
+
+      function renderAdjust() {
+        if (activeWatchId !== 'sub') return;
+        const d = nowDate();
+        const dd = new Date(d.getTime() + st.dateAdd * 86400000);
+        if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 3 ? 'CROWN · SET' : (st.crownPos === 2 ? 'CROWN · DATE' : (st.crownPos === 1 ? 'CROWN · WIND' : T('modeAuto')));
+        if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
+        if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
+        if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
+        if (els.adjBezel) els.adjBezel.textContent = elapsedText();
+        if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
+        if (els.heroStatus) els.heroStatus.textContent = T('heroStatus');
+      }
+
+      function loop() {
+        if (!st.active) return;
+        const d = new Date();
+        const beat = Math.floor((d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000) * 8);
+        if (beat !== lastBeat) {
+          lastBeat = beat;
+          paint();
+          if (d.getSeconds() !== loop._sec) { loop._sec = d.getSeconds(); renderAdjust(); }
+        }
+        raf = requestAnimationFrame(loop);
+      }
+      function startLoop() { stopLoop(); lastBeat = -1; raf = requestAnimationFrame(loop); }
+      function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+      /* ── 베젤: 60분 단방향(반시계 · 120클릭 = 1클릭 3°) ── */
+      function mod120(n) { return ((Math.round(n) % 120) + 120) % 120; }
+      function setBezel(clicks, silent) {
+        const prev = st.bezelClicks;
+        st.bezelClicks = mod120(clicks);
+        if (!silent && st.bezelClicks !== prev) clickFeedback();
+        paint(); renderAdjust();
+        return st.bezelClicks;
+      }
+      function bezelBy(delta) {
+        if (!st.active) return;
+        if (delta <= 0) return;   /* 단방향: 시계 방향은 무시 */
+        setBezel(st.bezelClicks + delta);
+        flashHot('bezel');
+      }
+      function initBezelDrag() {
+        if (dragReady) return;
+        const bez = q('subBezelG');
+        if (!bez) return;
+        dragReady = true;
+        let dragging = false, lastAng = 0, acc = 0, pid = null;
+        const angOf = (e) => {
+          const svg = els.svg || bez.ownerSVGElement;
+          if (!svg || !svg.createSVGPoint) return 0;
+          const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+          const m = svg.getScreenCTM(); if (!m) return 0;
+          const p = pt.matrixTransform(m.inverse());
+          return Math.atan2(p.x - CX, -(p.y - CY)) * 180 / Math.PI;
+        };
+        bez.addEventListener('pointerdown', (e) => {
+          if (!st.active) return;
+          e.stopPropagation(); e.preventDefault();
+          dragging = true; pid = e.pointerId; lastAng = angOf(e); acc = 0;
+          try { bez.setPointerCapture(pid); } catch (err) {}
+        });
+        bez.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== pid) return;
+          const a = angOf(e);
+          let d = a - lastAng;
+          if (d > 180) d -= 360; if (d < -180) d += 360;
+          lastAng = a;
+          acc += -d;                       // 반시계 = 각도 감소 = 클릭 +
+          if (acc < 0) acc = 0;            // 시계 방향은 반영하지 않음
+          while (acc >= 3) { acc -= 3; bezelBy(1); }
+        });
+        const end = () => { if (!dragging) return; dragging = false; acc = 0; try { if (pid != null && bez.releasePointerCapture) bez.releasePointerCapture(pid); } catch (err) {} pid = null; };
+        bez.addEventListener('pointerup', end);
+        bez.addEventListener('pointercancel', end);
+      }
+
+      /* ── 용두: 0 잠금 · 1 수동 감기 · 2 날짜 · 3 시각(해킹) ── */
+      function setCrown(pos, silent) {
+        st.crownPos = ((pos % 4) + 4) % 4;
+        if (!silent) { clickFeedback(); flashHot('crown'); }
+        paint(); renderAdjust();
+        return st.crownPos;
+      }
+      function crownNext() { if (!st.active) return; setCrown(st.crownPos + 1); }
+      function crownBy(dir) {
+        if (!st.active) return;
+        if (st.crownPos === 0) { toast(T('crown0Locked')); return; }
+        if (st.crownPos === 1) {
+          /* 1단: 시계 방향만 태엽이 감긴다(반시계는 효과 없음) */
+          if (dir > 0) { st.windTurns += 1; } else { toast(T('noWind')); }
+        } else if (st.crownPos === 2) {
+          /* 2단: 시계 방향으로만 날짜가 바뀐다(반시계는 효과 없음) */
+          if (dir > 0) { st.dateAdd += 1; } else { toast(T('noDateCCW')); }
+        } else {
+          /* 3단: 어느 방향으로 돌려도 시·분침이 움직인다 */
+          st.timeAddMin += dir;
+        }
+        clickFeedback();
+        flashHot('crown');
+        paint(); renderAdjust();
+      }
+      function resetOffsets() {
+        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0; st.windTurns = 0;
+        clearTimeout(hotTimer); setHot(null);
+        paint(); renderAdjust();
+      }
+      function toggleSound() {
+        st.sound = !st.sound;
+        if (st.sound) clickFeedback();
+        renderAdjust();
+      }
+      function syncLume(on) { st.lume = !!on; }
+      function setLumeVisual(on) {
+        st.lume = !!on;
+        const hero = document.querySelector('.hero-section');
+        if (hero) hero.classList.toggle('lume', !!on);
+        const btn = document.getElementById('lumeBtn');
+        if (btn) {
+          btn.classList.toggle('on', !!on);
+          const tx = btn.querySelector('.lume-tx'); if (tx) tx.textContent = on ? t('lumeOn') : t('lume');
+        }
+        const hbtn = document.getElementById('heroLumeBtn'); if (hbtn) hbtn.classList.toggle('on', !!on);
+        lumeOn = !!on;
+      }
+
+      /* ── 기능 카드 렌더 ── */
+      function renderFeatGrid() {
+        const grid = document.getElementById('featGrid'); if (!grid) return;
+        const list = SUB_FEATURES[activeCat] || [];
+        const sw = t('stepsWord');
+        grid.innerHTML = list.map(f => {
+          const fx = tFeatX(f.id);
+          const nm = tFeatN(f.id);
+          const n = f.steps.length;
+          const isRun = demoId === f.id;
+          const cur = isRun ? Math.min(n - 1, Math.max(0, demoIdx)) : -1;
+          const dots = f.steps.map((_, i) => `<i class="${isRun && i === cur ? 'on' : ''}"></i>`).join('<b class="sdash"></b>');
+          const stxt = isRun ? stepLabel(cur + 1, n, '') : `${n} ${sw}`;
+          return `
+          <button class="feat-btn ${isRun ? 'running' : ''}" onclick="startDemo('${f.id}')">
+            <div class="feat-top">
+              <span class="feat-name">${nm}</span>
+              <span class="feat-key">${fx ? fx[0] : f.key}</span>
+            </div>
+            <div class="feat-desc">${fx ? fx[1] : ''}</div>
+            <div class="feat-stepdots ${isRun ? 'live' : ''}"><span class="sdots">${dots}</span><span class="stxt">${stxt}</span></div>
+          </button>`;
+        }).join('');
+      }
+
+      /* ── 시연 엔진 ── */
+      function showStep() {
+        const f = findFeat(demoId); const stp = demoSteps[demoIdx]; if (!f || !stp) return;
+        applyStep(stp);
+        demoStepPill.dataset.done = '';
+        demoStepPill.textContent = 'LIVE';
+        const fx = tFeatX(f.id);
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoCaption.textContent = capOf(demoId, demoIdx);
+        setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
+        renderFeatGrid();
+      }
+      function schedule() {
+        clearTimeout(demoT);
+        if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
+        const stp = demoSteps[demoIdx];
+        demoT = setTimeout(() => {
+          if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
+          else {
+            demoStepPill.dataset.done = '1'; demoStepPill.textContent = t('doneWord');
+            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+          }
+        }, (stp.dur || 1600) * speedMul);
+      }
+      function applyStep(stp) {
+        if (typeof stp.crown === 'number') st.crownPos = stp.crown;
+        if (typeof stp.bezel === 'number') st.bezelClicks = mod120(stp.bezel);
+        if (stp.dateBy) st.dateAdd += stp.dateBy;
+        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
+        const stageEl = document.getElementById('subStage');
+        if (stageEl) stageEl.classList.toggle('winding', !!stp.wind);
+        let hot = null;
+        if (typeof stp.bezel === 'number') hot = 'bezel';
+        else if (typeof stp.crown === 'number' || stp.wind) hot = 'crown';
+        clearTimeout(hotTimer);
+        setHot(hot);
+        if (stp.crown !== undefined || stp.bezel !== undefined || stp.dateBy || stp.timeBy || stp.wind) clickFeedback();
+        paint(); renderAdjust();
+      }
+      function startDemo(id) {
+        const f = findFeat(id); if (!f) return;
+        clearTimeout(demoT);
+        demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
+        setPlayIcon(false);
+        showStep(); schedule();
+      }
+      function togglePlayPause() {
+        if (!demoId) return;
+        demoPaused = !demoPaused; setPlayIcon(demoPaused);
+        if (demoPaused) clearTimeout(demoT); else schedule();
+      }
+      function stepDemo(delta) {
+        if (!demoId || !demoSteps.length) return;
+        clearTimeout(demoT);
+        demoPaused = true; setPlayIcon(true);
+        demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
+        showStep();
+      }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function setSpeed() { if (demoId && !demoPaused) schedule(); }
+
+      function resetLive() {
+        clearTimeout(demoT);
+        clearTimeout(hotTimer);
+        demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
+        setPlayIcon(false);
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        setLumeVisual(false);
+        setHot(null);
+        { const se = document.getElementById('subStage'); if (se) se.classList.remove('winding'); }
+        demoTitle.textContent = T('liveTitle');
+        demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE';
+        demoCaption.textContent = T('capIdle');
+        setLeftNote('LIVE', T('liveTitle'));
+        renderFeatGrid(); renderAdjust(); paint();
+      }
+
+      function onLang() {
+        if (!st.active) return;
+        const f = demoId ? findFeat(demoId) : null;
+        if (f) {
+          const fx = tFeatX(f.id);
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoCaption.textContent = capOf(demoId, demoIdx);
+          setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
+        } else {
+          demoTitle.textContent = T('liveTitle');
+          demoCaption.textContent = T('capIdle');
+          setLeftNote('LIVE', T('liveTitle'));
+          if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+        }
+        renderFeatGrid(); renderAdjust();
+      }
+
+      function activate() {
+        if (!els.svg) cache();
+        st.active = true;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        initBezelDrag();
+        initHotspotBind();
+        startLoop();
+        resetLive();
+      }
+      function deactivate() {
+        st.active = false; stopLoop(); stopDemo();
+        clearTimeout(hotTimer); setHot(null);
+        { const se = document.getElementById('subStage'); if (se) se.classList.remove('winding'); }
+      }
+      function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
+      function onLangIf() { if (st.active) onLang(); }
+
+      return {
+        ready: true,
+        activate, deactivate, onSecond, onLang, onLangIf,
+        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive,
+        bezelBy, setBezel, crownNext, crownBy, setCrown, resetOffsets, toggleSound, syncLume, findFeat, capOf,
+        tFeatN, tFeatX, setHot, flashHot, catOf, hotBezel, hotCrown,
+        getState: () => Object.assign({}, st)
+      };
+    })();
+
+    /* v36: SPB143·서브마리너 공용 직접 조작 버튼 라우터 */
+    function diverCall(fn, arg) {
+      const m = (activeWatchId === 'sub') ? SUB : SPB;
+      if (m && typeof m[fn] === 'function') m[fn](arg);
+    }
+
     /* ── v32: 설정 모달 (아이콘 크기 sm/md/lg · 언어) ── */
     const UI_SIZE_KEY = 'wb_ui_size_v1';
     function applyUISize(sz) {
@@ -5555,6 +6394,7 @@
       carrera: '까레라'
     };
     function tapCollection(id) {
+      if (id === 'sub') { startSubPreview(); return; } /* v36: 서브마리너 = 5초 실동작 미리보기 → Pro 잠금 */
       if (id === 'f950' || id === 'seiko') {
         if (activeWatchId === id) { toast(t(id === 'seiko' ? 'toastSeiko' : 'toastF950')); return; }
         setActiveWatch(id);
@@ -5564,52 +6404,62 @@
     }
     /* v30: 시계 전환 — F950 상태(16기능·48단계·설정)는 그대로 보존하고 화면만 바꾼다 */
     function setActiveWatch(id) {
-      if (id !== 'f950' && id !== 'seiko') return;
+      if (id !== 'f950' && id !== 'seiko' && id !== 'sub') return;
+      /* v36: 다른 시계로 전환하면 진행 중인 실동작 미리보기는 정리 */
+      if (id !== 'sub' && typeof subPreview !== 'undefined' && subPreview) {
+        clearInterval(subPreview.timer); subPreview = null;
+        if (typeof showSubPreviewBadge === 'function') showSubPreviewBadge(null);
+      }
       /* v34: F950 시연 중 다른 시계로 바꾸면 먼저 시연을 정지하고 실제 상태를 복원 */
       if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive();
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
       if (typeof SPB !== 'undefined') SPB.stopDemo();
+      if (typeof SUB !== 'undefined') SUB.stopDemo();
       cancelSheetMotion(); isClosing = false;
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.remove('tab-aux');
       document.body.classList.add('view-hero');
       activeWatchId = id;
-      saveState();
-      if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); /* v35: 통계용 착용 기록(별도 키 wb_recent_v1) */
+      if (id !== 'sub') { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 착용 시계로 저장하지 않는다 */
       applyWatchUI();
     }
     function applyWatchUI() {
       if (typeof SPB === 'undefined' || !SPB.ready) return;
       const spb = activeWatchId === 'seiko';
+      const sub = activeWatchId === 'sub';
       document.body.classList.toggle('watch-spb', spb);
-      document.body.classList.toggle('watch-f950', !spb);
+      document.body.classList.toggle('watch-sub', sub);
+      document.body.classList.toggle('watch-f950', !spb && !sub);
       document.querySelectorAll('.col-item').forEach(el => el.classList.toggle('active', el.dataset.id === activeWatchId));
       const w = WATCHES.find(x => x.id === activeWatchId) || WATCHES[0];
       const b1 = document.querySelector('.hdr-brand .b1'), b2 = document.querySelector('.hdr-brand .b2');
       if (b1) b1.textContent = w.brand;
       if (b2) b2.textContent = w.model;
       const hsT1 = document.querySelector('.hdr-sheet .t1');
-      if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : 'Citizen Attesa F950';
+      if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : (sub ? 'Rolex Submariner Date' : 'Citizen Attesa F950');
       const hm = document.getElementById('heroModel');
       if (hm) hm.textContent = w.hero || w.short;
-      try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : 'Watch Box — CITIZEN ATTESA F950'; } catch (e) {}
-      const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume', 'spbCatSpec'] : ['catSat', 'catSet', 'catMeasure', 'catStatus'];
+      try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : (sub ? 'Watch Box — ROLEX SUBMARINER 126610LN' : 'Watch Box — CITIZEN ATTESA F950'); } catch (e) {}
+      const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume', 'spbCatSpec']
+        : (sub ? ['subCatBezel', 'subCatTime', 'subCatLume', 'subCatSpec'] : ['catSat', 'catSet', 'catMeasure', 'catStatus']);
       document.querySelectorAll('.cat-chip').forEach((c, i) => {
         const sp = c.querySelector('span'); if (sp && catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); }
       });
       document.querySelectorAll('.sheet-tabs .st-btn').forEach(b => {
         if (!/tabCare/.test(b.dataset.i18n || '')) return;
-        b.dataset.i18n = spb ? 'tabCareShort' : 'tabCare';
+        b.dataset.i18n = (spb || sub) ? 'tabCareShort' : 'tabCare';
         b.textContent = t(b.dataset.i18n);
       });
-      if (spb) {
+      if (spb || sub) {
         handsFrozen = false; overrideHands = false;
         lightHardware(null);
         if (interactMode === 'manual') setInteractMode('auto');
-        SPB.activate();
+        if (spb) { if (typeof SUB !== 'undefined') SUB.deactivate(); SPB.activate(); }
+        else { SPB.deactivate(); if (typeof SUB !== 'undefined') SUB.activate(); }
         renderWatchSlots();
       } else {
         SPB.deactivate();
+        if (typeof SUB !== 'undefined') SUB.deactivate();
         if (interactMode === 'manual') setInteractMode('auto');
         document.querySelectorAll('.cat-chip span').forEach((sp, i) => { if (catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); } });
         resetToLive();
@@ -5617,7 +6467,75 @@
         renderWatchSlots();
       }
     }
+    /* v36: 서브마리너 Pro 실동작 미리보기 — 5초 동안 실제로 조작 가능한 서브마리너를 보여준 뒤 Pro 잠금 모달 */
+    let subPreview = null;
+    function showSubPreviewBadge(n) {
+      const el = document.getElementById('subPrevBadge'); if (!el) return;
+      if (n === null) { el.classList.remove('show'); el.textContent = ''; return; }
+      const dict = SUB_I18N[lang] || SUB_I18N.ko;
+      el.textContent = dict.previewBadge(n);
+      el.classList.add('show');
+    }
+    function startSubPreview() {
+      if (typeof SUB === 'undefined' || !SUB.ready) return;
+      let prev = activeWatchId;
+      if (prev === 'sub') prev = (subPreview && subPreview.prev) || 'f950';
+      if (subPreview) { clearInterval(subPreview.timer); subPreview = null; }
+      if (typeof logWatchEvent === 'function') logWatchEvent('sub', 'view'); /* v35: 통계용 확인 기록 */
+      subPreview = { prev: prev, left: 5, timer: 0, locked: false };
+      setActiveWatch('sub');
+      switchTab('demo', 0);
+      showSubPreviewBadge(5);
+      subPreview.timer = setInterval(() => {
+        if (!subPreview) return;
+        subPreview.left -= 1;
+        if (subPreview.left > 0) { showSubPreviewBadge(subPreview.left); return; }
+        clearInterval(subPreview.timer); subPreview.timer = 0; subPreview.locked = true;
+        showSubPreviewBadge(null);
+        openProLockModal('sub');
+      }, 1000);
+    }
+    function endSubPreview(revert) {
+      if (!subPreview) return;
+      clearInterval(subPreview.timer);
+      const prev = subPreview.prev || 'f950';
+      subPreview = null;
+      showSubPreviewBadge(null);
+      const pm = document.getElementById('proModal'); if (pm) pm.classList.remove('open'); /* 잠금 모달이 열려 있으면 함께 닫는다 */
+      if (!revert) return;
+      if (document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide') || document.body.classList.contains('view-care')) {
+        cancelSheetMotion(); isClosing = false;
+        document.body.classList.remove('tab-aux');
+        setView('hero');
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        const td = document.getElementById('tab-demo'); if (td) td.classList.add('active');
+        if (typeof setNavActive === 'function') setNavActive(0);
+      }
+      if (activeWatchId === 'sub') setActiveWatch(prev);
+      if (typeof syncNavToPane === 'function') syncNavToPane();
+    }
     let proTimer = null;
+    /* v36: 잠금 상태 모달을 바로 띄운다(서브마리너 실동작 미리보기 종료 시 사용) */
+    function openProLockModal(id) {
+      const name = PRO_WATCHES[id] || 'Pro 시계';
+      const modal = document.getElementById('proModal');
+      const ring = document.getElementById('pmRing');
+      const cnt = document.getElementById('pmCount');
+      const title = document.getElementById('pmTitle');
+      const text = document.getElementById('pmText');
+      const eyebrow = document.getElementById('pmEyebrow');
+      const btn = document.getElementById('pmClose');
+      if (!modal) return;
+      clearInterval(proTimer); proTimer = null;
+      modal.classList.add('open');
+      ring.classList.add('lock');
+      ring.style.setProperty('--p', '100%');
+      cnt.innerHTML = '<svg class="ico20" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></svg>';
+      eyebrow.textContent = t('proLockEyebrow');
+      title.textContent = tProName(id, name) + ' — ' + t('proLockTitle');
+      text.textContent = t('proLockText');
+      btn.textContent = t('close');
+    }
     function startProPreview(id) {
       const name = PRO_WATCHES[id] || 'Pro 시계';
       const modal = document.getElementById('proModal');
@@ -5647,13 +6565,7 @@
         if (left <= 0) {
           clearInterval(proTimer);
           proTimer = null;
-          ring.classList.add('lock');
-          ring.style.setProperty('--p', '100%');
-          cnt.innerHTML = '<svg class="ico20" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"/></svg>';
-          eyebrow.textContent = t('proLockEyebrow');
-          title.textContent = tProName(id, name) + ' — ' + t('proLockTitle');
-          text.textContent = t('proLockText');
-          btn.textContent = t('close');
+          openProLockModal(id);
           return;
         }
         paint();
@@ -5664,6 +6576,8 @@
       proTimer = null;
       const modal = document.getElementById('proModal');
       if (modal) modal.classList.remove('open');
+      /* v36: 서브마리너 실동작 미리보기의 잠금 안내를 닫으면 원래 시계로 복귀 */
+      if (typeof subPreview !== 'undefined' && subPreview) { endSubPreview(true); }
       /* Pro 모달 종료 후 일시정지 아이콘 aria 상태 정상화 */
       updatePlayAria();
     }
@@ -6045,6 +6959,8 @@
         if (activeWatchId === id) toast(t(id === 'seiko' ? 'toastSeikoActive' : 'toastF950'));
         else setActiveWatch(id);
         switchTab('demo', 0);
+      } else if (id === 'sub') {
+        startSubPreview(); /* v36: Pro 컬렉션 유지 · 5초 실동작 미리보기 → 잠금 모달 */
       } else {
         startProPreview(id);
       }
