@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=39">
+  <link rel="manifest" href="manifest.webmanifest?v=40">
+  <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
+  <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
@@ -2284,9 +2286,9 @@
     .stepbar:focus-visible { box-shadow: 0 0 0 1px rgba(233,207,164,.5); }
     .stepbar .sb-area { position: relative; height: 100%; }
     .stepbar .sb-rail { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(180deg, #0f1217, #1b2028); border: 1px solid rgba(148,160,176,.22); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); overflow: hidden; }
-    .stepbar .sb-fill { height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, rgba(233,207,164,.42), #e9cfa4); box-shadow: 0 0 10px rgba(233,207,164,.35); transition: width .18s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .stepbar .sb-fill { height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, rgba(233,207,164,.42), #e9cfa4); box-shadow: 0 0 10px rgba(233,207,164,.35); transition: width .15s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
     .stepbar .sb-tick { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; pointer-events: none; }
-    .stepbar .sb-tick::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #3a4250; border: 1px solid rgba(148,160,176,.42); transition: background .14s ease, border-color .14s ease, transform .18s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .stepbar .sb-tick::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #3a4250; border: 1px solid rgba(148,160,176,.42); transition: background .14s ease, border-color .14s ease, transform .15s cubic-bezier(0.25,0.46,0.45,0.94); }
     .stepbar .sb-tick.on::before { background: #e9cfa4; border-color: #f1dcb5; }
     .stepbar .sb-tick.cur::before { transform: scale(1.25); }
     .stepbar .sb-tick[data-v="1"] { left: 0%; }
@@ -2294,12 +2296,15 @@
     .stepbar .sb-tick[data-v="3"] { left: 50%; }
     .stepbar .sb-tick[data-v="4"] { left: 75%; }
     .stepbar .sb-tick[data-v="5"] { left: 100%; }
-    .stepbar .sb-knob { position: absolute; left: calc(var(--p, 0) * 100%); top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e2 0%, #e9cfa4 38%, #b98f52 100%); border: 1px solid rgba(255,244,222,.8); box-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 0 4px rgba(233,207,164,.13), inset 0 1px 1px rgba(255,255,255,.65); transition: left .18s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow .25s; will-change: left; pointer-events: none; }
+    .stepbar .sb-knob { position: absolute; left: calc(var(--p, 0) * 100%); top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e2 0%, #e9cfa4 38%, #b98f52 100%); border: 1px solid rgba(255,244,222,.8); box-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 0 4px rgba(233,207,164,.13), inset 0 1px 1px rgba(255,255,255,.65); transition: left .15s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow .25s; will-change: left; pointer-events: none; }
     .stepbar .sb-knob i { position: absolute; inset: 7px; border-radius: 50%; background: rgba(70,48,20,.35); box-shadow: inset 0 1px 1px rgba(0,0,0,.35); }
+    /* v40: 드래그 중에는 노브·채움·눈금 점 모두 transition 없이 손가락 X에 1:1로 붙어 움직인다(감쇠 1.0 · 데드존 0px).
+       손을 떼는 순간 .dragging 이 빠지며 0.15s cubic-bezier(0.25,0.46,0.45,0.94) 자석 스냅이 걸린다. */
     .stepbar.dragging .sb-knob { transition: none; box-shadow: 0 3px 12px rgba(0,0,0,.6), 0 0 0 6px rgba(233,207,164,.18), inset 0 1px 1px rgba(255,255,255,.65); }
     .stepbar.dragging .sb-fill { transition: none; }
-    .stepbar.dragging.snapping .sb-knob { transition: left .18s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow .25s; }
-    .stepbar.dragging.snapping .sb-fill { transition: width .18s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .stepbar.dragging .sb-tick::before { transition: none; }
+    .stepbar.dragging.snapping .sb-knob { transition: left .15s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow .25s; }
+    .stepbar.dragging.snapping .sb-fill { transition: width .15s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 
     /* E) 당겨서 새로고침 인디케이터 (브랜드·검색·보관함 전용 · 골드 원형 스피너) */
     .ptr-ind { position: fixed; left: 50%; top: 62px; z-index: 160; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 9px; border-radius: 999px; background: rgba(20,23,28,.95); border: 1px solid rgba(233,207,164,.44); box-shadow: 0 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); color: #e9cfa4; font-size: 11.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, -16px) scale(.96); transition: opacity .2s ease, transform .34s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -2357,6 +2362,46 @@
     body.view-care #sheetCare::before { display: none; }
     body.view-care #sheetCare .sheet-handle { margin: 10px auto 6px; }
     body.view-care #sheetCare .care-sheet-body { padding-top: 8px; }
+    /* ══════════════════════════════════════════════════════════════
+       v40 (2026-12-26): PTR 후 현재 화면·상태 100% 복원(첫 프레임 깜빡임 0)
+       · 한글 고아 줄바꿈 방지(keep-all) · 실사 썸네일 6종 원형 정중앙 정렬
+       ══════════════════════════════════════════════════════════════ */
+    /* 복원 중에는 body를 숨겨 브랜드 홈이 한 프레임 스쳐 보이지 않게 — initV37 복원 끝나면 즉시 해제 */
+    html.wb-ptr-restoring body { visibility: hidden !important; }
+    /* 한글 단어 중간 줄바꿈(예: '약 70시\n간') 방지 — 스펙 표·텍스트 카드·가이드/관리 시트 전수 */
+    .spec-table, .spec-table td, .cs-spec, .cs-spec td, .cs-note, .cs-name, .cs-line, .cs-tag,
+    .warn-box, .check-row, .check-row > div > div, .adj-note, .care-meta,
+    .bhome-lead, .bhome-title, .bhome-count, .bc-tag, .bsec-empty, .bmodel .bm-name,
+    .demo-title, .hero-model, .hero-status, .modal-text, .modal-eyebrow, .modal-title,
+    .stat-empty, .srch-empty, .stat-now-meta, .stat-lbl,
+    .feat-name, .feat-desc, .mctl-card, .mctl-label, .sec-title, .vault-sec-title,
+    .sheet-tabs .st-btn, .hero-pill, .dc-btn, .bp-sub, .set-label, #toast,
+    .live-box, .adj-val, .adj-label, .ms-hint { word-break: keep-all; overflow-wrap: break-word; }
+    /* 실사 썸네일 6종 — 원본 320px 기준 다이얼/베젤 중심 실측값. 컨테이너가 left:50%/top:50% 기준이므로
+       translate(-cx/320*100%, -cy/320*100%) 가 곧 "다이얼 중심 = 원 중심". (기존 공통 -48% 는 위로 2% 치우침)
+         f950 (151.5,151.0) · seiko (159.2,161.0) · sub (159.8,160.8) · moon (159.7,160.3) · royal (159.6,147.3) · carrera (159.6,159.5) */
+    img[src*="thumbs/f950.webp"] { transform: translate(-47.34%, -47.19%); }
+    img[src*="thumbs/seiko.webp"] { transform: translate(-49.75%, -50.31%); }
+    img[src*="thumbs/sub.webp"] { transform: translate(-49.94%, -50.25%); }
+    img[src*="thumbs/moon.webp"] { transform: translate(-49.91%, -50.09%); }
+    img[src*="thumbs/royal.webp"] { transform: translate(-49.88%, -46.03%); }
+    img[src*="thumbs/carrera.webp"] { transform: translate(-49.88%, -49.84%); }
+    /* ══ v40 추가 지시(13:34): 설정 모달 크기 언어 무관 완전 고정 — KO/EN/JA 전환에도 가로·세로 0px 흔들림 ══ */
+    #settingsModal { padding-left: 4vw; padding-right: 4vw; } /* 92vw = 카드 최대 가용 폭(390px 화면 → 356px 카드가 정확히 들어감) */
+    .settings-card { flex: 0 0 auto; width: min(92vw, 356px); max-width: min(92vw, 356px); box-sizing: border-box; }
+    .settings-card, .settings-card * { box-sizing: border-box; }
+    .settings-card .modal-eyebrow, .settings-card .modal-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .settings-card .set-row { height: 36px; min-height: 36px; }
+    .settings-card .set-row.set-slider-row { height: 58px; min-height: 58px; }
+    .settings-card .set-head { height: 15px; min-height: 15px; margin-bottom: 1px; }
+    .settings-card .set-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .settings-card .set-val { min-width: 88px; justify-content: flex-end; white-space: nowrap; }
+    .settings-card .seg { flex: 0 0 auto; }
+    .settings-card .seg button { white-space: nowrap; flex: 0 0 auto; height: 28px; min-height: 28px; }
+    .settings-card .modal-actions { height: 40px; }
+    .settings-card .modal-btn { white-space: nowrap; }
+    /* v40: 일본어 가이드 좌측 미니노트(.left-note)는 keep-all이면 공백이 없어 줄이 안 바뀌고 시계 위로 넘침 → JA만 일반 줄바꿈 */
+    html[lang="ja"] .left-note .ln-title, html[lang="ja"] .left-note .ln-body { word-break: normal; overflow-wrap: break-word; }
   </style>
 </head>
 <body class="view-list">
@@ -2684,7 +2729,7 @@
           </div>
           </div>
           <!-- v37: 쇼케이스 시계 영역 우측 하단 — 달/해 모노라인 원형 낮·밤(야광) 토글 -->
-          <button class="lume-fab" id="lumeFab" onclick="toggleLume()" aria-label="야광" data-i18n-aria="ariaLume" title="야광">
+          <button class="lume-fab" id="lumeFab" onclick="toggleLume()" aria-label="야광" data-i18n-aria="ariaLume" title="야광" data-i18n-title="ariaLume">
             <svg class="lf-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/></svg>
             <svg class="lf-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>
           </button>
@@ -2970,6 +3015,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk1T">용두 잠금 확인 (트리플록)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk1D">세척·입수 전에 용두가 0단으로 잠겨 있는지 확인</div>
+              <div class="care-meta" id="careMeta_sub_crown"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
@@ -2977,6 +3023,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk2T">바닷물 헹굼 (민물)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk2D">바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거</div>
+              <div class="care-meta" id="careMeta_sub_rinse"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
@@ -2984,6 +3031,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk3T">비눗물·부드러운 브러시 세척</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk3D">케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기</div>
+              <div class="care-meta" id="careMeta_sub_clean"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
@@ -2991,6 +3039,7 @@
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk4T">정기 서비스 점검 (공식 리테일러·서비스센터)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk4D">Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장</div>
+              <div class="care-meta" id="careMeta_sub_service"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
@@ -3278,7 +3327,7 @@
         careCityTitle:'39도시 베젤 코드', careCityHint:'초침 위치 = 초', careCityMeta:'매뉴얼 p.36~39의 39개 시간대 표 기준입니다. 코드가 없는 시간대는 대표 도시명으로 표시했습니다.',
         careChkTitle:'관리 체크리스트', careChkHint:'자동 저장',
         chk1T:'이달의 햇빛 일광욕 완충 (월 2회)', chk1D:'창가 직사광선 5~6시간', chk2T:'GPS 위성 시간·위치 정합', chk2D:'오사카·고베 현지 수신 완료', chk3T:'티타늄 밴드 미온수 세척', chk3D:'땀/먼지 헹구고 마른 천 건조',
-        careLastDone:'최근 완료', careNextDue:'다음 권장', careOverdue:'(지났어요)', careCycleWord:'주기', careDayUnit:'일', careNoRecord:'기록 없음 (체크하면 오늘 날짜가 찍힙니다)',
+        careLastDone:'최근 완료', careNextDue:'다음 권장', careOverdue:'(지났어요)', careCycleWord:'주기', careDayUnit:'일', careYearUnit:'년', careNoRecord:'기록 없음 (체크하면 오늘 날짜가 찍힙니다)',
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
@@ -3329,7 +3378,7 @@
         careCityTitle:'39-city bezel codes', careCityHint:'Second-hand position = seconds', careCityMeta:'Based on the 39 time-zone table on manual p.36–39. Zones without a code are shown by representative city.',
         careChkTitle:'Care checklist', careChkHint:'Auto-saved',
         chk1T:'Monthly sunlight charge (twice a month)', chk1D:'5–6 hours of direct sunlight by a window', chk2T:'GPS satellite time & position sync', chk2D:'Received on location in Osaka & Kobe', chk3T:'Warm-water rinse of titanium band', chk3D:'Rinse off sweat and dust, dry with a soft cloth',
-        careLastDone:'Last done', careNextDue:'Next due', careOverdue:'(overdue)', careCycleWord:'cycle', careDayUnit:'d', careNoRecord:'No record (checking stamps today’s date)',
+        careLastDone:'Last done', careNextDue:'Next due', careOverdue:'(overdue)', careCycleWord:'cycle', careDayUnit:'d', careYearUnit:'yr', careNoRecord:'No record (checking stamps today’s date)',
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
@@ -3380,7 +3429,7 @@
         careCityTitle:'39都市ベゼルコード', careCityHint:'秒針位置＝秒', careCityMeta:'マニュアル p.36〜39の39タイムゾーン表に基づきます。コードのない地域は代表都市名で表示しています。',
         careChkTitle:'メンテナンスチェックリスト', careChkHint:'自動保存',
         chk1T:'毎月の日光充電（月2回）', chk1D:'窓辺で直射日光5〜6時間', chk2T:'GPS衛星の時刻・位置整合', chk2D:'大阪・神戸で現地受信済み', chk3T:'チタンバンドのぬるま湯洗浄', chk3D:'汗・汚れを洗い流し、乾いた布で拭く',
-        careLastDone:'前回完了', careNextDue:'次回目安', careOverdue:'(期限切れ)', careCycleWord:'周期', careDayUnit:'日', careNoRecord:'記録なし（チェックすると今日の日付が入ります）',
+        careLastDone:'前回完了', careNextDue:'次回目安', careOverdue:'(期限切れ)', careCycleWord:'周期', careDayUnit:'日', careYearUnit:'年', careNoRecord:'記録なし（チェックすると今日の日付が入ります）',
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
@@ -3611,6 +3660,7 @@
     }
     function toggleLangPop() { const pop = document.getElementById('langPop'); if (pop) pop.classList.toggle('open'); }
     function applyLang() {
+      try { document.documentElement.lang = lang; } catch (e) {} /* v40: :lang/스크린리더용 — 언어 전환 시 html lang 동기화 */
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
       document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.dataset.i18nTitle)); });
@@ -4677,6 +4727,7 @@
       } else {
         setView('list');
         currentListTab = id;
+        if (id === 'search' || id === 'vault') brandScrollMem = null; /* v40: 브랜드 홈 경유 기억은 다른 목록 탭으로 가면 해제 */
         setNavActive(TAB_NAV_IDX[id] !== undefined ? TAB_NAV_IDX[id] : 0);
         updateListHeader(id);
         if (id === 'brands') {
@@ -4749,6 +4800,7 @@
       { key: 'clean', interval: 30 },
       { key: 'spb_bezel', interval: 30 },
       { key: 'spb_water', interval: 90 },
+      { key: 'spb_overhaul', interval: 730 }, /* v40: HTML에만 있고 정의가 빠져 메타 줄이 비던 오버홀(2~3년) 항목 */
       { key: 'spb_clean', interval: 30 },
       { key: 'sub_crown', interval: 30 },
       { key: 'sub_rinse', interval: 30 },
@@ -4773,19 +4825,24 @@
       const p = String(iso).split('-');
       return `${p[0]}.${Number(p[1])}.${Number(p[2])}`;
     }
+    function careCycleLabel(def) { /* v40: 365일 이상은 년 단위(2년 주기 · 2 yr cycle · 2年 周期) */
+      if (def.interval >= 365 && def.interval % 365 === 0) return (def.interval / 365) + t('careYearUnit');
+      return def.interval + t('careDayUnit');
+    }
     function renderCareMeta() {
       const log = loadCareLog();
       CARE_DEFS.forEach(def => {
         const el = document.getElementById('careMeta_' + def.key);
         if (!el) return;
         const rec = log[def.key];
-        if (rec && rec.last) {
+        /* v40: 체크 해제(rec.done === false)면 '최근 완료·다음 권장'을 남기지 않고 주기 문구로 되돌린다 */
+        if (rec && rec.last && rec.done !== false) {
           const due = rec.next || addDaysISO(rec.last, def.interval);
           const late = due < todayISO();
           el.innerHTML = `${t('careLastDone')} ${fmtShort(rec.last)} · ${t('careNextDue')} ${fmtShort(due)}`
             + (late ? ` <span style="color:var(--amber);">${t('careOverdue')}</span>` : '');
         } else {
-          el.textContent = `${def.interval}${t('careDayUnit')} ${t('careCycleWord')} · ${t('careNoRecord')}`;
+          el.textContent = `${careCycleLabel(def)} ${t('careCycleWord')} · ${t('careNoRecord')}`;
         }
       });
     }
@@ -4803,7 +4860,7 @@
       saveCareLog(log);
       renderCareMeta();
     }
-    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_clean', 'sub_crown', 'sub_rinse', 'sub_clean', 'sub_service'].forEach((k) => {
+    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_overhaul', 'spb_clean', 'sub_crown', 'sub_rinse', 'sub_clean', 'sub_service'].forEach((k) => {
       try {
         const v = localStorage.getItem('f950_care_' + k);
         if (v !== null) {
@@ -7309,6 +7366,7 @@
     let brandScrollMem = null;
     let brandShowAll = {};
     let qsBrand = null;
+    let lastHomeBrand = null;   /* v40: 직전에 펼쳤던 홈(브랜드) 브랜드 — 쇼케이스 ← 뒤로가기 폴백 · PTR 복원 */
     let catalogOpenId = null;
     let currentListTab = 'brands';
     let srchQuery = '';
@@ -7434,7 +7492,7 @@
     }
     function toggleBrand(key) {
       if (brandOpen === key) { brandOpen = null; brandHl = null; brandCat = 'all'; renderBrandHome(); return; }
-      brandOpen = key; brandCat = 'all'; brandHl = null;
+      brandOpen = key; brandCat = 'all'; brandHl = null; lastHomeBrand = key;
       renderBrandHome();
       requestAnimationFrame(() => scrollToBrandHeader(true));
     }
@@ -7451,6 +7509,7 @@
       if (fromBrand) {
         const sc = document.getElementById('tab-brands');
         brandScrollMem = { brand: brandOpen || m.brand, top: sc ? sc.scrollTop : 0 };
+        lastHomeBrand = brandOpen || m.brand;
       }
       logWatchEvent(id, 'view');
       if (m.live) openShowcaseModel(id);
@@ -7461,19 +7520,25 @@
       if (!m.live) { openCatalogSheet(id); return; }
       if (m.live === 'sub' && !DEV_UNLOCK_ALL) { startSubPreview(); return; }
       if (catLiveFree(m) || m.live === 'sub') {
-        qsBrand = m.brand;
+        qsBrand = m.brand; lastHomeBrand = m.brand;
         if (activeWatchId !== m.live) setActiveWatch(m.live);
         switchTab('demo');
       } else {
         startProPreview(id);
       }
     }
-    /* 쇼케이스 ← 뒤로가기: 직전에 보던 브랜드 펼침 + 해당 모델 강조 + 스크롤 위치 유지 */
+    /* 쇼케이스 ← 뒤로가기: 직전에 보던 브랜드 펼침 + 해당 모델 강조 + 스크롤 위치 유지
+       v40: 쇼케이스에서 브랜드 칩(브랜드 선택)을 바꿨으면 그 브랜드(qsBrand)가 펼쳐진 채로 복귀
+            · 한 번 쓴 스크롤 기억은 비워 다른 탭을 거친 뒤 stale 위치로 튀지 않게 */
     function showcaseBack() {
       const m = catModelById(activeWatchId);
-      const brand = m ? m.brand : (brandOpen || CAT_BRANDS[0].key);
+      const qb = (qsBrand && catBrandByKey(qsBrand)) ? qsBrand : null;
+      const hb = (lastHomeBrand && catBrandByKey(lastHomeBrand)) ? lastHomeBrand : null;
+      const brand = qb || hb || (m ? m.brand : (brandOpen || CAT_BRANDS[0].key));
       const mem = brandScrollMem && brandScrollMem.brand === brand ? brandScrollMem.top : null;
-      brandOpen = brand; brandCat = 'all'; brandHl = activeWatchId;
+      brandScrollMem = null;
+      brandOpen = brand; brandCat = 'all'; brandHl = (m && m.brand === brand) ? activeWatchId : null;
+      lastHomeBrand = brand;
       brandShowAll = {};
       currentListTab = 'brands';
       switchTab('brands', { keepBrand: true });
@@ -7739,7 +7804,7 @@
       const box = document.getElementById('catalogBody'); if (!m || !box) return;
       const b = catBrandOf(m);
       const live = !!m.live;
-      const free = catLiveFree(m);
+      const free = !!m.free; /* v40: 상세 시트 등급 문구도 모델 등급 기준 — 목록 배지(sub PRO+자물쇠)와 일치. DEV_UNLOCK_ALL은 실제 접근만 제어 */
       const fav = isFav(m.id);
       const vis = m.thumb
         ? '<span class="cs-visual"><img src="' + m.thumb + '" alt="" loading="lazy"></span>'
@@ -7819,11 +7884,10 @@
       });
     }
 
-    /* ── v38 설정 5단계 스텝 바 → v39: 점·채움·노브 1:1 동기화 + 부드러운 손맛 (데드존 12px · 0.72 감쇠 추종 · 0.18s cubic-bezier(0.25,0.46,0.45,0.94) 스냅) ── */
+    /* ── v38 설정 5단계 스텝 바 → v39 점·채움·노브 동기화 → v40: 드래그 중 손가락 1:1 밀착 추종(감쇠 1.0 · 데드존 0px) + 손을 떼면 0.15s 자석 스냅 ── */
     const STEP_LABELS = { ui: 'uiSizeVal', bar: 'barSizeVal', card: 'cardSizeVal' };
     const STEP_ATTR = { ui: 'data-ui-size', bar: 'data-bar-size', card: 'data-card-size' };
-    const STEP_MS = 180;                 /* v39: 스냅 정착 transition(.18s)과 같은 시간 */
-    const STEP_FOLLOW = 0.72;            /* v39: 드래그 추종 감쇠 0.35 → 0.72 */
+    const STEP_MS = 150;                 /* v40: 자석 스냅 정착 transition(.15s)과 같은 시간 */
     function sizeLevelOf(name) { return normSizeLevel(document.documentElement.getAttribute(STEP_ATTR[name]), 3); }
     /* v39: 눈금 점은 "지금 노브 중심이 실제로 있는 위치"에서만 켠다 — 점·채움·노브가 같은 순간 같은 속도로 움직인다 */
     function stepbarSetTicksAt(bar, pc) {
@@ -7882,43 +7946,29 @@
         if (!area) return;
         let drag = null;
         const pOfVal = (v) => ((v - 1) / (SIZE_MAX - 1));
-        const areaW = () => Math.max(1, area.clientWidth);
-        /* v39: 한 칸 폭의 40% 또는 12px 중 작은 값 — 실수로 스친 4~11px은 안 움직이고 12px 이상 의도적 이동이면 1칸 스냅 */
-        const needOf = () => Math.min(12, (areaW() / (SIZE_MAX - 1)) * 0.4);
+        /* v40: 손가락 X → 트랙 위 비율(0~1). 노브 중심이 손가락 X에 그대로 붙는다(감쇠 1.0 · 데드존 0px) */
+        const pAtX = (x) => {
+          const r = area.getBoundingClientRect();
+          if (r.width <= 0) return null;
+          return Math.max(0, Math.min(1, (x - r.left) / r.width));
+        };
+        const pulse = () => { try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(10); } catch (err) {} };
         bar.addEventListener('pointerdown', (e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           e.preventDefault();
           try { bar.setPointerCapture(e.pointerId); } catch (err) {}
-          drag = { id: e.pointerId, x0: e.clientX, startVal: sizeLevelOf(name), moved: false };
-          cancelAnimationFrame(bar.__raf || 0); bar.__raf = 0; /* v39: 직전 스냅 동기화 루프 중지 */
+          drag = { id: e.pointerId, x0: e.clientX, moved: false, p: null };
+          cancelAnimationFrame(bar.__raf || 0); bar.__raf = 0; /* 직전 스냅 동기화 루프 중지 */
           bar.classList.add('dragging');
           bar.classList.remove('snapping');
         });
         bar.addEventListener('pointermove', (e) => {
           if (!drag || e.pointerId !== drag.id) return;
-          const dx = e.clientX - drag.x0;
-          if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; }
-          const w = areaW(), need = needOf(), now = performance.now();
-          const cur = sizeLevelOf(name);
-          const rawSteps = Math.floor(Math.abs(dx) / need);
-          const target = Math.max(1, Math.min(SIZE_MAX, drag.startVal + Math.sign(dx) * rawSteps));
-          if (rawSteps > 0 && target !== cur) {
-            /* v39: 12px 임계를 넘을 때마다 한 칸씩 부드럽게 스냅 — 노브·채움 transition 과 눈금 점(rAF) 이 같은 도착 순간에 맞춰진다 */
-            const next = cur + Math.sign(target - cur);
-            bar.__snapUntil = now + STEP_MS + 10;
-            bar.classList.add('snapping');
-            clearTimeout(bar.__snapT);
-            bar.__snapT = setTimeout(() => bar.classList.remove('snapping'), STEP_MS + 20);
-            applySizeLevel(name, next);   /* stepbarRender: --p=next 즉시 갱신 + stepbarRunSync 시작 */
-            hapticTap();
-            return;
-          }
-          if (now < (bar.__snapUntil || 0)) return; /* 스냅 정착 중에는 손가락 추종을 잠시 멈춘다 */
-          /* v39: 드래그 중에는 노브·채움(--p)과 점을 같은 값에서 1:1 실시간 동기화 (0.72 감쇠 추종) */
-          const consumed = Math.abs(cur - drag.startVal) * need;
-          const residual = Math.max(0, Math.min(need, Math.abs(dx) - consumed)) * Math.sign(dx);
-          const limit = (cur === 1 && residual < 0) || (cur === SIZE_MAX && residual > 0);
-          const p = Math.max(0, Math.min(1, pOfVal(cur) + (limit ? 0 : (residual * STEP_FOLLOW) / w)));
+          if (!drag.moved && Math.abs(e.clientX - drag.x0) > 6) drag.moved = true; /* 6px 이하는 탭(노브 누르기·눈금 누르기)으로 본다 */
+          /* v40: 드래그 중에는 감쇠 1.0 · 데드존 0px — 노브 중심이 손가락 X에 1:1 밀착.
+             채움(--p)과 눈금 점 활성도 같은 값으로 즉시 따라온다(transition: none). */
+          const p = pAtX(e.clientX); if (p === null) return;
+          drag.p = p;
           bar.style.setProperty('--p', p.toFixed(4));
           stepbarSetTicksAt(bar, p);
         });
@@ -7926,19 +7976,27 @@
           if (!drag || e.pointerId !== drag.id) return;
           const d = drag; drag = null;
           try { bar.releasePointerCapture(e.pointerId); } catch (err) {}
-          clearTimeout(bar.__snapT); bar.classList.remove('dragging', 'snapping');
+          bar.classList.remove('dragging', 'snapping');
+          const cur = sizeLevelOf(name);
           bar.style.removeProperty('--p');
-          stepbarRender(name); /* 현재 값 위에 무거운 커브로 복귀 */
-          if (e.type === 'pointerup' && !d.moved) {
+          if (!d.moved) {
             /* 탭: 노브를 누르면 1단계(5→1 순환) · 눈금 포인트를 누르면 그 눈금으로 부드럽게 이동 · 트랙 빈 곳 탭은 무시 */
-            const r = area.getBoundingClientRect(); const cur = sizeLevelOf(name);
-            const x = e.clientX;
-            const knobX = r.left + pOfVal(cur) * r.width;
-            const tickV = Math.max(1, Math.min(SIZE_MAX, Math.round(((x - r.left) / r.width) * (SIZE_MAX - 1)) + 1));
-            const tickX = r.left + pOfVal(tickV) * r.width;
-            if (Math.abs(x - knobX) <= 20) { applySizeLevel(name, cur >= SIZE_MAX ? 1 : cur + 1); hapticTap(); }
-            else if (Math.abs(x - tickX) <= 14) { applySizeLevel(name, tickV); hapticTap(); }
+            stepbarRender(name);
+            if (e.type === 'pointerup') {
+              const r = area.getBoundingClientRect(); const x = e.clientX;
+              const knobX = r.left + pOfVal(cur) * r.width;
+              const tickV = Math.max(1, Math.min(SIZE_MAX, Math.round(((x - r.left) / r.width) * (SIZE_MAX - 1)) + 1));
+              const tickX = r.left + pOfVal(tickV) * r.width;
+              if (Math.abs(x - knobX) <= 20) { applySizeLevel(name, cur >= SIZE_MAX ? 1 : cur + 1); pulse(); }
+              else if (Math.abs(x - tickX) <= 14) { applySizeLevel(name, tickV); pulse(); }
+            }
+            return;
           }
+          /* v40: 손을 떼는 순간 가장 가까운 1~5 단계로 0.15s cubic-bezier(0.25,0.46,0.45,0.94) 자석 스냅 + 짧은 진동 */
+          const pNow = d.p === null ? pOfVal(cur) : d.p;
+          const snapV = Math.max(1, Math.min(SIZE_MAX, Math.round(pNow * (SIZE_MAX - 1)) + 1));
+          if (snapV !== cur) applySizeLevel(name, snapV); else stepbarRender(name);
+          pulse();
         };
         bar.addEventListener('pointerup', finish);
         bar.addEventListener('pointercancel', finish);
@@ -7950,7 +8008,7 @@
           else if (e.key === 'End') v = SIZE_MAX;
           else return;
           e.preventDefault();
-          if (v !== cur) { applySizeLevel(name, v); hapticTap(); }
+          if (v !== cur) { applySizeLevel(name, v); pulse(); }
         });
       });
       stepbarRenderAll();
@@ -7960,6 +8018,7 @@
     const PTR_PANES = ['tab-brands', 'tab-search', 'tab-vault', 'tab-demo'];
     const PTR_TRIGGER = 85;
     let ptrState = null, ptrBusy = false;
+    let ptrScrollStart = 0; /* v40: 손짓을 시작한 목록 스크롤 위치 — 맨 위까지 끌어올려 PTR로 이어진 경우 '당기기 전 화면' 스크롤로 복귀 */
     function ptrIndEl() { return document.getElementById('ptrInd'); }
     function ptrSetText(txt) { const el = ptrIndEl(); const tx = el && el.querySelector('.ptr-text'); if (tx) tx.textContent = txt; }
     function ptrReset() {
@@ -7981,13 +8040,25 @@
       const tg = e.target;
       /* v39: 하단 모델 칩 가로 스크롤(.qsbar) · 3버튼(.hero-actions) · 야광 토글 · 시트 위에서 시작한 손짓은 당김으로 오인하지 않는다 */
       if (tg && tg.closest && tg.closest('input, textarea, select, .qsbar, .hero-actions, .lume-fab, .sheet, #brandPicker, #catalogSheet')) return;
-      if (el.scrollTop > 0) return;
+      ptrScrollStart = 0;
       const tc = e.touches[0];
-      ptrState = { el: el, x0: tc.clientX, y0: tc.clientY, dy: 0, pulling: false, armed: false };
+      /* v40: 목록이 스크롤된 상태에서 시작해도 손가락이 맨 위(scrollTop 0)까지 끌어올린 뒤 계속 당기면 그대로 당김 새로고침으로 이어진다(크롬 기본 PTR과 동일).
+         스크롤이 남아 있는 동안에는 기존처럼 그냥 스크롤된다. 이때 복원할 스크롤은 '손짓을 시작한 위치' — 새로고침 뒤 당기기 전 화면 그대로 돌아온다. */
+      const pending = el.scrollTop > 0;
+      if (pending) ptrScrollStart = el.scrollTop;
+      ptrState = { el: el, x0: tc.clientX, y0: tc.clientY, dy: 0, pulling: false, armed: false, pending: pending, scrollStart: el.scrollTop };
     }
     function ptrMove(e) {
       const st = ptrState; if (!st || ptrBusy) return;
       const tc = e.touches && e.touches[0]; if (!tc) return;
+      if (st.pending) {
+        /* v40: 아직 맨 위가 아니면 손대지 않고 스크롤에 맡긴다. 가로 손짓·여러 손가락이면 후보 해제 */
+        if (st.el.scrollTop > 0) {
+          if (e.touches.length !== 1 || Math.abs(tc.clientX - st.x0) > Math.abs(tc.clientY - st.y0) * 1.1) ptrState = null;
+          return;
+        }
+        st.pending = false; st.y0 = tc.clientY; st.x0 = tc.clientX; /* 맨 위 도달 → 이 순간부터 당김 거리 측정 */
+      }
       const dy = tc.clientY - st.y0, dx = tc.clientX - st.x0;
       if (!st.pulling) {
         if (dy < 8) { if (dy < -6) ptrState = null; return; }
@@ -8019,6 +8090,7 @@
       const el = ptrIndEl();
       if (st.pulling && st.dy >= PTR_TRIGGER) {
         ptrBusy = true;
+        ptrScrollStart = st.scrollStart || 0;
         if (el) { el.style.removeProperty('--ptr'); el.style.opacity = ''; el.style.transform = ''; el.classList.remove('pulling', 'armed'); el.classList.add('show', 'refreshing'); }
         ptrSetText(t('ptrRefresh')); /* 골드 원형 스피너 + "새로고침 중…" */
         ptrDoRefresh();
@@ -8037,6 +8109,7 @@
       } catch (err) {}
       const wait = Math.max(0, 750 - (performance.now() - started));
       if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      ptrSaveRestore(); /* v40: 리로드 직전 현재 화면·상태를 sessionStorage에 저장 → 로드 직후 1프레임 깜빡임 없이 복원 */
       window.location.reload();
     }
     function initPullToRefreshV38() {
@@ -8047,6 +8120,80 @@
         el.addEventListener('touchend', ptrEnd, { passive: true });
         el.addEventListener('touchcancel', ptrEnd, { passive: true });
       });
+    }
+
+    /* ── v40: PTR 새로고침 직후 '그 화면 그대로' 복원 ──
+       ptrDoRefresh가 리로드 직전에 sessionStorage(wb_ptr_restore_v1)에 저장 → initV37이 읽고 즉시 삭제.
+       새 탭·최초 실행·일반 새로고침에는 키가 없으므로 기존처럼 '브랜드' 홈으로 시작한다. */
+    const PTR_RESTORE_KEY = 'wb_ptr_restore_v1';
+    const PTR_TABS = ['brands', 'search', 'demo', 'vault'];
+    function ptrCaptureState() {
+      const pane = document.querySelector('.tab-pane.active');
+      let tab = pane ? pane.id.replace('tab-', '') : 'brands';
+      if (PTR_TABS.indexOf(tab) === -1) tab = 'brands';
+      const st = { v: 1, t: Date.now(), tab: tab,
+        watch: activeWatchId, qsBrand: qsBrand || null, lastHomeBrand: lastHomeBrand || null,
+        lume: !!lumeOn, scrollTop: 0 };
+      if (tab === 'brands') {
+        const sc = document.getElementById('tab-brands');
+        st.brandOpen = brandOpen || null; st.brandCat = brandCat || 'all'; st.brandHl = brandHl || null;
+        st.brandShowAll = Object.keys(brandShowAll).filter(k => brandShowAll[k]);
+        st.scrollTop = Math.max(sc ? Math.round(sc.scrollTop) : 0, ptrScrollStart || 0); /* v40: 맨 위까지 끌어올려 PTR로 이어졌으면 손짓 시작 스크롤 위치 */
+      } else if (tab === 'search') {
+        const sc = document.getElementById('tab-search');
+        st.query = srchQuery || '';
+        st.scrollTop = Math.max(sc ? Math.round(sc.scrollTop) : 0, ptrScrollStart || 0); /* v40: 맨 위까지 끌어올려 PTR로 이어졌으면 손짓 시작 스크롤 위치 */
+      } else if (tab === 'vault') {
+        const sc = document.getElementById('tab-vault');
+        st.scrollTop = Math.max(sc ? Math.round(sc.scrollTop) : 0, ptrScrollStart || 0); /* v40: 맨 위까지 끌어올려 PTR로 이어졌으면 손짓 시작 스크롤 위치 */
+      } else if (tab === 'demo') {
+        const mm = document.getElementById('qsModels');
+        st.qsScroll = mm ? Math.round(mm.scrollLeft) : 0;
+        st.brandScrollMem = brandScrollMem ? { brand: brandScrollMem.brand, top: Math.round(brandScrollMem.top) } : null;
+      }
+      return st;
+    }
+    function ptrSaveRestore() {
+      try { sessionStorage.setItem(PTR_RESTORE_KEY, JSON.stringify(ptrCaptureState())); } catch (e) {}
+    }
+    function ptrTakeRestore() { /* 읽는 즉시 삭제 — 한 번만 복원한다 */
+      try {
+        const raw = sessionStorage.getItem(PTR_RESTORE_KEY);
+        if (!raw) return null;
+        sessionStorage.removeItem(PTR_RESTORE_KEY);
+        const st = JSON.parse(raw);
+        if (!st || st.v !== 1 || PTR_TABS.indexOf(st.tab) === -1) return null;
+        return st;
+      } catch (e) { return null; }
+    }
+    function ptrApplyRestoreVars(st) {
+      if (st.watch && (st.watch === 'f950' || st.watch === 'seiko' || st.watch === 'sub') && st.watch !== activeWatchId) {
+        activeWatchId = st.watch;
+        if (typeof applyWatchUI === 'function') applyWatchUI();
+      }
+      if (st.qsBrand && catBrandByKey(st.qsBrand)) qsBrand = st.qsBrand;
+      if (st.lastHomeBrand && catBrandByKey(st.lastHomeBrand)) lastHomeBrand = st.lastHomeBrand;
+      if (st.brandScrollMem && st.brandScrollMem.brand && catBrandByKey(st.brandScrollMem.brand)) {
+        brandScrollMem = { brand: st.brandScrollMem.brand, top: Number(st.brandScrollMem.top) || 0 };
+      }
+      if (st.tab === 'brands') {
+        brandOpen = (st.brandOpen && catBrandByKey(st.brandOpen)) ? st.brandOpen : null;
+        brandCat = st.brandCat || 'all';
+        brandHl = st.brandHl || null;
+        brandShowAll = {};
+        (st.brandShowAll || []).forEach(k => { brandShowAll[k] = true; });
+      } else if (st.tab === 'search') {
+        srchQuery = typeof st.query === 'string' ? st.query : '';
+      }
+    }
+    function ptrApplyRestoreAfter(st) {
+      const pane = document.getElementById('tab-' + st.tab);
+      if (pane && st.scrollTop > 0) pane.scrollTop = st.scrollTop;
+      if (st.tab === 'demo') {
+        const mm = document.getElementById('qsModels');
+        if (mm && st.qsScroll > 0) mm.scrollLeft = st.qsScroll;
+      }
+      if (st.lume && !lumeOn && typeof toggleLume === 'function') toggleLume();
     }
 
     function refreshV37I18N() {
@@ -8066,15 +8213,23 @@
     document.addEventListener('click', (e) => { const pop = document.getElementById('langPop'); if (pop && pop.classList.contains('open') && !e.target.closest('#langPop') && !e.target.closest('.icon-btn')) pop.classList.remove('open'); });
     window.__v37Ready = true;
     (function initV37(){
+      let st = null;
       try {
         initBarSize();
         initCardSize();
         initStepBarsV38();
         initPullToRefreshV38();
+        st = ptrTakeRestore(); /* v40: PTR 새로고침 직후에만 저장된 화면·상태 복원 (최초 실행·새 탭은 null) */
+        if (st) ptrApplyRestoreVars(st);
         logWatchEvent(activeWatchId, 'wear');
-        switchTab('brands'); /* 앱 최초 진입 = 브랜드 홈 (전체 접힌 기본 상태) */
+        if (st) switchTab(st.tab, st.tab === 'brands' ? { keepBrand: true } : undefined);
+        else switchTab('brands'); /* 앱 최초 진입 = 브랜드 홈 (전체 접힌 기본 상태) */
         applyLang();
+        if (st) ptrApplyRestoreAfter(st);
       } catch (e) { console.error(e); }
+      finally {
+        try { document.documentElement.classList.remove('wb-ptr-restoring'); } catch (e) {}
+      }
     })();
   </script>
 </body>
