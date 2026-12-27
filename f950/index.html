@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=41">
+  <link rel="manifest" href="manifest.webmanifest?v=42">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -2483,6 +2483,274 @@
     .mctl-btns4 .mbtn { min-height: 44px; padding: 6px 2px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mctrl-press { border-color: rgba(200, 174, 138, 0.9) !important; background: rgba(150, 120, 80, 0.32) !important; }
     @media (max-width: 350px) { .mctl-crown-row .seg button { padding: 4px 5px; font-size: 10px; } .mctl-btns4 .mbtn { font-size: 10px; } }
+
+    /* ══════════════════════════════════════════════════════════════
+       v42 (2026-12-27): ① 설정 모달 고정 틀(356×392 · 어떤 폰트·언어·단계에도 0px) ·
+       ② 아이보리·실버 모노톤(골드 제거) · 슬림 슬라이더(노브 16 · 점 5 · 레일 2) ·
+       ③ 값 라벨 우측 끝선 정렬 ④ GUIDE 직접 조작: 고정 컨트롤 + 조작 기록만 스크롤(전환 바는 재생 줄 위) ·
+       ⑤ 박스 내부 글씨 세로 정중앙 ⑥ 쇼케이스 브랜드 버튼 중립 실버
+       ══════════════════════════════════════════════════════════════ */
+    /* ── ① 설정 모달 틀 고정 — 실기기 Android 폰트(Noto Sans CJK KR/JP · Roboto)에서도 언어·단계·글자 크기 변화에 0px ── */
+    #settingsModal { padding-left: 12px; padding-right: 12px; }
+    #settingsModal .settings-card.modal-card {
+      flex: 0 0 auto;
+      width: min(calc(100vw - 24px), 356px) !important;
+      min-width: 0 !important;
+      max-width: min(calc(100vw - 24px), 356px) !important;
+      height: 392px !important;
+      min-height: 392px !important;
+      max-height: 392px !important;
+      box-sizing: border-box;
+      padding: 18px 18px 16px;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+      overflow: hidden !important;
+      background: linear-gradient(180deg, #232833 0%, #181c22 100%) !important; /* 기존 매트 다크 차콜 유지(카본 결 없음) */
+      border: 1px solid rgba(255,255,255,.14) !important;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+      text-align: left;
+    }
+    #settingsModal .settings-card, #settingsModal .settings-card * { box-sizing: border-box; }
+
+    /* ② 모든 줄·요소에 명시적 height · line-height · overflow hidden · flex 중앙 */
+    #settingsModal .settings-card .modal-eyebrow {
+      display: flex; align-items: center; justify-content: flex-start;
+      height: 15px; min-height: 15px; max-height: 15px;
+      line-height: 1; margin: 0 0 2px; overflow: hidden;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1.5px;
+      color: #a9b1bc; text-shadow: none; white-space: nowrap;
+    }
+    #settingsModal .settings-card .modal-title {
+      display: flex; align-items: center; justify-content: center;
+      height: 26px; min-height: 26px; max-height: 26px;
+      line-height: 1; margin: 0 0 8px; overflow: hidden;
+      font-size: 16.5px; font-weight: 800; letter-spacing: -.2px;
+      color: #f0ede6; white-space: nowrap;
+    }
+    #settingsModal .settings-card .set-row.set-slider-row {
+      display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+      height: 62px; min-height: 62px; max-height: 62px;
+      margin: 0 0 6px; padding: 0; overflow: hidden;
+    }
+    #settingsModal .settings-card .set-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+      height: 18px; min-height: 18px; max-height: 18px;
+      line-height: 1; margin: 0 0 4px; overflow: hidden; flex: 0 0 18px;
+    }
+    #settingsModal .settings-card .set-label {
+      display: flex; align-items: center; justify-content: flex-start;
+      flex: 1 1 auto; min-width: 0;
+      height: 18px; min-height: 18px; max-height: 18px; line-height: 1; overflow: hidden;
+      font-size: 12.5px; font-weight: 700; color: #a9b1bc;
+      white-space: nowrap; text-overflow: ellipsis;
+    }
+    #settingsModal .settings-card .set-val {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      margin-left: auto; flex: 0 0 120px; width: 120px; min-width: 120px; max-width: 120px;
+      height: 18px; min-height: 18px; max-height: 18px; line-height: 1;
+      overflow: hidden; text-align: right; white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; letter-spacing: .2px;
+      color: #a9b1bc; text-shadow: none;
+    }
+    #settingsModal .settings-card .set-val > b {
+      flex: 0 0 auto; height: 18px; line-height: 1;
+      display: flex; align-items: center; justify-content: flex-end;
+      font-size: 13px; font-weight: 800; color: #f0ede6; text-shadow: none; font-variant-numeric: tabular-nums;
+    }
+    #settingsModal .settings-card .set-val > span {
+      flex: 0 0 auto; max-width: 102px; height: 18px; line-height: 1;
+      display: flex; align-items: center; justify-content: flex-end; overflow: hidden;
+      text-align: right; white-space: nowrap; color: #a9b1bc;
+    }
+    #settingsModal .settings-card .stepbar {
+      display: flex; align-items: center; flex: 0 0 34px;
+      height: 34px; min-height: 34px; max-height: 34px; margin: 0 -2px; padding: 0 11px;
+      overflow: hidden; border-radius: 10px;
+    }
+    #settingsModal .settings-card .stepbar .sb-area { flex: 1 1 auto; min-width: 0; width: 100%; height: 34px; }
+    #settingsModal .settings-card .stepbar:focus-visible { box-shadow: 0 0 0 1px rgba(240,237,230,.45); }
+
+    /* ③ 언어 선택 행 — 좌측 라벨 + 우측 3분할 세그먼트(우측 끝선 = 값 라벨 · 닫기 버튼과 일직선) */
+    #settingsModal .settings-card .set-row:not(.set-slider-row) {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 36px;
+      height: 36px; min-height: 36px; max-height: 36px;
+      margin: 4px 0 0; overflow: hidden;
+    }
+    #settingsModal .settings-card .set-row:not(.set-slider-row) .set-label {
+      flex: 1 1 auto; height: 36px; min-height: 36px; max-height: 36px; line-height: 1;
+    }
+    #settingsModal .settings-card .seg {
+      flex: 0 0 168px; width: 168px; min-width: 168px; max-width: 168px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; align-items: stretch;
+      height: 30px; min-height: 30px; max-height: 30px;
+      padding: 2px; margin-left: auto; overflow: hidden;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    #settingsModal .settings-card .seg button {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-width: 0; height: 24px; min-height: 24px; max-height: 24px;
+      line-height: 1; padding: 0; margin: 0; overflow: hidden;
+      border: 1px solid transparent; border-radius: 7px; background: transparent;
+      color: #6f7783; font-size: 11px; font-weight: 700; white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #settingsModal .settings-card .seg button.active {
+      background: rgba(240,237,230,.12); border-color: rgba(240,237,230,.28);
+      color: #f0ede6; box-shadow: none;
+    }
+
+    /* ④ 닫기 버튼 — 차분한 다크 슬레이트 + 아이보리 글씨 */
+    #settingsModal .settings-card .modal-actions {
+      display: flex; align-items: center; gap: 8px; flex: 0 0 40px;
+      height: 40px; min-height: 40px; max-height: 40px;
+      margin-top: auto; overflow: hidden;
+    }
+    #settingsModal .settings-card .modal-btn,
+    #settingsModal .settings-card .modal-btn.primary {
+      display: flex; align-items: center; justify-content: center;
+      flex: 1 1 0; height: 40px; min-height: 40px; max-height: 40px;
+      line-height: 1; padding: 0 12px; overflow: hidden;
+      border-radius: 12px; border: 1px solid rgba(255,255,255,.22) !important;
+      background: linear-gradient(180deg, #343b45 0%, #232830 100%) !important;
+      color: #f0ede6 !important; font-size: 12.5px; font-weight: 700;
+      white-space: nowrap; box-shadow: none; letter-spacing: .1px;
+    }
+    #settingsModal .settings-card .modal-btn:active { filter: brightness(1.12); }
+
+    /* ⑤ 슬림 슬라이더 — 레일 2px 헤어라인 · 눈금 점 5px · 노브 16px 플랫 원형(글로우·퍼프 제거) */
+    #settingsModal .settings-card .stepbar .sb-rail {
+      height: 2px; margin-top: -1px; border-radius: 999px; border: none;
+      background: rgba(255,255,255,.14); box-shadow: none;
+    }
+    #settingsModal .settings-card .stepbar .sb-fill {
+      background: rgba(240,237,230,.85); box-shadow: none;
+    }
+    #settingsModal .settings-card .stepbar .sb-tick::before {
+      width: 5px; height: 5px; border: none;
+      background: rgba(255,255,255,.22); box-shadow: none;
+    }
+    #settingsModal .settings-card .stepbar .sb-tick.on::before {
+      background: #f0ede6; border: none;
+    }
+    #settingsModal .settings-card .stepbar .sb-tick.cur::before { transform: scale(1.25); }
+    #settingsModal .settings-card .stepbar .sb-knob {
+      width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+      background: #f0ede6; border: 1px solid rgba(255,255,255,.75);
+      box-shadow: none;
+    }
+    #settingsModal .settings-card .stepbar .sb-knob i { display: none; }
+    #settingsModal .settings-card .stepbar.dragging .sb-knob { box-shadow: none; }
+
+    /* ══ ⑥ GUIDE 시트 — 전환 바를 재생 줄 위로(모드 전환에도 Y 0px) · 직접 조작: 고정 스택 + 조작 기록만 스크롤 ══ */
+    /* 상태 배너 슬림(자동·직접 동일 높이 30px → 전환 바 Y가 두 모드에서 같다) */
+    #sheetGuide .live-box {
+      height: 30px; min-height: 30px; max-height: 30px; flex: 0 0 30px;
+      padding: 0 10px; margin: 0 0 5px; gap: 8px; overflow: hidden;
+    }
+    #sheetGuide .mode-switch { margin: 0 0 5px; }
+    #sheetGuide .ctrl-bar { margin: 0 0 6px; }
+
+    #sheetGuide.manual-mode .sheet-body { overflow: hidden; }
+    #sheetGuide.manual-mode .sheet-body > * { flex-shrink: 0; }
+    #sheetGuide.manual-mode .ctrl-bar { display: none !important; }       /* 직접 조작: 재생 줄 숨김(자동 시연 복귀 시 즉시 원복) */
+    #sheetGuide.manual-mode .cat-chips { display: none; }
+    #sheetGuide.manual-mode .feat-scroll {
+      display: flex; flex-direction: column;
+      flex: 1 1 auto; min-height: 0; overflow: hidden;
+      padding-bottom: 0; scroll-snap-type: none;
+    }
+    #sheetGuide.manual-mode #manualPanel.mctl {
+      flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 5px; padding: 0 0 4px;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-card { flex: 0 0 auto; padding: 5px 8px; }
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-card { padding: 3px 8px; }
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-row { height: 28px; min-height: 28px; max-height: 28px; }
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-row .mctl-label { height: 28px; line-height: 1; display: flex; align-items: center; }
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-row .seg {
+      height: 28px; min-height: 28px; max-height: 28px; padding: 2px; box-sizing: border-box;
+      display: inline-flex; align-items: center; gap: 2px;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-row .seg button {
+      height: 22px; min-height: 22px; max-height: 22px; padding: 0 8px; box-sizing: border-box;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #sheetGuide.manual-mode #manualPanel #mModeLabel {
+      height: 22px; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-btns4 .mbtn {
+      min-height: 34px; height: 34px; max-height: 34px; padding: 0 2px;
+    }
+    #sheetGuide.manual-mode #manualPanel .mbtn-ab {
+      height: 32px; min-height: 32px; max-height: 32px; margin-top: 5px !important;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-state-row { margin-top: 4px !important; align-items: flex-start; }
+    #sheetGuide.manual-mode #manualPanel .mctl-stateline {
+      font-size: 10px; color: var(--text-sub); text-align: right; line-height: 1.35;
+      flex: 1 1 auto; min-width: 0;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-log {
+      flex: 1 1 auto; min-height: 48px; display: flex; flex-direction: column; overflow: hidden;
+      padding: 5px 8px 4px;
+    }
+    #sheetGuide.manual-mode #manualPanel .mctl-log-title {
+      flex: 0 0 14px; height: 14px; line-height: 1; margin: 0 0 3px;
+      display: flex; align-items: center;
+    }
+    #sheetGuide.manual-mode #manualPanel .mlog {
+      flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      padding-right: 2px; line-height: 1.5;
+    }
+    #sheetGuide.manual-mode #manualPanel .mlog > div { padding: 1px 0; }
+
+    /* ══ ⑦ 박스·버튼·배지 안 글씨 세로 정중앙 — flex center + line-height 1 + 광학 보정(.vc-tx) ══ */
+    .vc-tx {
+      display: inline-block; line-height: 1 !important;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    /* 설정 모달: 제목·eyebrow·라벨·세그·버튼 글자 래퍼는 부모 폭 전체(폭 고정) → 언어·글자가 바뀌어도 박스 0px */
+    #settingsModal .settings-card .modal-eyebrow .vc-tx,
+    #settingsModal .settings-card .modal-title .vc-tx,
+    #settingsModal .settings-card .set-label .vc-tx,
+    #settingsModal .settings-card .seg button .vc-tx,
+    #settingsModal .settings-card .modal-btn .vc-tx { width: 100%; }
+    #settingsModal .settings-card .modal-eyebrow .vc-tx,
+    #settingsModal .settings-card .set-label .vc-tx { text-align: left; }
+    #settingsModal .settings-card .modal-title .vc-tx,
+    #settingsModal .settings-card .seg button .vc-tx,
+    #settingsModal .settings-card .modal-btn .vc-tx { text-align: center; }
+    #settingsModal .settings-card .set-val > b .vc-tx,
+    #settingsModal .settings-card .set-val > span .vc-tx { width: auto; text-align: right; }
+    #sheetGuide .ms-btn {
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #sheetGuide .ms-btn > span { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+    #manualPanel .mbtn {
+      display: flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #sheetGuide .sheet-tabs .st-btn {
+      display: flex; align-items: center; justify-content: center; line-height: 1;
+    }
+
+    /* ══ ⑧ 쇼케이스 왼쪽 2×2 브랜드 선택 버튼 — 평소 중립 실버(달 아이콘과 같은 유틸 톤), 누름·시트 열림 때만 골드 발광 ══ */
+    .qs-grid-btn { color: #d9dee5; }
+    .qs-grid-btn .qs-grid-ico {
+      border: 1.5px solid rgba(190,198,210,.44);
+      background: linear-gradient(180deg, rgba(190,198,210,.12) 0%, rgba(190,198,210,.045) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 3px 10px rgba(0,0,0,.32);
+      transition: transform .15s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .qs-grid-btn .qs-grid-ico svg { stroke: #d9dee5; transition: stroke .2s ease; }
+    .qs-grid-btn:active .qs-grid-ico,
+    .qs-grid-btn.open .qs-grid-ico {
+      border-color: rgba(233,207,164,.86);
+      background: linear-gradient(180deg, rgba(233,207,164,.20) 0%, rgba(233,207,164,.06) 100%);
+      box-shadow: 0 0 0 3px rgba(233,207,164,.08), 0 0 14px rgba(233,207,164,.24), inset 0 1px 0 rgba(255,240,210,.18);
+    }
+    .qs-grid-btn:active .qs-grid-ico svg,
+    .qs-grid-btn.open .qs-grid-ico svg { stroke: #e9cfa4; }
   </style>
 </head>
 <body class="view-list">
@@ -2937,6 +3205,11 @@
             <span class="live-pill" id="demoStepPill"><span class="lp-tx">LIVE</span></span>
             <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
           </div>
+          <div class="mode-switch f950-only">
+            <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')"><svg class="ico12" viewBox="0 0 24 24"><path d="M8 5.5v13L19 12z"/></svg><span data-i18n="modeAuto">자동 시연</span></button>
+            <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')"><svg class="ico12" viewBox="0 0 24 24"><line x1="5" y1="8" x2="19" y2="8"/><circle cx="10" cy="8" r="2"/><line x1="5" y1="16" x2="19" y2="16"/><circle cx="14" cy="16" r="2"/></svg><span data-i18n="modeManual">직접 조작</span></button>
+            <span class="ms-hint" data-i18n="msHint">A·B 짧게 / 길게</span>
+          </div>
           <div class="ctrl-bar">
             <div class="ctrl-group">
               <button class="c-btn primary icon-only" id="playPauseBtn" onclick="togglePlayPause()" aria-label="일시정지" data-i18n-aria="ariaPause" aria-pressed="false" title="Pause" data-i18n-title="ariaPause"><svg class="ico-solid ic-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3"/></svg><svg class="ico-solid ic-play" viewBox="0 0 24 24"><path d="M7.2 4.4 19.6 12 7.2 19.6z"/></svg></button>
@@ -2949,11 +3222,6 @@
               <span id="speedCycleTx">보통</span>
             </button>
           </div>
-          <div class="mode-switch f950-only">
-            <button class="ms-btn active" data-mode="auto" onclick="setInteractMode('auto')"><svg class="ico12" viewBox="0 0 24 24"><path d="M8 5.5v13L19 12z"/></svg><span data-i18n="modeAuto">자동 시연</span></button>
-            <button class="ms-btn" data-mode="manual" onclick="setInteractMode('manual')"><svg class="ico12" viewBox="0 0 24 24"><line x1="5" y1="8" x2="19" y2="8"/><circle cx="10" cy="8" r="2"/><line x1="5" y1="16" x2="19" y2="16"/><circle cx="14" cy="16" r="2"/></svg><span data-i18n="modeManual">직접 조작</span></button>
-            <span class="ms-hint" data-i18n="msHint">A·B 짧게 / 길게</span>
-          </div>
           <div class="cat-chips">
             <button class="cat-chip active" data-cat="sat" onclick="selectCat('sat', this)"><span data-i18n="catSat">위성·시간</span></button>
             <button class="cat-chip" data-cat="set" onclick="selectCat('set', this)"><span data-i18n="catSet">시계·설정</span></button>
@@ -2963,7 +3231,7 @@
           <div class="feat-scroll">
             <!-- 직접 조작 모드 패널 (자동 시연에서는 숨김) -->
             <div class="mctl" id="manualPanel" hidden>
-              <div class="mctl-card">
+              <div class="mctl-card mctl-crown-card">
                 <div class="mctl-row mctl-crown-row">
                   <span class="mctl-label" data-i18n="mCrownLabel">용두</span>
                   <div class="seg" id="crownSeg">
@@ -2978,21 +3246,21 @@
                   </div>
                 </div>
               </div>
-              <div class="mctl-card">
+              <div class="mctl-card mctl-btns-card">
                 <div class="mctl-btns4">
                   <button class="mbtn a" data-hw="A" onclick="mPress('A', false)" data-i18n="mAShort">A 짧게</button>
                   <button class="mbtn b" data-hw="B" onclick="mPress('B', false)" data-i18n="mBShort">B 짧게</button>
                   <button class="mbtn a" data-hw="A" onclick="mPress('A', true)" data-i18n="mALong">A 길게</button>
                   <button class="mbtn b" data-hw="B" onclick="mPress('B', true)" data-i18n="mBLong">B 길게</button>
                 </div>
-                <button class="mbtn" data-hw="AB" style="margin-top:6px;" onclick="mPress('AB', false)" data-i18n="mAB">A + B 동시 (홈·로컬 교체)</button>
-                <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
+                <button class="mbtn mbtn-ab" data-hw="AB" onclick="mPress('AB', false)" data-i18n="mAB">A + B 동시 (홈·로컬 교체)</button>
+                <div class="mctl-row mctl-state-row" style="margin-top:8px; align-items:flex-start;">
                   <span class="mctl-label" data-i18n="mCurLabel">현재</span>
-                  <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
+                  <span id="mStateLine" class="mctl-stateline">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
                 </div>
               </div>
-              <div class="mctl-card">
-                <div class="mctl-label" style="margin-bottom:5px;" data-i18n="mLogTitle">조작 기록</div>
+              <div class="mctl-card mctl-log">
+                <div class="mctl-label mctl-log-title" data-i18n="mLogTitle">조작 기록</div>
                 <div class="mlog" id="mLog">아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.</div>
               </div>
             </div>
@@ -3785,6 +4053,7 @@
       if (typeof refreshV37I18N === 'function') refreshV37I18N();
       if (typeof SPB !== 'undefined' && activeWatchId === 'seiko') SPB.onLang();
       if (typeof SUB !== 'undefined' && activeWatchId === 'sub') SUB.onLang();
+      if (typeof vcApplyAll === 'function') vcApplyAll(); /* v42: 언어가 바뀐 박스 글씨 세로 정중앙 재보정 */
     }
     /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
     function updatePlayAria() {
@@ -5029,7 +5298,7 @@
       const dstNow = mTarget === 'home' ? dstOn : localDstOn;
       if (el) el.textContent = mt('state', mMode, mCrown, mTarget === 'home', alarmOn, dstNow);
       const ml = document.getElementById('mModeLabel');
-      if (ml) ml.textContent = mMode;
+      if (ml) { ml.textContent = mMode; if (typeof vcApply === 'function') vcApply(ml); }
       modeBadge.textContent = `MODE · ${mMode}`;
       document.querySelectorAll('#crownSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.crown) === mCrown));
     }
@@ -5361,6 +5630,7 @@
     function setInteractMode(mode) {
       if ((activeWatchId === 'seiko' || activeWatchId === 'sub') && mode === 'manual') return;
       interactMode = mode;
+      const gsM = document.getElementById('sheetGuide'); if (gsM) gsM.classList.toggle('manual-mode', mode === 'manual'); /* v42: 고정 컨트롤 스택 + 조작 기록만 스크롤 */
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       const panel = document.getElementById('manualPanel');
       const grid = document.getElementById('featGrid');
@@ -5395,6 +5665,7 @@
         mStateLine();
         mLog(mt('manualLog'));
         updateLiveClocks();
+        if (typeof vcApplyAll === 'function') { vcApplyAll(); requestAnimationFrame(vcApplyAll); } /* v42: 박스 글씨 광학 세로 중앙 */
       } else {
         if (panel) panel.hidden = true;
         if (grid) grid.style.display = '';
@@ -6801,6 +7072,7 @@
       document.querySelectorAll('#uiLangSeg [data-lang-opt]').forEach(b => b.classList.toggle('active', b.dataset.langOpt === lang));
       if (typeof stepbarRenderAll === 'function') stepbarRenderAll();
       m.classList.add('open');
+      if (typeof vcApplyAll === 'function') vcApplyAll();
       if (typeof setNavActive === 'function') setNavActive(4); /* v35: 설정 모달을 여는 동안 하단 설정 탭(5번째) 골드 강조 */
     }
     function closeSettings() {
@@ -7736,8 +8008,12 @@
       const m = document.getElementById('brandPicker'); if (!m) return;
       renderBrandPicker();
       m.classList.add('open');
+      const g = document.getElementById('qsGridBtn'); if (g) g.classList.add('open'); /* v42: 시트가 열린 동안만 브랜드 버튼 골드 발광 */
     }
-    function closeBrandPicker() { const m = document.getElementById('brandPicker'); if (m) m.classList.remove('open'); }
+    function closeBrandPicker() {
+      const m = document.getElementById('brandPicker'); if (m) m.classList.remove('open');
+      const g = document.getElementById('qsGridBtn'); if (g) g.classList.remove('open');
+    }
     function pickBrand(key) {
       if (!catBrandByKey(key)) return;
       closeBrandPicker();
@@ -8044,7 +8320,7 @@
       bar.setAttribute('aria-valuenow', String(val));
       bar.setAttribute('aria-valuetext', val + ' ' + t('sizeL' + val));
       const vel = document.getElementById(STEP_LABELS[name]);
-      if (vel) vel.innerHTML = '<b>' + val + '</b><span>' + t('sizeL' + val) + '</span>';
+      if (vel) { vel.innerHTML = '<b>' + val + '</b><span>' + t('sizeL' + val) + '</span>'; if (typeof vcApplyAll === 'function') vcApplyAll(vel); }
       if (!bar.offsetParent) { stepbarSetTicksAt(bar, p); return; }   /* 모달 닫힘(비표시) 상태 = 최종 상태만 */
       stepbarRunSync(bar, STEP_MS + 40);                              /* 표시 중 = 노브가 도착할 때 점이 켜진다 */
     }
@@ -8169,6 +8445,31 @@
       if (!sp) { while (demoStepPill.firstChild) demoStepPill.removeChild(demoStepPill.firstChild); sp = document.createElement('span'); sp.className = 'lp-tx'; demoStepPill.appendChild(sp); }
       sp.textContent = txt == null ? '' : txt;
       opticalCenterText(sp);
+    }
+
+    /* ── v42: 박스·버튼·배지 안 글씨를 항상 세로 정중앙으로 — 글자를 .vc-tx로 감싸 opticalCenterText로 광학 보정 ── */
+    const VC_SEL = '#settingsModal .settings-card .modal-eyebrow, #settingsModal .settings-card .modal-title, #settingsModal .settings-card .set-label, #settingsModal .settings-card .set-val > b, #settingsModal .settings-card .set-val > span, #settingsModal .settings-card .seg button, #settingsModal .settings-card .modal-btn, #sheetGuide .ms-btn > span, #sheetGuide #crownSeg button, #sheetGuide #crownRotSeg button, #sheetGuide #mModeLabel, #manualPanel .mbtn, #sheetGuide .sheet-tabs .st-btn';
+    function vcApply(el) {
+      if (!el) return;
+      let tx = null;
+      try { tx = el.querySelector(':scope > .vc-tx'); } catch (e) { tx = null; }
+      if (!tx) {
+        if (el.children && el.children.length > 0) return;   /* 아이콘(svg)만 있는 버튼은 글자 없음 */
+        const txt = (el.textContent || '').trim();
+        if (!txt) return;
+        tx = document.createElement('span');
+        tx.className = 'vc-tx';
+        while (el.firstChild) tx.appendChild(el.firstChild);
+        el.appendChild(tx);
+      }
+      opticalCenterText(tx);
+    }
+    function vcApplyAll(root) {
+      try {
+        const scope = root || document;
+        if (scope !== document && scope.querySelectorAll) scope.querySelectorAll('.vc-tx').forEach((el) => opticalCenterText(el));
+        document.querySelectorAll(VC_SEL).forEach((el) => vcApply(el));
+      } catch (e) {}
     }
     /* ── v41: 앱 셸 높이(—app-h) = 지금 보이는 화면 높이(innerHeight·visualViewport) ──
        PTR 새로고침 직후 브라우저 상단바·주소창이 다시 나타나 보이는 높이가 줄면, 100dvh가 잠시 큰 값으로 남아
