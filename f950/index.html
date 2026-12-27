@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=43">
+  <link rel="manifest" href="manifest.webmanifest?v=44">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -2953,6 +2953,109 @@
     }
     #manualPanel .mbtn[data-long="1"].holding::after { opacity: 1; animation: mHoldGrow var(--hold-ms, 1300ms) linear forwards; }
     @keyframes mHoldGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+
+    /* ══════════════════════════════════════════════════════════════
+       v44 (2026-12-27): GUIDE 활성·작동 중(상태)만 샴페인 골드 복원 —
+       ① LIVE/MANUAL 알약 ② 자동 시연|직접 조작 활성 필 ③ 용두 0/1/2단 활성
+       ④ 자동 시연 카테고리 칩 활성 ⑤ TME 모드 텍스트 ⑥ A/B 누름·홀드 피드백(글로우·진행 바)
+       바깥 틀(배너 테두리·전환 바·세그·칩 컨테이너·기본 버튼·설정 모달)은 무채색 실버/다크 그대로
+       ══════════════════════════════════════════════════════════════ */
+
+    /* ── ① ● LIVE / ● MANUAL 알약 — 은은한 샴페인 골드 틴트·보더·글씨·점 (바깥 배너 테두리는 실버 유지) ── */
+    #sheetGuide .live-pill {
+      background: rgba(233,207,164,.14) !important;
+      border-color: rgba(233,207,164,.42) !important;
+      color: #e9cfa4 !important;
+      box-shadow: none !important;
+    }
+    #sheetGuide .live-pill::before {
+      background: #e9cfa4 !important;
+      box-shadow: 0 0 5px rgba(233,207,164,.65) !important;
+    }
+
+    /* ── ② 자동 시연 | 직접 조작 전환 바 — 활성 탭 필만 샴페인 골드 ── */
+    #sheetGuide .ms-btn.active {
+      background: rgba(233,207,164,.14) !important;
+      border-color: rgba(233,207,164,.42) !important;
+      color: #e9cfa4 !important;
+      box-shadow: none !important;
+    }
+    #sheetGuide .ms-btn.active svg { stroke: #e9cfa4; }
+
+    /* ── ③ 용두 0단 | 1단 | 2단 세그먼트 — 활성 단만 샴페인 골드 ── */
+    #sheetGuide.manual-mode #manualPanel .mctl-crown-row #crownSeg button.active {
+      background: rgba(233,207,164,.14) !important;
+      border-color: rgba(233,207,164,.42) !important;
+      color: #e9cfa4 !important;
+    }
+
+    /* ── ④ 자동 시연 카테고리 칩(.cat-chip.active) — 활성 칩만 샴페인 골드 ── */
+    #sheetGuide .cat-chip.active {
+      background: rgba(233,207,164,.14) !important;
+      border-color: rgba(233,207,164,.42) !important;
+      color: #e9cfa4 !important;
+      box-shadow: none !important;
+    }
+
+    /* ── ⑤ TME 모드 표시 텍스트 — 샴페인 골드 ── */
+    #sheetGuide.manual-mode #manualPanel #mModeLabel {
+      color: #e9cfa4 !important;
+    }
+
+    /* ── ⑥ A 짧게 / B 짧게 / A 길게 / B 길게 / A+B — 누름·홀드 피드백(활성 글로우·진행 바) 샴페인 골드 ── */
+    #manualPanel .mbtn:active {
+      background: rgba(233,207,164,.14) !important;
+      border-color: rgba(233,207,164,.5) !important;
+      color: #e9cfa4 !important;
+    }
+    #manualPanel .mbtn.mctrl-press,
+    #manualPanel .mbtn.holding {
+      border-color: rgba(233,207,164,.62) !important;
+      background: rgba(233,207,164,.14) !important;
+      color: #f3e3c4 !important;
+      box-shadow: 0 0 10px rgba(233,207,164,.30), inset 0 0 8px rgba(233,207,164,.10) !important;
+    }
+    @keyframes mbtnTapFlashGold {
+      0% { background: rgba(233,207,164,.32); border-color: rgba(233,207,164,.80); color: #f7ead0; box-shadow: 0 0 12px rgba(233,207,164,.42), inset 0 0 8px rgba(233,207,164,.14); transform: scale(.965); }
+      100% { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); color: #e6e4de; box-shadow: 0 0 0 rgba(233,207,164,0), inset 0 0 0 rgba(233,207,164,0); transform: scale(1); }
+    }
+    #manualPanel .mbtn.tapflash { animation: mbtnTapFlashGold .2s ease-out; }
+    #manualPanel .mbtn[data-long="1"]::after {
+      background: #e9cfa4;
+      box-shadow: 0 0 8px rgba(233,207,164,.75);
+    }
+
+    /* ── ⑦ 쇼케이스 하단 3버튼(조작 · 가이드 · 관리) — B · 미세 브러시드 메탈 ──
+       아주 은은한 상하 수직 메탈 톤(번들거리는 광택·흰색 반사광 없음) + 선명하고 얇은 실버 엣지
+       아이콘 차분한 실버 #bac2ce · 글씨 아이보리 #f0ede6 · 누르면 살짝 밝아지며 샴페인 골드 테두리·글씨 ── */
+    .hero-pill,
+    body.view-hero .hero-pill {
+      background-color: #22262d !important;
+      background-image: linear-gradient(180deg, #2a2e36 0%, #1a1e24 100%) !important;
+      border: 1px solid rgba(196,204,216,.30) !important;
+      box-shadow: none !important; text-shadow: none !important;
+      color: #f0ede6 !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-pill svg,
+    body.view-hero .hero-pill svg {
+      stroke: #bac2ce !important; fill: none !important; filter: none !important;
+    }
+    .hero-pill > span,
+    body.view-hero .hero-pill > span { color: #f0ede6 !important; }
+    .hero-pill:active,
+    body.view-hero .hero-pill:active {
+      background-color: #2b3039 !important;
+      background-image: linear-gradient(180deg, #343a44 0%, #232830 100%) !important;
+      border-color: rgba(233,207,164,.62) !important;
+      color: #e9cfa4 !important;
+      box-shadow: none !important;
+    }
+    .hero-pill:active svg,
+    body.view-hero .hero-pill:active svg { stroke: #e9cfa4 !important; }
+    .hero-pill:active > span,
+    body.view-hero .hero-pill:active > span { color: #e9cfa4 !important; }
   </style>
 </head>
 <body class="view-list">
