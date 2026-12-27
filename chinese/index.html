@@ -626,8 +626,20 @@ try{
     return p[0]+'년 '+(+p[1])+'월 '+(+p[2])+'일 ('+wk+')';
   }
   var DONE_KEY = 'zh_brief_done_v1';
+  var DONE_TS_KEY = 'zh_brief_done_ts_v1';   /* 날짜별 마지막 완료 토글 시각(epoch ms) — last-write-wins 병합 */
   var doneMap = {};
   try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { doneMap = {}; }
+  var doneTs = {};
+  try {
+    doneTs = JSON.parse(localStorage.getItem(DONE_TS_KEY) || '{}') || {};
+    if (!doneTs || typeof doneTs !== 'object' || Array.isArray(doneTs)) doneTs = {};
+    Object.keys(doneTs).forEach(function(k){
+      var t = Number(doneTs[k]);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isFinite(t) || t < 0) delete doneTs[k];
+      else doneTs[k] = Math.floor(t);
+    });
+  } catch (e) { doneTs = {}; }
+  function nextTs(prev){ var t = Date.now(); return t > (Number(prev) || 0) ? t : (Number(prev) || 0) + 1; }
   var showPinyin = false;
   var showKoDlg = false;     /* 대화 문장 아래 한글 해석 (기본 숨김) */
   var TR_KEY = 'zhb.tr.v1';
@@ -641,12 +653,23 @@ try{
 
   /* ── 단어장 (★) ── */
   var WB_KEY = 'zhb.wordbook.v1';
+  var WB_TS_KEY = 'zhb.wordbook.ts.v1';   /* date|word 별 마지막 추가/삭제 시각 — last-write-wins 병합 */
   var SAVE_URL = '';
   var wbList = [];
   try {
     var _wb = JSON.parse(localStorage.getItem(WB_KEY) || '[]');
     if (Array.isArray(_wb)) wbList = _wb.filter(function(x){ return x && x.word; });
   } catch (e) { wbList = []; }
+  var wbTs = {};
+  try {
+    wbTs = JSON.parse(localStorage.getItem(WB_TS_KEY) || '{}') || {};
+    if (!wbTs || typeof wbTs !== 'object' || Array.isArray(wbTs)) wbTs = {};
+    Object.keys(wbTs).forEach(function(k){
+      var v = wbTs[k], t = v && Number(v.ts);
+      if (!v || typeof v !== 'object' || !isFinite(t) || t < 0) delete wbTs[k];
+      else wbTs[k] = { deleted: !!v.deleted, ts: Math.floor(t) };
+    });
+  } catch (e) { wbTs = {}; }
   function wbKeyOf(date, word){ return String(date || '') + '|' + String(word || ''); }
   function wbHas(k){ return wbList.some(function(x){ return wbKeyOf(x.date, x.word) === k; }); }
   function syncSaved(){
@@ -661,10 +684,12 @@ try{
   }
   function saveDone(){
     try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+    try { localStorage.setItem(DONE_TS_KEY, JSON.stringify(doneTs)); } catch (e) {}
     syTouch();
   }
   function saveWordbook(){
     try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
+    try { localStorage.setItem(WB_TS_KEY, JSON.stringify(wbTs)); } catch (e) {}
     syncSaved();
     syTouch();
   }
@@ -689,8 +714,13 @@ try{
     for (var i = 0; i < wbList.length; i++){
       if (wbKeyOf(wbList[i].date, wbList[i].word) === k){ idx = i; break; }
     }
-    if (idx >= 0) wbList.splice(idx, 1);
-    else wbList.unshift({ date: date, word: word, pinyin: pinyin || '', meaning: meaning || '' });
+    if (idx >= 0){
+      wbList.splice(idx, 1);
+      wbTs[k] = { deleted: true, ts: nextTs(wbTs[k] && wbTs[k].ts) };
+    } else {
+      wbList.unshift({ date: date, word: word, pinyin: pinyin || '', meaning: meaning || '' });
+      wbTs[k] = { deleted: false, ts: nextTs(wbTs[k] && wbTs[k].ts) };
+    }
     saveWordbook();
     updateWbBtn();
     refreshStars();
@@ -728,7 +758,7 @@ try{
     if (sv.done && typeof sv.done === 'object'){
       var changed = false;
       Object.keys(sv.done).forEach(function(k){
-        if (sv.done[k] && !doneMap[k]){ doneMap[k] = true; changed = true; }
+        if (sv.done[k] && !doneMap[k] && !doneTs[k]){ doneMap[k] = true; changed = true; }
       });
       if (changed) saveDone();
     }
@@ -1264,6 +1294,7 @@ try{
       for (var i = 0; i < wbList.length; i++){
         if (wbKeyOf(wbList[i].date, wbList[i].word) === k){ wbList.splice(i, 1); break; }
       }
+      wbTs[k] = { deleted: true, ts: nextTs(wbTs[k] && wbTs[k].ts) };
       saveWordbook();
       updateWbBtn();
       refreshStars();
@@ -1277,6 +1308,7 @@ try{
       if (!cur) return;
       if (doneMap[cur]) delete doneMap[cur];
       else doneMap[cur] = true;
+      doneTs[cur] = nextTs(doneTs[cur]);
       saveDone();
       syncSaved();
       renderDoneBtn();
@@ -1651,10 +1683,11 @@ try{
     var doSet = !$('bkDoSet') || $('bkDoSet').checked;
     if (!doDone && !doWb && !doSet){ bkMsg('복원할 항목을 하나 이상 선택해 주세요.', true); return; }
     var parts = [];
+    var nowTs = Date.now();
     if (doDone && b.done !== null){
       var dn = Object.keys(b.done).length;
       if (dn){
-        Object.keys(b.done).forEach(function(k){ if (!doneMap[k]) doneMap[k] = true; });
+        Object.keys(b.done).forEach(function(k){ if (!doneMap[k]){ doneMap[k] = true; doneTs[k] = nowTs; } });
         saveDone();
         syncSaved();
         renderDoneBtn();
@@ -1670,7 +1703,7 @@ try{
         wbList.forEach(function(x){ have[wbKeyOf(x.date, x.word)] = true; });
         b.wordbook.forEach(function(x){
           var k = wbKeyOf(x.date, x.word);
-          if (!have[k]){ have[k] = true; wbList.push(x); }
+          if (!have[k]){ have[k] = true; wbList.push(x); wbTs[k] = { deleted: false, ts: nowTs }; }
         });
         saveWordbook();
         updateWbBtn();
@@ -1763,6 +1796,53 @@ try{
     }
     return m;
   }
+  function syCleanDoneMeta(m){
+    var out = {};
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return out;
+    Object.keys(m).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var v = m[k];
+      if (!v || typeof v !== 'object') return;
+      var ts = Number(v.ts);
+      if (!isFinite(ts) || ts <= 0) return;
+      out[k] = { done: !!v.done, ts: Math.floor(ts) };
+    });
+    return out;
+  }
+  function syCleanWordbookMeta(m){
+    var out = {};
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return out;
+    Object.keys(m).forEach(function(k){
+      if (!k || k.indexOf('|') < 0) return;
+      var v = m[k];
+      if (!v || typeof v !== 'object') return;
+      var ts = Number(v.ts);
+      if (!isFinite(ts) || ts <= 0) return;
+      out[k] = { deleted: !!v.deleted, ts: Math.floor(ts) };
+    });
+    return out;
+  }
+  function syLocalDoneMeta(){
+    var m = {};
+    Object.keys(doneTs || {}).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var ts = Number(doneTs[k]);
+      if (!isFinite(ts) || ts <= 0) return;
+      m[k] = { done: !!doneMap[k], ts: Math.floor(ts) };
+    });
+    return m;
+  }
+  function syLocalWordbookMeta(){
+    var m = {};
+    Object.keys(wbTs || {}).forEach(function(k){
+      var v = wbTs[k];
+      if (!v || typeof v !== 'object') return;
+      var ts = Number(v.ts);
+      if (!isFinite(ts) || ts <= 0) return;
+      m[k] = { deleted: !!v.deleted, ts: Math.floor(ts) };
+    });
+    return m;
+  }
   function syValidSetting(k, v){
     if (BK_KEYS.indexOf(k) < 0) return null;
     var s = String(v == null ? '' : v);
@@ -1783,12 +1863,14 @@ try{
     };
   }
   function syNormalize(obj){
-    var res = { updatedAt: '', done: {}, wordbook: [], settings: {} };
+    var res = { updatedAt: '', done: {}, doneMeta: {}, wordbook: [], wordbookMeta: {}, settings: {} };
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return res;
     res.updatedAt = typeof obj.updatedAt === 'string' ? obj.updatedAt : (typeof obj.exportedAt === 'string' ? obj.exportedAt : '');
     res.done = syCleanDone(obj.done);
+    res.doneMeta = syCleanDoneMeta(obj.doneMeta);
     var wbsrc = Array.isArray(obj.wordbook) ? obj.wordbook : (Array.isArray(obj.bookmarks) ? obj.bookmarks : []);
     wbsrc.forEach(function(x){ var w = syValidWord(x); if (w) res.wordbook.push(w); });
+    res.wordbookMeta = syCleanWordbookMeta(obj.wordbookMeta);
     if (obj.settings && typeof obj.settings === 'object' && !Array.isArray(obj.settings)){
       Object.keys(obj.settings).forEach(function(k){
         var v = syValidSetting(k, obj.settings[k]);
@@ -1812,20 +1894,26 @@ try{
       version: 1,
       updatedAt: new Date().toISOString(),
       done: bkCleanDone(),
+      doneMeta: syLocalDoneMeta(),
       wordbook: wbList.map(function(x){
         return { date: x.date || '', word: x.word, pinyin: x.pinyin || '', meaning: x.meaning || '' };
       }),
+      wordbookMeta: syLocalWordbookMeta(),
       settings: syLocalSettings()
     };
   }
   function sySignature(p){
     var d = Object.keys(p.done || {}).sort();
+    var dm = p.doneMeta || {};
+    var dmeta = Object.keys(dm).sort().map(function(k){ return [k, !!dm[k].done, Number(dm[k].ts) || 0]; });
     var w = (p.wordbook || []).map(function(x){
       return [String(x.date || ''), String(x.word || ''), String(x.pinyin || ''), String(x.meaning || '')];
     }).sort(function(a, b){ return (a[0] + '|' + a[1]).localeCompare(b[0] + '|' + b[1]); });
+    var wm = p.wordbookMeta || {};
+    var wmeta = Object.keys(wm).sort().map(function(k){ return [k, !!wm[k].deleted, Number(wm[k].ts) || 0]; });
     var s = {};
     Object.keys(p.settings || {}).sort().forEach(function(k){ s[k] = p.settings[k]; });
-    return JSON.stringify({ done: d, wordbook: w, settings: s });
+    return JSON.stringify({ done: d, doneMeta: dmeta, wordbook: w, wordbookMeta: wmeta, settings: s });
   }
   function sySetLocalUpdated(iso){
     syLocalUpdatedAt = iso || new Date().toISOString();
@@ -1864,32 +1952,99 @@ try{
     refreshStars();
     if ($('wbModal') && !$('wbModal').hidden) renderWb();
   }
-  /* 원격 payload를 로컬에 병합한다(합집합 · 설정은 로컬에 없거나 원격이 더 최신일 때). 로컬이 바뀌면 true */
+  /* 원격 payload를 로컬에 병합한다(항목별 마지막 수정 시각 우선 · 설정은 로컬에 없거나 원격이 더 최신일 때). 로컬이 바뀌면 true */
   function syMerge(remote){
     var added = false;
     var localUpdated = Date.parse(syLocalUpdatedAt || '') || 0;
     var remoteUpdated = Date.parse(remote.updatedAt || '') || 0;
     var remoteNewer = remoteUpdated > localUpdated;
     var doneChanged = false;
-    Object.keys(remote.done).forEach(function(k){
-      if (!doneMap[k]){ doneMap[k] = true; doneChanged = true; }
+    /* 완료 기록: 날짜마다 로컬 ts 와 원격 ts 중 더 큰(최신) 쪽의 done 상태를 채택한다.
+       ts 가 없는 레거시 done 은 ts 0 으로 비교 — 원격에 ts > 0 인 체크/해제 기록이 있을 때만 원격을 따른다. */
+    var rDoneMeta = remote.doneMeta || {};
+    var dates = {};
+    Object.keys(doneMap).forEach(function(k){ if (doneMap[k]) dates[k] = true; });
+    Object.keys(doneTs).forEach(function(k){ dates[k] = true; });
+    Object.keys(remote.done).forEach(function(k){ dates[k] = true; });
+    Object.keys(rDoneMeta).forEach(function(k){ dates[k] = true; });
+    Object.keys(dates).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var rMeta = rDoneMeta[k] || null;
+      var rHas = !!rMeta || !!remote.done[k];
+      if (!rHas) return;
+      var rTs = rMeta ? rMeta.ts : 0;
+      var rDone = rMeta ? !!rMeta.done : true;
+      var lDone = !!doneMap[k];
+      var lTs = Number(doneTs[k]) || 0;
+      var lHas = lDone || lTs > 0;
+      if (!lHas){
+        if (rDone !== lDone){
+          if (rDone) doneMap[k] = true; else delete doneMap[k];
+          doneChanged = true;
+        }
+        if (rTs > 0 && doneTs[k] !== rTs){ doneTs[k] = rTs; doneChanged = true; }
+        return;
+      }
+      if (rTs > lTs){
+        if (lDone !== rDone){
+          if (rDone) doneMap[k] = true; else delete doneMap[k];
+          doneChanged = true;
+        }
+        if (rTs > 0 && doneTs[k] !== rTs){ doneTs[k] = rTs; doneChanged = true; }
+      }
     });
     if (doneChanged){
       try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+      try { localStorage.setItem(DONE_TS_KEY, JSON.stringify(doneTs)); } catch (e) {}
       added = true;
     }
-    if (remote.wordbook.length){
-      var have = {};
-      wbList.forEach(function(x){ have[wbKeyOf(x.date, x.word)] = true; });
-      var wbChanged = false;
-      remote.wordbook.forEach(function(x){
-        var k = wbKeyOf(x.date, x.word);
-        if (!have[k]){ have[k] = true; wbList.push(x); wbChanged = true; }
-      });
-      if (wbChanged){
-        try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
-        added = true;
+    /* 단어장: date|word 마다 로컬 ts 와 원격 ts 중 더 큰 쪽의 추가/삭제 상태를 채택한다. */
+    var rWb = {};
+    (remote.wordbook || []).forEach(function(x){ rWb[wbKeyOf(x.date, x.word)] = x; });
+    var rWbMeta = remote.wordbookMeta || {};
+    var wkeys = {};
+    wbList.forEach(function(x){ wkeys[wbKeyOf(x.date, x.word)] = true; });
+    Object.keys(wbTs).forEach(function(k){ wkeys[k] = true; });
+    Object.keys(rWb).forEach(function(k){ wkeys[k] = true; });
+    Object.keys(rWbMeta).forEach(function(k){ wkeys[k] = true; });
+    var wbChanged = false;
+    Object.keys(wkeys).forEach(function(k){
+      var rItem = rWb[k] || null;
+      var rMeta = rWbMeta[k] || null;
+      if (!rItem && !rMeta) return;
+      var lIdx = -1;
+      for (var i = 0; i < wbList.length; i++){
+        if (wbKeyOf(wbList[i].date, wbList[i].word) === k){ lIdx = i; break; }
       }
+      var lPresent = lIdx >= 0;
+      var lTs = (wbTs[k] && Number(wbTs[k].ts)) || 0;
+      var lHas = lPresent || lTs > 0;
+      var rTs = rMeta ? rMeta.ts : 0;
+      var rDel = !!(rMeta && rMeta.deleted);
+      var rPresent = !!rItem && !rDel;
+      var adoptRemote = !lHas || rTs > lTs;
+      if (!adoptRemote) return;
+      if (rPresent){
+        if (!lPresent){
+          wbList.push({ date: rItem.date || '', word: rItem.word, pinyin: rItem.pinyin || '', meaning: rItem.meaning || '' });
+          wbChanged = true;
+        }
+        if (rTs > 0 && (!wbTs[k] || wbTs[k].deleted || wbTs[k].ts !== rTs)){
+          wbTs[k] = { deleted: false, ts: rTs };
+          wbChanged = true;
+        }
+      } else if (rDel){
+        if (lPresent){ wbList.splice(lIdx, 1); wbChanged = true; }
+        if (!wbTs[k] || !wbTs[k].deleted || wbTs[k].ts !== rTs){
+          wbTs[k] = { deleted: true, ts: rTs };
+          wbChanged = true;
+        }
+      }
+    });
+    if (wbChanged){
+      try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
+      try { localStorage.setItem(WB_TS_KEY, JSON.stringify(wbTs)); } catch (e) {}
+      added = true;
     }
     var setChanged = false;
     Object.keys(remote.settings).forEach(function(k){
@@ -1945,7 +2100,7 @@ try{
       return false;
     });
   }
-  /* 로컬 변경 직후: 원격을 먼저 합집합 병합한 뒤 push(다른 기기 기록 덮어쓰기 방지) */
+  /* 로컬 변경 직후: 원격을 먼저 병합(항목별 최신 시각 우선)한 뒤 push(다른 기기 기록 덮어쓰기 방지) */
   function syPushCycle(){
     var code = syCode;
     return syPull(code).then(function(remote){

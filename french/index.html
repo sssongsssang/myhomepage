@@ -1007,13 +1007,26 @@
   /* ---------- render ---------- */
 
   var DONE_KEY = "frb.done.v1";
+  var DONE_TS_KEY = "frb.done.ts.v1";   /* 날짜별 마지막 완료 토글 시각(epoch ms) — last-write-wins 병합 */
   var doneMap = {};
   try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch (e) { doneMap = {}; }
+  var doneTs = {};
+  try {
+    doneTs = JSON.parse(localStorage.getItem(DONE_TS_KEY) || "{}") || {};
+    if (!doneTs || typeof doneTs !== "object" || Array.isArray(doneTs)) doneTs = {};
+    Object.keys(doneTs).forEach(function(k){
+      var t = Number(doneTs[k]);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !isFinite(t) || t < 0) delete doneTs[k];
+      else doneTs[k] = Math.floor(t);
+    });
+  } catch (e) { doneTs = {}; }
+  function nextTs(prev){ var t = Date.now(); return t > (Number(prev) || 0) ? t : (Number(prev) || 0) + 1; }
   var issueCache = {};
   var calYM = null;
 
   function saveDone(){
     try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+    try { localStorage.setItem(DONE_TS_KEY, JSON.stringify(doneTs)); } catch (e) {}
     syTouch();
   }
   var showIpa = false;
@@ -1849,6 +1862,7 @@
       if (!state.date || mode === "basics") return;
       if (doneMap[state.date]) delete doneMap[state.date];
       else doneMap[state.date] = true;
+      doneTs[state.date] = nextTs(doneTs[state.date]);
       saveDone();
       renderDoneBtn();
       renderDates();
@@ -2209,10 +2223,11 @@
     var doSet = !$("bkDoSet") || $("bkDoSet").checked;
     if (!doDone && !doSet){ bkMsg("복원할 항목을 하나 이상 선택해 주세요.", true); return; }
     var parts = [];
+    var nowTs = Date.now();
     if (doDone && b.done !== null){
       var n = Object.keys(b.done).length;
       if (n){
-        Object.keys(b.done).forEach(function(k){ if (!doneMap[k]) doneMap[k] = true; });
+        Object.keys(b.done).forEach(function(k){ if (!doneMap[k]){ doneMap[k] = true; doneTs[k] = nowTs; } });
         saveDone();
         renderDoneBtn();
         renderDates();
@@ -2305,6 +2320,29 @@
     }
     return m;
   }
+  function syCleanDoneMeta(m){
+    var out = {};
+    if (!m || typeof m !== "object" || Array.isArray(m)) return out;
+    Object.keys(m).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var v = m[k];
+      if (!v || typeof v !== "object") return;
+      var ts = Number(v.ts);
+      if (!isFinite(ts) || ts <= 0) return;
+      out[k] = { done: !!v.done, ts: Math.floor(ts) };
+    });
+    return out;
+  }
+  function syLocalDoneMeta(){
+    var m = {};
+    Object.keys(doneTs || {}).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var ts = Number(doneTs[k]);
+      if (!isFinite(ts) || ts <= 0) return;
+      m[k] = { done: !!doneMap[k], ts: Math.floor(ts) };
+    });
+    return m;
+  }
   function syValidSetting(k, v){
     if (BK_KEYS.indexOf(k) < 0) return null;
     var s = String(v == null ? "" : v);
@@ -2315,10 +2353,11 @@
     return s;
   }
   function syNormalize(obj){
-    var res = { updatedAt: "", done: {}, settings: {} };
+    var res = { updatedAt: "", done: {}, doneMeta: {}, settings: {} };
     if (!obj || typeof obj !== "object" || Array.isArray(obj)) return res;
     res.updatedAt = typeof obj.updatedAt === "string" ? obj.updatedAt : (typeof obj.exportedAt === "string" ? obj.exportedAt : "");
     res.done = syCleanDone(obj.done);
+    res.doneMeta = syCleanDoneMeta(obj.doneMeta);
     if (obj.settings && typeof obj.settings === "object" && !Array.isArray(obj.settings)){
       Object.keys(obj.settings).forEach(function(k){
         var v = syValidSetting(k, obj.settings[k]);
@@ -2342,14 +2381,17 @@
       version: 1,
       updatedAt: new Date().toISOString(),
       done: bkCleanDone(),
+      doneMeta: syLocalDoneMeta(),
       settings: syLocalSettings()
     };
   }
   function sySignature(p){
     var d = Object.keys(p.done || {}).sort();
+    var dm = p.doneMeta || {};
+    var dmeta = Object.keys(dm).sort().map(function(k){ return [k, !!dm[k].done, Number(dm[k].ts) || 0]; });
     var s = {};
     Object.keys(p.settings || {}).sort().forEach(function(k){ s[k] = p.settings[k]; });
-    return JSON.stringify({ done: d, settings: s });
+    return JSON.stringify({ done: d, doneMeta: dmeta, settings: s });
   }
   function sySetLocalUpdated(iso){
     syLocalUpdatedAt = iso || new Date().toISOString();
@@ -2385,18 +2427,50 @@
     renderCal();
     bkUpdateSum();
   }
-  /* 원격 payload를 로컬에 병합한다(합집합 · 설정은 로컬에 없거나 원격이 더 최신일 때). 로컬이 바뀌면 true */
+  /* 원격 payload를 로컬에 병합한다(항목별 마지막 수정 시각 우선 · 설정은 로컬에 없거나 원격이 더 최신일 때). 로컬이 바뀌면 true */
   function syMerge(remote){
     var added = false;
     var localUpdated = Date.parse(syLocalUpdatedAt || "") || 0;
     var remoteUpdated = Date.parse(remote.updatedAt || "") || 0;
     var remoteNewer = remoteUpdated > localUpdated;
     var doneChanged = false;
-    Object.keys(remote.done).forEach(function(k){
-      if (!doneMap[k]){ doneMap[k] = true; doneChanged = true; }
+    /* 완료 기록: 날짜마다 로컬 ts 와 원격 ts 중 더 큰(최신) 쪽의 done 상태를 채택한다.
+       ts 가 없는 레거시 done 은 ts 0 으로 비교 — 원격에 ts > 0 인 체크/해제 기록이 있을 때만 원격을 따른다. */
+    var rDoneMeta = remote.doneMeta || {};
+    var dates = {};
+    Object.keys(doneMap).forEach(function(k){ if (doneMap[k]) dates[k] = true; });
+    Object.keys(doneTs).forEach(function(k){ dates[k] = true; });
+    Object.keys(remote.done).forEach(function(k){ dates[k] = true; });
+    Object.keys(rDoneMeta).forEach(function(k){ dates[k] = true; });
+    Object.keys(dates).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var rMeta = rDoneMeta[k] || null;
+      var rHas = !!rMeta || !!remote.done[k];
+      if (!rHas) return;
+      var rTs = rMeta ? rMeta.ts : 0;
+      var rDone = rMeta ? !!rMeta.done : true;
+      var lDone = !!doneMap[k];
+      var lTs = Number(doneTs[k]) || 0;
+      var lHas = lDone || lTs > 0;
+      if (!lHas){
+        if (rDone !== lDone){
+          if (rDone) doneMap[k] = true; else delete doneMap[k];
+          doneChanged = true;
+        }
+        if (rTs > 0 && doneTs[k] !== rTs){ doneTs[k] = rTs; doneChanged = true; }
+        return;
+      }
+      if (rTs > lTs){
+        if (lDone !== rDone){
+          if (rDone) doneMap[k] = true; else delete doneMap[k];
+          doneChanged = true;
+        }
+        if (rTs > 0 && doneTs[k] !== rTs){ doneTs[k] = rTs; doneChanged = true; }
+      }
     });
     if (doneChanged){
       try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+      try { localStorage.setItem(DONE_TS_KEY, JSON.stringify(doneTs)); } catch (e) {}
       added = true;
     }
     var setChanged = false;
@@ -2453,7 +2527,7 @@
       return false;
     });
   }
-  /* 로컬 변경 직후: 원격을 먼저 합집합 병합한 뒤 push(다른 기기 기록 덮어쓰기 방지) */
+  /* 로컬 변경 직후: 원격을 먼저 병합(항목별 최신 시각 우선)한 뒤 push(다른 기기 기록 덮어쓰기 방지) */
   function syPushCycle(){
     var code = syCode;
     return syPull(code).then(function(remote){
