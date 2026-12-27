@@ -278,6 +278,42 @@
   .bk-msg{margin:8px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
   .bk-msg:empty{display:none}
 
+  /* 클라우드 자동 동기화 (기록 백업 · 복원 바로 위) */
+  .sy{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  .sy-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sy-title{font-size:12.5px;font-weight:700;color:var(--fg)}
+  .sy-time{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .sy-desc{margin:5px 0 0;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .sy-row{display:flex;gap:6px;margin-top:8px}
+  .sy-field{position:relative;flex:1 1 auto;min-width:0}
+  .sy-input{
+    width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg-soft);color:var(--fg);font:inherit;font-size:12.5px;font-weight:600;
+    padding:0 36px 0 10px
+  }
+  .sy-input::placeholder{color:var(--muted);font-weight:500}
+  .sy-eye{
+    position:absolute;right:2px;top:50%;transform:translateY(-50%);width:34px;height:36px;
+    border:0;background:none;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;border-radius:8px
+  }
+  .sy-btn{
+    flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--chip);color:var(--fg);
+    font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer
+  }
+  .sy-btn:active{transform:scale(.97)}
+  .sy-btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .sy-btn.sm{min-height:32px;padding:0 10px;border-radius:9px;font-size:11.5px}
+  .sy-off[hidden],.sy-on[hidden]{display:none}
+  .sy-on{margin-top:8px;display:flex;align-items:center;gap:8px}
+  .sy-state{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sy-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#2e9b6e}
+  .sy-dot.off{background:var(--muted)}
+  .sy-btns{display:flex;gap:6px;flex:0 0 auto}
+  .sy-msg{margin:6px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .sy-msg:empty{display:none}
+
   /* 스와이프 무대: 리포트 본문만 잘라 낸다. 고스트가 헤더로 새지 않는다. */
   .swipe-stage{position:relative;overflow:hidden;isolation:isolate}
   #issueView{will-change:transform,opacity}
@@ -618,6 +654,30 @@
     <p class="cal-sub" id="calSub"></p>
     <div class="cal-wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="cal-grid" id="calGrid"></div>
+    <div class="sy" id="syArea">
+      <div class="sy-head">
+        <span class="sy-title">클라우드 자동 동기화</span>
+        <span class="sy-time" id="syTime"></span>
+      </div>
+      <div class="sy-off" id="syOff">
+        <p class="sy-desc">나만의 코드를 한 번 넣으면 폰·PC 어디서나 자동 저장돼요.</p>
+        <div class="sy-row">
+          <div class="sy-field">
+            <input class="sy-input" id="syCode" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="동기화 코드 (6자 이상)" aria-label="동기화 코드 (6자 이상)">
+            <button class="sy-eye" id="syEye" type="button" aria-label="코드 보기">👁</button>
+          </div>
+          <button class="sy-btn primary" id="syConnect" type="button">연결</button>
+        </div>
+      </div>
+      <div class="sy-on" id="syOn" hidden>
+        <div class="sy-state"><span class="sy-dot" id="syDot" aria-hidden="true"></span><span id="syOnTxt">자동 동기화 중</span></div>
+        <div class="sy-btns">
+          <button class="sy-btn sm" id="syNow" type="button">지금 동기화</button>
+          <button class="sy-btn sm" id="syUnlink" type="button">해제</button>
+        </div>
+      </div>
+      <p class="sy-msg" id="syMsg" role="status" aria-live="polite"></p>
+    </div>
     <div class="bk" id="bkArea">
       <div class="bk-head">
         <span class="bk-title">기록 백업 · 복원</span>
@@ -736,6 +796,7 @@
     try { localStorage.setItem(RATE_KEY, String(rate)); } catch (e) {}
     applyRateAll();
     renderRate();
+    syTouch();
   }
 
   function initRate(){
@@ -774,6 +835,7 @@
     else document.documentElement.setAttribute("data-gap", gap);
     try { localStorage.setItem(GAP_KEY, gap); } catch (e) {}
     renderGap();
+    syTouch();
   }
 
   function initGap(){
@@ -938,6 +1000,7 @@
     btn.addEventListener("click", function(){
       applyFs((fsIdx + 1) % FS_VALS.length);
       try { localStorage.setItem(FS_KEY, FS_VALS[fsIdx]); } catch (e) {}
+      syTouch();
     });
   }
 
@@ -951,6 +1014,7 @@
 
   function saveDone(){
     try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+    syTouch();
   }
   var showIpa = false;
   function applyIpaVis(){
@@ -1658,11 +1722,13 @@
     var next = !enOpen;
     try { localStorage.setItem(EN_OPEN_KEY, next ? "1" : "0"); } catch (e) {}
     setEnOpen(next);
+    syTouch();
   });
   $("toggleKo").addEventListener("click", function(){
     var next = !koOpen;
     try { localStorage.setItem(KO_OPEN_KEY, next ? "1" : "0"); } catch (e) {}
     setKoOpen(next);
+    syTouch();
   });
 
   function applyLoad(data){
@@ -2164,6 +2230,7 @@
     bkMsg(msg);
     note(msg);
     bkUpdateSum();
+    syTouch();
   }
   function initBackup(){
     if ($("bkCopy")) $("bkCopy").addEventListener("click", bkCopy);
@@ -2192,12 +2259,299 @@
     if ($("bkApply")) $("bkApply").addEventListener("click", bkRestore);
   }
 
+  /* ---------- 클라우드 자동 동기화 (Supabase lang-sync) ---------- */
+
+  var SY_APP = "fr";
+  var SY_RPC = "https://shpxuwrczahidjoujpsq.supabase.co/rest/v1/rpc/";
+  var SY_KEY = "sb_publishable_rXMliO7ZDps316iBX2O-HQ_3joOVBjJ";
+  var SY_CODE_KEY = "lang_sync_code_v1";
+  var SY_LOCAL_KEY = "lang_sync_local_" + SY_APP + "_v1";
+  var SY_LAST_KEY = "lang_sync_last_" + SY_APP + "_v1";
+  var SY_PUSH_DELAY = 600;
+  var syCode = "", syLocalUpdatedAt = "", syLastAt = "";
+  try {
+    syCode = localStorage.getItem(SY_CODE_KEY) || "";
+    syLocalUpdatedAt = localStorage.getItem(SY_LOCAL_KEY) || "";
+    syLastAt = localStorage.getItem(SY_LAST_KEY) || "";
+  } catch (e) {}
+  var syOffline = false, syBusy = false, syQueued = "", syPushT = null, syApplying = false, syAutoAt = 0;
+
+  function syRpc(name, body){
+    return fetch(SY_RPC + name, {
+      method: "POST",
+      headers: {
+        "apikey": SY_KEY,
+        "Authorization": "Bearer " + SY_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if (!r.ok) throw new Error("sync http " + r.status);
+      return r.text();
+    }).then(function(t){
+      if (!t) return null;
+      try { return JSON.parse(t); } catch (e) { return null; }
+    });
+  }
+  function syPull(code){ return syRpc("lang_pull", { p_key: code, p_app: SY_APP }); }
+  function syPush(code, payload){ return syRpc("lang_push", { p_key: code, p_app: SY_APP, p_payload: payload }); }
+
+  function syCleanDone(d){
+    var m = {};
+    if (Array.isArray(d)){
+      d.forEach(function(k){ if (typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k)) m[k] = true; });
+    } else if (d && typeof d === "object"){
+      Object.keys(d).forEach(function(k){ if (d[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) m[k] = true; });
+    }
+    return m;
+  }
+  function syValidSetting(k, v){
+    if (BK_KEYS.indexOf(k) < 0) return null;
+    var s = String(v == null ? "" : v);
+    if (k === "frb.fs" && BK_FS.indexOf(s) < 0) return null;
+    if (k === "frb.gap" && BK_GAP.indexOf(s) < 0) return null;
+    if (k === "frb.rate" && s !== "0.75" && s !== "1") return null;
+    if ((k === "frb.enOpen.v1" || k === "frb.koOpen.v1") && s !== "0" && s !== "1") return null;
+    return s;
+  }
+  function syNormalize(obj){
+    var res = { updatedAt: "", done: {}, settings: {} };
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return res;
+    res.updatedAt = typeof obj.updatedAt === "string" ? obj.updatedAt : (typeof obj.exportedAt === "string" ? obj.exportedAt : "");
+    res.done = syCleanDone(obj.done);
+    if (obj.settings && typeof obj.settings === "object" && !Array.isArray(obj.settings)){
+      Object.keys(obj.settings).forEach(function(k){
+        var v = syValidSetting(k, obj.settings[k]);
+        if (v !== null) res.settings[k] = v;
+      });
+    }
+    return res;
+  }
+  function syLocalSettings(){
+    var o = {};
+    BK_KEYS.forEach(function(k){
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) {}
+      if (v !== null) o[k] = String(v);
+    });
+    return o;
+  }
+  function syLocalPayload(){
+    return {
+      app: BK_APP,
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      done: bkCleanDone(),
+      settings: syLocalSettings()
+    };
+  }
+  function sySignature(p){
+    var d = Object.keys(p.done || {}).sort();
+    var s = {};
+    Object.keys(p.settings || {}).sort().forEach(function(k){ s[k] = p.settings[k]; });
+    return JSON.stringify({ done: d, settings: s });
+  }
+  function sySetLocalUpdated(iso){
+    syLocalUpdatedAt = iso || new Date().toISOString();
+    try { localStorage.setItem(SY_LOCAL_KEY, syLocalUpdatedAt); } catch (e) {}
+  }
+  function sySetLast(iso){
+    syLastAt = iso || new Date().toISOString();
+    try { localStorage.setItem(SY_LAST_KEY, syLastAt); } catch (e) {}
+  }
+  function syFmtHM(iso){
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function syShowState(){
+    var on = !!syCode;
+    if ($("syOn")) $("syOn").hidden = !on;
+    if ($("syOff")) $("syOff").hidden = on;
+    if (!on) return;
+    if ($("syOnTxt")) $("syOnTxt").textContent = syOffline ? "오프라인 · 다음 접속 시 동기화" : "자동 동기화 중";
+    if ($("syTime")) $("syTime").textContent = syOffline ? "" : syFmtHM(syLastAt);
+    if ($("syDot")) $("syDot").classList.toggle("off", syOffline);
+  }
+  function syMsg(t, warn){
+    var el = $("syMsg");
+    if (!el) return;
+    el.textContent = t || "";
+    el.style.color = warn ? "var(--accent)" : "var(--muted)";
+  }
+  function syRefreshView(){
+    renderDoneBtn();
+    if (state.dates && state.dates.length) renderDates();
+    renderCal();
+    bkUpdateSum();
+  }
+  /* 원격 payload를 로컬에 병합한다(합집합 · 설정은 로컬에 없거나 원격이 더 최신일 때). 로컬이 바뀌면 true */
+  function syMerge(remote){
+    var added = false;
+    var localUpdated = Date.parse(syLocalUpdatedAt || "") || 0;
+    var remoteUpdated = Date.parse(remote.updatedAt || "") || 0;
+    var remoteNewer = remoteUpdated > localUpdated;
+    var doneChanged = false;
+    Object.keys(remote.done).forEach(function(k){
+      if (!doneMap[k]){ doneMap[k] = true; doneChanged = true; }
+    });
+    if (doneChanged){
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+      added = true;
+    }
+    var setChanged = false;
+    Object.keys(remote.settings).forEach(function(k){
+      var curVal = null;
+      try { curVal = localStorage.getItem(k); } catch (e) {}
+      if (curVal === null || remoteNewer){
+        if (curVal !== remote.settings[k]){
+          syApplying = true;
+          try { bkApplySetting(k, remote.settings[k]); } catch (e) {}
+          syApplying = false;
+          setChanged = true;
+        }
+      }
+    });
+    if (added || setChanged) syRefreshView();
+    return added || setChanged;
+  }
+  function syTouch(){
+    if (syApplying || !syCode) return;
+    sySetLocalUpdated(new Date().toISOString());
+    sySchedulePush();
+  }
+  function sySchedulePush(){
+    if (!syCode) return;
+    clearTimeout(syPushT);
+    syPushT = setTimeout(function(){ syPushT = null; syRunPush(); }, SY_PUSH_DELAY);
+  }
+  /* pull → 로컬과 병합 → 원격과 다르면 push (연결 · 앱 열림 · 지금 동기화) */
+  function syFullCycle(){
+    var code = syCode;
+    return syPull(code).then(function(remote){
+      var hasRemote = !!(remote && typeof remote === "object" && !Array.isArray(remote));
+      var norm = syNormalize(remote);
+      if (hasRemote) syMerge(norm);
+      var local = syLocalPayload();
+      var needPush = !hasRemote || sySignature(local) !== sySignature(norm);
+      if (!needPush){
+        syOffline = false;
+        sySetLast(new Date().toISOString());
+        syShowState();
+        return true;
+      }
+      return syPush(code, local).then(function(ts){
+        syOffline = false;
+        sySetLocalUpdated(local.updatedAt);
+        sySetLast(typeof ts === "string" && ts ? ts : new Date().toISOString());
+        syShowState();
+        return true;
+      });
+    }).catch(function(){
+      syOffline = true;
+      syShowState();
+      return false;
+    });
+  }
+  /* 로컬 변경 직후: 원격을 먼저 합집합 병합한 뒤 push(다른 기기 기록 덮어쓰기 방지) */
+  function syPushCycle(){
+    var code = syCode;
+    return syPull(code).then(function(remote){
+      if (remote && typeof remote === "object" && !Array.isArray(remote)) syMerge(syNormalize(remote));
+      var local = syLocalPayload();
+      return syPush(code, local).then(function(ts){
+        syOffline = false;
+        sySetLocalUpdated(local.updatedAt);
+        sySetLast(typeof ts === "string" && ts ? ts : new Date().toISOString());
+        syShowState();
+        return true;
+      });
+    }).catch(function(){
+      syOffline = true;
+      syShowState();
+      return false;
+    });
+  }
+  function syFinish(ok, msg){
+    syBusy = false;
+    if (syQueued){
+      var q = syQueued;
+      syQueued = "";
+      if (q === "full") syRunFull("");
+      else syRunPush();
+      return;
+    }
+    if (msg && ok) syMsg(msg);
+  }
+  function syRunPush(){
+    if (!syCode) return;
+    if (syBusy){ syQueued = "push"; return; }
+    syBusy = true;
+    syPushCycle().then(function(ok){ syFinish(ok, ""); });
+  }
+  function syRunFull(msg){
+    if (!syCode) return;
+    if (syBusy){ syQueued = "full"; return; }
+    syBusy = true;
+    syMsg("");
+    syFullCycle().then(function(ok){ syFinish(ok, msg); });
+  }
+  function syAuto(){
+    if (!syCode) return;
+    var now = Date.now();
+    if (now - syAutoAt < 2000) return;
+    syAutoAt = now;
+    syRunFull("");
+  }
+  function syConnect(){
+    var inp = $("syCode");
+    var code = inp ? String(inp.value || "").trim() : "";
+    if (code.length < 6){ syMsg("동기화 코드는 6자 이상이어야 해요.", true); return; }
+    syCode = code;
+    try { localStorage.setItem(SY_CODE_KEY, code); } catch (e) {}
+    syOffline = false;
+    syMsg("");
+    syShowState();
+    syRunFull("연결됐어요. 이제 자동으로 저장돼요.");
+  }
+  function syUnlink(){
+    clearTimeout(syPushT); syPushT = null;
+    syCode = "";
+    syLastAt = "";
+    syOffline = false;
+    try { localStorage.removeItem(SY_CODE_KEY); localStorage.removeItem(SY_LAST_KEY); } catch (e) {}
+    var inp = $("syCode");
+    if (inp) inp.value = "";
+    syMsg("연결을 해제했어요. 클라우드에 저장된 기록은 그대로 남아 있어요.");
+    syShowState();
+  }
+  function initSync(){
+    if ($("syCode")) $("syCode").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); syConnect(); }
+    });
+    if ($("syEye")) $("syEye").addEventListener("click", function(){
+      var inp = $("syCode");
+      if (!inp) return;
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("syEye").textContent = show ? "🙈" : "👁";
+      $("syEye").setAttribute("aria-label", show ? "코드 숨기기" : "코드 보기");
+    });
+    if ($("syConnect")) $("syConnect").addEventListener("click", syConnect);
+    if ($("syNow")) $("syNow").addEventListener("click", function(){ syRunFull("동기화됐어요."); });
+    if ($("syUnlink")) $("syUnlink").addEventListener("click", syUnlink);
+    window.addEventListener("online", function(){ if (syCode) syAuto(); });
+    syShowState();
+    if (syCode) syAuto();
+  }
+
   /* start */
   initBackup();
   initFs();
   initRate();
   initGap();
   initExtras();
+  initSync();
   var userPickedPast = false;
   function refreshLatest(){
     fetch("data/index.json", { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(data){
@@ -2224,10 +2578,10 @@
   }
 
   document.addEventListener("visibilitychange", function(){
-    if (document.visibilityState === "visible") refreshLatest();
+    if (document.visibilityState === "visible"){ refreshLatest(); syAuto(); }
     else if (swipeReset) swipeReset();
   });
-  window.addEventListener("pageshow", refreshLatest);
+  window.addEventListener("pageshow", function(){ refreshLatest(); syAuto(); });
 })();
 </script>
 <script>window.__LANG_STATIC__ = true;if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
