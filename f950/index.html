@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=40">
+  <link rel="manifest" href="manifest.webmanifest?v=41">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -2112,7 +2112,7 @@
     .bcard.open .bcard-head { position: sticky; top: 0; z-index: 30; border-radius: 18px 18px 0 0; border-color: transparent; background: radial-gradient(120% 150% at 0% 0%, rgba(233,207,164,.07), rgba(233,207,164,0) 46%), linear-gradient(180deg, #20252e 0%, #1a1e25 100%); box-shadow: 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
     .bcard.open .bcard-head::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(233,207,164,.34), rgba(233,207,164,.12) 60%, rgba(233,207,164,0)); }
     .bc-emblem { width: var(--wbc-em); height: var(--wbc-em); flex: 0 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(233,207,164,.34); background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.09), rgba(10,12,15,.55) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 3px rgba(233,207,164,.045); }
-    .bc-emblem svg { width: var(--wbc-em-ico); height: var(--wbc-em-ico); fill: none; stroke: #e6cfa0; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .bc-emblem svg { width: var(--wbc-em-ico); height: var(--wbc-em-ico); fill: none; stroke: #e6cfa0; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
     .bc-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .bc-word { display: flex; align-items: center; gap: 6px; color: #f7f3ea; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px rgba(0,0,0,.45); }
     .bc-rule { display: block; width: var(--wbc-rule); height: 1px; margin: 1px 0 3px; background: linear-gradient(90deg, rgba(233,207,164,.92), rgba(233,207,164,.18) 70%, rgba(233,207,164,0)); }
@@ -2402,6 +2402,87 @@
     .settings-card .modal-btn { white-space: nowrap; }
     /* v40: 일본어 가이드 좌측 미니노트(.left-note)는 keep-all이면 공백이 없어 줄이 안 바뀌고 시계 위로 넘침 → JA만 일반 줄바꿈 */
     html[lang="ja"] .left-note .ln-title, html[lang="ja"] .left-note .ln-body { word-break: normal; overflow-wrap: break-word; }
+
+    /* ══════════════════════════════════════════════════════════════
+       v41 (2026-12-27): ① 쇼케이스 PTR 뒤 화면 밀림·하단 칩 가림 수정(셸 높이 = 지금 보이는 화면)
+       ② 상태 배지 크기 고정 + LIVE 글자 세로 광학 중앙 ③ 설정 5단계 바 슬림 ④ 설정 내부 배치 언어 무관 고정
+       ⑤ 시계 버튼 A·B 기본 중립색(누름·시연 때만 골드 발광) ⑥ 직접 조작(가이드) 1줄 배치
+       ══════════════════════════════════════════════════════════════ */
+    /* ① 앱 셸 높이 = 지금 보이는 화면 높이(JS syncAppHeight가 --app-h를 갱신 · JS 미동작 폴백은 100dvh)
+       PTR 새로고침 직후 브라우저 상단바·주소창이 다시 나타나 innerHeight가 줄어도 100dvh가 잠시 큰 값으로 남으면
+       셸(본문)은 그대로인데 하단 5탭(fixed bottom:0)만 위로 올라와 아래 시계 칩 줄을 덮었다 → 셸 높이를 innerHeight에 맞춘다 */
+    html { --app-h: 100vh; }
+    @supports (height: 100dvh) { html { --app-h: 100dvh; } }
+    html, body { height: var(--app-h) !important; max-height: var(--app-h) !important; }
+    html:has(body.view-hero), html:has(body.view-list) { height: var(--app-h) !important; min-height: 0 !important; max-height: var(--app-h) !important; }
+    body.view-hero, body.view-list { height: var(--app-h) !important; min-height: 0 !important; max-height: var(--app-h) !important; }
+    body.view-adjust, body.view-guide, body.view-care { height: var(--app-h) !important; max-height: var(--app-h) !important; }
+
+    /* ② 상태 배지 박스 크기 고정 — 텍스트(LIVE↔완료↔Done↔完了↔MANUAL · ADJUST↔GUIDE↔CARE · 모드·용두 단수)가 바뀌어도 폭·높이 불변 */
+    .live-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 78px; height: 19px; padding: 0 6px; box-sizing: border-box; line-height: 1; }
+    .live-pill .lp-tx { display: inline-block; line-height: 1; transition: transform 0.12s ease; }
+    .hdr-badge, .hdr-badge.guide { display: inline-flex; align-items: center; justify-content: center; width: 62px; height: 21px; padding: 0; box-sizing: border-box; line-height: 1; }
+    .hdr-live-pill { justify-content: center; width: 54px; height: 22px; padding: 0; box-sizing: border-box; line-height: 1; }
+    .hero-status { justify-content: center; min-width: 142px; box-sizing: border-box; line-height: 1; }
+    .hero-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 86px; height: 21px; padding: 0 8px; box-sizing: border-box; line-height: 1; }
+    .crown-pill { justify-content: center; min-width: 117px; box-sizing: border-box; line-height: 1; }
+    button.speed-cycle { justify-content: center; min-width: 100px; box-sizing: border-box; }
+    /* 상태 라벨이 바뀌는 다른 자잘한 배지들도 최소 폭 고정(텍스트 폭이 달라도 줄 전체가 흔들리지 않게) */
+    .bp-live { justify-content: center; min-width: 32px; box-sizing: border-box; }
+    .vrow-kind { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; box-sizing: border-box; }
+
+    /* ③ 설정 5단계 바 슬림 — 노브 26→20px · 눈금 점 8→6px · 레일 6→4px · 바 영역 42→38px */
+    .stepbar { height: 38px; }
+    .stepbar .sb-rail { height: 4px; margin-top: -2px; }
+    .stepbar .sb-knob { width: 20px; height: 20px; margin: -10px 0 0 -10px; box-shadow: 0 1px 6px rgba(0,0,0,.55), 0 0 0 3px rgba(233,207,164,.12), inset 0 1px 1px rgba(255,255,255,.65); }
+    .stepbar .sb-knob i { inset: 4.5px; }
+    .stepbar .sb-tick::before { width: 6px; height: 6px; }
+    .stepbar .sb-tick.cur::before { transform: scale(1.35); }
+    .stepbar.dragging .sb-knob { box-shadow: 0 2px 10px rgba(0,0,0,.6), 0 0 0 5px rgba(233,207,164,.16), inset 0 1px 1px rgba(255,255,255,.65); }
+    .settings-card .set-row.set-slider-row { height: 54px; min-height: 54px; }
+
+    /* ④ 설정 값 위치 고정 — 숫자(<b>)는 고정 열에 우측 정렬, 라벨(<span>)은 항상 같은 x에서 시작(언어·단계별 글자폭 차이 무시) */
+    .settings-card .set-val { display: inline-grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 5px; align-items: baseline; justify-content: initial; width: 98px; min-width: 98px; white-space: nowrap; }
+    .settings-card .set-val b { text-align: right; }
+    .settings-card .set-val span { text-align: left; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ⑤ 시계 버튼 A·B — 기본은 둘 다 같은 중립(건메탈 실버), 누르거나 시연으로 동작할 때만 샴페인 골드 발광 */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn {
+      background: radial-gradient(circle at 50% 46%, rgba(226, 233, 240, 0.14) 0%, rgba(220, 228, 236, 0.09) 62%, rgba(220, 228, 236, 0.05) 100%) !important;
+      border: 1.5px solid rgba(232, 238, 244, 0.9) !important;
+      box-shadow: 0 0 5px rgba(222, 232, 242, 0.36), 0 0 12px rgba(200, 214, 230, 0.14), inset 0 0 6px rgba(226, 233, 240, 0.14) !important;
+    }
+    body.view-adjust .hw-btn::before, body.view-guide .hw-btn::before {
+      background: radial-gradient(circle, rgba(224, 232, 242, 0.03) 0%, rgba(224, 232, 242, 0.06) 42%, rgba(228, 236, 246, 0.20) 56%, rgba(214, 226, 240, 0.11) 68%, rgba(210, 222, 236, 0.04) 84%, rgba(210, 222, 236, 0) 100%);
+    }
+    body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit, body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active {
+      background: radial-gradient(circle at 50% 46%, rgba(246, 222, 174, 0.34) 0%, rgba(232, 200, 140, 0.24) 70%, rgba(232, 200, 140, 0.16) 100%) !important;
+      border-color: rgba(250, 228, 186, 0.98) !important;
+      box-shadow: 0 0 10px rgba(240, 208, 150, 0.70), 0 0 24px rgba(232, 186, 116, 0.40), inset 0 0 8px rgba(240, 214, 166, 0.26) !important;
+    }
+    body.view-adjust .hw-btn.lit::before, body.view-guide .hw-btn.lit::before, body.view-adjust .hw-btn:active::before, body.view-guide .hw-btn:active::before {
+      background: radial-gradient(circle, rgba(240, 208, 150, 0.03) 0%, rgba(240, 208, 150, 0.08) 42%, rgba(240, 210, 156, 0.28) 56%, rgba(236, 198, 132, 0.15) 68%, rgba(232, 192, 128, 0.05) 84%, rgba(232, 192, 128, 0) 100%);
+    }
+    body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit, body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active {
+      background: radial-gradient(circle at 50% 46%, rgba(232, 240, 248, 0.30) 0%, rgba(220, 228, 236, 0.20) 70%, rgba(220, 228, 236, 0.14) 100%) !important;
+      border-color: rgba(242, 246, 250, 0.98) !important;
+      box-shadow: 0 0 10px rgba(222, 232, 242, 0.66), 0 0 24px rgba(200, 214, 230, 0.38), inset 0 0 8px rgba(226, 233, 240, 0.24) !important;
+    }
+    .hw-tag.lit { border: 1.5px solid rgba(246, 222, 172, 0.98) !important; background: radial-gradient(circle at 50% 38%, rgba(160, 126, 78, 0.98) 0%, rgba(116, 92, 58, 0.98) 100%) !important; color: #fff3dc !important; box-shadow: 0 0 12px rgba(240, 200, 130, 0.6), inset 0 1px 0 rgba(255, 240, 210, 0.25), 0 2px 6px rgba(0, 0, 0, 0.45) !important; }
+    /* 시트의 직접 조작 버튼(dc-btn)도 시계 핫스팟과 같은 발광으로 묶인다 */
+    .dc-btn.lit { border-color: rgba(200, 174, 138, 0.72); background: rgba(150, 120, 80, 0.20); }
+
+    /* ⑥ 직접 조작(가이드 · 수동) 패널 — 용두 + 용두 회전/모드를 1줄, A/B 4버튼을 1줄 */
+    .mctl-crown-row { gap: 6px; flex-wrap: nowrap; justify-content: flex-start; }
+    .mctl-crown-row #crownRotSeg { margin-left: auto; }
+    .mctl-crown-row .mctl-label { align-self: center; line-height: 1; }
+    .mctl-crown-row .mctl-label { flex: 0 0 auto; }
+    .mctl-crown-row .seg { flex: 0 1 auto; min-width: 0; }
+    .mctl-crown-row .seg button { padding: 4px 7px; white-space: nowrap; }
+    .mctl-btns4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .mctl-btns4 .mbtn { min-height: 44px; padding: 6px 2px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mctrl-press { border-color: rgba(200, 174, 138, 0.9) !important; background: rgba(150, 120, 80, 0.32) !important; }
+    @media (max-width: 350px) { .mctl-crown-row .seg button { padding: 4px 5px; font-size: 10px; } .mctl-btns4 .mbtn { font-size: 10px; } }
   </style>
 </head>
 <body class="view-list">
@@ -2649,9 +2730,9 @@
             <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag gold f950-only" style="left:107.3%; top:22.4%;">B</span>
+          <span class="hw-tag silver f950-only ab-tag" id="tagB" style="left:107.3%; top:22.4%;">B</span>
           <span class="hw-tag silver crown-label f950-only" style="left:115.6%; top:45.8%;">Crown</span>
-          <span class="hw-tag silver f950-only" style="left:107.4%; top:69.0%;">A</span>
+          <span class="hw-tag silver f950-only ab-tag" id="tagA" style="left:107.4%; top:69.0%;">A</span>
           <div class="watch-stage spb-stage" id="spbStage">
             <img class="spb-base" src="spb143-body.webp" alt="Seiko Prospex SPB143" fetchpriority="high" decoding="sync">
             <img class="spb-lume-dial" src="spb143-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
@@ -2853,7 +2934,7 @@
         <div class="sheet-handle" id="handleGuide" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body">
           <div class="live-box">
-            <span class="live-pill" id="demoStepPill">LIVE</span>
+            <span class="live-pill" id="demoStepPill"><span class="lp-tx">LIVE</span></span>
             <span class="demo-title" id="demoTitle">실시간 시계 작동 중</span>
           </div>
           <div class="ctrl-bar">
@@ -2883,31 +2964,28 @@
             <!-- 직접 조작 모드 패널 (자동 시연에서는 숨김) -->
             <div class="mctl" id="manualPanel" hidden>
               <div class="mctl-card">
-                <div class="mctl-row" style="margin-bottom:8px;">
+                <div class="mctl-row mctl-crown-row">
                   <span class="mctl-label" data-i18n="mCrownLabel">용두</span>
                   <div class="seg" id="crownSeg">
                     <button data-crown="0" class="active" onclick="mSetCrown(0)" data-i18n="crownSeg0">0단</button>
                     <button data-crown="1" onclick="mSetCrown(1)" data-i18n="crownSeg1">1단</button>
                     <button data-crown="2" onclick="mSetCrown(2)" data-i18n="crownSeg2">2단</button>
                   </div>
-                </div>
-                <div class="mctl-row">
-                  <span class="mctl-label" data-i18n="mCrownRot">용두 회전 · 모드</span>
-                  <div class="seg">
-                    <button onclick="mRotate(-1)" aria-label="용두 반시계 회전" data-i18n-aria="mRotateCCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg></button>
-                    <span id="mModeLabel" style="min-width:42px;text-align:center;font-size:11px;font-weight:700;color:var(--teal);">TME</span>
-                    <button onclick="mRotate(1)" aria-label="용두 시계 회전" data-i18n-aria="mRotateCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg></button>
+                  <div class="seg" id="crownRotSeg" role="group" aria-label="용두 회전 · 모드" data-i18n-aria="mCrownRot" title="용두 회전 · 모드" data-i18n-title="mCrownRot">
+                    <button data-hw="C" onclick="mRotate(-1)" aria-label="용두 반시계 회전" data-i18n-aria="mRotateCCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg></button>
+                    <span id="mModeLabel" style="min-width:38px;text-align:center;font-size:11px;font-weight:700;color:var(--teal);">TME</span>
+                    <button data-hw="C" onclick="mRotate(1)" aria-label="용두 시계 회전" data-i18n-aria="mRotateCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg></button>
                   </div>
                 </div>
               </div>
               <div class="mctl-card">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <button class="mbtn a" onclick="mPress('A', false)" data-i18n="mAShort">A 짧게</button>
-                  <button class="mbtn b" onclick="mPress('B', false)" data-i18n="mBShort">B 짧게</button>
-                  <button class="mbtn a" onclick="mPress('A', true)" data-i18n="mALong">A 길게</button>
-                  <button class="mbtn b" onclick="mPress('B', true)" data-i18n="mBLong">B 길게</button>
+                <div class="mctl-btns4">
+                  <button class="mbtn a" data-hw="A" onclick="mPress('A', false)" data-i18n="mAShort">A 짧게</button>
+                  <button class="mbtn b" data-hw="B" onclick="mPress('B', false)" data-i18n="mBShort">B 짧게</button>
+                  <button class="mbtn a" data-hw="A" onclick="mPress('A', true)" data-i18n="mALong">A 길게</button>
+                  <button class="mbtn b" data-hw="B" onclick="mPress('B', true)" data-i18n="mBLong">B 길게</button>
                 </div>
-                <button class="mbtn" style="margin-top:6px;" onclick="mPress('AB', false)" data-i18n="mAB">A + B 동시 (홈·로컬 교체)</button>
+                <button class="mbtn" data-hw="AB" style="margin-top:6px;" onclick="mPress('AB', false)" data-i18n="mAB">A + B 동시 (홈·로컬 교체)</button>
                 <div class="mctl-row" style="margin-top:8px; align-items:flex-start;">
                   <span class="mctl-label" data-i18n="mCurLabel">현재</span>
                   <span id="mStateLine" style="font-size:10px;color:var(--text-sub);text-align:right;line-height:1.45;flex:1;">TME · 용두 0단 · 홈 · 알람 OFF · DST OFF</span>
@@ -3682,12 +3760,12 @@
         setLeftNote(stepLabel(demoIndex + 1, demoSteps.length, ''), f ? tFeat(f.name) : '');
         const st = demoSteps[demoIndex];
         if (st) modeBadge.textContent = 'MODE · ' + tMode(st.mode || 'TME');
-        if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+        if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
       } else {
         if (title) title.textContent = t('liveTitle');
         if (cap) cap.textContent = t('capIdle');
         setLeftNote('LIVE', t('liveTitle'));
-        if (demoStepPill) { demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE'; }
+        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText('LIVE'); }
         if (interactMode !== 'manual') modeBadge.textContent = 'MODE · TME';
       }
       const badge = document.getElementById('hdrBadge'); if (badge) badge.textContent = document.body.classList.contains('view-guide') ? 'GUIDE' : (document.body.classList.contains('view-care') ? 'CARE' : 'ADJUST');
@@ -3951,13 +4029,38 @@
       }
     }
 
-    function lightHardware(which) {
-      [hotA, hotCrown, hotB].forEach(b => b.classList.remove('lit'));
-      [hwGlowA, hwGlowCrown, hwGlowB].forEach(g => g.classList.remove('on'));
-      if (which === 'A' || which === 'AB') { hotA.classList.add('lit'); hwGlowA.classList.add('on'); }
-      if (which === 'B' || which === 'AB') { hotB.classList.add('lit'); hwGlowB.classList.add('on'); }
-      if (which === 'C') { hotCrown.classList.add('lit'); hwGlowCrown.classList.add('on'); }
+    /* v41: 버튼 발광은 '데모 스텝 발광(hwLit)'과 '손가락 눌림(hwPress)'의 합집합 — 둘이 겹쳐도 서로 지우지 않는다.
+       시계 위 핫스팟(A·B·용두) · SVG 글로우 링 · 라벨 배지(B/A) · 시트의 직접 조작 버튼(dcA/dcB/dcCrown) · 수동 패널 버튼이
+       전부 같은 상태를 본다(직접 조작 시트에서 눌러도 시계 위 버튼이 함께 울린다). */
+    let hwLit = null, hwPress = null;
+    function hwApply() {
+      const on = { A: false, B: false, C: false };
+      [hwLit, hwPress].forEach((w) => {
+        if (!w) return;
+        if (w === 'AB') { on.A = true; on.B = true; return; }
+        if (on[w] !== undefined) on[w] = true;
+      });
+      if (hotA) hotA.classList.toggle('lit', on.A);
+      if (hotB) hotB.classList.toggle('lit', on.B);
+      if (hotCrown) hotCrown.classList.toggle('lit', on.C);
+      if (hwGlowA) hwGlowA.classList.toggle('on', on.A);
+      if (hwGlowB) hwGlowB.classList.toggle('on', on.B);
+      if (hwGlowCrown) hwGlowCrown.classList.toggle('on', on.C);
+      const tA = document.getElementById('tagA'), tB = document.getElementById('tagB');
+      if (tA) tA.classList.toggle('lit', on.A);
+      if (tB) tB.classList.toggle('lit', on.B);
+      const dA = document.getElementById('dcA'), dB = document.getElementById('dcB'), dC = document.getElementById('dcCrown');
+      if (dA) dA.classList.toggle('lit', on.A);
+      if (dB) dB.classList.toggle('lit', on.B);
+      if (dC) dC.classList.toggle('lit', on.C);
+      document.querySelectorAll('.mbtn[data-hw]').forEach((b) => {
+        const w = b.dataset.hw;
+        const hit = w === 'AB' ? (on.A && on.B) : !!on[w];
+        b.classList.toggle('mctrl-press', hit);
+      });
     }
+    function lightHardware(which) { hwLit = which || null; hwApply(); }
+    function pressHardware(which) { hwPress = which || null; hwApply(); }
 
     /* 공식 매뉴얼 도면 실측(시계 방향, 12시=0°):
        요일 Sun 234.2° → Sat 342.1° · OK 17.6° · NO 342.1° · RX-TME 312.1° · RX-GPS 46.5°
@@ -4452,7 +4555,7 @@
         } else {
           // 시연 완료 후 1.4초 뒤 실시간 시계 복귀
           demoStepPill.dataset.done = '1';
-          demoStepPill.textContent = t('doneWord');
+          setDemoPillText(t('doneWord'));
           setTimeout(() => {
             if (demoIndex === demoSteps.length - 1 && !demoPaused) resetToLive();
           }, 1200 * speedMul);
@@ -4463,7 +4566,7 @@
     function showCurrentStep() {
       const st = demoSteps[demoIndex];
       demoStepPill.dataset.done = '';
-      demoStepPill.textContent = 'LIVE';
+      setDemoPillText('LIVE');
       demoCaption.textContent = capOf(activeDemoId, demoIndex);
       const _lf = findFeature(activeDemoId);
       setLeftNote(stepLabel(demoIndex + 1, demoSteps.length, ''), _lf ? tFeat(_lf.name) : '');
@@ -4571,7 +4674,7 @@
       modeBadge.textContent = 'MODE · TME';
       demoTitle.textContent = t('liveTitle');
       demoStepPill.dataset.done = '';
-      demoStepPill.textContent = 'LIVE';
+      setDemoPillText('LIVE');
       demoCaption.textContent = t('capIdle');
       setLeftNote('LIVE', t('liveTitle'));
       restoreDemoState(); /* v34: 시연 중 바뀐 실제 상태를 진입 시점 스냅샷으로 복원 (+syncLocalUI/updateLiveClocks) */
@@ -4580,7 +4683,7 @@
     }
 
     /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) — 짧게/길게 구분 */
-    function bindHotspot(el, onShort, onLong) {
+    function bindHotspot(el, onShort, onLong, hw) {
       if (!el) return;
       let timer = null, longFired = false, pressed = false;
       const down = (e) => {
@@ -4588,18 +4691,21 @@
         pressed = true;
         longFired = false;
         el.classList.add('lit');
+        if (hw) pressHardware(hw); /* v41: 시계 위 핫스팟·시트 버튼 어느 쪽을 눌러도 같은 버튼이 함께 울린다 */
         timer = setTimeout(() => { longFired = true; onLong(); }, 650);
       };
       const up = () => {
         if (!pressed) return;
         pressed = false;
         el.classList.remove('lit');
+        if (hw) pressHardware(null);
         clearTimeout(timer);
         if (!longFired) onShort();
       };
       const cancel = () => {
         pressed = false;
         el.classList.remove('lit');
+        if (hw) pressHardware(null);
         clearTimeout(timer);
       };
       el.addEventListener('pointerdown', down);
@@ -4623,9 +4729,9 @@
       }
       startDemo(long ? 'dst' : 'world');
     }
-    bindHotspot(hotA, () => hotspotA(false), () => hotspotA(true));
-    bindHotspot(hotB, () => hotspotB(false), () => hotspotB(true));
-    bindHotspot(hotCrown, () => hotspotCrown(false), () => hotspotCrown(true));
+    bindHotspot(hotA, () => hotspotA(false), () => hotspotA(true), 'A');
+    bindHotspot(hotB, () => hotspotB(false), () => hotspotB(true), 'B');
+    bindHotspot(hotCrown, () => hotspotCrown(false), () => hotspotCrown(true), 'C');
 
     /* 시계 배율 및 팬(드래그) — 1x · 1.25x · 1.5x (기본 1x) */
     let watchZoom = 1, panX = 0, panY = 0;
@@ -4931,7 +5037,7 @@
       demoTitle.textContent = title;
       demoCaption.textContent = text;
       setLeftNote('MANUAL', title);
-      demoStepPill.textContent = 'MANUAL';
+      setDemoPillText('MANUAL');
     }
     function mShowReadout(sec, s9, ms, title, text) {
       mReadout = { sec, s9, until: Date.now() + ms };
@@ -5864,7 +5970,7 @@
         const f = findFeat(demoId); const stp = demoSteps[demoIdx]; if (!f || !stp) return;
         applyStep(stp);
         demoStepPill.dataset.done = '';
-        demoStepPill.textContent = 'LIVE';
+        setDemoPillText('LIVE');
         const fx = tFeatX(f.id);
         demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
@@ -5878,7 +5984,7 @@
         demoT = setTimeout(() => {
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
-            demoStepPill.dataset.done = '1'; demoStepPill.textContent = t('doneWord');
+            demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
             setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
@@ -5932,7 +6038,7 @@
         setHot(null);
         { const se = document.getElementById('spbStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE';
+        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
         demoCaption.textContent = T('capIdle');
         setLeftNote('LIVE', T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint();
@@ -5950,7 +6056,7 @@
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
           setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
         }
         renderFeatGrid(); renderAdjust();
       }
@@ -6544,7 +6650,7 @@
         const f = findFeat(demoId); const stp = demoSteps[demoIdx]; if (!f || !stp) return;
         applyStep(stp);
         demoStepPill.dataset.done = '';
-        demoStepPill.textContent = 'LIVE';
+        setDemoPillText('LIVE');
         const fx = tFeatX(f.id);
         demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
@@ -6558,7 +6664,7 @@
         demoT = setTimeout(() => {
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
-            demoStepPill.dataset.done = '1'; demoStepPill.textContent = t('doneWord');
+            demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
             setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
@@ -6611,7 +6717,7 @@
         setHot(null);
         { const se = document.getElementById('subStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; demoStepPill.textContent = 'LIVE';
+        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
         demoCaption.textContent = T('capIdle');
         setLeftNote('LIVE', T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint();
@@ -6629,7 +6735,7 @@
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
           setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) demoStepPill.textContent = demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE';
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
         }
         renderFeatGrid(); renderAdjust();
       }
@@ -7136,9 +7242,19 @@
     }
 
     /* Adjust 시트 직접 조작 버튼 (A·B·용두) — 핫스팟과 같은 짧게/길게 동작 */
-    bindHotspot(document.getElementById('dcA'), () => hotspotA(false), () => hotspotA(true));
-    bindHotspot(document.getElementById('dcB'), () => hotspotB(false), () => hotspotB(true));
-    bindHotspot(document.getElementById('dcCrown'), () => hotspotCrown(false), () => hotspotCrown(true));
+    bindHotspot(document.getElementById('dcA'), () => hotspotA(false), () => hotspotA(true), 'A');
+    bindHotspot(document.getElementById('dcB'), () => hotspotB(false), () => hotspotB(true), 'B');
+    bindHotspot(document.getElementById('dcCrown'), () => hotspotCrown(false), () => hotspotCrown(true), 'C');
+    /* v41: 가이드 '직접 조작' 패널의 A·B·용두 버튼도 누르는 동안 시계 위 해당 버튼이 함께 발광 */
+    document.querySelectorAll('[data-hw]').forEach((b) => {
+      const w = b.dataset.hw;
+      const on = (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; pressHardware(w); };
+      const off = () => { pressHardware(null); };
+      b.addEventListener('pointerdown', on);
+      b.addEventListener('pointerup', off);
+      b.addEventListener('pointercancel', off);
+      b.addEventListener('pointerleave', off);
+    });
 
     /* v28: 반화면 시트 끌어 내려 닫기 — 핸들(및 시트 상단 여백) + 본문 최상단(scrollTop<=0)에서 아래로 당기면
        손가락을 1:1로 따라 내려오고, 임계치/속도 초과 시 이어서 부드럽게 닫힘 · 미달 시 제자리 복귀.
@@ -7335,7 +7451,7 @@
        쇼케이스 · 보관함 · 검색 · 도감 상세 시트 · 하단바 크기
        ══════════════════════════════════════════════════════════════════ */
     /* v38: 네임밸류(위상) 순 단일 원본 — 홈 배너 · 쇼케이스 브랜드 칩 · 검색 정렬이 전부 이 순서에서 파생된다 */
-    const CAT_BRANDS = [{"key": "patek", "fs": 15.5, "ls": ".13em", "wt": 600, "name": "PATEK PHILIPPE", "mono": "PP", "serif": true, "accent": "#cbb68a", "emblem": "diamond", "since": 1839, "lines": "Nautilus · Aquanaut · Calatrava · Complications", "tag": {"ko": "1839년부터 이어온 오트 오를로제리", "en": "Haute horlogerie since 1839", "ja": "1839年から続くオート・オルロジュリー"}}, {"key": "vc", "fs": 12.5, "ls": ".09em", "wt": 600, "name": "VACHERON CONSTANTIN", "mono": "VC", "serif": true, "accent": "#b7a37a", "emblem": "star4", "since": 1755, "lines": "Overseas · Patrimony · Traditionnelle · Historiques", "tag": {"ko": "1755년, 가장 오래된 시계 제작사의 오버시즈", "en": "The oldest manufacture, est. 1755 — Overseas", "ja": "1755年創業、最古のマニュファクチュール — オーヴァーシーズ"}}, {"key": "ap", "fs": 15.0, "ls": ".15em", "wt": 600, "name": "AUDEMARS PIGUET", "mono": "AP", "serif": false, "accent": "#8fa3bd", "emblem": "octagon", "thumb": "thumbs/royal.webp", "since": 1875, "lines": "Royal Oak · Royal Oak Offshore · Code 11.59", "tag": {"ko": "오크 케이스의 스틸 스포츠 아이콘", "en": "The steel sports icon with the octagonal bezel", "ja": "八角ベゼルのスチールスポーツの象徴"}}, {"key": "rolex", "fs": 16.5, "ls": ".18em", "wt": 600, "name": "ROLEX", "mono": "R", "serif": true, "accent": "#c9a25a", "emblem": "crown", "thumb": "thumbs/sub.webp", "since": 1905, "lines": "Submariner · GMT-Master II · Daytona · Datejust", "tag": {"ko": "다이버·GMT·크로노그래프의 기준", "en": "The benchmark for divers, GMT and chronographs", "ja": "ダイバー・GMT・クロノグラフの基準"}}, {"key": "cartier", "fs": 15.5, "ls": ".20em", "wt": 600, "name": "CARTIER", "mono": "C", "serif": true, "accent": "#c7a56a", "emblem": "shield", "since": 1847, "lines": "Santos · Tank · Ballon Bleu · Panthère", "tag": {"ko": "산토스·탱크, 사각 케이스의 원형", "en": "Santos and Tank — the original shaped watches", "ja": "サントス・タンク、スクエアケースの原型"}}, {"key": "jlc", "fs": 13.0, "ls": ".08em", "wt": 600, "name": "JAEGER-LECOULTRE", "mono": "JL", "serif": true, "accent": "#b9c2cc", "emblem": "reverso", "since": 1833, "lines": "Reverso · Master Ultra Thin · Master Control · Polaris", "tag": {"ko": "리베르소의 기계식 미학", "en": "The mechanical art of the Reverso", "ja": "レベルソの機械式美学"}}, {"key": "omega", "fs": 15.5, "ls": ".30em", "wt": 700, "name": "OMEGA", "mono": "Ω", "serif": false, "accent": "#b8c0cc", "emblem": "omega", "thumb": "thumbs/moon.webp", "since": 1848, "lines": "Speedmaster · Seamaster · Constellation · De Ville", "tag": {"ko": "달에 간 스피드마스터, 바다의 씨마스터", "en": "Speedmaster to the Moon, Seamaster in the deep", "ja": "月へ行ったスピードマスター、海のシーマスター"}}, {"key": "iwc", "fs": 15.5, "ls": ".34em", "wt": 700, "name": "IWC", "mono": "I", "serif": false, "accent": "#9aa7b5", "emblem": "compass", "since": 1868, "lines": "Portugieser · Pilot’s · Ingenieur · Aquatimer", "tag": {"ko": "포르투기저와 파일럿 워치의 엔지니어링", "en": "Engineering of the Portugieser and Pilot’s watches", "ja": "ポルトギーゼとパイロットウォッチのエンジニアリング"}}, {"key": "breitling", "fs": 15.0, "ls": ".20em", "wt": 700, "name": "BREITLING", "mono": "B", "serif": false, "accent": "#c4aa6c", "emblem": "wings", "since": 1884, "lines": "Navitimer · Chronomat · Superocean · Avenger", "tag": {"ko": "나비티머와 슈퍼오션, 항공과 바다", "en": "Navitimer and Superocean — air and sea", "ja": "ナビタイマーとスーパーオーシャン、空と海"}}, {"key": "gs", "fs": 15.0, "ls": ".22em", "wt": 600, "name": "GRAND SEIKO", "mono": "GS", "serif": true, "accent": "#b6c2d0", "emblem": "sunburst", "since": 1960, "lines": "Heritage · Evolution 9 · Elegance · Sport", "tag": {"ko": "일본의 정밀, 스프링 드라이브와 하이비트", "en": "Japanese precision — Spring Drive and Hi-Beat", "ja": "日本の精密、スプリングドライブとハイビート"}}, {"key": "tudor", "fs": 15.5, "ls": ".28em", "wt": 700, "name": "TUDOR", "mono": "T", "serif": false, "accent": "#b08a6c", "emblem": "hexrose", "since": 1926, "lines": "Black Bay · Pelagos · Ranger · Royal", "tag": {"ko": "블랙 베이와 펠라고스, 견고한 다이버", "en": "Black Bay and Pelagos — robust divers", "ja": "ブラックベイとペラゴス、堅牢なダイバー"}}, {"key": "tag", "fs": 15.0, "ls": ".20em", "wt": 700, "name": "TAG HEUER", "mono": "TH", "serif": false, "accent": "#b78f6a", "emblem": "chevron", "thumb": "thumbs/carrera.webp", "since": 1860, "lines": "Carrera · Monaco · Aquaracer · Formula 1", "tag": {"ko": "까레라와 모나코의 레이싱 헤리티지", "en": "Racing heritage of Carrera and Monaco", "ja": "カレラとモナコのレーシング・ヘリテージ"}}, {"key": "longines", "fs": 15.5, "ls": ".20em", "wt": 600, "name": "LONGINES", "mono": "L", "serif": true, "accent": "#9db0c4", "emblem": "hourglass", "since": 1832, "lines": "HydroConquest · Conquest · Spirit · Master Collection", "tag": {"ko": "1832년, 스위스 클래식의 정석", "en": "Swiss classic since 1832", "ja": "1832年、スイスクラシックの王道"}}, {"key": "seiko", "fs": 15.5, "ls": ".24em", "wt": 700, "name": "SEIKO", "mono": "S", "serif": false, "accent": "#8ea6c0", "emblem": "wave", "thumb": "thumbs/seiko.webp", "since": 1881, "lines": "Prospex · Presage · Seiko 5 · King Seiko", "tag": {"ko": "프로스펙스에서 프레사지까지", "en": "From Prospex to Presage", "ja": "プロスペックスからプレザージュまで"}}, {"key": "citizen", "fs": 15.5, "ls": ".22em", "wt": 700, "name": "CITIZEN", "mono": "C", "serif": false, "accent": "#8fa9c4", "emblem": "gps", "thumb": "thumbs/f950.webp", "since": 1918, "lines": "Attesa · Promaster · Eco-Drive", "tag": {"ko": "아테사 GPS 솔라와 프로마스터", "en": "Attesa GPS Solar and Promaster", "ja": "アテッサ GPSソーラーとプロマスター"}}, {"key": "gshock", "fs": 16.0, "ls": ".12em", "wt": 800, "name": "G-SHOCK", "mono": "G", "serif": false, "accent": "#a7b1bd", "emblem": "squareG", "since": 1983, "lines": "DW-5600 · GA-2100 · Master of G · MT-G", "tag": {"ko": "1983년부터 흔들림에 강한 터프 워치", "en": "Tough since 1983 — shock-resistant watches", "ja": "1983年から続くタフな耐衝撃ウォッチ"}}];
+    const CAT_BRANDS = [{"key": "patek", "fs": 15.5, "ls": ".11em", "wt": 600, "name": "PATEK PHILIPPE", "mono": "PP", "serif": true, "accent": "#cbb68a", "emblem": "diamond", "since": 1839, "lines": "Nautilus · Aquanaut · Calatrava · Complications", "tag": {"ko": "1839년부터 이어온 오트 오를로제리", "en": "Haute horlogerie since 1839", "ja": "1839年から続くオート・オルロジュリー"}, "cond": false, "it": false}, {"key": "vc", "fs": 12.5, "ls": ".08em", "wt": 500, "name": "VACHERON CONSTANTIN", "mono": "VC", "serif": true, "accent": "#b7a37a", "emblem": "star4", "since": 1755, "lines": "Overseas · Patrimony · Traditionnelle · Historiques", "tag": {"ko": "1755년, 가장 오래된 시계 제작사의 오버시즈", "en": "The oldest manufacture, est. 1755 — Overseas", "ja": "1755年創業、最古のマニュファクチュール — オーヴァーシーズ"}, "cond": false, "it": false}, {"key": "ap", "fs": 14.5, "ls": ".15em", "wt": 600, "name": "AUDEMARS PIGUET", "mono": "AP", "serif": false, "accent": "#8fa3bd", "emblem": "octagon", "thumb": "thumbs/royal.webp", "since": 1875, "lines": "Royal Oak · Royal Oak Offshore · Code 11.59", "tag": {"ko": "오크 케이스의 스틸 스포츠 아이콘", "en": "The steel sports icon with the octagonal bezel", "ja": "八角ベゼルのスチールスポーツの象徴"}, "cond": false, "it": false}, {"key": "rolex", "fs": 16.5, "ls": ".15em", "wt": 700, "name": "ROLEX", "mono": "R", "serif": true, "accent": "#c9a25a", "emblem": "crown", "thumb": "thumbs/sub.webp", "since": 1905, "lines": "Submariner · GMT-Master II · Daytona · Datejust", "tag": {"ko": "다이버·GMT·크로노그래프의 기준", "en": "The benchmark for divers, GMT and chronographs", "ja": "ダイバー・GMT・クロノグラフの基準"}, "cond": false, "it": false}, {"key": "cartier", "fs": 15.5, "ls": ".22em", "wt": 500, "name": "CARTIER", "mono": "C", "serif": true, "accent": "#c7a56a", "emblem": "shield", "since": 1847, "lines": "Santos · Tank · Ballon Bleu · Panthère", "tag": {"ko": "산토스·탱크, 사각 케이스의 원형", "en": "Santos and Tank — the original shaped watches", "ja": "サントス・タンク、スクエアケースの原型"}, "cond": false, "it": false}, {"key": "jlc", "fs": 12.5, "ls": ".11em", "wt": 500, "name": "JAEGER-LECOULTRE", "mono": "JL", "serif": false, "accent": "#b9c2cc", "emblem": "reverso", "since": 1833, "lines": "Reverso · Master Ultra Thin · Master Control · Polaris", "tag": {"ko": "리베르소의 기계식 미학", "en": "The mechanical art of the Reverso", "ja": "レベルソの機械式美学"}, "cond": false, "it": false}, {"key": "omega", "fs": 15.5, "ls": ".30em", "wt": 700, "name": "OMEGA", "mono": "Ω", "serif": false, "accent": "#b8c0cc", "emblem": "omega", "thumb": "thumbs/moon.webp", "since": 1848, "lines": "Speedmaster · Seamaster · Constellation · De Ville", "tag": {"ko": "달에 간 스피드마스터, 바다의 씨마스터", "en": "Speedmaster to the Moon, Seamaster in the deep", "ja": "月へ行ったスピードマスター、海のシーマスター"}, "cond": false, "it": false}, {"key": "iwc", "fs": 15.5, "ls": ".32em", "wt": 800, "name": "IWC", "mono": "I", "serif": false, "accent": "#9aa7b5", "emblem": "compass", "since": 1868, "lines": "Portugieser · Pilot’s · Ingenieur · Aquatimer", "tag": {"ko": "포르투기저와 파일럿 워치의 엔지니어링", "en": "Engineering of the Portugieser and Pilot’s watches", "ja": "ポルトギーゼとパイロットウォッチのエンジニアリング"}, "cond": false, "it": false}, {"key": "breitling", "fs": 15.0, "ls": ".20em", "wt": 700, "name": "BREITLING", "mono": "B", "serif": false, "accent": "#c4aa6c", "emblem": "wings", "since": 1884, "lines": "Navitimer · Chronomat · Superocean · Avenger", "tag": {"ko": "나비티머와 슈퍼오션, 항공과 바다", "en": "Navitimer and Superocean — air and sea", "ja": "ナビタイマーとスーパーオーシャン、空と海"}, "cond": false, "it": true}, {"key": "gs", "fs": 14.5, "ls": ".20em", "wt": 600, "name": "GRAND SEIKO", "mono": "GS", "serif": true, "accent": "#b6c2d0", "emblem": "sunburst", "since": 1960, "lines": "Heritage · Evolution 9 · Elegance · Sport", "tag": {"ko": "일본의 정밀, 스프링 드라이브와 하이비트", "en": "Japanese precision — Spring Drive and Hi-Beat", "ja": "日本の精密、スプリングドライブとハイビート"}, "cond": false, "it": false}, {"key": "tudor", "fs": 15.5, "ls": ".24em", "wt": 800, "name": "TUDOR", "mono": "T", "serif": false, "accent": "#b08a6c", "emblem": "hexrose", "since": 1926, "lines": "Black Bay · Pelagos · Ranger · Royal", "tag": {"ko": "블랙 베이와 펠라고스, 견고한 다이버", "en": "Black Bay and Pelagos — robust divers", "ja": "ブラックベイとペラゴス、堅牢なダイバー"}, "cond": false, "it": false}, {"key": "tag", "fs": 15.5, "ls": ".08em", "wt": 800, "name": "TAG HEUER", "mono": "TH", "serif": false, "accent": "#b78f6a", "emblem": "chevron", "thumb": "thumbs/carrera.webp", "since": 1860, "lines": "Carrera · Monaco · Aquaracer · Formula 1", "tag": {"ko": "까레라와 모나코의 레이싱 헤리티지", "en": "Racing heritage of Carrera and Monaco", "ja": "カレラとモナコのレーシング・ヘリテージ"}, "cond": true, "it": false}, {"key": "longines", "fs": 15.0, "ls": ".20em", "wt": 500, "name": "LONGINES", "mono": "L", "serif": true, "accent": "#9db0c4", "emblem": "hourglass", "since": 1832, "lines": "HydroConquest · Conquest · Spirit · Master Collection", "tag": {"ko": "1832년, 스위스 클래식의 정석", "en": "Swiss classic since 1832", "ja": "1832年、スイスクラシックの王道"}, "cond": false, "it": false}, {"key": "seiko", "fs": 15.5, "ls": ".26em", "wt": 700, "name": "SEIKO", "mono": "S", "serif": false, "accent": "#8ea6c0", "emblem": "wave", "thumb": "thumbs/seiko.webp", "since": 1881, "lines": "Prospex · Presage · Seiko 5 · King Seiko", "tag": {"ko": "프로스펙스에서 프레사지까지", "en": "From Prospex to Presage", "ja": "プロスペックスからプレザージュまで"}, "cond": false, "it": false}, {"key": "citizen", "fs": 15.5, "ls": ".22em", "wt": 600, "name": "CITIZEN", "mono": "C", "serif": false, "accent": "#8fa9c4", "emblem": "gps", "thumb": "thumbs/f950.webp", "since": 1918, "lines": "Attesa · Promaster · Eco-Drive", "tag": {"ko": "아테사 GPS 솔라와 프로마스터", "en": "Attesa GPS Solar and Promaster", "ja": "アテッサ GPSソーラーとプロマスター"}, "cond": false, "it": false}, {"key": "gshock", "fs": 17.0, "ls": ".04em", "wt": 900, "name": "G-SHOCK", "mono": "G", "serif": false, "accent": "#a7b1bd", "emblem": "squareG", "since": 1983, "lines": "DW-5600 · GA-2100 · Master of G · MT-G", "tag": {"ko": "1983년부터 흔들림에 강한 터프 워치", "en": "Tough since 1983 — shock-resistant watches", "ja": "1983年から続くタフな耐衝撃ウォッチ"}, "cond": true, "it": true}];
     const BRAND_RANK = {}; CAT_BRANDS.forEach((b, i) => { BRAND_RANK[b.key] = i; });
     function brandRank(key) { return BRAND_RANK[key] === undefined ? 99 : BRAND_RANK[key]; }
     const CATALOG = [{"id": "sub", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 126610LN", "ref": "126610LN", "cal": "Cal. 3235", "wr": "300m", "case": "41mm", "ko": "서브마리너 126610LN", "ja": "サブマリーナー 126610LN", "live": "sub", "free": false, "thumb": "thumbs/sub.webp", "kw": "rolex submariner date 126610ln 3235 롤렉스 서브마리너 ロレックス サブマリーナー"}, {"id": "rlx-124060", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 124060", "ref": "124060", "cal": "Cal. 3230", "wr": "300m", "case": "41mm"}, {"id": "rlx-126613lb", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner Date 126613LB", "ref": "126613LB", "cal": "Cal. 3235", "wr": "300m", "case": "41mm"}, {"id": "rlx-126600", "brand": "rolex", "line": "Sea-Dweller", "cat": "diver", "name": "Sea-Dweller 126600", "ref": "126600", "cal": "Cal. 3235", "wr": "1,220m", "case": "43mm"}, {"id": "rlx-136660", "brand": "rolex", "line": "Deepsea", "cat": "diver", "name": "Deepsea 136660", "ref": "136660", "cal": "Cal. 3235", "wr": "3,900m", "case": "44mm"}, {"id": "rlx-126622", "brand": "rolex", "line": "Yacht-Master", "cat": "sport", "name": "Yacht-Master 40 126622", "ref": "126622", "cal": "Cal. 3235", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blro", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLRO", "ref": "126710BLRO", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLNR", "ref": "126710BLNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126720vtnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126720VTNR", "ref": "126720VTNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-226570", "brand": "rolex", "line": "Explorer II", "cat": "gmt", "name": "Explorer II 226570", "ref": "226570", "cal": "Cal. 3285", "wr": "100m", "case": "42mm"}, {"id": "rlx-126500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 126500LN", "ref": "126500LN", "cal": "Cal. 4131", "wr": "100m", "case": "40mm"}, {"id": "rlx-116500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 116500LN", "ref": "116500LN", "cal": "Cal. 4130", "wr": "100m", "case": "40mm"}, {"id": "rlx-126234", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 36 126234", "ref": "126234", "cal": "Cal. 3235", "wr": "100m", "case": "36mm"}, {"id": "rlx-126334", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 41 126334", "ref": "126334", "cal": "Cal. 3235", "wr": "100m", "case": "41mm"}, {"id": "rlx-228238", "brand": "rolex", "line": "Day-Date", "cat": "dress", "name": "Day-Date 40 228238", "ref": "228238", "cal": "Cal. 3255", "wr": "100m", "case": "40mm"}, {"id": "rlx-126000", "brand": "rolex", "line": "Oyster Perpetual", "cat": "dress", "name": "Oyster Perpetual 36 126000", "ref": "126000", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-124270", "brand": "rolex", "line": "Explorer", "cat": "sport", "name": "Explorer 124270", "ref": "124270", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-326934", "brand": "rolex", "line": "Sky-Dweller", "cat": "gmt", "name": "Sky-Dweller 326934", "ref": "326934", "cal": "Cal. 9002", "wr": "100m", "case": "42mm"}, {"id": "rlx-52508", "brand": "rolex", "line": "1908", "cat": "dress", "name": "1908 52508", "ref": "52508", "cal": "Cal. 7140", "wr": "50m", "case": "39mm"}, {"id": "moon", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Moonwatch Professional 310.30.42.50.01.002", "ref": "310.30.42.50.01.002", "cal": "Cal. 3861", "wr": "50m", "case": "42mm", "ko": "스피드마스터 문워치", "ja": "スピードマスター ムーンウォッチ", "free": false, "thumb": "thumbs/moon.webp", "kw": "omega speedmaster moonwatch 3861 오메가 문워치 オメガ スピードマスター"}, {"id": "omg-31030425001001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Moonwatch 310.30.42.50.01.001", "ref": "310.30.42.50.01.001", "cal": "Cal. 3861", "wr": "50m", "case": "42mm"}, {"id": "omg-33210415101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster '57 332.10.41.51.01.001", "ref": "332.10.41.51.01.001", "cal": "Cal. 9906", "wr": "50m", "case": "40.5mm"}, {"id": "omg-32930445101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Racing 329.30.44.51.01.001", "ref": "329.30.44.51.01.001", "cal": "Cal. 9900", "wr": "50m", "case": "44.25mm"}, {"id": "omg-21030422001001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.01.001", "ref": "210.30.42.20.01.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422003001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.03.001", "ref": "210.30.42.20.03.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422004001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.04.001", "ref": "210.30.42.20.04.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21530442101001", "brand": "omega", "line": "Seamaster Planet Ocean", "cat": "diver", "name": "Seamaster Planet Ocean 600M 215.30.44.21.01.001", "ref": "215.30.44.21.01.001", "cal": "Cal. 8900", "wr": "600m", "case": "43.5mm"}, {"id": "omg-23430412101001", "brand": "omega", "line": "Seamaster 300", "cat": "diver", "name": "Seamaster 300 234.30.41.21.01.001", "ref": "234.30.41.21.01.001", "cal": "Cal. 8912", "wr": "300m", "case": "41mm"}, {"id": "omg-22010412103001", "brand": "omega", "line": "Seamaster Aqua Terra", "cat": "dress", "name": "Seamaster Aqua Terra 150M 220.10.41.21.03.001", "ref": "220.10.41.21.03.001", "cal": "Cal. 8900", "wr": "150m", "case": "41mm"}, {"id": "omg-13130412103001", "brand": "omega", "line": "Constellation", "cat": "dress", "name": "Constellation 131.30.41.21.03.001", "ref": "131.30.41.21.03.001", "cal": "Cal. 8900", "wr": "50m", "case": "41mm"}, {"id": "omg-43413402002001", "brand": "omega", "line": "De Ville Prestige", "cat": "dress", "name": "De Ville Prestige 434.13.40.20.02.001", "ref": "434.13.40.20.02.001", "cal": "Cal. 8800", "wr": "30m", "case": "40mm"}, {"id": "royal", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15500ST", "ref": "15500ST.OO.1220ST.01", "cal": "Cal. 4302", "wr": "50m", "case": "41mm", "ko": "로열 오크 15500ST", "ja": "ロイヤル オーク 15500ST", "free": false, "thumb": "thumbs/royal.webp", "kw": "audemars piguet ap royal oak 15500st 4302 오데마 피게 로열 오크 オーデマ ピゲ ロイヤル オーク"}, {"id": "ap-15510st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15510ST", "ref": "15510ST.OO.1220ST.04", "cal": "Cal. 4302", "wr": "50m", "case": "41mm"}, {"id": "ap-16202st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak Jumbo 16202ST", "ref": "16202ST.OO.1240ST.01", "cal": "Cal. 7121", "wr": "50m", "case": "39mm"}, {"id": "ap-15450st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15450ST", "ref": "15450ST.OO.1256ST.01", "cal": "Cal. 3120", "wr": "50m", "case": "37mm"}, {"id": "ap-26331st", "brand": "ap", "line": "Royal Oak", "cat": "chrono", "name": "Royal Oak Chronograph 26331ST", "ref": "26331ST.OO.1220ST.01", "cal": "Cal. 2385", "wr": "50m", "case": "41mm"}, {"id": "ap-26470st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "chrono", "name": "Royal Oak Offshore Chronograph 26470ST", "ref": "26470ST.OO.A027CA.01", "cal": "Cal. 3126/3840", "wr": "100m", "case": "42mm"}, {"id": "ap-15720st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "diver", "name": "Royal Oak Offshore Diver 15720ST", "ref": "15720ST.OO.A027CA.01", "cal": "Cal. 4308", "wr": "300m", "case": "42mm"}, {"id": "ap-15210cr", "brand": "ap", "line": "Code 11.59", "cat": "dress", "name": "Code 11.59 15210CR", "ref": "15210CR.OO.A002CR.01", "cal": "Cal. 4302", "wr": "30m", "case": "41mm"}, {"id": "pp-5711", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5711/1A-010", "ref": "5711/1A-010", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5811", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5811/1G-001", "ref": "5811/1G-001", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "41mm"}, {"id": "pp-5712", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5712/1A-001", "ref": "5712/1A-001", "cal": "Cal. 240 PS IRM C LU", "wr": "60m", "case": "40mm"}, {"id": "pp-5167a", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5167A-001", "ref": "5167A-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5168g", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5168G-001", "ref": "5168G-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "42.2mm"}, {"id": "pp-5227g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5227G-001", "ref": "5227G-001", "cal": "Cal. 324 S C", "wr": "30m", "case": "39mm"}, {"id": "pp-5196g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5196G-001", "ref": "5196G-001", "cal": "Cal. 215 PS", "wr": "30m", "case": "37mm"}, {"id": "pp-5396g", "brand": "patek", "line": "Complications", "cat": "dress", "name": "Annual Calendar 5396G-011", "ref": "5396G-011", "cal": "Cal. 26-330 S QA LU", "wr": "30m", "case": "38.5mm"}, {"id": "pp-5330g", "brand": "patek", "line": "Complications", "cat": "gmt", "name": "World Time 5330G-001", "ref": "5330G-001", "cal": "Cal. 240 HU C", "wr": "30m", "case": "40mm"}, {"id": "pp-5270p", "brand": "patek", "line": "Grand Complications", "cat": "chrono", "name": "Grand Complications 5270P-001", "ref": "5270P-001", "cal": "Cal. CH 29-535 PS Q", "wr": "30m", "case": "41mm"}, {"id": "pp-5821a", "brand": "patek", "line": "Cubitus", "cat": "sport", "name": "Cubitus 5821/1A-001", "ref": "5821/1A-001", "cal": "Cal. 26-330 S C", "wr": "30m", "case": "45mm"}, {"id": "vc-4500v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B128", "ref": "4500V/110A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4500v-b483", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B483", "ref": "4500V/110A-B483", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4520v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4520V/210A-B128", "ref": "4520V/210A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-5500v-b148", "brand": "vc", "line": "Overseas", "cat": "chrono", "name": "Overseas Chronograph 5500V/110A-B148", "ref": "5500V/110A-B148", "cal": "Cal. 5200", "wr": "150m", "case": "42.5mm"}, {"id": "vc-7900v-b334", "brand": "vc", "line": "Overseas", "cat": "gmt", "name": "Overseas Dual Time 7900V/110A-B334", "ref": "7900V/110A-B334", "cal": "Cal. 5110 DT", "wr": "150m", "case": "41mm"}, {"id": "vc-85180", "brand": "vc", "line": "Patrimony", "cat": "dress", "name": "Patrimony 85180/000R-9248", "ref": "85180/000R-9248", "cal": "Cal. 2450 Q6", "wr": "30m", "case": "40mm"}, {"id": "vc-82172", "brand": "vc", "line": "Traditionnelle", "cat": "dress", "name": "Traditionnelle 82172/000R-9382", "ref": "82172/000R-9382", "cal": "Cal. 4400 AS", "wr": "30m", "case": "38mm"}, {"id": "vc-82035", "brand": "vc", "line": "Historiques", "cat": "dress", "name": "Historiques American 1921 82035/000R-9359", "ref": "82035/000R-9359", "cal": "Cal. 4400 AS", "wr": "30m", "case": "40mm"}, {"id": "iwc-371605", "brand": "iwc", "line": "Portugieser", "cat": "chrono", "name": "Portugieser Chronograph IW371605", "ref": "IW371605", "cal": "Cal. 69355", "wr": "30m", "case": "41mm"}, {"id": "iwc-500705", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Automatic IW500705", "ref": "IW500705", "cal": "Cal. 52010", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-503302", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Perpetual Calendar IW503302", "ref": "IW503302", "cal": "Cal. 52610", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-329301", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch 43 IW329301", "ref": "IW329301", "cal": "Cal. 82100", "wr": "100m", "case": "43mm"}, {"id": "iwc-501001", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch IW501001", "ref": "IW501001", "cal": "Cal. 52110", "wr": "60m", "case": "46.2mm"}, {"id": "iwc-388101", "brand": "iwc", "line": "Pilot’s Watch", "cat": "chrono", "name": "Pilot’s Watch Chronograph 41 IW388101", "ref": "IW388101", "cal": "Cal. 69385", "wr": "100m", "case": "41mm"}, {"id": "iwc-328201", "brand": "iwc", "line": "Pilot’s Watch", "cat": "pilot", "name": "Pilot’s Watch Mark XX IW328201", "ref": "IW328201", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328901", "brand": "iwc", "line": "Ingenieur", "cat": "sport", "name": "Ingenieur Automatic 40 IW328901", "ref": "IW328901", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328802", "brand": "iwc", "line": "Aquatimer", "cat": "diver", "name": "Aquatimer Automatic 42 IW328802", "ref": "IW328802", "cal": "Cal. 32111", "wr": "300m", "case": "42mm"}, {"id": "iwc-356501", "brand": "iwc", "line": "Portofino", "cat": "dress", "name": "Portofino Automatic IW356501", "ref": "IW356501", "cal": "Cal. 35111", "wr": "30m", "case": "40mm"}, {"id": "car-wssa0018", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Large WSSA0018", "ref": "WSSA0018", "cal": "Cal. 1847 MC", "wr": "100m", "case": "39.8mm"}, {"id": "car-wssa0029", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Medium WSSA0029", "ref": "WSSA0029", "cal": "Cal. 1847 MC", "wr": "100m", "case": "35.1mm"}, {"id": "car-wssa0017", "brand": "cartier", "line": "Santos de Cartier", "cat": "chrono", "name": "Santos Chronograph WSSA0017", "ref": "WSSA0017", "cal": "Cal. 1904-CH MC", "wr": "100m", "case": ""}, {"id": "car-wsta0041", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Large WSTA0041", "ref": "WSTA0041", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsta0042", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Small WSTA0042", "ref": "WSTA0042", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wspa0009", "brand": "cartier", "line": "Panthère de Cartier", "cat": "dress", "name": "Panthère de Cartier Medium WSPA0009", "ref": "WSPA0009", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsbb0049", "brand": "cartier", "line": "Ballon Bleu", "cat": "dress", "name": "Ballon Bleu de Cartier 42 WSBB0049", "ref": "WSBB0049", "cal": "Cal. 1847 MC", "wr": "30m", "case": "42mm"}, {"id": "jlc-q3978480", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Tribute Small Seconds Q3978480", "ref": "Q3978480", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q3848420", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Classic Large Q3848420", "ref": "Q3848420", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q1368430", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Moon Q1368430", "ref": "Q1368430", "cal": "Cal. 925/AA", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1218420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Small Seconds Q1218420", "ref": "Q1218420", "cal": "Cal. 896/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1238420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Date Q1238420", "ref": "Q1238420", "cal": "Cal. 899/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q4018420", "brand": "jlc", "line": "Master Control", "cat": "dress", "name": "Master Control Date Q4018420", "ref": "Q4018420", "cal": "Cal. 899/1", "wr": "50m", "case": "40mm"}, {"id": "jlc-q906863j", "brand": "jlc", "line": "Polaris", "cat": "diver", "name": "Polaris Date Q906863J", "ref": "Q906863J", "cal": "Cal. 899/1", "wr": "200m", "case": "42mm"}, {"id": "jlc-q9008480", "brand": "jlc", "line": "Polaris", "cat": "sport", "name": "Polaris Automatic Q9008480", "ref": "Q9008480", "cal": "Cal. 898E/1", "wr": "100m", "case": "41mm"}, {"id": "gs-sbga211", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “Snowflake” SBGA211", "ref": "SBGA211", "cal": "Cal. 9R65 Spring Drive", "wr": "100m", "case": "41mm"}, {"id": "gs-slgh005", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “White Birch” SLGH005", "ref": "SLGH005", "cal": "Cal. 9SA5", "wr": "100m", "case": "40mm"}, {"id": "gs-slga009", "brand": "gs", "line": "Evolution 9", "cat": "dress", "name": "Evolution 9 “White Birch” SLGA009", "ref": "SLGA009", "cal": "Cal. 9RA2 Spring Drive", "wr": "100m", "case": "40mm"}, {"id": "gs-sbgy007", "brand": "gs", "line": "Elegance", "cat": "dress", "name": "Elegance “Omiwatari” SBGY007", "ref": "SBGY007", "cal": "Cal. 9R31 Spring Drive", "wr": "30m", "case": "38.5mm"}, {"id": "gs-slga015", "brand": "gs", "line": "Evolution 9", "cat": "diver", "name": "Evolution 9 Diver SLGA015", "ref": "SLGA015", "cal": "Cal. 9RA5 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbga229", "brand": "gs", "line": "Sport", "cat": "diver", "name": "Sport Diver SBGA229", "ref": "SBGA229", "cal": "Cal. 9R65 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbge201", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGE201", "ref": "SBGE201", "cal": "Cal. 9R66 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbgj237", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGJ237", "ref": "SBGJ237", "cal": "Cal. 9S86", "wr": "200m", "case": ""}, {"id": "seiko", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Seiko SPB143", "ref": "SPB143", "cal": "Cal. 6R35", "wr": "200m", "case": "40.5mm", "ko": "Seiko SPB143", "ja": "セイコー SPB143", "live": "seiko", "free": true, "thumb": "thumbs/seiko.webp", "kw": "seiko prospex spb143 6r35 diver 200m 세이코 프로스펙스 セイコー プロスペックス"}, {"id": "sk-spb103", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Sumo” SPB103J1", "ref": "SPB103J1", "cal": "Cal. 6R35", "wr": "200m", "case": "45mm"}, {"id": "sk-srpe93", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Turtle” SRPE93K1", "ref": "SRPE93K1", "cal": "Cal. 4R36", "wr": "200m", "case": "45mm"}, {"id": "sk-spb153", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex SPB153J1", "ref": "SPB153J1", "cal": "Cal. 6R35", "wr": "200m", "case": "42.7mm"}, {"id": "sk-spb121", "brand": "seiko", "line": "Prospex", "cat": "sport", "name": "Prospex Alpinist SPB121J1", "ref": "SPB121J1", "cal": "Cal. 6R35", "wr": "200m", "case": "39.5mm"}, {"id": "sk-ssc911", "brand": "seiko", "line": "Prospex", "cat": "chrono", "name": "Prospex Speedtimer SSC911P1", "ref": "SSC911P1", "cal": "Cal. V192 Solar", "wr": "100m", "case": "39mm"}, {"id": "sk-srpd55", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPD55K1", "ref": "SRPD55K1", "cal": "Cal. 4R36", "wr": "100m", "case": "42.5mm"}, {"id": "sk-ssk001", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "gmt", "name": "Seiko 5 Sports GMT SSK001", "ref": "SSK001", "cal": "Cal. 4R34", "wr": "100m", "case": "42.5mm"}, {"id": "sk-srpe53", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPE53K1", "ref": "SRPE53K1", "cal": "Cal. 4R36", "wr": "100m", "case": "40mm"}, {"id": "sk-srpb43", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Cocktail Time SRPB43J1", "ref": "SRPB43J1", "cal": "Cal. 4R35", "wr": "50m", "case": "40.5mm"}, {"id": "sk-spb165", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Sharp Edged SPB165J1", "ref": "SPB165J1", "cal": "Cal. 6R35", "wr": "100m", "case": "39.3mm"}, {"id": "sk-sje083", "brand": "seiko", "line": "King Seiko", "cat": "dress", "name": "King Seiko SJE083J1", "ref": "SJE083J1", "cal": "Cal. 6L35", "wr": "50m", "case": "38.1mm"}, {"id": "f950", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa F950", "ref": "CC4000-59E", "cal": "Cal. F950", "wr": "10 bar (100m)", "case": "", "ko": "Attesa F950", "ja": "Attesa F950", "live": "f950", "free": true, "thumb": "thumbs/f950.webp", "kw": "attesa f950 citizen cc4000 cc4000-59e eco-drive radio gps 시티즌 아테사 シチズン アテッサ"}, {"id": "cit-cc9015-54e", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CC9015-54E", "ref": "CC9015-54E", "cal": "Cal. F900", "wr": "10 bar (100m)", "case": "43.5mm"}, {"id": "cit-cb1120-50l", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CB1120-50L", "ref": "CB1120-50L", "cal": "Cal. H149", "wr": "10 bar (100m)", "case": "38mm"}, {"id": "cit-bn0151-09l", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster Dive BN0151-09L", "ref": "BN0151-09L", "cal": "Cal. E168 Eco-Drive", "wr": "200m", "case": "44mm"}, {"id": "cit-ny0040-09e", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster NY0040-09E", "ref": "NY0040-09E", "cal": "Cal. 8203", "wr": "200m", "case": "42mm"}, {"id": "cit-jy8078-52l", "brand": "citizen", "line": "Promaster", "cat": "pilot", "name": "Promaster Skyhawk A-T JY8078-52L", "ref": "JY8078-52L", "cal": "Cal. U680", "wr": "200m", "case": "46mm"}, {"id": "carrera", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Chronograph CBN2A1B", "ref": "CBN2A1B.BA0643", "cal": "Cal. Heuer 02", "wr": "100m", "case": "44mm", "ko": "까레라 크로노그래프", "ja": "カレラ クロノグラフ", "free": false, "thumb": "thumbs/carrera.webp", "kw": "tag heuer carrera chronograph heuer 02 cbn2a1b 태그호이어 까레라 タグ・ホイヤー カレラ"}, {"id": "tag-cbs2210", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Glassbox Chronograph CBS2210", "ref": "CBS2210.FC6534", "cal": "Cal. Heuer 02", "wr": "100m", "case": "39mm"}, {"id": "tag-wbn2110", "brand": "tag", "line": "Carrera", "cat": "dress", "name": "Carrera Date WBN2110", "ref": "WBN2110.BA0639", "cal": "Cal. 5", "wr": "100m", "case": "39mm"}, {"id": "tag-caw211p", "brand": "tag", "line": "Monaco", "cat": "chrono", "name": "Monaco Calibre 11 CAW211P", "ref": "CAW211P.FC6356", "cal": "Cal. 11", "wr": "100m", "case": ""}, {"id": "tag-wbp201a", "brand": "tag", "line": "Aquaracer", "cat": "diver", "name": "Aquaracer Professional 300 WBP201A", "ref": "WBP201A.BA0632", "cal": "Cal. 5", "wr": "300m", "case": "43mm"}, {"id": "tag-wbp1120", "brand": "tag", "line": "Aquaracer", "cat": "gps", "name": "Aquaracer Professional 200 Solargraph WBP1120", "ref": "WBP1120.BA0627", "cal": "Cal. TH50-00 Solar", "wr": "200m", "case": "40mm"}, {"id": "tag-waz1010", "brand": "tag", "line": "Formula 1", "cat": "chrono", "name": "Formula 1 Chronograph WAZ1010", "ref": "WAZ1010.BA0842", "cal": "Quartz", "wr": "200m", "case": "43mm"}, {"id": "tud-79030n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 58 M79030N", "ref": "M79030N-0001", "cal": "Cal. MT5402", "wr": "200m", "case": "39mm"}, {"id": "tud-79230n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 41 M79230N", "ref": "M79230N-0009", "cal": "Cal. MT5602", "wr": "200m", "case": "41mm"}, {"id": "tud-79000n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 54 M79000N", "ref": "M79000N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "37mm"}, {"id": "tud-79830rb", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay GMT M79830RB", "ref": "M79830RB-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "41mm"}, {"id": "tud-79470", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay Pro M79470", "ref": "M79470-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "39mm"}, {"id": "tud-79360n", "brand": "tudor", "line": "Black Bay", "cat": "chrono", "name": "Black Bay Chrono M79360N", "ref": "M79360N-0001", "cal": "Cal. MT5813", "wr": "200m", "case": "41mm"}, {"id": "tud-25407n", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos 39 M25407N", "ref": "M25407N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "39mm"}, {"id": "tud-25600tn", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos M25600TN", "ref": "M25600TN-0001", "cal": "Cal. MT5612", "wr": "500m", "case": "42mm"}, {"id": "tud-79950", "brand": "tudor", "line": "Ranger", "cat": "sport", "name": "Ranger M79950", "ref": "M79950-0001", "cal": "Cal. MT5402", "wr": "100m", "case": "39mm"}, {"id": "tud-28600", "brand": "tudor", "line": "Royal", "cat": "dress", "name": "Royal 41 M28600", "ref": "M28600-0005", "cal": "Cal. T601", "wr": "100m", "case": "41mm"}, {"id": "brl-ab0138241c1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer B01 Chronograph 43 AB0138241C1A1", "ref": "AB0138241C1A1", "cal": "Cal. B01", "wr": "30m", "case": "43mm"}, {"id": "brl-a17326211b1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer Automatic 41 A17326211B1A1", "ref": "A17326211B1A1", "cal": "Cal. 17", "wr": "30m", "case": "41mm"}, {"id": "brl-ab0134101b1a1", "brand": "breitling", "line": "Chronomat", "cat": "chrono", "name": "Chronomat B01 42 AB0134101B1A1", "ref": "AB0134101B1A1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-ab2010121b1a1", "brand": "breitling", "line": "Superocean Heritage", "cat": "diver", "name": "Superocean Heritage B20 Automatic 42 AB2010121B1A1", "ref": "AB2010121B1A1", "cal": "Cal. B20", "wr": "150m", "case": "42mm"}, {"id": "brl-a17375e71c1a1", "brand": "breitling", "line": "Superocean", "cat": "diver", "name": "Superocean Automatic 42 A17375E71C1A1", "ref": "A17375E71C1A1", "cal": "Cal. 17", "wr": "300m", "case": "42mm"}, {"id": "brl-a32320101b1a1", "brand": "breitling", "line": "Avenger", "cat": "gmt", "name": "Avenger Automatic GMT 43 A32320101B1A1", "ref": "A32320101B1A1", "cal": "", "wr": "300m", "case": "43mm"}, {"id": "brl-ab0118221b1p1", "brand": "breitling", "line": "Premier", "cat": "chrono", "name": "Premier B01 Chronograph 42 AB0118221B1P1", "ref": "AB0118221B1P1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-x82310d91b1s1", "brand": "breitling", "line": "Endurance Pro", "cat": "sport", "name": "Endurance Pro X82310D91B1S1", "ref": "X82310D91B1S1", "cal": "Cal. 82", "wr": "100m", "case": "44mm"}, {"id": "brl-e79363101b1e1", "brand": "breitling", "line": "Aerospace", "cat": "pilot", "name": "Aerospace Evo E79363101B1E1", "ref": "E79363101B1E1", "cal": "Cal. 79", "wr": "100m", "case": "43mm"}, {"id": "lng-l37424566", "brand": "longines", "line": "HydroConquest", "cat": "diver", "name": "HydroConquest 41 L3.742.4.56.6", "ref": "L3.742.4.56.6", "cal": "Cal. L888", "wr": "300m", "case": "41mm"}, {"id": "lng-l37744502", "brand": "longines", "line": "Legend Diver", "cat": "diver", "name": "Legend Diver 42 L3.774.4.50.2", "ref": "L3.774.4.50.2", "cal": "Cal. L888", "wr": "300m", "case": "42mm"}, {"id": "lng-l28364529", "brand": "longines", "line": "Ultra-Chron", "cat": "diver", "name": "Ultra-Chron L2.836.4.52.9", "ref": "L2.836.4.52.9", "cal": "Cal. L836", "wr": "300m", "case": "43mm"}, {"id": "lng-l38304526", "brand": "longines", "line": "Conquest", "cat": "sport", "name": "Conquest 41 L3.830.4.52.6", "ref": "L3.830.4.52.6", "cal": "Cal. L888", "wr": "100m", "case": "41mm"}, {"id": "lng-l38124636", "brand": "longines", "line": "Spirit", "cat": "gmt", "name": "Spirit Zulu Time 42 L3.812.4.63.6", "ref": "L3.812.4.63.6", "cal": "Cal. L844.4", "wr": "100m", "case": "42mm"}, {"id": "lng-l38104936", "brand": "longines", "line": "Spirit", "cat": "pilot", "name": "Spirit 40 L3.810.4.93.6", "ref": "L3.810.4.93.6", "cal": "Cal. L888.4", "wr": "100m", "case": "40mm"}, {"id": "lng-l29094783", "brand": "longines", "line": "Master Collection", "cat": "dress", "name": "Master Collection Moonphase L2.909.4.78.3", "ref": "L2.909.4.78.3", "cal": "Cal. L899", "wr": "30m", "case": "40mm"}, {"id": "gs-dw5600e", "brand": "gshock", "line": "DW-5600", "cat": "sport", "name": "DW-5600E-1 “Square”", "ref": "DW-5600E-1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio square 쥐샥 카시오"}, {"id": "gs-ga2100", "brand": "gshock", "line": "GA-2100", "cat": "sport", "name": "GA-2100-1A1 “CasiOak”", "ref": "GA-2100-1A1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio casioak 쥐샥 카시오"}, {"id": "gs-gwm5610u", "brand": "gshock", "line": "GW-M5610", "cat": "gps", "name": "GW-M5610U-1 Solar", "ref": "GW-M5610U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gw5000u", "brand": "gshock", "line": "GW-5000", "cat": "gps", "name": "GW-5000U-1 Solar", "ref": "GW-5000U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gmwb5000d", "brand": "gshock", "line": "GMW-B5000", "cat": "gps", "name": "GMW-B5000D-1 Full Metal", "ref": "GMW-B5000D-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gab2100", "brand": "gshock", "line": "GA-B2100", "cat": "gps", "name": "GA-B2100-1A Solar", "ref": "GA-B2100-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-ga110", "brand": "gshock", "line": "GA-110", "cat": "sport", "name": "GA-110-1B", "ref": "GA-110-1B", "cal": "Quartz", "wr": "200m", "case": ""}, {"id": "gs-gw9400", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GW-9400-1 Rangeman", "ref": "GW-9400-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gwg2000", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GWG-2000-1A1 Mudmaster", "ref": "GWG-2000-1A1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-mtgb3000", "brand": "gshock", "line": "MT-G", "cat": "gps", "name": "MTG-B3000-1A", "ref": "MTG-B3000-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gbd200", "brand": "gshock", "line": "GBD-200", "cat": "sport", "name": "GBD-200-1", "ref": "GBD-200-1", "cal": "Quartz", "wr": "200m", "case": ""}];
@@ -7344,7 +7460,7 @@
     const EMBLEMS = {
       crown: '<path d="M4 17h16M5 15 4 8l4.5 3L12 5l3.5 6L20 8l-1 7z"/>',
       omega: '<path d="M8 16.5a6.5 6.5 0 1 1 8 0"/><path d="M6.5 16.5h4M13.5 16.5h4"/>',
-      octagon: '<path d="M8.2 3.8h7.6l4.4 4.4v7.6l-4.4 4.4H8.2l-4.4-4.4V8.2z"/><circle cx="12" cy="12" r="3.2"/>',
+      octagon: '<path d="M8.2 3.8h7.6l4.4 4.4v7.6l-4.4 4.4H8.2l-4.4-4.4V8.2z"/><path d="M10.1 8.9h3.8l1.2 1.2v3.8l-1.2 1.2h-3.8l-1.2-1.2v-3.8z"/>',
       diamond: '<path d="M12 3 21 12l-9 9-9-9z"/><path d="M12 8.2 15.8 12 12 15.8 8.2 12z"/>',
       star4: '<path d="M12 3.2c.9 4.6 3.6 7.3 8.8 8.8-5.2 1.5-7.9 4.2-8.8 8.8-.9-4.6-3.6-7.3-8.8-8.8 5.2-1.5 7.9-4.2 8.8-8.8z"/>',
       compass: '<circle cx="12" cy="12" r="8.6"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6z"/>',
@@ -7355,8 +7471,8 @@
       gps: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><circle cx="12" cy="12" r="2.6"/>',
       chevron: '<path d="M5 4.5h14l-2.4 15h-9.2z"/><path d="M8 8.5h8l-1.2 7.5H9.2z"/>',
       hexrose: '<path d="M12 3 19.8 7.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3"/>',
-      wings: '<path d="M3.5 15.5 12 8l8.5 7.5"/><path d="M6.5 18.5 12 14l5.5 4.5"/><circle cx="12" cy="6.6" r="1.4"/>',
-      hourglass: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 5 8 5.5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5.5-8 8.5s8 3.5 8 8.5"/>',
+      wings: '<path d="M12 6.8v11"/><path d="M9.2 15.6a2.8 2.8 0 0 0 5.6 0"/><path d="M3.4 10.6 12 5.8l8.6 4.8"/><path d="M5.6 13.4 12 10l6.4 3.4"/><circle cx="12" cy="5" r="1.2"/>',
+      hourglass: '<path d="M8.4 3.5h7.2M8.4 20.5h7.2M9.4 3.5c0 4.4 5.2 4.9 5.2 8.5s-5.2 4.1-5.2 8.5M14.6 3.5c0 4.4-5.2 4.9-5.2 8.5s5.2 4.1 5.2 8.5"/><path d="M3.6 11.2 7.6 9.6M3.8 13.8 7.6 12.4M20.4 11.2 16.4 9.6M20.2 13.8 16.4 12.4"/>',
       squareG: '<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.5"/><path d="M15.2 9.2a4 4 0 1 0 0 5.6h-3"/>'
     };
     const FAV_KEY = 'wb_favs_v1';
@@ -7427,8 +7543,11 @@
           : '<span class="bc-visual bc-plate"><svg viewBox="0 0 24 24" aria-hidden="true">' + em + '</svg></span>';
         const meta = t('modelsUnit').replace('{n}', models.length) + (b.since ? ' · ' + b.since : '');
         /* 브랜드 성격별 워드마크 타이포(세리프/산스 · 자간 · 굵기) + 샴페인 골드 헤어라인 */
-        const wfont = b.serif ? (b.key === 'gs' ? "'Times New Roman', Georgia, serif" : "Georgia, 'Times New Roman', serif") : "Pretendard, -apple-system, 'Segoe UI', Roboto, sans-serif";
-        const wstyle = 'font-family:' + wfont + ';font-size:calc(' + b.fs + 'px * var(--wbc-fs, 1));letter-spacing:' + b.ls + ';font-weight:' + b.wt;
+        /* v41: 브랜드별 서체 성격 — 세리프(클래식) · 기하 산스 · 콘덴스드(굵은 스포츠) · 이탤릭(기울임) (공식 로고 복제 없이 타이포만 맞춤) */
+        const wfont = b.serif
+          ? "Georgia, 'Noto Serif', 'Times New Roman', FreeSerif, serif"
+          : (b.cond ? "'sans-serif-condensed', 'Roboto Condensed', 'Arial Narrow', Roboto, Pretendard, sans-serif" : "Roboto, Pretendard, -apple-system, 'Segoe UI', sans-serif");
+        const wstyle = 'font-family:' + wfont + ';font-size:calc(' + b.fs + 'px * var(--wbc-fs, 1));letter-spacing:' + b.ls + ';font-weight:' + b.wt + (b.it ? ';font-style:italic' : '');
         let html = '<article class="bcard' + (open ? ' open' : '') + (b.serif ? ' serif' : '') + '" data-brand="' + b.key + '">'
           + '<button type="button" class="bcard-head" onclick="toggleBrand(\'' + b.key + '\')" aria-expanded="' + open + '">'
           + '<span class="bc-emblem"><svg viewBox="0 0 24 24" aria-hidden="true">' + em + '</svg></span>'
@@ -7957,7 +8076,7 @@
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           e.preventDefault();
           try { bar.setPointerCapture(e.pointerId); } catch (err) {}
-          drag = { id: e.pointerId, x0: e.clientX, moved: false, p: null };
+          drag = { id: e.pointerId, x0: e.clientX, moved: false, p: null, step: sizeLevelOf(name), pulsed: sizeLevelOf(name) };
           cancelAnimationFrame(bar.__raf || 0); bar.__raf = 0; /* 직전 스냅 동기화 루프 중지 */
           bar.classList.add('dragging');
           bar.classList.remove('snapping');
@@ -7971,6 +8090,12 @@
           drag.p = p;
           bar.style.setProperty('--p', p.toFixed(4));
           stepbarSetTicksAt(bar, p);
+          /* v41: 드래그로 단계를 지날 때마다 짧은 진동 — 같은 단계 안에서 흔들릴 때는 울리지 않는다 */
+          const stepNow = Math.max(1, Math.min(SIZE_MAX, Math.round(p * (SIZE_MAX - 1)) + 1));
+          if (stepNow !== drag.step) {
+            drag.step = stepNow;
+            if (stepNow !== drag.pulsed) { drag.pulsed = stepNow; pulse(); }
+          }
         });
         const finish = (e) => {
           if (!drag || e.pointerId !== drag.id) return;
@@ -7996,7 +8121,7 @@
           const pNow = d.p === null ? pOfVal(cur) : d.p;
           const snapV = Math.max(1, Math.min(SIZE_MAX, Math.round(pNow * (SIZE_MAX - 1)) + 1));
           if (snapV !== cur) applySizeLevel(name, snapV); else stepbarRender(name);
-          pulse();
+          if (snapV !== d.pulsed) pulse(); /* v41: 방금 지난 단계에서 이미 울렸으면 손 뗄 때 중복 진동하지 않는다 */
         };
         bar.addEventListener('pointerup', finish);
         bar.addEventListener('pointercancel', finish);
@@ -8014,6 +8139,76 @@
       stepbarRenderAll();
     }
 
+    /* ── v41: 상태 배지 글자의 '보이는 잉크 박스'를 세로 중앙에 맞춘다 ──
+       flex 중앙 정렬은 줄 상자(폰트 ascent+descent)를 맞추므로, 받침·아래 여백이 없는 영문 대문자(LIVE)는 잉크가 위로 뜨고,
+       한글/일본어(완료·完了)는 폴백 폰트(Android Noto Sans CJK = Roboto보다 큰 ascent/descent) 줄 상자가 더 커서 기준선이 달라진다.
+       → 같은 글자라도 언어·상태마다 '위로 올라가 보이거나' '가운데로 보이는' 차이가 났다.
+       글자마다 실제 잉크 메트릭(actualBoundingBoxAscent/Descent)과 폰트 메트릭(fontBoundingBoxAscent/Descent)의 차이를 계산해
+       그 절반만큼 translateY로 보정한다(모든 언어·폰트에서 잉크 중심 = 상자 중심). */
+    function opticalCenterText(el) {
+      if (!el) return;
+      const txt = (el.textContent || '').trim();
+      if (!txt) { el.style.transform = ''; return; }
+      try {
+        const cs = getComputedStyle(el);
+        const ctx = opticalCenterText._c || (opticalCenterText._c = document.createElement('canvas').getContext('2d'));
+        ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        try { ctx.letterSpacing = (cs.letterSpacing && cs.letterSpacing !== 'normal') ? cs.letterSpacing : '0px'; } catch (e) {}
+        const m = ctx.measureText(txt);
+        const fA = m.fontBoundingBoxAscent, fD = m.fontBoundingBoxDescent;
+        const aA = m.actualBoundingBoxAscent, aD = m.actualBoundingBoxDescent;
+        if (!(fA > 0) || !(aA > 0)) { el.style.transform = ''; return; }
+        let dy = ((aA - aD) - (fA - fD)) / 2;   /* + = 잉크가 상자 중심보다 위 → 아래로 내릴 px */
+        if (Math.abs(dy) > 2.5) dy = 0;         /* 이모지 등 비정상 메트릭은 건드리지 않는다 */
+        el.style.transform = Math.abs(dy) < 0.05 ? '' : 'translateY(' + dy.toFixed(2) + 'px)';
+      } catch (e) { el.style.transform = ''; }
+    }
+    function setDemoPillText(txt) {
+      if (!demoStepPill) return;
+      let sp = demoStepPill.querySelector('.lp-tx');
+      if (!sp) { while (demoStepPill.firstChild) demoStepPill.removeChild(demoStepPill.firstChild); sp = document.createElement('span'); sp.className = 'lp-tx'; demoStepPill.appendChild(sp); }
+      sp.textContent = txt == null ? '' : txt;
+      opticalCenterText(sp);
+    }
+    /* ── v41: 앱 셸 높이(—app-h) = 지금 보이는 화면 높이(innerHeight·visualViewport) ──
+       PTR 새로고침 직후 브라우저 상단바·주소창이 다시 나타나 보이는 높이가 줄면, 100dvh가 잠시 큰 값으로 남아
+       셸(본문)이 화면보다 길어지고 하단 5탭(fixed bottom:0)이 그 위로 올라와 아래 시계 칩 줄을 نصف 덮었다.
+       셸과 fixed 하단바가 같은 기준(innerHeight)을 쓰도록 JS로 맞춘다. */
+    function syncAppHeight() {
+      try {
+        const de = document.documentElement;
+        let h = window.innerHeight || 0;
+        const vv = window.visualViewport;
+        if (vv && vv.height) h = h ? Math.min(h, vv.height) : vv.height;
+        if (!(h > 200)) return;
+        h = Math.round(h);
+        if (window.__appH === h) return;
+        window.__appH = h;
+        de.style.setProperty('--app-h', h + 'px');
+      } catch (e) {}
+    }
+    function initAppHeightSync() {
+      syncAppHeight();
+      const ev = () => { syncAppHeight(); };
+      window.addEventListener('resize', ev, { passive: true });
+      window.addEventListener('orientationchange', ev, { passive: true });
+      window.addEventListener('pageshow', ev);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) ev(); });
+      if (window.visualViewport) { window.visualViewport.addEventListener('resize', ev); window.visualViewport.addEventListener('scroll', ev); }
+      [60, 240, 600, 1200].forEach((ms) => setTimeout(ev, ms));
+    }
+    /* PTR 복원 직후: 늦게 도착하는 브라우저 스크롤 복원·주소창 변화까지 셸 높이와 scrollY 0을 다시 맞춘다 */
+    function settleRestoredShell() {
+      const fix = () => {
+        syncAppHeight();
+        try { if (window.scrollY !== 0) window.scrollTo(0, 0); } catch (e) {}
+        const p = document.querySelector('.tab-pane.active');
+        if (p && p.scrollTop !== 0 && p.id === 'tab-demo') p.scrollTop = 0;
+      };
+      fix();
+      requestAnimationFrame(fix);
+      [80, 240, 600, 1200, 2000].forEach((ms) => setTimeout(fix, ms));
+    }
     /* ── v38: 당겨서 새로고침 — 브랜드·검색·보관함 내부 스크롤 scrollTop===0 전용 → v39: 쇼케이스(#tab-demo · view-hero)도 동일하게 허용 ── */
     const PTR_PANES = ['tab-brands', 'tab-search', 'tab-vault', 'tab-demo'];
     const PTR_TRIGGER = 85;
@@ -8187,6 +8382,8 @@
       }
     }
     function ptrApplyRestoreAfter(st) {
+      /* v41: 복원 직후 문서 스크롤은 항상 0 — 브라우저가 리로드 전 스크롤 오프셋을 되돌려도 화면이 밀리지 않게 */
+      try { window.scrollTo(0, 0); } catch (e) {}
       const pane = document.getElementById('tab-' + st.tab);
       if (pane && st.scrollTop > 0) pane.scrollTop = st.scrollTop;
       if (st.tab === 'demo') {
@@ -8215,6 +8412,8 @@
     (function initV37(){
       let st = null;
       try {
+        try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} /* v41: 리로드 뒤 브라우저 스크롤 복원 끔 */
+        initAppHeightSync(); /* v41: 셸 높이를 지금 보이는 화면에 고정 */
         initBarSize();
         initCardSize();
         initStepBarsV38();
@@ -8229,6 +8428,7 @@
       } catch (e) { console.error(e); }
       finally {
         try { document.documentElement.classList.remove('wb-ptr-restoring'); } catch (e) {}
+        if (st) settleRestoredShell(); /* v41: 복원 끝난 뒤 셸 높이·scrollY 0을 한 번 더 맞춘다 */
       }
     })();
   </script>
