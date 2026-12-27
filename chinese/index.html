@@ -164,7 +164,16 @@ try{
   .tool-btn:active{transform:scale(.97)}
   .done-btn.on{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
 
-  .lvl-row{display:flex;align-items:center;gap:8px;padding:6px 0 0}
+  .view-row{display:flex;align-items:center;gap:8px;padding:6px 0 0;flex-wrap:wrap;row-gap:4px}
+  .lvl-row{display:flex;align-items:center;gap:8px;padding:0;flex:0 1 auto;min-width:0}
+  .lvl-row[hidden]{display:none}
+  .dlg-tools{margin-left:auto;display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .vtog{
+    flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg2);
+    font:inherit;font-size:11.5px;font-weight:600;line-height:1.35;padding:3px 10px;cursor:pointer;white-space:nowrap
+  }
+  .vtog:active{transform:scale(.97)}
+  .vtog.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
   .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
   .lvl-bars{display:inline-flex;align-items:center;gap:3px;height:12px}
   .lvl-bars i{display:block;width:11px;height:3px;border-radius:2px;background:var(--line)}
@@ -191,6 +200,11 @@ try{
   h2 .all:active{background:var(--chip)}
 
   /* 대화 */
+  .dlg-src{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--fg3);word-break:keep-all;overflow-wrap:anywhere}
+  .dlg-src a{color:var(--fg2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+  .dlg-src a:active{opacity:.65}
+  .dlg-src .ts{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .dlg-src[hidden]{display:none}
   .line{display:flex;align-items:baseline;gap:10px;padding:var(--row-pad) 0}
   .line + .line{border-top:1px dashed var(--line)}
   .sp{
@@ -361,7 +375,13 @@ try{
       </div>
       <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
     </div>
-    <div class="lvl-row" id="lvlRow" hidden></div>
+    <div class="view-row">
+      <div class="lvl-row" id="lvlRow" hidden></div>
+      <div class="dlg-tools">
+        <button class="vtog" id="togglePy" type="button">병음 보기</button>
+        <button class="vtog" id="toggleKoDlg" type="button">해석 보기</button>
+      </div>
+    </div>
   </header>
 
   <div class="swipe-stage" id="swipeStage">
@@ -369,8 +389,9 @@ try{
     <div class="msg" id="msg">불러오는 중…</div>
 
     <section id="s1" hidden>
-      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="togglePy" type="button">병음 보기</button><button class="all" id="toggleKoDlg" type="button">해석 보기</button><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
+      <h2><span class="n">1</span>대화 <span class="tools"><button class="all" id="playAll" type="button">전체 듣기</button></span></h2>
       <div id="dialogue"></div>
+      <p class="dlg-src" id="dlgSrc" hidden></p>
     </section>
 
     <section id="s3" hidden>
@@ -800,12 +821,32 @@ try{
     });
     $('dialogue').innerHTML = h;
     $('s1').hidden = !dlg.length;
+    /* 출처가 있는 날짜(드라마·유튜브 자막 발췌 등)는 대화 아래 조용한 한 줄로 */
+    var srcEl = $('dlgSrc');
+    if (srcEl){
+      var src = (iss.source && typeof iss.source === 'object') ? iss.source : null;
+      var srcTitle = src ? String(src.title || '').trim() : '';
+      var srcChannel = src ? String(src.channel || '').trim() : '';
+      var srcTs = src ? String(src.timestamp || '').trim() : '';
+      var srcUrl = src ? String(src.url || '').trim() : '';
+      var srcLink = /^https?:\/\//i.test(srcUrl);
+      var srcHref = srcLink ? ' href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer"' : '';
+      var srcParts = [];
+      if (srcTitle) srcParts.push(srcLink ? '<a' + srcHref + '>' + esc(srcTitle) + '</a>' : esc(srcTitle));
+      if (srcChannel) srcParts.push(srcLink && !srcTitle ? '<a' + srcHref + '>' + esc(srcChannel) + '</a>' : esc(srcChannel));
+      if (srcTs) srcParts.push(srcLink && !srcTitle && !srcChannel ? '<a' + srcHref + '><span class="ts">' + esc(srcTs) + '</span></a>' : '<span class="ts">' + esc(srcTs) + '</span>');
+      if (srcParts.length){
+        srcEl.innerHTML = '출처: ' + srcParts.join(' · ');
+        srcEl.hidden = false;
+      } else {
+        srcEl.innerHTML = '';
+        srcEl.hidden = true;
+      }
+    }
     Array.prototype.forEach.call($('dialogue').querySelectorAll('.pb'), function(b){
       b.onclick = function(){ playLine(+b.dataset.i, b); };
     });
     $('playAll').onclick = playAll;
-    $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); };
-    $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); };
     applyPinyinVis();
     applyKoVis();
 
@@ -1078,6 +1119,8 @@ try{
   }
 
   function initExtras(){
+    if ($('togglePy')) $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); };
+    if ($('toggleKoDlg')) $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); };
     if ($('calBtn')) $('calBtn').onclick = openCal;
     if ($('todayBtn')) $('todayBtn').onclick = function(){
       var target = (D && D.dates && D.dates[0] && D.dates[0].date) || latest;

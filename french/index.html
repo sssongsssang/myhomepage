@@ -202,7 +202,11 @@
   .tool-btn:active{transform:scale(.97)}
   .done-btn.on{background:var(--done-solid);border-color:var(--done-solid);color:var(--done-solid-fg)}
 
-  .lvl-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px}
+  .view-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px;flex-wrap:wrap;row-gap:4px}
+  .lvl-row{display:flex;align-items:center;gap:8px;padding:0;flex:0 1 auto;min-width:0}
+  .lvl-row[hidden]{display:none}
+  .dlg-tools{margin-left:auto;display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .dlg-tools .dtog{font-size:11px;padding:3px 8px}
   .lvl-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700;color:var(--fg)}
   .lvl-bars{display:inline-flex;align-items:center;gap:3px;height:12px}
   .lvl-bars i{display:block;width:11px;height:3px;border-radius:2px;background:var(--line)}
@@ -507,7 +511,14 @@
       </div>
       <button class="tool-btn done-btn" id="doneBtn" type="button">연습 완료</button>
     </div>
-    <div class="lvl-row" id="lvlRow" hidden></div>
+    <div class="view-row">
+      <div class="lvl-row" id="lvlRow" hidden></div>
+      <div class="dlg-tools">
+        <button class="dtog" id="toggleIpa" type="button">발음 보기</button>
+        <button class="dtog" id="toggleEnDlg" type="button">영문 보기</button>
+        <button class="dtog" id="toggleKoDlg" type="button">해석 보기</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -524,7 +535,7 @@
     <div>
       <section id="sec-dialogue">
         <h2><span class="n">1</span>대화
-          <span class="tools"><button class="dtog" id="toggleIpa" type="button">발음 보기</button><button class="dtog" id="toggleEnDlg" type="button">영문 보기</button><button class="dtog" id="toggleKoDlg" type="button">해석 보기</button><button class="dtog" id="playAll" type="button">전체 듣기</button></span>
+          <span class="tools"><button class="dtog" id="playAll" type="button">전체 듣기</button></span>
         </h2>
         <div class="section-body" id="dialogue"></div>
       </section>
@@ -1223,9 +1234,6 @@
         + '<svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg>'
         + '</button></div>';
     }).join("");
-    if ($("toggleIpa")) $("toggleIpa").onclick = function(){ showIpa = !showIpa; applyIpaVis(); };
-    if ($("toggleEnDlg")) $("toggleEnDlg").onclick = function(){ enDlgOpen = !enDlgOpen; applyDlgEnVis(); };
-    if ($("toggleKoDlg")) $("toggleKoDlg").onclick = function(){ koDlgOpen = !koDlgOpen; applyDlgKoVis(); };
     applyIpaVis();
     applyDlgEnVis();
     applyDlgKoVis();
@@ -1702,6 +1710,9 @@
   }
 
   function initExtras(){
+    if ($("toggleIpa")) $("toggleIpa").addEventListener("click", function(){ showIpa = !showIpa; applyIpaVis(); });
+    if ($("toggleEnDlg")) $("toggleEnDlg").addEventListener("click", function(){ enDlgOpen = !enDlgOpen; applyDlgEnVis(); });
+    if ($("toggleKoDlg")) $("toggleKoDlg").addEventListener("click", function(){ koDlgOpen = !koDlgOpen; applyDlgKoVis(); });
     if ($("calBtn")) $("calBtn").addEventListener("click", openCal);
     if ($("todayBtn")) $("todayBtn").addEventListener("click", function(){
       var target = (state.dates && state.dates[0] && state.dates[0].date) || "";
