@@ -221,7 +221,8 @@
   .cal-box{
     width:100%;max-width:380px;background:var(--bg);color:var(--fg);
     border-radius:16px;padding:16px;border:1px solid var(--line);
-    box-shadow:0 16px 40px rgba(0,0,0,.22)
+    box-shadow:0 16px 40px rgba(0,0,0,.22);
+    max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
   }
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
   .cal-title{font-size:15px;font-weight:700}
@@ -245,6 +246,37 @@
   /* 완료 칸은 회색 바탕을 유지하고 테두리로만 현재 선택을 표시 */
   .cal-cell.done.cur{background:var(--cal-done-bg);border:2px solid var(--fg);color:var(--cal-done-fg)}
   .cal-cell:disabled{color:var(--muted);opacity:.38;cursor:default}
+
+  /* 기록 백업 · 복원 (달력 모달 맨 아래) */
+  .bk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  .bk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .bk-title{font-size:12.5px;font-weight:700;color:var(--fg)}
+  .bk-sum{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .bk-btns{display:flex;gap:6px;margin-top:9px}
+  .bk-btn{
+    flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border-radius:10px;
+    border:1px solid var(--line);background:var(--chip);color:var(--fg);
+    font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer
+  }
+  .bk-btn:active{transform:scale(.97)}
+  .bk-btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .bk-panel{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .bk-panel[hidden]{display:none}
+  .bk-checks{display:flex;flex-wrap:wrap;gap:6px}
+  .bk-chk{
+    display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;
+    border-radius:999px;background:var(--chip);color:var(--fg);
+    font-size:12px;font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none
+  }
+  .bk-chk input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+  .bk-text{
+    width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg-soft);color:var(--fg);font:inherit;font-size:12px;line-height:1.45;
+    padding:8px 10px;resize:vertical
+  }
+  .bk-row{display:flex;gap:6px}
+  .bk-msg{margin:8px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .bk-msg:empty{display:none}
 
   /* 스와이프 무대: 리포트 본문만 잘라 낸다. 고스트가 헤더로 새지 않는다. */
   .swipe-stage{position:relative;overflow:hidden;isolation:isolate}
@@ -586,6 +618,30 @@
     <p class="cal-sub" id="calSub"></p>
     <div class="cal-wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="cal-grid" id="calGrid"></div>
+    <div class="bk" id="bkArea">
+      <div class="bk-head">
+        <span class="bk-title">기록 백업 · 복원</span>
+        <span class="bk-sum" id="bkSum"></span>
+      </div>
+      <div class="bk-btns">
+        <button class="bk-btn" id="bkCopy" type="button">백업 복사</button>
+        <button class="bk-btn" id="bkSave" type="button">파일 저장</button>
+        <button class="bk-btn" id="bkOpen" type="button" aria-expanded="false" aria-controls="bkPanel">복원하기</button>
+      </div>
+      <div class="bk-panel" id="bkPanel" hidden>
+        <div class="bk-checks" role="group" aria-label="복원할 항목">
+          <label class="bk-chk"><input type="checkbox" id="bkDoDone" checked>연습 완료</label>
+          <label class="bk-chk"><input type="checkbox" id="bkDoSet" checked>설정</label>
+        </div>
+        <textarea class="bk-text" id="bkText" rows="3" placeholder="백업 JSON을 여기에 붙여넣거나 ‘JSON 파일 고르기’를 누르세요" aria-label="백업 JSON 붙여넣기"></textarea>
+        <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+        <div class="bk-row">
+          <button class="bk-btn" id="bkPick" type="button">JSON 파일 고르기</button>
+          <button class="bk-btn primary" id="bkApply" type="button">복원 실행</button>
+        </div>
+      </div>
+      <p class="bk-msg" id="bkMsg" role="status" aria-live="polite"></p>
+    </div>
   </div>
 </div>
 
@@ -1176,6 +1232,7 @@
     var base = state.date || (state.dates[0] && state.dates[0].date) || defYM;
     calYM = base.slice(0, 7);
     $("calModal").hidden = false;
+    bkReset();
     renderCal();
   }
   function shiftCal(delta){
@@ -1908,7 +1965,235 @@
     viewEl.addEventListener("touchcancel", endSwipe, { passive: true });
   }
 
+  /* ---------- 기록 백업 · 복원 (달력 모달 맨 아래) ---------- */
+
+  var BK_APP = "french-brief";
+  var BK_FS = ["xsm", "sm", "md", "lg", "xl"];
+  var BK_GAP = ["normal", "tight", "xtight"];
+  var BK_KEYS = ["frb.fs", "frb.gap", "frb.rate", "frb.enOpen.v1", "frb.koOpen.v1"];
+
+  function bkCleanDone(){
+    var m = {};
+    Object.keys(doneMap || {}).forEach(function(k){
+      if (doneMap[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) m[k] = true;
+    });
+    return m;
+  }
+  function bkToday(){
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function bkBuild(){
+    var settings = {};
+    BK_KEYS.forEach(function(k){
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) {}
+      if (v !== null) settings[k] = v;
+    });
+    return {
+      app: BK_APP,
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      done: bkCleanDone(),
+      settings: settings
+    };
+  }
+  function bkUpdateSum(){
+    var el = $("bkSum");
+    if (el) el.textContent = "완료 " + Object.keys(bkCleanDone()).length + "일";
+  }
+  function bkMsg(t, warn){
+    var el = $("bkMsg");
+    if (!el) return;
+    el.textContent = t || "";
+    el.style.color = warn ? "var(--accent)" : "var(--muted)";
+  }
+  function bkShowPanel(open){
+    var p = $("bkPanel");
+    if (!p) return;
+    p.hidden = !open;
+    var b = $("bkOpen");
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function bkReset(){
+    bkShowPanel(false);
+    bkMsg("");
+    var ta = $("bkText");
+    if (ta) ta.value = "";
+    ["bkDoDone", "bkDoSet"].forEach(function(id){ var c = $(id); if (c) c.checked = true; });
+    bkUpdateSum();
+  }
+  function bkTextValue(){
+    return JSON.stringify(bkBuild(), null, 2);
+  }
+  function bkFileName(){
+    return "fr-backup-" + bkToday() + ".json";
+  }
+  function bkShowManual(text, msg){
+    bkShowPanel(true);
+    var ta = $("bkText");
+    if (ta){
+      ta.value = text;
+      try { ta.focus(); ta.select(); } catch (e) {}
+    }
+    bkMsg(msg, true);
+  }
+  function bkCopied(){
+    bkMsg("복사됨");
+    note("복사됨");
+  }
+  function bkCopyFallback(text){
+    var ta = $("bkText"), ok = false;
+    if (ta){
+      var prev = ta.value;
+      try { ta.value = text; ta.focus(); ta.select(); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) ta.value = prev;
+      try { ta.blur(); } catch (e) {}
+    }
+    if (ok) bkCopied();
+    else bkShowManual(text, "자동 복사가 안 됐어요. 아래 내용을 눌러 직접 복사해 주세요.");
+  }
+  function bkCopy(){
+    var text = bkTextValue();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(bkCopied, function(){ bkCopyFallback(text); });
+    } else bkCopyFallback(text);
+  }
+  function bkDownload(){
+    var text = bkTextValue();
+    var name = bkFileName();
+    try {
+      var blob = new Blob([text], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+      }, 1500);
+      bkMsg(name + " 파일로 저장했어요.");
+    } catch (e) {
+      bkShowManual(text, "파일 저장이 안 돼서 아래 내용을 보여 드려요. 직접 복사해 주세요.");
+    }
+  }
+  function bkParse(text){
+    var raw = String(text == null ? "" : text).trim();
+    if (!raw) return { error: "복원할 백업 내용이 없어요. 붙여넣거나 JSON 파일을 골라 주세요." };
+    var obj;
+    try { obj = JSON.parse(raw); } catch (e) { return { error: "JSON 형식이 아니에요. 백업 내용을 그대로 붙여넣어 주세요." }; }
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return { error: "백업 데이터를 읽지 못했어요." };
+    if (obj.app && obj.app !== BK_APP) return { error: "다른 앱의 백업이에요. 프랑스어 리포트 백업만 복원할 수 있어요." };
+    var res = { done: null, settings: {} };
+    if ("done" in obj){
+      var m = {}, d = obj.done;
+      if (Array.isArray(d)){
+        d.forEach(function(k){ if (typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k)) m[k] = true; });
+        res.done = m;
+      } else if (d && typeof d === "object"){
+        Object.keys(d).forEach(function(k){ if (d[k] && /^\d{4}-\d{2}-\d{2}$/.test(k)) m[k] = true; });
+        res.done = m;
+      } else res.done = {};
+    }
+    if (obj.settings && typeof obj.settings === "object" && !Array.isArray(obj.settings)){
+      Object.keys(obj.settings).forEach(function(k){
+        if (BK_KEYS.indexOf(k) < 0) return;
+        var v = String(obj.settings[k]);
+        if (k === "frb.fs" && BK_FS.indexOf(v) < 0) return;
+        if (k === "frb.gap" && BK_GAP.indexOf(v) < 0) return;
+        if (k === "frb.rate" && v !== "0.75" && v !== "1") return;
+        if ((k === "frb.enOpen.v1" || k === "frb.koOpen.v1") && v !== "0" && v !== "1") return;
+        res.settings[k] = v;
+      });
+    }
+    var legacy = !("done" in obj) && !("settings" in obj);
+    if (legacy){
+      var ks = Object.keys(obj);
+      var allDates = ks.length > 0 && ks.every(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); });
+      if (!allDates) return { error: "백업 데이터를 알아보지 못했어요." };
+      var lm = {};
+      ks.forEach(function(k){ if (obj[k]) lm[k] = true; });
+      res.done = lm;
+    }
+    if (res.done === null && !Object.keys(res.settings).length)
+      return { error: "백업 데이터를 알아보지 못했어요." };
+    return res;
+  }
+  function bkApplySetting(k, v){
+    try { localStorage.setItem(k, v); } catch (e) {}
+    if (k === "frb.fs"){
+      var i = FS_VALS.indexOf(v);
+      if (i >= 0) applyFs(i);
+    } else if (k === "frb.gap"){
+      setGap(v);
+    } else if (k === "frb.rate"){
+      setRate(v === "0.75" ? 0.75 : 1);
+    } else if (k === "frb.enOpen.v1"){
+      setEnOpen(v === "1");
+    } else if (k === "frb.koOpen.v1"){
+      setKoOpen(v === "1");
+    }
+  }
+  function bkRestore(){
+    var b = bkParse($("bkText") ? $("bkText").value : "");
+    if (b.error){ bkMsg(b.error, true); return; }
+    var doDone = !$("bkDoDone") || $("bkDoDone").checked;
+    var doSet = !$("bkDoSet") || $("bkDoSet").checked;
+    if (!doDone && !doSet){ bkMsg("복원할 항목을 하나 이상 선택해 주세요.", true); return; }
+    var parts = [];
+    if (doDone && b.done !== null){
+      var n = Object.keys(b.done).length;
+      if (n){
+        Object.keys(b.done).forEach(function(k){ if (!doneMap[k]) doneMap[k] = true; });
+        saveDone();
+        renderDoneBtn();
+        renderDates();
+        renderCal();
+        parts.push("완료 " + n + "일치 복원됨");
+      }
+    }
+    if (doSet){
+      var sk = Object.keys(b.settings);
+      sk.forEach(function(k){ bkApplySetting(k, b.settings[k]); });
+      if (sk.length) parts.push("설정 " + sk.length + "개 복원됨");
+    }
+    if (!parts.length){ bkMsg("체크한 항목에 해당하는 내용이 백업에 없어요.", true); return; }
+    var msg = parts.join(" · ");
+    bkMsg(msg);
+    note(msg);
+    bkUpdateSum();
+  }
+  function initBackup(){
+    if ($("bkCopy")) $("bkCopy").addEventListener("click", bkCopy);
+    if ($("bkSave")) $("bkSave").addEventListener("click", bkDownload);
+    if ($("bkOpen")) $("bkOpen").addEventListener("click", function(){
+      var p = $("bkPanel");
+      if (!p) return;
+      bkShowPanel(p.hidden);
+      bkMsg("");
+    });
+    if ($("bkPick")) $("bkPick").addEventListener("click", function(){ if ($("bkFile")) $("bkFile").click(); });
+    if ($("bkFile")) $("bkFile").addEventListener("change", function(){
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var self = this;
+      var fr = new FileReader();
+      fr.onload = function(){
+        var ta = $("bkText");
+        if (ta) ta.value = String(fr.result || "");
+        bkMsg("파일을 읽었어요. 복원할 항목을 확인하고 ‘복원 실행’을 눌러 주세요.");
+      };
+      fr.onerror = function(){ bkMsg("파일을 읽지 못했어요.", true); };
+      fr.readAsText(f);
+      try { self.value = ""; } catch (e) {}
+    });
+    if ($("bkApply")) $("bkApply").addEventListener("click", bkRestore);
+  }
+
   /* start */
+  initBackup();
   initFs();
   initRate();
   initGap();
