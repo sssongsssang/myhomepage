@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=44">
+  <link rel="manifest" href="manifest.webmanifest?v=45">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -4628,11 +4628,8 @@
       if (dA) dA.classList.toggle('lit', on.A);
       if (dB) dB.classList.toggle('lit', on.B);
       if (dC) dC.classList.toggle('lit', on.C);
-      document.querySelectorAll('.mbtn[data-hw]').forEach((b) => {
-        const w = b.dataset.hw;
-        const hit = w === 'AB' ? (on.A && on.B) : !!on[w];
-        b.classList.toggle('mctrl-press', hit);
-      });
+      /* v45: 직접 조작 패널의 'A 짧게/A 길게'·'B 짧게/B 길게' 동시 점등 버그 제거 —
+         패널 버튼(mctrl-press)은 여기서 data-hw(A/B)로 묶어 켜지 않는다. 누른 그 버튼 1개만 mBtnApply()가 1:1로 칠한다. */
     }
     function lightHardware(which) { hwLit = which || null; hwApply(); }
     function pressHardware(which) { hwPress = which || null; hwApply(); }
@@ -5708,19 +5705,36 @@
 
     /* ── v43: 직접 조작 패널 버튼 — 짧게=1탭 1동작(+0.2s 탭 플래시) · 길게=1.3s 홀드 상태·진행 피드백 후 정확히 1회 실행 ──
        · 이전에 진행 중인 홀드 타이머·플래시가 있으면 항상 먼저 깔끔히 정리(cancel)한 뒤 새 동작만 실행한다
-       · 같은 버튼의 고스트(중복) 클릭은 140ms 안에 무시 — 한 번의 탭에서 짧게/길게가 섞이거나 A·B가 함께 실행되지 않는다 */
+       · 같은 버튼의 고스트(중복) 클릭은 140ms 안에 무시 — 한 번의 탭에서 짧게/길게가 섞이거나 A·B가 함께 실행되지 않는다
+       · v45: 패널 버튼 점등(mctrl-press)은 data-hw(A/B)가 아니라 버튼 고유 키(동작:짧게/길게)로 딱 1개만 —
+         'A 짧게'/'A 길게', 'B 짧게'/'B 길게'가 어떤 경로로도 동시에 켜지지 않는다(1:1) */
     const M_HOLD_MS = 1300, M_FLASH_MS = 200, M_TAP_DEDUPE_MS = 140;
-    let mHoldTimer = null, mHoldBtn = null, mHoldEl = null, mFlashTimer = null;
+    let mHoldTimer = null, mHoldBtn = null, mHoldEl = null, mHoldKey = null, mFlashTimer = null, mFlashKey = null;
+    let mBtnLit = null;   /* v45: 지금 골드로 켜져 있는 패널 버튼 딱 1개의 키 — 'A:0'(A 짧게) · 'A:1'(A 길게) · 'B:0' · 'B:1' · 'AB:0' */
     const mLastTapAt = {};
+    function mBtnKey(el) { return el ? (el.dataset.act + ':' + el.dataset.long) : null; }
+    function mBtnApply() {
+      document.querySelectorAll('#manualPanel .mbtn[data-hw]').forEach((b) => {
+        b.classList.toggle('mctrl-press', mBtnLit !== null && mBtnKey(b) === mBtnLit);
+      });
+    }
     function cancelManualHold() {
       if (mHoldTimer) { clearTimeout(mHoldTimer); mHoldTimer = null; }
       if (mHoldEl) { mHoldEl.classList.remove('holding'); mHoldEl.style.removeProperty('--hold-ms'); mHoldEl = null; }
       if (mHoldBtn) { mHoldBtn = null; pressHardware(null); }
       document.querySelectorAll('#manualPanel .mbtn.holding').forEach((b) => { b.classList.remove('holding'); b.style.removeProperty('--hold-ms'); });
+      if (mHoldKey !== null) {
+        if (mBtnLit === mHoldKey) { mBtnLit = null; mBtnApply(); }
+        mHoldKey = null;
+      }
     }
     function cancelManualFlash() {
       if (mFlashTimer) { clearTimeout(mFlashTimer); mFlashTimer = null; }
       document.querySelectorAll('#manualPanel .mbtn.tapflash').forEach((b) => b.classList.remove('tapflash'));
+      if (mFlashKey !== null) {
+        if (mBtnLit === mFlashKey) { mBtnLit = null; mBtnApply(); }
+        mFlashKey = null;
+      }
       if (!mHoldBtn) pressHardware(null);
     }
     function mManualShort(btn, el) {
@@ -5730,11 +5744,18 @@
       if (now - (mLastTapAt[key] || 0) < M_TAP_DEDUPE_MS) return;   /* 고스트 클릭 중복 방지 — 1탭 1동작 */
       mLastTapAt[key] = now;
       const target = el || document.querySelector('#manualPanel .mbtn[data-act="' + btn + '"][data-long="0"]');
+      const bkey = mBtnKey(target);
       pressHardware(btn);
-      if (target) { target.classList.remove('tapflash'); void target.offsetWidth; target.classList.add('tapflash'); }
+      if (target) {
+        mBtnLit = bkey; mBtnApply();   /* v45: 이 버튼 1개만 0.2s 골드 점등 */
+        target.classList.remove('tapflash'); void target.offsetWidth; target.classList.add('tapflash');
+      }
+      mFlashKey = bkey;
       mFlashTimer = setTimeout(() => {
         mFlashTimer = null;
         document.querySelectorAll('#manualPanel .mbtn.tapflash').forEach((b) => b.classList.remove('tapflash'));
+        if (bkey !== null && mBtnLit === bkey) { mBtnLit = null; mBtnApply(); }
+        mFlashKey = null;
         pressHardware(null);
       }, M_FLASH_MS);
       mPress(btn, false);
@@ -5746,16 +5767,19 @@
       if (now - (mLastTapAt[key] || 0) < M_TAP_DEDUPE_MS) return;
       mLastTapAt[key] = now;
       const target = el || document.querySelector('#manualPanel .mbtn[data-act="' + btn + '"][data-long="1"]');
+      const bkey = mBtnKey(target);
       pressHardware(btn);
       if (target) {
         target.classList.remove('holding'); void target.offsetWidth;
         target.style.setProperty('--hold-ms', M_HOLD_MS + 'ms');
         target.classList.add('holding');
+        mBtnLit = bkey; mBtnApply();   /* v45: 이 길게 버튼 1개만 1.3s 골드 점등 */
       }
-      mHoldBtn = btn; mHoldEl = target;
+      mHoldBtn = btn; mHoldEl = target; mHoldKey = bkey;
       mHoldTimer = setTimeout(() => {
-        mHoldTimer = null; mHoldBtn = null;
+        mHoldTimer = null; mHoldBtn = null; mHoldKey = null;
         if (mHoldEl) { mHoldEl.classList.remove('holding'); mHoldEl.style.removeProperty('--hold-ms'); mHoldEl = null; }
+        if (bkey !== null && mBtnLit === bkey) { mBtnLit = null; mBtnApply(); }
         pressHardware(null);
         mPress(btn, true);   /* 길게 동작 — 정확히 1회 */
       }, M_HOLD_MS);
@@ -5772,6 +5796,22 @@
       if (now - (mLastTapAt[key] || 0) < M_TAP_DEDUPE_MS) return;
       mLastTapAt[key] = now;
       pressHardware(btn);
+      /* v45: 핫스팟 길게 판정(>=600ms) → 패널에서는 '길게' 버튼 딱 1개만 1.3s 홀드 피드백(짧게 버튼 변화 0) */
+      const target = document.querySelector('#manualPanel .mbtn[data-act="' + btn + '"][data-long="1"]');
+      const bkey = mBtnKey(target);
+      if (target) {
+        target.classList.remove('holding'); void target.offsetWidth;
+        target.style.setProperty('--hold-ms', M_HOLD_MS + 'ms');
+        target.classList.add('holding');
+        mBtnLit = bkey; mBtnApply();
+        mHoldBtn = btn; mHoldEl = target; mHoldKey = bkey;
+        mHoldTimer = setTimeout(() => {
+          mHoldTimer = null; mHoldBtn = null; mHoldKey = null;
+          if (mHoldEl) { mHoldEl.classList.remove('holding'); mHoldEl.style.removeProperty('--hold-ms'); mHoldEl = null; }
+          if (bkey !== null && mBtnLit === bkey) { mBtnLit = null; mBtnApply(); }
+          pressHardware(null);
+        }, M_HOLD_MS);
+      }
       mPress(btn, true);
     }
     /* 버튼 — 용두 0단 */
