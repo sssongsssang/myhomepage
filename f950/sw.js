@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v52';
+const CACHE_NAME = 'attesa-f950-v53';
 const ASSETS = [
   './',
   './index.html',
@@ -58,13 +58,25 @@ const ASSETS = [
   './ro-lume-dial.webp',
   './ro-lume-hand-hour.webp',
   './ro-lume-hand-minute.webp',
-  './manifest.webmanifest?v=52'
+  './car-body.webp',
+  './car-hand-hour.webp',
+  './car-hand-minute.webp',
+  './car-hand-chrono.webp',
+  './car-hand-c30.webp',
+  './car-hand-c12.webp',
+  './car-hand-sec6.webp',
+  './car-hub.webp',
+  './car-lume-dial.webp',
+  './car-lume-hand-hour.webp',
+  './car-lume-hand-minute.webp',
+  './manifest.webmanifest?v=53'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS).catch(() => {}))
+      /* v53: 개별 캐싱(Promise.allSettled) — 에셋 1개가 누락·실패해도 나머지는 모두 캐시에 들어간다 */
+      .then((cache) => Promise.allSettled(ASSETS.map((u) => cache.add(u))))
       .then(() => self.skipWaiting())
   );
 });
@@ -72,7 +84,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      /* v53: 같은 origin 의 다른 앱(chinese/·french/·osaka/ 등) 캐시는 건드리지 않는다 — 이 앱 접두사만 정리 */
+      Promise.all(keys.filter((k) => k.startsWith('attesa-f950-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
