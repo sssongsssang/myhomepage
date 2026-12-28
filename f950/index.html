@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=47">
+  <link rel="manifest" href="manifest.webmanifest?v=48">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -2869,7 +2869,8 @@
       border-radius: 10px;
     }
     #sheetGuide .live-pill {
-      width: 76px; height: 17px; padding: 0 5px; gap: 3px;
+      /* v48: 고정 76px(글자 대비 과폭) → 내용 기반 + 컴팩트 min-width 52px(LIVE·완료·Done·完了 동일 폭, MANUAL만 자연 확장) */
+      width: auto; min-width: 52px; height: 17px; padding: 0 8px; gap: 3px;
       color: #f0ede6 !important;
       background: rgba(240,237,230,.12) !important;
       border: 1px solid rgba(240,237,230,.28) !important;
@@ -2887,7 +2888,8 @@
     }
     #sheetGuide .mode-switch {
       height: 26px; min-height: 26px; max-height: 26px; flex: 0 0 26px;
-      margin: 0 0 4px; padding: 2px; gap: 4px; overflow: hidden;
+      /* v48: 왼쪽 안쪽 여백 2→10px — LIVE 알약과 같은 왼쪽 기준선(바깥 테두리 안쪽 10px)에서 자동 시연/직접 조작 시작 */
+      margin: 0 0 4px; padding: 2px 2px 2px 10px; gap: 4px; overflow: hidden;
       border: 1px solid rgba(255,255,255,.14) !important;
       background: #1a1e24 !important;
       box-shadow: none !important;
