@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v49';
+const CACHE_NAME = 'attesa-f950-v50';
 const ASSETS = [
   './',
   './index.html',
@@ -50,7 +50,7 @@ const ASSETS = [
   './moon-lume-dial.webp',
   './moon-lume-hand-hour.webp',
   './moon-lume-hand-minute.webp',
-  './manifest.webmanifest?v=49'
+  './manifest.webmanifest?v=50'
 ];
 
 self.addEventListener('install', (e) => {

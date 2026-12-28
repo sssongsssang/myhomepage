@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=49">
+  <link rel="manifest" href="manifest.webmanifest?v=50">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3129,38 +3129,24 @@
     #sheetGuide.manual-mode #manualPanel .mctl-btns2 .mbtn-m { min-height: 32px; height: 32px; max-height: 32px; padding: 0 4px; }
 
     /* ══════════════════════════════════════════════════════════
-       v49 — GUIDE 시연(자동 시연·직접 조작) 중에만 시계 바늘 '샴페인 골드 후광'
-       · 쇼케이스(히어로) 평소 화면은 100% 실사 그대로 — body.view-guide일 때만 적용
-       · 샴페인 골드 틴트(sepia→saturate→brightness) + 은은한 후광(#f6e0b4 / #e9cfa4)
+       v50 — GUIDE 시연(자동 시연·직접 조작) + 조작(ADJUST) 화면에서만 '초침' 화이트 후광
+       · 쇼케이스(히어로) 평소 화면·CARE 화면은 100% 실사 그대로 — body.view-guide / body.view-adjust일 때만 적용
+       · 대상은 초침 1개만: #mainSecHand(F950) · #spbSecHand(SPB143) · #subSecHand(Submariner) · #moonChronoHand(Moonwatch)
+         시침·분침·서브다이얼/크로노 카운터 침은 원본 그대로 (v49 샴페인 골드 틴트·후광 제거)
+       · 화이트 계열 밝기 강조 + 화이트 후광(과한 네온 번짐 없이 또렷하게)
        · 야광(.lume) 중에는 후광 OFF — 기존 야광색 우선
        ══════════════════════════════════════════════════════════ */
-    body.view-guide .hero-section:not(.lume) #mainHourHand,
-    body.view-guide .hero-section:not(.lume) #mainMinHand,
     body.view-guide .hero-section:not(.lume) #mainSecHand,
-    body.view-guide .hero-section:not(.lume) #spbHourHand,
-    body.view-guide .hero-section:not(.lume) #spbMinHand,
     body.view-guide .hero-section:not(.lume) #spbSecHand,
-    body.view-guide .hero-section:not(.lume) #subHourHand,
-    body.view-guide .hero-section:not(.lume) #subMinHand,
     body.view-guide .hero-section:not(.lume) #subSecHand,
-    body.view-guide .hero-section:not(.lume) #moonHourHand,
-    body.view-guide .hero-section:not(.lume) #moonMinHand,
     body.view-guide .hero-section:not(.lume) #moonChronoHand,
-    body.view-guide .hero-section:not(.lume) #moonSecHand,
-    body.view-guide .hero-section:not(.lume) #moonMinCounterHand,
-    body.view-guide .hero-section:not(.lume) #moonHourCounterHand {
-      filter: sepia(.85) saturate(1.6) brightness(1.12)
-              drop-shadow(0 0 5px rgba(246,224,180,.95))
-              drop-shadow(0 0 14px rgba(233,207,164,.82));
-    }
-    /* F950 서브다이얼 3침(9시·6시·3시)은 작아서 후광을 한 단계 은은하게 — 다이얼 글자 번짐 방지 */
-    body.view-guide .hero-section:not(.lume) #sub9Hand,
-    body.view-guide .hero-section:not(.lume) #sub6HourHand,
-    body.view-guide .hero-section:not(.lume) #sub6MinHand,
-    body.view-guide .hero-section:not(.lume) #sub3Hand {
-      filter: sepia(.85) saturate(1.6) brightness(1.12)
-              drop-shadow(0 0 3px rgba(246,224,180,.95))
-              drop-shadow(0 0 8px rgba(233,207,164,.80));
+    body.view-adjust .hero-section:not(.lume) #mainSecHand,
+    body.view-adjust .hero-section:not(.lume) #spbSecHand,
+    body.view-adjust .hero-section:not(.lume) #subSecHand,
+    body.view-adjust .hero-section:not(.lume) #moonChronoHand {
+      filter: brightness(1.22) contrast(1.08)
+              drop-shadow(0 0 3px rgba(255,255,255,.95))
+              drop-shadow(0 0 9px rgba(226,232,240,.78));
     }
   </style>
 </head>
