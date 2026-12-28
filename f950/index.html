@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=55">
+  <link rel="manifest" href="manifest.webmanifest?v=56">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3341,6 +3341,83 @@
       #sheetAdjust .adj-grid { padding: 6px 0 6px; }
       #sheetAdjust .dc-title { margin: 7px 0 5px; }
     }
+
+    /* ══════════════════════════════════════════════════════════════
+       v56 (2026-12-28): 6종 실동작 시계 라벨 알약 크기·디자인 100% 통일
+       - .watch-zoom-wrap 모델별 배율(k)을 JS가 --tag-inv-scale(1/k)로 역보정 →
+         GUIDE·ADJUST 1x에서 6종 모두 화면 표시 22px 높이 · 11px 글씨 · 1px 테두리
+       - 평소: 매트 다크 캡슐 + 얇은 실버 테두리 + 아이보리 글씨 (Bezel·Crown·A·B 동일)
+       - 활성(시연·터치 중)에만 샴페인 골드 테두리·글씨로 점등
+       ══════════════════════════════════════════════════════════════ */
+    .watch-zoom-wrap { --tag-inv-scale: 1; }
+    .hw-tag,
+    .hw-tag.gold, .hw-tag.silver, .hw-tag.wide, .hw-tag.crown-label {
+      box-sizing: border-box !important;
+      width: auto;
+      min-width: 22px !important;
+      height: 22px !important;
+      padding: 0 9px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(196, 204, 214, 0.58) !important;
+      background: linear-gradient(180deg, rgba(40, 44, 51, 0.94) 0%, rgba(22, 25, 30, 0.96) 100%) !important;
+      color: #eef1f4 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.2px !important;
+      line-height: 1 !important;
+      text-shadow: none !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+      transform: translate(-50%, -50%) scale(var(--tag-inv-scale, 1)) !important;
+      transform-origin: 50% 50% !important;
+      white-space: nowrap !important;
+      transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .hw-tag.tag-single { width: 22px !important; padding: 0 !important; }
+    .hw-tag.lit {
+      border: 1px solid rgba(244, 218, 168, 0.95) !important;
+      background: linear-gradient(180deg, rgba(56, 47, 33, 0.96) 0%, rgba(30, 26, 20, 0.97) 100%) !important;
+      color: #f6e3bf !important;
+      box-shadow: 0 0 12px rgba(240, 200, 130, 0.50), inset 0 1px 0 rgba(255, 240, 210, 0.18), 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    /* v56: 핫스팟 원 — 평소 대기 상태는 완전 투명(테두리·배경·이중 링 후광 0, 터치 영역은 그대로) */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn,
+    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown {
+      color: transparent !important;
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    body.view-adjust .hw-btn::before, body.view-guide .hw-btn::before {
+      display: none !important;
+      background: none !important;
+      opacity: 0 !important;
+    }
+    /* 시연 중 · 직접 누른 그 버튼 1개에만 선명한 샴페인 골드 링 + 은은한 글로우 */
+    body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
+    body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active,
+    body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
+    body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active {
+      background: radial-gradient(circle at 50% 46%, rgba(246, 222, 174, 0.30) 0%, rgba(232, 200, 140, 0.16) 70%, rgba(232, 200, 140, 0.10) 100%) !important;
+      border-color: rgba(250, 228, 186, 0.98) !important;
+      box-shadow: 0 0 10px rgba(240, 208, 150, 0.62), 0 0 22px rgba(232, 186, 116, 0.30), inset 0 0 7px rgba(240, 214, 166, 0.22) !important;
+    }
+    body.view-adjust .hw-btn.lit::before, body.view-guide .hw-btn.lit::before,
+    body.view-adjust .hw-btn:active::before, body.view-guide .hw-btn:active::before {
+      display: block !important;
+      opacity: 1 !important;
+      background: radial-gradient(circle, rgba(240, 208, 150, 0.03) 0%, rgba(240, 208, 150, 0.08) 42%, rgba(240, 210, 156, 0.28) 56%, rgba(236, 198, 132, 0.15) 68%, rgba(232, 192, 128, 0.05) 84%, rgba(232, 192, 128, 0) 100%) !important;
+    }
+    /* 활성 SVG 글로우 링도 샴페인 골드로 통일 */
+    .hw-glow.on { stroke: #eed2a0 !important; fill: rgba(238, 210, 160, 0.15) !important; }
+    /* 가로 2분할(780×360)에서는 왼쪽 시계 칸이 좁아 알약이 시트에 잘리므로 알약 라벨 숨김 (활성 링·터치·시트 라벨로 안내) */
+    @media (orientation: landscape) and (max-height: 520px) {
+      body.view-guide .hw-tag, body.view-adjust .hw-tag { display: none !important; }
+      body.view-guide .hw-leader-group, body.view-guide .spb-leader-group,
+      body.view-adjust .hw-leader-group, body.view-adjust .spb-leader-group { display: none !important; }
+    }
   </style>
 </head>
 <body class="view-list">
@@ -3492,8 +3569,8 @@
 
             <!-- v31: B·A 핫스팟 지시선 (발광 링 가장자리 → 원형 배지 가장자리). B=샴페인 골드 / A=실버 그레이 -->
             <g id="hwLeaders" class="hw-leader-group">
-              <line id="hwLeaderB" class="hw-leader gold" x1="1011.8" y1="389.6" x2="1070.5" y2="363.0" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
-              <line id="hwLeaderA" class="hw-leader silver" x1="1012.5" y1="970.9" x2="1071.7" y2="996.1" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              <line id="hwLeaderB" class="hw-leader gold" x1="1011.8" y1="389.6" x2="1088" y2="355.1" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              <line id="hwLeaderA" class="hw-leader silver" x1="1012.5" y1="970.9" x2="1089" y2="1003.5" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
             </g>
             <!-- 우측 하드웨어 B(2시)/용두(3시)/A(4시) 시각화 인디케이터 -->
             <g id="hwVisB" class="hw-ind" transform="translate(0,0)">
@@ -3585,9 +3662,9 @@
             <button id="hotA" class="hw-btn" style="left:88.7%; top:63.3%;" aria-label="A버튼 (4시) 짧게=수신 결과, 길게=초고속 수신" data-i18n-aria="ariaHotA">A</button>
           </div>
         </div>
-          <span class="hw-tag silver f950-only ab-tag" id="tagB" style="left:107.3%; top:22.4%;">B</span>
-          <span class="hw-tag silver crown-label f950-only" style="left:115.6%; top:45.8%;">Crown</span>
-          <span class="hw-tag silver f950-only ab-tag" id="tagA" style="left:107.4%; top:69.0%;">A</span>
+          <span class="hw-tag silver f950-only ab-tag tag-single" id="tagB" data-hot="hotB" style="left:107.3%; top:22.4%;">B</span>
+          <span class="hw-tag silver crown-label f950-only" id="tagCrown" data-hot="hotCrown" style="left:124.46%; top:45.8%;">Crown</span>
+          <span class="hw-tag silver f950-only ab-tag tag-single" id="tagA" data-hot="hotA" style="left:107.4%; top:69.0%;">A</span>
           <div class="watch-stage spb-stage" id="spbStage">
             <img class="spb-base" src="spb143-body.webp" alt="Seiko Prospex SPB143" fetchpriority="high" decoding="sync">
             <img class="spb-lume-dial" src="spb143-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
@@ -3614,7 +3691,7 @@
               <circle id="spbGlowBezel" class="hw-glow" cx="833" cy="478" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="spbGlowCrown" class="hw-glow" cx="990" cy="698.5" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
               <g id="spbHwLeaders" class="spb-leader-group">
-                <line id="spbLeaderBezel" class="hw-leader gold" x1="904.9" y1="445.4" x2="963.1" y2="418.9" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="spbLeaderBezel" class="hw-leader gold" x1="911" y1="477.8" x2="975" y2="477.8" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
             <div class="spb-wind-glow" aria-hidden="true"></div>
@@ -3623,8 +3700,8 @@
               <button id="spbHotBezel" class="hw-btn" style="left:78.6%; top:32.2%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
               <button id="spbHotCrown" class="hw-btn crown" style="left:93.4%; top:47.1%;" aria-label="용두 (3시): 짧게=1단 날짜 조정, 길게=2단 시각 조정" data-i18n-aria="ariaHotCrownSpb"></button>
             </div>
-            <span class="hw-tag gold wide spb-only" style="left:97.2%; top:26.2%;">Bezel</span>
-            <span class="hw-tag silver crown-label spb-only" style="left:114.2%; top:47.1%;">Crown</span>
+            <span class="hw-tag gold wide spb-only" id="spbTagBezel" data-hot="spbHotBezel" style="left:103.63%; top:32.2%;">Bezel</span>
+            <span class="hw-tag silver crown-label spb-only" id="spbTagCrown" data-hot="spbHotCrown" style="left:120.54%; top:47.1%;">Crown</span>
           </div>
           <div class="watch-stage sub-stage" id="subStage">
             <img class="sub-base" src="sub-body.webp" alt="Rolex Submariner Date 126610LN" fetchpriority="high" decoding="sync">
@@ -3652,7 +3729,7 @@
               <circle id="subGlowBezel" class="hw-glow" cx="792" cy="506" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="subGlowCrown" class="hw-glow" cx="909" cy="690" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
               <g id="subHwLeaders" class="spb-leader-group">
-                <line id="subLeaderBezel" class="hw-leader gold" x1="863" y1="471" x2="920" y2="443" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="subLeaderBezel" class="hw-leader gold" x1="869" y1="506" x2="924" y2="506" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
             <div class="sub-wind-glow" aria-hidden="true"></div>
@@ -3660,8 +3737,8 @@
               <button id="subHotBezel" class="hw-btn" style="left:74.7%; top:34.1%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
               <button id="subHotCrown" class="hw-btn crown" style="left:85.8%; top:46.5%;" aria-label="용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정" data-i18n-aria="ariaHotCrownSub"></button>
             </div>
-            <span class="hw-tag gold wide sub-only" style="left:97.2%; top:26.2%;">Bezel</span>
-            <span class="hw-tag silver crown-label sub-only" style="left:106.0%; top:46.5%;">Crown</span>
+            <span class="hw-tag gold wide sub-only" id="subTagBezel" data-hot="subHotBezel" style="left:95.97%; top:34.1%;">Bezel</span>
+            <span class="hw-tag silver crown-label sub-only" id="subTagCrown" data-hot="subHotCrown" style="left:108.84%; top:46.5%;">Crown</span>
           </div>
 
           <div class="watch-stage moon-stage" id="moonStage">
@@ -3699,9 +3776,9 @@
               <button id="moonHotCrown" class="hw-btn crown" style="left:83.6%; top:47.2%;" aria-label="용두 (3시): 0단 수동 와인딩 · 1단 시각 설정" data-i18n-aria="ariaHotMoonCrown"></button>
               <button id="moonHotB" class="hw-btn" style="left:80.8%; top:57.4%;" aria-label="B 푸셔 (4시): 크로노그래프 리셋" data-i18n-aria="ariaHotMoonB"></button>
             </div>
-            <span class="hw-tag silver moon-only" id="moonTagA" style="left:96.5%; top:36.0%;">A</span>
-            <span class="hw-tag silver crown-label moon-only" style="left:103.5%; top:46.0%;">Crown</span>
-            <span class="hw-tag silver moon-only" id="moonTagB" style="left:96.5%; top:57.5%;">B</span>
+            <span class="hw-tag silver moon-only tag-single" id="moonTagA" data-hot="moonHotA" style="left:96.23%; top:37.3%;">A</span>
+            <span class="hw-tag silver crown-label moon-only" id="moonTagCrown" data-hot="moonHotCrown" style="left:106.77%; top:47.2%;">Crown</span>
+            <span class="hw-tag silver moon-only tag-single" id="moonTagB" data-hot="moonHotB" style="left:96.23%; top:57.4%;">B</span>
           </div>
 
           <div class="watch-stage ro-stage" id="roStage">
@@ -3727,7 +3804,7 @@
             <div class="spb-hotspots">
               <button id="roHotCrown" class="hw-btn crown" style="left:94.4%; top:47.6%;" aria-label="용두 (3시): 0단 잠금 · 1단 수동 와인딩 · 2단 날짜 · 3단 시각" data-i18n-aria="ariaHotCrownRoyal"></button>
             </div>
-            <span class="hw-tag silver crown-label ro-only" style="left:106.5%; top:46.6%;">Crown</span>
+            <span class="hw-tag silver crown-label ro-only" id="roTagCrown" data-hot="roHotCrown" style="left:122.35%; top:47.6%;">Crown</span>
           </div>
 
           <div class="watch-stage car-stage" id="carStage">
@@ -3766,9 +3843,9 @@
               <button id="carHotCrown" class="hw-btn crown" style="left:87.2%; top:46.8%;" aria-label="용두 (3시): 0단 와인딩 · 1단 날짜 · 2단 시각" data-i18n-aria="ariaHotCarCrown"></button>
               <button id="carHotB" class="hw-btn" style="left:86.0%; top:60.4%;" aria-label="B 푸셔 (4시): 크로노그래프 리셋" data-i18n-aria="ariaHotCarB"></button>
             </div>
-            <span class="hw-tag silver car-only" id="carTagA" style="left:94.5%; top:32.0%;">A</span>
-            <span class="hw-tag silver crown-label car-only" id="carTagC" style="left:102.0%; top:46.0%;">Crown</span>
-            <span class="hw-tag silver car-only" id="carTagB" style="left:94.5%; top:59.5%;">B</span>
+            <span class="hw-tag silver car-only tag-single" id="carTagA" data-hot="carHotA" style="left:101.95%; top:33.3%;">A</span>
+            <span class="hw-tag silver crown-label car-only" id="carTagC" data-hot="carHotCrown" style="left:111.34%; top:46.8%;">Crown</span>
+            <span class="hw-tag silver car-only tag-single" id="carTagB" data-hot="carHotB" style="left:101.95%; top:60.4%;">B</span>
           </div>
           </div>
           <!-- v37: 쇼케이스 시계 영역 우측 하단 — 달/해 모노라인 원형 낮·밤(야광) 토글 -->
@@ -5380,6 +5457,13 @@
        시계 위 핫스팟(A·B·용두) · SVG 글로우 링 · 라벨 배지(B/A) · 시트의 직접 조작 버튼(dcA/dcB/dcCrown) · 수동 패널 버튼이
        전부 같은 상태를 본다(직접 조작 시트에서 눌러도 시계 위 버튼이 함께 울린다). */
     let hwLit = null, hwPress = null;
+    /* v56: 알약 라벨(.hw-tag[data-hot])은 짝 핫스팟(.hw-btn.lit)과 1:1로 같이 점등된다 */
+    function syncHwTagLit() {
+      document.querySelectorAll('.hw-tag[data-hot]').forEach((tag) => {
+        const h = document.getElementById(tag.dataset.hot);
+        tag.classList.toggle('lit', !!(h && h.classList.contains('lit')));
+      });
+    }
     function hwApply() {
       const on = { A: false, B: false, C: false };
       [hwLit, hwPress].forEach((w) => {
@@ -5393,9 +5477,7 @@
       if (hwGlowA) hwGlowA.classList.toggle('on', on.A);
       if (hwGlowB) hwGlowB.classList.toggle('on', on.B);
       if (hwGlowCrown) hwGlowCrown.classList.toggle('on', on.C);
-      const tA = document.getElementById('tagA'), tB = document.getElementById('tagB');
-      if (tA) tA.classList.toggle('lit', on.A);
-      if (tB) tB.classList.toggle('lit', on.B);
+      syncHwTagLit(); /* v56: F950 A·B·Crown 알약도 같은 점등 상태를 따른다 */
       const dA = document.getElementById('dcA'), dB = document.getElementById('dcB'), dC = document.getElementById('dcCrown');
       if (dA) dA.classList.toggle('lit', on.A);
       if (dB) dB.classList.toggle('lit', on.B);
@@ -6087,6 +6169,7 @@
         longFired = false;
         el.classList.add('lit');
         if (hw) pressHardware(hw); /* v41: 시계 위 핫스팟·시트 버튼 어느 쪽을 눌러도 같은 버튼이 함께 울린다 */
+        syncHwTagLit(); /* v56: 누른 핫스팟의 알약 라벨도 함께 점등 */
         timer = setTimeout(() => { longFired = true; onLong(); }, 600);
       };
       const up = () => {
@@ -6094,6 +6177,7 @@
         pressed = false;
         el.classList.remove('lit');
         if (hw) pressHardware(null);
+        syncHwTagLit();
         clearTimeout(timer);
         if (!longFired) onShort();
       };
@@ -6101,6 +6185,7 @@
         pressed = false;
         el.classList.remove('lit');
         if (hw) pressHardware(null);
+        syncHwTagLit();
         clearTimeout(timer);
       };
       el.addEventListener('pointerdown', down);
@@ -6156,8 +6241,34 @@
     function applyZoomTransform() {
       const k = watchZoom * watchBaseScale();
       watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${k})`;
+      /* v56: 모델별 배율(k)을 라벨 알약에 역배율로 보정 → 6종 모두 화면 px 기준 동일 크기 */
+      watchZoomWrap.style.setProperty('--tag-inv-scale', (1 / k).toFixed(5));
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
       if (heroSection) heroSection.classList.toggle('is-zoomed', watchZoom > 1);
+    }
+    /* v56: 알약 라벨(.hw-tag[data-hot])이 짝 핫스팟 원(.hw-btn)과 절대 겹치지 않도록 실측 후 오른쪽으로 밀어 맞춘다.
+       기준 left%(data-base-left)는 390·360에서 8px 여백으로 튜닝되어 있고, 더 좁은 화면(320 등)에서
+       원이 상대적으로 커져도 자동으로 여백을 확보한다. */
+    function fitHwTags() {
+      const wrap = watchZoomWrap;
+      if (!wrap || !(document.body.classList.contains('view-guide') || document.body.classList.contains('view-adjust'))) return;
+      const wr = wrap.getBoundingClientRect();
+      if (!wr.width) return;
+      document.querySelectorAll('.hw-tag[data-hot]').forEach((tag) => {
+        if (tag.dataset.baseLeft === undefined) tag.dataset.baseLeft = String(parseFloat(tag.style.left) || 0);
+        const baseLeft = parseFloat(tag.dataset.baseLeft);
+        if (getComputedStyle(tag).display === 'none') return;
+        const hot = document.getElementById(tag.dataset.hot);
+        if (!hot) return;
+        const hr = hot.getBoundingClientRect();
+        const tr = tag.getBoundingClientRect();
+        if (!hr.width || !tr.width) return;
+        const baseCenter = wr.left + (baseLeft / 100) * wr.width;
+        const needShift = (hr.right + 8) - (baseCenter - tr.width / 2);
+        const maxShift = Math.max(0, (window.innerWidth - 6) - (baseCenter + tr.width / 2));
+        const shift = Math.min(Math.max(0, needShift), maxShift);
+        tag.style.left = (shift > 0.05 ? baseLeft + (shift / wr.width) * 100 : baseLeft).toFixed(2) + '%';
+      });
     }
     /* 배율 구간에 맞춘 팬 한도: 1.25x ±39/±51px → 1.5x ±78/±103px */
     const ZOOM_MAX_PAN_X = 155, ZOOM_MAX_PAN_Y = 205;
@@ -7412,6 +7523,7 @@
         if (hc) hc.classList.toggle('lit', which === 'crown');
         if (gb) gb.classList.toggle('on', which === 'bezel');
         if (gc) gc.classList.toggle('on', which === 'crown');
+        syncHwTagLit(); /* v56: Bezel·Crown 알약도 핫스팟과 함께 점등 */
         st.hot = which || null;
       }
       function flashHot(which, ms) {
@@ -8139,6 +8251,7 @@
         if (hc) hc.classList.toggle('lit', which === 'crown');
         if (gb) gb.classList.toggle('on', which === 'bezel');
         if (gc) gc.classList.toggle('on', which === 'crown');
+        syncHwTagLit(); /* v56: Bezel·Crown 알약도 핫스팟과 함께 점등 */
         st.hot = which || null;
       }
       function flashHot(which, ms) {
@@ -8890,6 +9003,7 @@
           if (b) b.classList.toggle('lit', on);
           if (g) g.classList.toggle('on', on);
         });
+        syncHwTagLit(); /* v56: A·Crown·B 알약도 핫스팟과 함께 점등 */
         st.hot = which || null;
       }
       function flashHot(which, ms) {
@@ -9729,6 +9843,7 @@
         const hc = q('roHotCrown'), gc = q('roGlowCrown');
         if (hc) hc.classList.toggle('lit', which === 'crown');
         if (gc) gc.classList.toggle('on', which === 'crown');
+        syncHwTagLit(); /* v56: Crown 알약도 핫스팟과 함께 점등 */
         st.hot = which || null;
       }
       function flashHot(which, ms) {
@@ -10509,6 +10624,7 @@
           if (b) b.classList.toggle('lit', on);
           if (g) g.classList.toggle('on', on);
         });
+        syncHwTagLit(); /* v56: A·Crown·B 알약도 핫스팟과 함께 점등 */
         st.hot = which || null;
       }
       function flashHot(which, ms) {
@@ -11101,6 +11217,7 @@
       } catch (e) {}
       /* v30: 홈(hero)에는 배율 컨트롤이 없으므로 hero로 돌아올 때는 항상 1x·팬 0으로 되돌린다 */
       if (v === 'hero') resetWatchZoomToDefault(); else applyZoomTransform(); /* v54 (#30): GUIDE·ADJUST 작업 크기로 즉시 반영 */
+      if (v === 'guide' || v === 'adjust') fitHwTags(); /* v56: 라벨-핫스팟 겹침 0 보정 */
     }
 
     /* ── v31: 시계 위치·크기 부드러운 전환(FLIP) — 시트 열기 0.42s / 닫기 0.34s 와 같은 곡선으로 시계가 미끄러지듯 이동 ── */
@@ -11140,6 +11257,7 @@
         w.classList.remove('is-morphing');
         hs.classList.remove('watch-morph');
         if (typeof applyZoomTransform === 'function') applyZoomTransform();
+        if (typeof fitHwTags === 'function') fitHwTags(); /* v56 */
       }, dur + 70);
     }
 
@@ -11398,6 +11516,7 @@
       /* v37: 쇼케이스 헤더·찜 별·빠른 전환 칩 갱신 (v37 블록 초기화 후에만) */
       if (window.__v37Ready) { updateShowHeaderText(); syncFavBtn(); renderQuickSwitch(); }
       if (typeof applyZoomTransform === 'function' && typeof watchZoomWrap !== 'undefined' && watchZoomWrap) applyZoomTransform(); /* v54 (#30): 시계별 기본 배율 즉시 적용 */
+      if (typeof fitHwTags === 'function') fitHwTags(); /* v56: 라벨-핫스팟 겹침 0 보정 */
       if (typeof syncClockRunState === 'function') syncClockRunState(true); /* v55 (#26): 활성 엔진이 숨겨진 탭이면 바로 정지 */
     }
     /* v36: 서브마리너 Pro 실동작 미리보기 — 5초 동안 실제로 조작 가능한 서브마리너를 보여준 뒤 Pro 잠금 모달 */
@@ -12110,7 +12229,7 @@
       const m = document.getElementById('brandPicker');
       if (m && m.classList.contains('open')) closeBrandPicker(); else openBrandPicker();
     }
-    window.addEventListener('resize', () => { const m = document.getElementById('brandPicker'); if (m && m.classList.contains('open')) positionBrandPicker(); });
+    window.addEventListener('resize', () => { const m = document.getElementById('brandPicker'); if (m && m.classList.contains('open')) positionBrandPicker(); if (typeof fitHwTags === 'function') fitHwTags(); });
     /* v55 (#0 사용자 요청): 브랜드 버튼을 누르면 그 브랜드의 시계가 바로 나온다 —
        LIVE 실동작 시계가 있으면 그 시계로, 없으면 그 브랜드 첫 번째 모델로 즉시 전환하고 피커를 닫는다.
        (ROLEX→Submariner · OMEGA→Moonwatch · AP→Royal Oak · TAG HEUER→Carrera · SEIKO→SPB143 · CITIZEN→Attesa F950 · PATEK→첫 모델) */
