@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=57">
+  <link rel="manifest" href="manifest.webmanifest?v=58">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3381,15 +3381,19 @@
     }
 
     /* v56: 핫스팟 원 — 평소 대기 상태는 테두리 선 0 (터치 영역은 그대로) */
-    /* v57 (2026-12-28): 사용자 확정 "동그라미 선만 없애라고 형광은 놔두고" —
-       테두리 선은 투명 유지, v55의 은은한 형광 빛 번짐만 선 없이 복원.
-       ::before 이중 링은 계속 OFF — 단단한 원형 선 없이 부드러운 방사형 글로우 + 바깥/안쪽 빛 번짐만. */
+    /* v58 (2026-12-29): 무테 형광 핫스팟 —
+       v57은 border-color: transparent 만 써서 1.5px 투명 테두리 틈이 남았고, 바깥 box-shadow와
+       inset box-shadow가 그 틈 경계를 사이에 두고 끊겨 어두운 동그라미 선처럼 보였다.
+       border·box-shadow·::before를 모두 없애고, ::after 방사형 그라데이션 하나만 65% 이전에
+       투명도 0으로 사라지게 해 선·틈·이음새 없이 부드러운 흰 빛 번짐만 남긴다. */
     body.view-adjust .hw-btn, body.view-guide .hw-btn,
     body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown {
       color: transparent !important;
-      background: radial-gradient(circle, rgba(235, 240, 248, 0.22) 0%, rgba(225, 232, 240, 0.08) 55%, rgba(225, 232, 240, 0) 78%) !important;
-      border-color: transparent !important;
-      box-shadow: 0 0 18px 4px rgba(225, 232, 240, 0.28), 0 0 34px 8px rgba(225, 232, 240, 0.10), inset 0 0 10px rgba(255, 255, 255, 0.18) !important;
+      background: none !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
     }
@@ -3398,14 +3402,32 @@
       background: none !important;
       opacity: 0 !important;
     }
-    /* 시연 중 · 직접 누른 그 버튼 1개에만 선명한 샴페인 골드 링 + 은은한 글로우 */
+    body.view-adjust .hw-btn::after, body.view-guide .hw-btn::after {
+      content: '' !important;
+      display: block !important;
+      position: absolute !important;
+      inset: -16px !important;
+      border-radius: 50% !important;
+      border: 0 !important;
+      background: radial-gradient(circle, rgba(240, 244, 250, 0.34) 0%, rgba(236, 241, 248, 0.22) 22%, rgba(228, 234, 242, 0.10) 40%, rgba(226, 232, 240, 0.03) 54%, rgba(226, 232, 240, 0) 64%) !important;
+      box-shadow: none !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+    }
+    /* 시연 중 · 직접 누른 그 버튼 1개에만 선명한 샴페인 골드 링 + 은은한 글로우 (v57 동작 유지) */
     body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
     body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active,
     body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
     body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active {
       background: radial-gradient(circle at 50% 46%, rgba(246, 222, 174, 0.30) 0%, rgba(232, 200, 140, 0.16) 70%, rgba(232, 200, 140, 0.10) 100%) !important;
-      border-color: rgba(250, 228, 186, 0.98) !important;
+      border: 1.5px solid rgba(250, 228, 186, 0.98) !important;
       box-shadow: 0 0 10px rgba(240, 208, 150, 0.62), 0 0 22px rgba(232, 186, 116, 0.30), inset 0 0 7px rgba(240, 214, 166, 0.22) !important;
+    }
+    body.view-adjust .hw-btn.lit::after, body.view-guide .hw-btn.lit::after,
+    body.view-adjust .hw-btn:active::after, body.view-guide .hw-btn:active::after,
+    body.view-adjust .hw-btn.crown.lit::after, body.view-guide .hw-btn.crown.lit::after,
+    body.view-adjust .hw-btn.crown:active::after, body.view-guide .hw-btn.crown:active::after {
+      background: radial-gradient(circle, rgba(246, 222, 174, 0.42) 0%, rgba(240, 208, 150, 0.24) 24%, rgba(234, 194, 128, 0.10) 42%, rgba(232, 186, 116, 0.03) 55%, rgba(232, 186, 116, 0) 64%) !important;
     }
     body.view-adjust .hw-btn.lit::before, body.view-guide .hw-btn.lit::before,
     body.view-adjust .hw-btn:active::before, body.view-guide .hw-btn:active::before {

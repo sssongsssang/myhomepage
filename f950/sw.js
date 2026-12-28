@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v57';
+const CACHE_NAME = 'attesa-f950-v58';
 const ASSETS = [
   './',
   './index.html',
@@ -69,7 +69,7 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=57'
+  './manifest.webmanifest?v=58'
 ];
 
 self.addEventListener('install', (e) => {
