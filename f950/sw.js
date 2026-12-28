@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v54';
+const CACHE_NAME = 'attesa-f950-v55';
 const ASSETS = [
   './',
   './index.html',
@@ -69,7 +69,7 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=54'
+  './manifest.webmanifest?v=55'
 ];
 
 self.addEventListener('install', (e) => {
@@ -95,7 +95,33 @@ self.addEventListener('activate', (e) => {
      · 네트워크에서 항상 최신 HTML을 받아 즉시 표시(+캐시 갱신), 오프라인/실패 시에만 캐시 폴백
      · v30에서 Cache-First라 새 버전이 두 번째 방문에야 보이던 문제 해결
    - 정적 이미지·아이콘·썸네일(*.webp, *.png, *.svg): Cache-First + 백그라운드 갱신(SWR)
-     · 캐시가 있으면 즉시 그대로 응답 → 첫 페인트 때 재도착·재페인팅으로 인한 깜빡임 0 */
+     · 캐시가 있으면 즉시 그대로 응답 → 첫 페인트 때 재도착·재페인팅으로 인한 깜빡임 0
+   - v55 (#27): 서버 5xx 응답·응답 지연(타임아웃)에도 저장된 정상 캐시로 폴백한다.
+     비정상(5xx) 응답은 정상본으로 캐시에 덮어쓰지 않는다. */
+const NET_TIMEOUT_MS = 6000;
+function fetchWithTimeout(input, init) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    let ctrl = null;
+    try { ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null; } catch (err) { ctrl = null; }
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      try { if (ctrl) ctrl.abort(); } catch (err) {}
+      reject(new Error('sw-timeout'));
+    }, NET_TIMEOUT_MS);
+    const opts = Object.assign({}, init || {});
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(input, opts).then((res) => {
+      if (done) return;
+      done = true; clearTimeout(timer); resolve(res);
+    }, (err) => {
+      if (done) return;
+      done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -107,17 +133,19 @@ self.addEventListener('fetch', (e) => {
   const isHtml = req.mode === 'navigate' || /\/f950\/(index\.html)?$/.test(path);
 
   if (isHtml) {
-    /* Network-First: HTML은 항상 네트워크 우선, 실패(오프라인) 시 캐시 폴백 */
+    /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match('./index.html');
       try {
-        const res = await fetch(req, { cache: 'no-store' });
-        if (res && res.ok && res.type === 'basic') {
+        const res = await fetchWithTimeout(req, { cache: 'no-store' });
+        if (res && res.ok && res.status < 500 && res.type === 'basic') {
           cache.put('./index.html', res.clone()).catch(() => {});
+          return res;
         }
+        if (cached) return cached;      /* 5xx 등 비정상 응답 → 직전 정상본 */
         return res;
       } catch (err) {
-        const cached = await cache.match('./index.html');
         if (cached) return cached;
         return Response.error();
       }
@@ -130,10 +158,12 @@ self.addEventListener('fetch', (e) => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(req, { ignoreSearch: false }) || await cache.match(req, { ignoreSearch: true });
 
-    const network = fetch(req).then((res) => {
-      if (res && res.ok && res.type === 'basic') {
+    const network = fetchWithTimeout(req).then((res) => {
+      if (res && res.ok && res.status < 500 && res.type === 'basic') {
         cache.put(req, res.clone()).catch(() => {});
+        return res;
       }
+      if (res && res.status >= 500) return null;   /* 5xx → 정상 캐시로 폴백, 캐시 오염 금지 */
       return res;
     }).catch(() => null);
 
