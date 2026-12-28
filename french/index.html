@@ -367,6 +367,7 @@
   .line-ipa[hidden]{display:none}
   .line-en,.line-ko{display:block;margin-top:5px;font-family:var(--sans);font-size:calc(15px * var(--fs));line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
   .line-ko{word-break:keep-all}
+  #dialogue.tr-bright .line-en,#dialogue.tr-bright .line-ko{color:var(--fg)}
   .line-en[hidden],.line-ko[hidden]{display:none}
   /* 대화 단어 탭: 평소엔 원문 그대로, 탭한 단어만 살짝 하이라이트 */
   .fr-w{color:inherit}
@@ -1039,6 +1040,7 @@
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ipa"), function(el){
       el.hidden = !showIpa;
     });
+    applyTrBright();
   }
   function applyDlgEnVis(){
     var b = $("toggleEnDlg");
@@ -1049,6 +1051,7 @@
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-en"), function(el){
       el.hidden = !enDlgOpen;
     });
+    applyTrBright();
   }
   function applyDlgKoVis(){
     var b = $("toggleKoDlg");
@@ -1059,6 +1062,14 @@
     Array.prototype.forEach.call($("dialogue").querySelectorAll(".line-ko"), function(el){
       el.hidden = !koDlgOpen;
     });
+    applyTrBright();
+  }
+  /* 번역(영문·해석)이 단독으로만 펼쳐지면 흐린 톤(var(--muted)), 발음·영문·해석 중 둘 이상이 함께 펼쳐지면 원문과 같은 밝기(var(--fg)) */
+  function applyTrBright(){
+    var dlg = $("dialogue");
+    if (!dlg) return;
+    var n = (showIpa ? 1 : 0) + (enDlgOpen ? 1 : 0) + (koDlgOpen ? 1 : 0);
+    dlg.classList.toggle("tr-bright", n >= 2);
   }
 
   /* ---------- 대화 단어 탭 → 문장 아래 인라인 설명 ---------- */
