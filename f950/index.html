@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=53">
+  <link rel="manifest" href="manifest.webmanifest?v=54">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -4117,7 +4117,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'spb_bezel')">
+          <div class="check-row" data-care-key="spb_bezel" onclick="toggleCareCheck(this, 'spb_bezel')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="spbChk1T">베젤 회전 세척 (민물 헹굼)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk1D">소금·모래·먼지 제거 후 베젤을 돌려 물기 제거</div>
@@ -4125,7 +4125,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'spb_water')">
+          <div class="check-row" data-care-key="spb_water" onclick="toggleCareCheck(this, 'spb_water')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="spbChk2T">패킹·방수 점검 (용두 잠금 확인)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk2D">용두 나사·개스킷 상태 확인, 필요 시 오버홀</div>
@@ -4133,7 +4133,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'spb_overhaul')">
+          <div class="check-row" data-care-key="spb_overhaul" onclick="toggleCareCheck(this, 'spb_overhaul')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="spbChk4T">오버홀 점검 (2~3년 주기)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk4D">분해 청소·급유·조정, 개스킷과 방수 성능 확인</div>
@@ -4141,7 +4141,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'spb_clean')">
+          <div class="check-row" data-care-key="spb_clean" onclick="toggleCareCheck(this, 'spb_clean')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="spbChk3T">브레이슬릿 미온수 세척</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="spbChk3D">땀·소금기 헹구고 마른 천으로 건조</div>
@@ -4156,7 +4156,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'sub_crown')">
+          <div class="check-row" data-care-key="sub_crown" onclick="toggleCareCheck(this, 'sub_crown')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk1T">용두 잠금 확인 (트리플록)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk1D">세척·입수 전에 용두가 0단으로 잠겨 있는지 확인</div>
@@ -4164,7 +4164,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'sub_rinse')">
+          <div class="check-row" data-care-key="sub_rinse" onclick="toggleCareCheck(this, 'sub_rinse')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk2T">바닷물 헹굼 (민물)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk2D">바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거</div>
@@ -4172,7 +4172,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'sub_clean')">
+          <div class="check-row" data-care-key="sub_clean" onclick="toggleCareCheck(this, 'sub_clean')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk3T">비눗물·부드러운 브러시 세척</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk3D">케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기</div>
@@ -4180,7 +4180,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'sub_service')">
+          <div class="check-row" data-care-key="sub_service" onclick="toggleCareCheck(this, 'sub_service')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="subChk4T">정기 서비스 점검 (공식 리테일러·서비스센터)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk4D">Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장</div>
@@ -4195,7 +4195,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'moon_water')">
+          <div class="check-row" data-care-key="moon_water" onclick="toggleCareCheck(this, 'moon_water')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="moonChk1T">방수 점검 (연 1회 공식 서비스센터)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk1D">용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검</div>
@@ -4203,7 +4203,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'moon_rinse')">
+          <div class="check-row" data-care-key="moon_rinse" onclick="toggleCareCheck(this, 'moon_rinse')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="moonChk2T">바닷물 헹굼 (민물)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk2D">바닷물·수영 후 민물로 헹구고 마른 천으로 닦기</div>
@@ -4211,7 +4211,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'moon_clean')">
+          <div class="check-row" data-care-key="moon_clean" onclick="toggleCareCheck(this, 'moon_clean')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="moonChk3T">브레이슬릿 세척 (비눗물 · 칫솔)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk3D">비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조</div>
@@ -4219,7 +4219,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'moon_service')">
+          <div class="check-row" data-care-key="moon_service" onclick="toggleCareCheck(this, 'moon_service')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="moonChk4T">정기 서비스 (오버홀 5~8년)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk4D">공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다</div>
@@ -4234,7 +4234,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'ro_crown')">
+          <div class="check-row" data-care-key="ro_crown" onclick="toggleCareCheck(this, 'ro_crown')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="roChk1T">나사 잠금식 용두 0단 잠금 확인 (50m)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk1D">입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인</div>
@@ -4242,7 +4242,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'ro_rinse')">
+          <div class="check-row" data-care-key="ro_rinse" onclick="toggleCareCheck(this, 'ro_rinse')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="roChk2T">사용 후 헹굼 · 세척 (민물)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk2D">땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 마른 천으로 건조</div>
@@ -4250,7 +4250,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'ro_water')">
+          <div class="check-row" data-care-key="ro_water" onclick="toggleCareCheck(this, 'ro_water')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="roChk3T">방수 점검 (연 1회 · 공식 서비스센터)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk3D">개스킷·용두 나사·케이스백 상태 점검 — 오드마피게 공식 서비스센터</div>
@@ -4258,7 +4258,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'ro_overhaul')">
+          <div class="check-row" data-care-key="ro_overhaul" onclick="toggleCareCheck(this, 'ro_overhaul')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="roChk4T">오버홀 · 정기 서비스 (5~7년 주기)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk4D">무브먼트 분해 청소·급유·조정, 케이스 연마·방수 성능 확인 — 사용 환경에 따라 주기 단축</div>
@@ -4273,7 +4273,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'car_crown')">
+          <div class="check-row" data-care-key="car_crown" onclick="toggleCareCheck(this, 'car_crown')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="carChk1T">용두 0단 완전히 눌림 확인 (100m)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk1D">입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효</div>
@@ -4281,7 +4281,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'car_rinse')">
+          <div class="check-row" data-care-key="car_rinse" onclick="toggleCareCheck(this, 'car_rinse')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="carChk2T">가죽 스트랩 관리 (물·땀·화장품)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk2D">퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제</div>
@@ -4289,7 +4289,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'car_water')">
+          <div class="check-row" data-care-key="car_water" onclick="toggleCareCheck(this, 'car_water')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="carChk3T">방수 점검 (2년마다 · 공식 서비스센터)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk3D">개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)</div>
@@ -4297,7 +4297,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'car_service')">
+          <div class="check-row" data-care-key="car_service" onclick="toggleCareCheck(this, 'car_service')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="carChk4T">오버홀 · 정기 서비스 (5~6년 주기)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk4D">분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검</div>
@@ -4312,7 +4312,7 @@
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
             <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
           </div>
-          <div class="check-row done" onclick="toggleCareCheck(this, 'sun')">
+          <div class="check-row done" data-care-key="sun" onclick="toggleCareCheck(this, 'sun')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="chk1T">이달의 햇빛 일광욕 완충 (월 2회)</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk1D">창가 직사광선 5~6시간</div>
@@ -4320,7 +4320,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row done" onclick="toggleCareCheck(this, 'gps')">
+          <div class="check-row done" data-care-key="gps" onclick="toggleCareCheck(this, 'gps')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="chk2T">GPS 위성 시간·위치 정합</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk2D">오사카·고베 현지 수신 완료</div>
@@ -4328,7 +4328,7 @@
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
-          <div class="check-row" onclick="toggleCareCheck(this, 'clean')">
+          <div class="check-row" data-care-key="clean" onclick="toggleCareCheck(this, 'clean')">
             <div>
               <div style="font-size:12px; font-weight:600;" data-i18n="chk3T">티타늄 밴드 미온수 세척</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="chk3D">땀/먼지 헹구고 마른 천 건조</div>
@@ -4605,7 +4605,7 @@
         infoToast:'Watch Box #07 · 매트 카본 & 건메탈 티타늄',
         lume:'야광', lumeOn:'야광 ON', adjust:'조작', guide:'가이드', colActive:'ACTIVE', colMine:'BRANDS',
         dcShortLong:'짧게·길게', dcCrownPull:'용두 뽑기', adjHome:'홈 타임', adjLocal:'로컬 (6시 다이얼)', adjAlarm:'알람 · DST', adjBattery:'배터리',
-        dcTitle:'직접 조작', f950Reset:'현재 시각 복귀', f950ResetToast:'서울/도쿄 현재 시각으로 되돌렸습니다', adjNote:'A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.',
+        dcTitle:'직접 조작', f950Reset:'현재 시각 복귀', f950ResetToast:'현재 시각 표시로 되돌렸습니다 (도시·DST·알람 설정은 유지)', adjNote:'A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.',
         spSlow:'느림', spNormal:'보통', spFast:'빠름', modeAuto:'자동 시연', modeManual:'직접 조작', msHint:'A·B 짧게 / 길게',
         catSat:'위성·시간', catSet:'시계·설정', catMeasure:'계측·알림', catStatus:'상태·점검',
         tabDemo:'기능 시연', tabCare:'관리 가이드', navHome:'브랜드', navSearch:'검색', navCollection:'쇼케이스', navStats:'보관함', navSettings:'설정',
@@ -4636,7 +4636,7 @@
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
-        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(날짜)→2단(시각)으로 바뀝니다. 잠금 풀기·날짜 조정은 반시계, 잠금·태엽 감기는 시계 방향이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', ariaHotMoonA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotMoonB:'B 푸셔 (4시): 크로노그래프 리셋 (정지 상태에서만)', ariaHotMoonCrown:'용두 (3시): 0단 수동 와인딩 · 1단 시각 설정', moonCatChrono:'크로노그래프', moonCatSet:'용두·설정', moonCatLume:'야광', moonCatSpec:'스펙·관리', moonAdjChrono:'크로노그래프', moonAdjPower:'파워리저브', moonAdjCrownL:'용두', moonAdjCrown:'0단 · 수동 와인딩', moonAdjWaterV:'5 bar (50m) · 헤잘라이트', moonDCA:'시작/정지', moonDCB:'리셋', moonDCCrown:'용두 0/1단', moonAdjNote:'A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단에서 시계 방향으로 수동 와인딩, 1단에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.', moonWarnTitle:'푸셔·용두는 물속에서 조작 금지 (5 bar · 50m)', moonWarnBody:'방수 5 bar(50m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 용두와 크로노그래프 푸셔는 물속에서 절대 조작하지 마세요. 바닷물에 닿은 뒤에는 민물로 헹구고, 금속 브레이슬릿은 비눗물과 부드러운 칫솔로 닦은 뒤 마른 천으로 닦으세요. 온천·사우나의 뜨거운 김, 유황, 화학용품은 피하고, 1년에 한 번 오메가 공식 서비스센터에서 방수 점검을 받으세요.', moonChk1T:'방수 점검 (연 1회 공식 서비스센터)', moonChk1D:'용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검', moonChk2T:'바닷물 헹굼 (민물)', moonChk2D:'바닷물·수영 후 민물로 헹구고 마른 천으로 닦기', moonChk3T:'브레이슬릿 세척 (비눗물 · 칫솔)', moonChk3D:'비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조', moonChk4T:'정기 서비스 (오버홀 5~8년)', moonChk4D:'공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 스펙', moonSpecMoveV:'Cal. 3861 수동 와인딩 · 코-액시얼 마스터 크로노미터', moonSpecPRL:'파워리저브', moonSpecPRV:'50시간', moonSpecAccV:'METAS 마스터 크로노미터 0/+5초/일 · 항자성 15,000가우스', moonSpecMatV:'스틸 42mm · 두께 13.54mm · 헤잘라이트 크리스털 · 134g', moonSpecWRV:'5 bar (50m) · 크로노그래프 · 스몰 세컨즈 · 타키미터', moonSpecBraceL:'브레이슬릿', moonSpecBraceV:'스틸 5열 아치형 링크 · 편안한 조절식 폴딩 클래스프 · 러그 20mm', moonMctlCrown:'용두', moonBtn0:'0단 · 와인딩', moonBtn1:'1단 · 시각', moonCrownRot:'용두 회전', moonMA:'A · 시작/정지', moonMB:'B · 리셋', msHintMoon:'A·B 푸셔 · 용두', moonSpecWRL:'방수 · 기능', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'시각·날짜', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'정기 서비스 점검 (공식 리테일러·서비스센터)', subChk4D:'Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX', setTitle:'화면 설정', setIconSize:'버튼·글씨 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 잠금 풀기 → 0단 수동 감기 → 1단 날짜 → 2단 시각 → 다시 잠금 순으로 바뀝니다. 0단 수동 감기·잠금은 시계 방향, 날짜 조정은 반시계이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', ariaHotMoonA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotMoonB:'B 푸셔 (4시): 크로노그래프 리셋 (정지 상태에서만)', ariaHotMoonCrown:'용두 (3시): 0단 수동 와인딩 · 1단 시각 설정', moonCatChrono:'크로노그래프', moonCatSet:'용두·설정', moonCatLume:'야광', moonCatSpec:'스펙·관리', moonAdjChrono:'크로노그래프', moonAdjPower:'파워리저브', moonAdjCrownL:'용두', moonAdjCrown:'0단 · 수동 와인딩', moonAdjWaterV:'5 bar (50m) · 헤잘라이트', moonDCA:'시작/정지', moonDCB:'리셋', moonDCCrown:'용두 0/1단', moonAdjNote:'A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단에서 시계 방향으로 수동 와인딩, 1단에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.', moonWarnTitle:'푸셔·용두는 물속에서 조작 금지 (5 bar · 50m)', moonWarnBody:'방수 5 bar(50m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 용두와 크로노그래프 푸셔는 물속에서 절대 조작하지 마세요. 바닷물에 닿은 뒤에는 민물로 헹구고, 금속 브레이슬릿은 비눗물과 부드러운 칫솔로 닦은 뒤 마른 천으로 닦으세요. 온천·사우나의 뜨거운 김, 유황, 화학용품은 피하고, 1년에 한 번 오메가 공식 서비스센터에서 방수 점검을 받으세요.', moonChk1T:'방수 점검 (연 1회 공식 서비스센터)', moonChk1D:'용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검', moonChk2T:'바닷물 헹굼 (민물)', moonChk2D:'바닷물·수영 후 민물로 헹구고 마른 천으로 닦기', moonChk3T:'브레이슬릿 세척 (비눗물 · 칫솔)', moonChk3D:'비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조', moonChk4T:'정기 서비스 (오버홀 5~8년)', moonChk4D:'공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 스펙', moonSpecMoveV:'Cal. 3861 수동 와인딩 · 코-액시얼 마스터 크로노미터', moonSpecPRL:'파워리저브', moonSpecPRV:'50시간', moonSpecAccV:'METAS 마스터 크로노미터 0/+5초/일 · 항자성 15,000가우스', moonSpecMatV:'스틸 42mm · 두께 13.54mm · 헤잘라이트 크리스털 · 134g', moonSpecWRV:'5 bar (50m) · 크로노그래프 · 스몰 세컨즈 · 타키미터', moonSpecBraceL:'브레이슬릿', moonSpecBraceV:'스틸 5열 아치형 링크 · 편안한 조절식 폴딩 클래스프 · 러그 20mm', moonMctlCrown:'용두', moonBtn0:'0단 · 와인딩', moonBtn1:'1단 · 시각', moonCrownRot:'용두 회전', moonMA:'A · 시작/정지', moonMB:'B · 리셋', msHintMoon:'A·B 푸셔 · 용두', moonSpecWRL:'방수 · 기능', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'시각·날짜', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'정기 서비스 점검 (공식 리테일러·서비스센터)', subChk4D:'Rolex는 정기적으로 공식 리테일러 또는 서비스센터 점검을 권장', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX', setTitle:'화면 설정', setIconSize:'버튼·글씨 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
         roCatCrown:'용두·와인딩', roCatSet:'날짜·시각', roCatLume:'야광', roCatSpec:'스펙·관리', msHintRoyal:'용두 0·1·2·3단', ariaHotCrownRoyal:'용두 (3시): 짧게=다음 단, 길게=3단 시각 조정', roAdjPowerL:'파워리저브', roAdjWaterV:'5 bar (50m) · 사파이어', roDCCrown:'용두 0/1/2/3단', roAdjNote:'공식 안내서 순서: 용두 나사를 풀어 1단(B)에서 시계 방향으로 30번 감습니다 → 3단(D)까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단(C)으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단(A)으로 누르며 시계 방향으로 잠급니다.', roMctlCrown:'용두', roBtn0:'0단 · 잠금', roBtn1:'1단 · 와인딩', roBtn2:'2단 · 날짜', roBtn3:'3단 · 시각', roCrownRot:'용두 회전', roWarnTitle:'나사 잠금식 크라운을 0단까지 꼭 잠그세요 (50m)', roWarnBody:'50m 방수는 나사 잠금식 용두가 0단(A)으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀거나 조작하지 마세요. 땀·바닷물·먼지는 민물에 적신 부드러운 천이나 솔로 씻고 마른 천으로 닦으며, 온천·사우나의 뜨거운 김·유황·화학용품은 피합니다. 자성(스마트폰·스피커 등)과 강한 충격도 피하고, 정기 점검은 오드마피게 공식 서비스센터에서 받으세요.', roChk1T:'나사 잠금식 용두 0단 잠금 확인 (50m)', roChk1D:'입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인', roChk2T:'사용 후 헹굼 · 세척 (민물)', roChk2D:'땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 마른 천으로 건조', roChk3T:'방수 점검 (연 1회 · 공식 서비스센터)', roChk3D:'개스킷·용두 나사·케이스백 상태 점검 — 오드마피게 공식 서비스센터', roChk4T:'오버홀 · 정기 서비스 (5~7년 주기)', roChk4D:'무브먼트 분해 청소·급유·조정, 케이스 연마·방수 성능 확인 — 사용 환경에 따라 주기 단축', roSpecWRL:'방수 / 유리', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) 스펙', roSpecMoveV:'Cal. 4302 오토매틱(셀프와인딩) · 시·분·센터 세컨즈·날짜', roSpecPRL:'파워리저브', roSpecPRV:'70시간', roSpecVibL:'진동수 · 보석', roSpecVibV:'28,800회/시 (4 Hz) · 32석 · 부품수 257', roSpecDiaL:'무브먼트 크기', roSpecDiaV:'지름 32mm · 두께 4.9mm', roSpecMatL:'케이스', roSpecMatV:'스테인리스 스틸 41mm · 두께 10.5mm · 반사 방지 사파이어 크리스털 & 케이스백 · 나사 잠금식 크라운', roSpecWRV:'50m (5 bar) / 사파이어 크리스털(앞·뒤, 반사 방지 코팅)', roSpecDialL:'다이얼', roSpecDialV:'“그랑드 타피스리(Grande Tapisserie)” 블루 뉘, 뉘아주 50 · 화이트 골드 아워 마커 & 로열 오크 핸드(발광 코팅)', roSpecBraceL:'브레이슬릿', roSpecBraceV:'스테인리스 스틸 로열 오크 브레이슬릿 · AP 접이식 클래스프 · 보증 2년',
         carCatChrono:'크로노그래프', carCatCrown:'용두·날짜·시각', carCatLume:'야광', carCatSpec:'스펙·관리', msHintCar:'A·B 짧게 / 길게', ariaHotCarA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotCarB:'B 푸셔 (4시): 크로노그래프 리셋', ariaHotCarCrown:'용두 (3시): 0단 와인딩 · 1단 날짜 · 2단 시각', carAdjWaterV:'10 bar (100m) · 사파이어', carDCA:'시작/정지', carDCB:'리셋', carDCCrown:'용두 0/1/2단', carAdjNote:'공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.', carMctlCrown:'용두', carBtn0:'0단', carBtn1:'1단', carBtn2:'2단', carCrownRot:'용두 회전', carMA:'A · 시작/정지', carMB:'B · 리셋', carWarnTitle:'푸셔·용두는 물속에서 조작 금지 (10 bar · 100m)', carWarnBody:'방수 10 bar(100m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 크로노그래프 푸셔와 용두는 물속에서 조작하지 말고, 젖은 상태나 물속에서는 용두를 뽑지 마세요. 바닷물·염소 물에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으며, 가죽 스트랩은 물·화장품·땀에 약하니 젖으면 통풍시켜 말리고 열로 건조하지 마세요. 온천·사우나의 뜨거운 김과 화학용품, 강한 자기장(스마트폰·스피커 등)과 큰 충격을 피하고, 오버홀은 5~6년마다, 방수 점검은 2년마다 타그호이어 공식 서비스센터에서 받으세요.', carChk1T:'용두 0단 완전히 눌림 확인 (100m)', carChk1D:'입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효', carChk2T:'가죽 스트랩 관리 (물·땀·화장품)', carChk2D:'퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제', carChk3T:'방수 점검 (2년마다 · 공식 서비스센터)', carChk3D:'개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)', carChk4T:'오버홀 · 정기 서비스 (5~6년 주기)', carChk4D:'분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검', carSpecTitle:'Carrera Chronograph 39mm (CBS2210.FC6534 · Cal. TH20-00) 스펙', carSpecMoveV:'Cal. TH20-00 오토매틱 인하우스 크로노그래프 · 컬럼 휠 + 버티컬 클러치 · 양방향 로터', carSpecPRL:'파워리저브', carSpecPRV:'80시간', carSpecVibL:'진동수 · 보석', carSpecVibV:'28,800회/시 (4 Hz) · 33석 · 크로노그래프 1/4초', carSpecCaseL:'케이스', carSpecCaseV:'스테인리스 스틸 39mm · 두께 13.9mm · 러그 간격 20.7mm · 스크루다운 사파이어 케이스백', carSpecWRL:'방수 / 유리', carSpecWRV:'100m (10 bar) / 돔형 사파이어 크리스털(이중 반사 방지 코팅) · 베젤 없는 글래스박스', carSpecDialL:'다이얼', carSpecDialV:'블랙 서큘러 브러시드 · 블랙 플랜지(60초·분 눈금 + 타키미터) · 실버 아주라주 3 카운터 · 베이지 Super-LumiNova', carSpecStrapL:'스트랩', carSpecStrapV:'블랙 퍼포레이티드 송아지 가죽 · 폴리시드 스틸 폴딩 클래스프(더블 푸시)', carSpecFuncL:'기능', carSpecFuncV:'시·분·스몰 세컨즈(6시) · 날짜(12시) · 크로노그래프(중앙 초·30분 카운터 3시·12시간 카운터 9시) · 보증 5년',
         colTitle:'브랜드', colCountFmt:'{n}종', colAll:'전체', colFree:'무료', colWearing:'착용 중',
@@ -4658,7 +4658,7 @@
         infoToast:'Watch Box #07 · Matte Carbon & Gunmetal Titanium',
         lume:'Lume', lumeOn:'Lume ON', adjust:'Adjust', guide:'Guide', colActive:'ACTIVE', colMine:'BRANDS',
         dcShortLong:'Short / Long', dcCrownPull:'Crown Pull', adjHome:'Home', adjLocal:'Local (6 o’clock dial)', adjAlarm:'Alarm · DST', adjBattery:'Battery',
-        dcTitle:'DIRECT CONTROL', f950Reset:'Reset to live', f950ResetToast:'Reset to Seoul/Tokyo live time', adjNote:'Press A·B briefly for a short press, hold for a long press. Tap the crown to cycle 0→1→2, hold to rotate (manual mode). You can also tap B, Crown and A on the watch directly.',
+        dcTitle:'DIRECT CONTROL', f950Reset:'Reset to live', f950ResetToast:'Returned to live time display (city, DST and alarm settings kept)', adjNote:'Press A·B briefly for a short press, hold for a long press. Tap the crown to cycle 0→1→2, hold to rotate (manual mode). You can also tap B, Crown and A on the watch directly.',
         spSlow:'Slow', spNormal:'Normal', spFast:'Fast', modeAuto:'Auto Demo', modeManual:'Manual', msHint:'A·B short / long',
         catSat:'Satellite', catSet:'Settings', catMeasure:'Timer', catStatus:'Status',
         tabDemo:'Demo Guide', tabCare:'Care guide', navHome:'Brands', navSearch:'Search', navCollection:'Showcase', navStats:'Vault', navSettings:'Settings',
@@ -4689,7 +4689,7 @@
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
-        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle 0 (locked) → 1 (date) → 2 (time). Unlock and set the date counter-clockwise; lock and wind clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', ariaHotMoonA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotMoonB:'B pusher (4 o’clock): reset the chronograph (only when stopped)', ariaHotMoonCrown:'Crown (3 o’clock): position 0 manual winding · position 1 time setting', moonCatChrono:'Chronograph', moonCatSet:'Crown · Setting', moonCatLume:'Lume', moonCatSpec:'Specs · Care', moonAdjChrono:'Chronograph', moonAdjPower:'Power reserve', moonAdjCrownL:'Crown', moonAdjCrown:'0 · Manual winding', moonAdjWaterV:'5 bar (50m) · Hesalite', moonDCA:'Start/Stop', moonDCB:'Reset', moonDCCrown:'Crown 0/1', moonAdjNote:'The A pusher (2 o’clock) starts and stops the chronograph each time it is pressed. The B pusher (4 o’clock) resets it to zero only while stopped (never press it while running). At position 0 turn the crown forward to wind manually; pull to position 1 to set the time — the small seconds hand stops.', moonWarnTitle:'Never use the pushers or crown in water (5 bar · 50m)', moonWarnBody:'5 bar (50 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown or chronograph pushers under water. Rinse in fresh water after the sea; clean the metal bracelet with soapy water and a soft toothbrush, then dry with a soft cloth. Avoid hot steam, sulfur and chemicals, and have water resistance tested once a year by an authorised OMEGA service centre.', moonChk1T:'Water-resistance check (yearly, OMEGA service centre)', moonChk1D:'Check the crown is at position 0 · inspect gaskets for ageing and shock', moonChk2T:'Fresh-water rinse (after the sea)', moonChk2D:'Rinse in fresh water after sea water or swimming and wipe with a soft cloth', moonChk3T:'Bracelet cleaning (soapy water · toothbrush)', moonChk3D:'Clean case and bracelet with soapy water and a soft toothbrush, then dry with a soft cloth', moonChk4T:'Regular service (overhaul every 5–8 years)', moonChk4D:'At an authorised OMEGA service centre — every 5 to 8 years depending on use', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) specs', moonSpecMoveV:'Cal. 3861 manual-winding · Co-Axial Master Chronometer', moonSpecPRL:'Power reserve', moonSpecPRV:'50 hours', moonSpecAccV:'METAS Master Chronometer 0/+5 s per day · 15,000 gauss anti-magnetic', moonSpecMatV:'Steel 42 mm · 13.54 mm thick · Hesalite crystal · 134 g', moonSpecWRV:'5 bar (50m) · Chronograph · Small seconds · Tachymeter', moonSpecBraceL:'Bracelet', moonSpecBraceV:'Steel five-arched-link bracelet · folding clasp with comfort setting · 20 mm lugs', moonMctlCrown:'Crown', moonBtn0:'0 · Wind', moonBtn1:'1 · Time', moonCrownRot:'Rotate crown', moonMA:'A · Start/Stop', moonMB:'B · Reset', msHintMoon:'A·B pushers · crown', moonSpecWRL:'Water resistance · Functions', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Tap the crown to cycle position 0 (screwed down) → 1 (manual winding) → 2 (date) → 3 (time); use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Time · Date', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Periodic service (Official Rolex Retailer / Service Centre)', subChk4D:'Rolex recommends periodic servicing by an Official Rolex Retailer or Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX', setTitle:'Display settings', setIconSize:'Buttons & text', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle unlock → position 0 hand-winding → 1 (date) → 2 (time) → lock again. Wind and lock clockwise at position 0; set the date counter-clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', ariaHotMoonA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotMoonB:'B pusher (4 o’clock): reset the chronograph (only when stopped)', ariaHotMoonCrown:'Crown (3 o’clock): position 0 manual winding · position 1 time setting', moonCatChrono:'Chronograph', moonCatSet:'Crown · Setting', moonCatLume:'Lume', moonCatSpec:'Specs · Care', moonAdjChrono:'Chronograph', moonAdjPower:'Power reserve', moonAdjCrownL:'Crown', moonAdjCrown:'0 · Manual winding', moonAdjWaterV:'5 bar (50m) · Hesalite', moonDCA:'Start/Stop', moonDCB:'Reset', moonDCCrown:'Crown 0/1', moonAdjNote:'The A pusher (2 o’clock) starts and stops the chronograph each time it is pressed. The B pusher (4 o’clock) resets it to zero only while stopped (never press it while running). At position 0 turn the crown forward to wind manually; pull to position 1 to set the time — the small seconds hand stops.', moonWarnTitle:'Never use the pushers or crown in water (5 bar · 50m)', moonWarnBody:'5 bar (50 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown or chronograph pushers under water. Rinse in fresh water after the sea; clean the metal bracelet with soapy water and a soft toothbrush, then dry with a soft cloth. Avoid hot steam, sulfur and chemicals, and have water resistance tested once a year by an authorised OMEGA service centre.', moonChk1T:'Water-resistance check (yearly, OMEGA service centre)', moonChk1D:'Check the crown is at position 0 · inspect gaskets for ageing and shock', moonChk2T:'Fresh-water rinse (after the sea)', moonChk2D:'Rinse in fresh water after sea water or swimming and wipe with a soft cloth', moonChk3T:'Bracelet cleaning (soapy water · toothbrush)', moonChk3D:'Clean case and bracelet with soapy water and a soft toothbrush, then dry with a soft cloth', moonChk4T:'Regular service (overhaul every 5–8 years)', moonChk4D:'At an authorised OMEGA service centre — every 5 to 8 years depending on use', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) specs', moonSpecMoveV:'Cal. 3861 manual-winding · Co-Axial Master Chronometer', moonSpecPRL:'Power reserve', moonSpecPRV:'50 hours', moonSpecAccV:'METAS Master Chronometer 0/+5 s per day · 15,000 gauss anti-magnetic', moonSpecMatV:'Steel 42 mm · 13.54 mm thick · Hesalite crystal · 134 g', moonSpecWRV:'5 bar (50m) · Chronograph · Small seconds · Tachymeter', moonSpecBraceL:'Bracelet', moonSpecBraceV:'Steel five-arched-link bracelet · folding clasp with comfort setting · 20 mm lugs', moonMctlCrown:'Crown', moonBtn0:'0 · Wind', moonBtn1:'1 · Time', moonCrownRot:'Rotate crown', moonMA:'A · Start/Stop', moonMB:'B · Reset', msHintMoon:'A·B pushers · crown', moonSpecWRL:'Water resistance · Functions', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Tap the crown to cycle position 0 (screwed down) → 1 (manual winding) → 2 (date) → 3 (time); use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Time · Date', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Periodic service (Official Rolex Retailer / Service Centre)', subChk4D:'Rolex recommends periodic servicing by an Official Rolex Retailer or Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX', setTitle:'Display settings', setIconSize:'Buttons & text', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
         roCatCrown:'Crown · Winding', roCatSet:'Date · Time', roCatLume:'Lume', roCatSpec:'Specs · Care', msHintRoyal:'Crown 0·1·2·3', ariaHotCrownRoyal:'Crown (3 o’clock): short = next position, long = position 3 time setting', roAdjPowerL:'Power reserve', roAdjWaterV:'5 bar (50m) · sapphire', roDCCrown:'Crown 0/1/2/3', roAdjNote:'Official guide order: unscrew the crown to position 1 (B) and turn it clockwise 30 times to wind → pull to position 3 (D), where the seconds hand stops; turn clockwise to find midnight (the date jumps) and set the time → push back to position 2 (C) and turn clockwise to set the date (never change the date between 6 p.m. and 1 a.m., 18:00–01:00) → press and screw the crown back to position 0 (A).', roMctlCrown:'Crown', roBtn0:'0 · Locked', roBtn1:'1 · Wind', roBtn2:'2 · Date', roBtn3:'3 · Time', roCrownRot:'Rotate crown', roWarnTitle:'Always screw the crown fully to position 0 (50m)', roWarnBody:'50 m water resistance is guaranteed only with the screw-locked crown fully screwed down at position 0 (A). Never unscrew or operate the crown while wet or underwater. Wipe sweat, sea water and dust with a soft cloth or brush moistened with fresh water and dry with a soft cloth; avoid hot steam from spas and saunas, sulphur and chemicals. Avoid magnets (phones, speakers) and strong shocks, and have the watch serviced by an authorised Audemars Piguet service centre.', roChk1T:'Screw-locked crown fully locked at 0 (50m)', roChk1D:'Before entering water or cleaning, check the crown is pressed in and screwed clockwise fully home', roChk2T:'Rinse & clean after wear (fresh water)', roChk2D:'Wipe sweat, dust and sea water with a soft cloth moistened with fresh water; clean the bracelet with a soft brush and dry with a soft cloth', roChk3T:'Water-resistance check (yearly · authorised service centre)', roChk3D:'Gaskets, crown thread and case back — Audemars Piguet service centre', roChk4T:'Overhaul · regular service (every 5–7 years)', roChk4D:'Movement cleaning, lubrication, adjustment, case polishing and water-resistance check — more often depending on use', roSpecWRL:'Water resistance / Glass', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) specs', roSpecMoveV:'Cal. 4302 selfwinding automatic · hours, minutes, centre seconds, date', roSpecPRL:'Power reserve', roSpecPRV:'70 hours', roSpecVibL:'Frequency · Jewels', roSpecVibV:'28,800 vph (4 Hz) · 32 jewels · 257 parts', roSpecDiaL:'Movement size', roSpecDiaV:'32 mm diameter · 4.9 mm thick', roSpecMatL:'Case', roSpecMatV:'Stainless steel 41 mm · 10.5 mm thick · glareproofed sapphire crystal & case back · screw-locked crown', roSpecWRV:'50 m (5 bar) / sapphire crystal (front & back, anti-reflective coating)', roSpecDialL:'Dial', roSpecDialV:'“Grande Tapisserie” “Bleu Nuit, Nuage 50” · 18k white gold applied hour markers & Royal Oak hands with luminescent coating', roSpecBraceL:'Bracelet', roSpecBraceV:'Stainless steel Royal Oak bracelet · AP folding clasp · 2-year guarantee',
         carCatChrono:'Chronograph', carCatCrown:'Crown · Date · Time', carCatLume:'Lume', carCatSpec:'Specs · Care', msHintCar:'A·B short / long', ariaHotCarA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotCarB:'B pusher (4 o’clock): reset the chronograph', ariaHotCarCrown:'Crown (3 o’clock): position 0 winding · 1 date · 2 time', carAdjWaterV:'10 bar (100m) · sapphire', carDCA:'Start/Stop', carDCB:'Reset', carDCCrown:'Crown 0/1/2', carAdjNote:'Official guide order (Cal. TH20-00): at position 0 turn the crown clockwise several times to wind → pull to position 1 and turn clockwise to set the date → pull to position 2 and turn either way to set the time → push the crown fully home to position 0. A (2 o’clock) starts · stops, B (4 o’clock) resets only while stopped.', carMctlCrown:'Crown', carBtn0:'0', carBtn1:'1', carBtn2:'2', carCrownRot:'Rotate crown', carMA:'A · Start/Stop', carMB:'B · Reset', carWarnTitle:'Never use the pushers or crown in water (10 bar · 100 m)', carWarnBody:'100 m (10 bar) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the chronograph pushers or the crown under water or while wet. After salt or chlorinated water, rinse in fresh water and dry with a soft cloth. The perforated calfskin strap dislikes water, cosmetics and sweat — let it air-dry and never dry it with heat. Avoid hot steam from spas and saunas, chemicals, strong magnetic fields (phones, speakers) and hard shocks. Have an overhaul every 5–6 years and a water-resistance test every 2 years at a TAG Heuer service centre.', carChk1T:'Crown pushed fully home to position 0 (100 m)', carChk1D:'Before water use or cleaning, confirm the crown is pushed fully in at position 0 — water resistance only holds when it is', carChk2T:'Leather strap care (water · sweat · cosmetics)', carChk2D:'Perforated calfskin — air-dry if wet, never heat or direct sun; take it off for swimming and saunas', carChk3T:'Water-resistance test (every 2 years · service centre)', carChk3D:'Gaskets age and corrode — have watches used in water tested every 2 years (official guide)', carChk4T:'Overhaul · regular service (every 5–6 years)', carChk4D:'Disassembly, cleaning, lubrication, adjustment, gasket replacement — service promptly if accuracy or behaviour changes', carSpecTitle:'Carrera Chronograph 39mm (CBS2210.FC6534 · Cal. TH20-00) specs', carSpecMoveV:'Cal. TH20-00 automatic in-house chronograph · column wheel + vertical clutch · bidirectional rotor', carSpecPRL:'Power reserve', carSpecPRV:'80 hours', carSpecVibL:'Frequency · jewels', carSpecVibV:'28,800 vph (4 Hz) · 33 jewels · 1/4-second chronograph', carSpecCaseL:'Case', carSpecCaseV:'Stainless steel 39mm · 13.9mm thick · 20.7mm lug width · screw-down sapphire case back', carSpecWRL:'Water resistance / crystal', carSpecWRV:'100m (10 bar) / domed sapphire crystal (double AR coating) · bezel-less glassbox', carSpecDialL:'Dial', carSpecDialV:'Black circular-brushed · black flange (60-sec/min track + tachymeter) · silver azurage 3 counters · beige Super-LumiNova', carSpecStrapL:'Strap', carSpecStrapV:'Black perforated calfskin · polished steel folding clasp (double safety push buttons)', carSpecFuncL:'Functions', carSpecFuncV:'Hours, minutes, small seconds (6) · date (12) · chronograph (centre seconds, 30-min counter at 3, 12-hour counter at 9) · 5-year warranty',
         colTitle:'Brands', colCountFmt:'{n} watches', colAll:'All', colFree:'Free', colWearing:'Wearing',
@@ -4711,7 +4711,7 @@
         infoToast:'Watch Box #07 · マットカーボン & ガンメタルチタン',
         lume:'夜光', lumeOn:'夜光 ON', adjust:'操作', guide:'ガイド', colActive:'ACTIVE', colMine:'BRANDS',
         dcShortLong:'短押し・長押し', dcCrownPull:'リューズを引く', adjHome:'ホームタイム', adjLocal:'ローカル (6時ダイヤル)', adjAlarm:'アラーム · DST', adjBattery:'バッテリー',
-        dcTitle:'直接操作', f950Reset:'現在時刻に戻す', f950ResetToast:'ソウル/東京の現在時刻に戻しました', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
+        dcTitle:'直接操作', f950Reset:'現在時刻に戻す', f950ResetToast:'現在時刻の表示に戻しました（都市・DST・アラーム設定は保持）', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
         spSlow:'遅い', spNormal:'普通', spFast:'速い', modeAuto:'自動デモ', modeManual:'直接操作', msHint:'A·B 短押し / 長押し',
         catSat:'衛星・時刻', catSet:'時計・設定', catMeasure:'計測・アラーム', catStatus:'状態・点検',
         tabDemo:'機能デモ', tabCare:'お手入れガイド', navHome:'ブランド', navSearch:'検索', navCollection:'ショーケース', navStats:'マイリスト', navSettings:'設定',
@@ -4742,7 +4742,7 @@
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
-        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップで0段（ロック）→1段（日付）→2段（時刻）に切り替わります。ロック解除・日付調整は反時計回り、ロック・手巻きは時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', ariaHotMoonA:'A プッシャー（2時）：クロノグラフ開始・停止', ariaHotMoonB:'B プッシャー（4時）：クロノグラフ リセット（停止中のみ）', ariaHotMoonCrown:'リューズ（3時）：0段 手巻き · 1段 時刻合わせ', moonCatChrono:'クロノグラフ', moonCatSet:'リューズ・設定', moonCatLume:'夜光', moonCatSpec:'仕様・管理', moonAdjChrono:'クロノグラフ', moonAdjPower:'パワーリザーブ', moonAdjCrownL:'リューズ', moonAdjCrown:'0段・手巻き', moonAdjWaterV:'5 bar (50m)・ヘサライト', moonDCA:'開始/停止', moonDCB:'リセット', moonDCCrown:'リューズ 0/1段', moonAdjNote:'A プッシャー（2時）は押すたびにクロノグラフを開始・停止します。B プッシャー（4時）は停止中のみゼロにリセットします（作動中は押さないでください）。リューズは0段で時計回りに手巻き、1段に引くとスモールセコンドが止まり時刻を合わせられます。', moonWarnTitle:'プッシャー・リューズは水中で操作しない（5 bar・50m）', moonWarnBody:'5 bar（50m）防水はリューズが0段まで完全に押し込まれているときだけ保証されます。水中ではリューズとクロノグラフ プッシャーを絶対に操作しないでください。海水に触れた後は真水ですすぎ、金属ブレスレットは石けん水と柔らかい歯ブラシで洗って乾いた布で拭きます。熱い蒸気・硫黄・化学薬品を避け、年1回はオメガ正規サービスセンターで防水点検を受けてください。', moonChk1T:'防水点検（年1回・正規サービスセンター）', moonChk1D:'リューズが0段に収まっているか確認・パッキンの劣化や衝撃を点検', moonChk2T:'真水ですすぐ（海水の後）', moonChk2D:'海水・水泳の後は真水ですすぎ、乾いた布で拭く', moonChk3T:'ブレスレット洗浄（石けん水・歯ブラシ）', moonChk3D:'石けん水と柔らかい歯ブラシでケース・ブレスレットを洗い、乾いた布で乾燥', moonChk4T:'定期サービス（オーバーホール5〜8年）', moonChk4D:'オメガ正規サービスセンターで定期点検 — 使用環境により5〜8年ごと', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 仕様', moonSpecMoveV:'Cal. 3861 手巻き · コーアクシャル マスタークロノメーター', moonSpecPRL:'パワーリザーブ', moonSpecPRV:'50時間', moonSpecAccV:'METAS マスタークロノメーター 0/+5秒/日 · 耐磁性 15,000ガウス', moonSpecMatV:'スチール 42mm · 厚さ13.54mm · ヘサライトクリスタル · 134g', moonSpecWRV:'5 bar (50m) · クロノグラフ · スモールセコンド · タキメーター', moonSpecBraceL:'ブレスレット', moonSpecBraceV:'スチール 5列アーチ型リンク · コンフォート調整式フォールディングクラスプ · ラグ幅20mm', moonMctlCrown:'リューズ', moonBtn0:'0段・手巻き', moonBtn1:'1段・時刻', moonCrownRot:'リューズ回転', moonMA:'A・開始/停止', moonMB:'B・リセット', msHintMoon:'A・B プッシャー・リューズ', moonSpecWRL:'防水・機能', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズはタップで0段（ねじ込み）→1段（手巻き）→2段（日付）→3段（時刻）の順に切り替わり、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'時刻・日付', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'定期点検（正規販売店・サービスセンター）', subChk4D:'ロレックスは定期的に正規販売店またはサービスセンターでの点検を勧めています', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX', setTitle:'画面設定', setIconSize:'ボタン・文字サイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップでロック解除 → 0段の手巻き → 1段（日付）→ 2段（時刻）→ 再ロックの順に切り替わります。0段の手巻き・ロックは時計回り、日付調整は反時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', ariaHotMoonA:'A プッシャー（2時）：クロノグラフ開始・停止', ariaHotMoonB:'B プッシャー（4時）：クロノグラフ リセット（停止中のみ）', ariaHotMoonCrown:'リューズ（3時）：0段 手巻き · 1段 時刻合わせ', moonCatChrono:'クロノグラフ', moonCatSet:'リューズ・設定', moonCatLume:'夜光', moonCatSpec:'仕様・管理', moonAdjChrono:'クロノグラフ', moonAdjPower:'パワーリザーブ', moonAdjCrownL:'リューズ', moonAdjCrown:'0段・手巻き', moonAdjWaterV:'5 bar (50m)・ヘサライト', moonDCA:'開始/停止', moonDCB:'リセット', moonDCCrown:'リューズ 0/1段', moonAdjNote:'A プッシャー（2時）は押すたびにクロノグラフを開始・停止します。B プッシャー（4時）は停止中のみゼロにリセットします（作動中は押さないでください）。リューズは0段で時計回りに手巻き、1段に引くとスモールセコンドが止まり時刻を合わせられます。', moonWarnTitle:'プッシャー・リューズは水中で操作しない（5 bar・50m）', moonWarnBody:'5 bar（50m）防水はリューズが0段まで完全に押し込まれているときだけ保証されます。水中ではリューズとクロノグラフ プッシャーを絶対に操作しないでください。海水に触れた後は真水ですすぎ、金属ブレスレットは石けん水と柔らかい歯ブラシで洗って乾いた布で拭きます。熱い蒸気・硫黄・化学薬品を避け、年1回はオメガ正規サービスセンターで防水点検を受けてください。', moonChk1T:'防水点検（年1回・正規サービスセンター）', moonChk1D:'リューズが0段に収まっているか確認・パッキンの劣化や衝撃を点検', moonChk2T:'真水ですすぐ（海水の後）', moonChk2D:'海水・水泳の後は真水ですすぎ、乾いた布で拭く', moonChk3T:'ブレスレット洗浄（石けん水・歯ブラシ）', moonChk3D:'石けん水と柔らかい歯ブラシでケース・ブレスレットを洗い、乾いた布で乾燥', moonChk4T:'定期サービス（オーバーホール5〜8年）', moonChk4D:'オメガ正規サービスセンターで定期点検 — 使用環境により5〜8年ごと', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 仕様', moonSpecMoveV:'Cal. 3861 手巻き · コーアクシャル マスタークロノメーター', moonSpecPRL:'パワーリザーブ', moonSpecPRV:'50時間', moonSpecAccV:'METAS マスタークロノメーター 0/+5秒/日 · 耐磁性 15,000ガウス', moonSpecMatV:'スチール 42mm · 厚さ13.54mm · ヘサライトクリスタル · 134g', moonSpecWRV:'5 bar (50m) · クロノグラフ · スモールセコンド · タキメーター', moonSpecBraceL:'ブレスレット', moonSpecBraceV:'スチール 5列アーチ型リンク · コンフォート調整式フォールディングクラスプ · ラグ幅20mm', moonMctlCrown:'リューズ', moonBtn0:'0段・手巻き', moonBtn1:'1段・時刻', moonCrownRot:'リューズ回転', moonMA:'A・開始/停止', moonMB:'B・リセット', msHintMoon:'A・B プッシャー・リューズ', moonSpecWRL:'防水・機能', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズはタップで0段（ねじ込み）→1段（手巻き）→2段（日付）→3段（時刻）の順に切り替わり、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'時刻・日付', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'定期点検（正規販売店・サービスセンター）', subChk4D:'ロレックスは定期的に正規販売店またはサービスセンターでの点検を勧めています', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX', setTitle:'画面設定', setIconSize:'ボタン・文字サイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
         roCatCrown:'リューズ・巻き上げ', roCatSet:'日付・時刻', roCatLume:'夜光', roCatSpec:'仕様・管理', msHintRoyal:'リューズ 0・1・2・3段', ariaHotCrownRoyal:'リューズ（3時）：短押し＝次の段、長押し＝3段 時刻合わせ', roAdjPowerL:'パワーリザーブ', roAdjWaterV:'5 bar (50m)・サファイア', roDCCrown:'リューズ 0/1/2/3段', roAdjNote:'公式ガイドの順序：リューズを1段（B）まで緩めて時計回りに30回巻く → 3段（D）まで引き、秒針を止めて時計回りに日付が変わる瞬間（午前0時）を探して時刻を合わせる → 2段（C）に戻し、時計回りに日付を合わせる（午後6時〜午前1時、18:00〜01:00 は日付を変えない） → 0段（A）に押し込んで時計回りに締める。', roMctlCrown:'リューズ', roBtn0:'0段・ロック', roBtn1:'1段・巻き上げ', roBtn2:'2段・日付', roBtn3:'3段・時刻', roCrownRot:'リューズ回転', roWarnTitle:'ねじ込み式リューズは必ず0段まで締める（50m）', roWarnBody:'50m防水はねじ込み式リューズが0段（A）まで完全に締まっているときだけ保証されます。濡れた状態や水中ではリューズを緩めたり操作しないでください。汗・海水・汚れは真水に濡らした柔らかい布やブラシで拭き、乾いた布で乾かします。温泉・サウナの熱い蒸気・硫黄・化学薬品を避け、磁気（スマートフォン・スピーカーなど）や強い衝撃も避けてください。定期点検はオーデマ ピゲ正規サービスセンターで。', roChk1T:'ねじ込み式リューズの0段ロック確認（50m）', roChk1D:'入水・洗浄の前にリューズをケース側へ押し込み、時計回りに最後まで締まっているか確認', roChk2T:'使用後のすすぎ・洗浄（真水）', roChk2D:'汗・汚れ・海水は真水に濡らした柔らかい布で拭き、ブレスレットは柔らかいブラシで洗って乾いた布で乾燥', roChk3T:'防水点検（年1回・正規サービスセンター）', roChk3D:'パッキン・リューズねじ・ケースバックの状態を点検 — オーデマ ピゲ正規サービスセンター', roChk4T:'オーバーホール・定期点検（5〜7年ごと）', roChk4D:'ムーブメントの分解洗浄・給油・調整、ケースの研磨・防水性能の確認 — 使用環境により短縮', roSpecWRL:'防水・ガラス', roSpecTitle:'ロイヤル オーク セルフワインディング 41mm（15510ST・Cal. 4302）仕様', roSpecMoveV:'Cal. 4302 自動巻き（セルフワインディング）・時・分・センターセコンド・日付', roSpecPRL:'パワーリザーブ', roSpecPRV:'70時間', roSpecVibL:'振動数・石数', roSpecVibV:'28,800回/時（4 Hz）・32石・部品数257', roSpecDiaL:'ムーブメントサイズ', roSpecDiaV:'直径32mm・厚さ4.9mm', roSpecMatL:'ケース', roSpecMatV:'ステンレススティール 41mm・厚さ10.5mm・反射防止サファイアクリスタル＆ケースバック・ねじ込み式リューズ', roSpecWRV:'50m（5 bar）/ サファイアクリスタル（表・裏、反射防止コーティング）', roSpecDialL:'文字盤', roSpecDialV:'「グランドタピスリー」ブルー ニュイ、ニュアージュ50・ホワイトゴールドのアワーマーカー＆ロイヤル オーク針（夜光塗装）', roSpecBraceL:'ブレスレット', roSpecBraceV:'ステンレススティール ロイヤル オーク ブレスレット・AP フォールディングクラスプ・保証2年',
         carCatChrono:'クロノグラフ', carCatCrown:'リューズ・日付・時刻', carCatLume:'夜光', carCatSpec:'仕様・管理', msHintCar:'A・B 短押し／長押し', ariaHotCarA:'Aプッシャー（2時）：クロノグラフ 開始・停止', ariaHotCarB:'Bプッシャー（4時）：クロノグラフ リセット', ariaHotCarCrown:'リューズ（3時）：0段 巻き上げ・1段 日付・2段 時刻', carAdjWaterV:'10 bar（100m）・サファイア', carDCA:'開始/停止', carDCB:'リセット', carDCCrown:'リューズ 0/1/2段', carAdjNote:'公式説明書（Cal. TH20-00）の順序：0段でリューズを時計回りに数回回してぜんまいを巻く → 1段に引いて時計回りで日付合わせ → 2段に引いて左右どちらかに回して時刻合わせ → リューズを0段まで確実に押し込む。A（2時）は開始・停止、B（4時）は停止状態でのみリセット。', carMctlCrown:'リューズ', carBtn0:'0段', carBtn1:'1段', carBtn2:'2段', carCrownRot:'リューズ回転', carMA:'A・開始/停止', carMB:'B・リセット', carWarnTitle:'水中ではプッシャー・リューズを操作しない（10 bar・100m）', carWarnBody:'100m（10 bar）防水はリューズが0段に完全に押し込まれているときのみ保証されます。水中・濡れた状態でクロノグラフ プッシャーやリューズを操作しないでください。海水・塩素水に触れた後は真水ですすぎ、柔らかい布で拭きます。穴あきカーフレザーストラップは水・化粧品・汗に弱いため、濡れたら風通しの良い場所で自然乾燥させ、熱や直射日光は避けます。温泉・サウナの蒸気、化学薬品、強い磁場（スマホ・スピーカー）、衝撃を避け、オーバーホールは5〜6年ごと、防水点検は2年ごとにタグ・ホイヤー正規サービスセンターで受けます。', carChk1T:'リューズ0段 完全に押し込まれているか確認（100m）', carChk1D:'入水・洗浄の前に、リューズがケースに完全に押し込まれ0段であることを確認 — 防水はその状態でのみ有効', carChk2T:'レザーストラップのケア（水・汗・化粧品）', carChk2D:'穴あきカーフレザー — 濡れたら風通し良く自然乾燥、熱・直射日光は禁止。水泳・サウナでは外す', carChk3T:'防水点検（2年ごと・正規サービスセンター）', carChk3D:'パッキンは経年劣化・腐食する — 水を使う時計は2年ごとに防水点検（公式説明書）', carChk4T:'オーバーホール・定期整備（5〜6年周期）', carChk4D:'分解洗浄・給油・調整、防水パッキン交換 — 精度低下や異常を感じたら早めに点検', carSpecTitle:'カレラ クロノグラフ 39mm（CBS2210.FC6534・Cal. TH20-00）仕様', carSpecMoveV:'Cal. TH20-00 自動巻き自社製クロノグラフ・コラムホイール＋バーティカルクラッチ・両方向ローター', carSpecPRL:'パワーリザーブ', carSpecPRV:'80時間', carSpecVibL:'振動数・石数', carSpecVibV:'28,800回/時（4 Hz）・33石・クロノグラフ 1/4秒', carSpecCaseL:'ケース', carSpecCaseV:'ステンレススティール 39mm・厚さ13.9mm・ラグ幅20.7mm・スクリューバック サファイアケースバック', carSpecWRL:'防水 / 風防', carSpecWRV:'100m（10 bar）／ドーム型サファイアクリスタル（両面反射防止コーティング）・ベゼルなしのグラスボックス', carSpecDialL:'文字盤', carSpecDialV:'ブラック サーキュラーブラッシュ・ブラック フランジ（60秒・分目盛＋タキメーター）・シルバー アジュラージュ 3カウンター・ベージュ Super-LumiNova', carSpecStrapL:'ストラップ', carSpecStrapV:'ブラック パンチング カーフレザー・ポリッシュ スチール フォールディングクラスプ（ダブルプッシュ）', carSpecFuncL:'機能', carSpecFuncV:'時・分・スモールセコンド（6時）・日付（12時）・クロノグラフ（中央秒・30分カウンター3時・12時間カウンター9時）・保証5年',
         colTitle:'ブランド', colCountFmt:'{n}本', colAll:'すべて', colFree:'無料', colWearing:'着用中',
@@ -4831,12 +4831,15 @@
         cityCap: (off, sec, tg) => `${off} · 베젤 ${sec}초 위치. 용두를 0단으로 밀면 ${tg} 도시로 적용됩니다.`,
         logCity: (code, off) => `용두 회전 → ${code} ${off}`,
         alarmTimeTitle: '알람 시각', alarmTimeCap: (hhmm) => `${hhmm} 로 맞췄습니다. (6시 다이얼 24시간계)`,
-        setAdjustTitle: '수동 보정', setAdjustCap: (name, off) => `${name} 보정 중 · 분침 ${off >= 0 ? '+' : ''}${off}분`,
+        setAdjustTitle: '수동 보정', setAdjustCap: (name, info) => `${name} 보정 중 · ${info}`,
+        setInfoHM: (hhmm, off) => `${hhmm} · 분침 ${off >= 0 ? '+' : ''}${off}분`, setInfoDate: (d, wd) => `${d} (${wd})`, setInfoYM: (y, m) => `${y}년 ${m}월`, setInfoWd: (wd) => `${wd}요일`,
+        f950ResetAllConfirm: '홈·로컬 도시, DST, 알람 설정을 모두 기본값으로 초기화할까요?',
         setTargets: ['시·분', '날짜', '연·월', '요일'],
         chrCrown2Title: '용두 2단', chrCrown2Cap: 'CHR 모드의 용두 2단은 기준 위치 점검 상태입니다.',
         abLockTitle: 'A+B 동시', abLockCap: 'TME(또는 LLI)·용두 0단에서만 홈·로컬을 바꿀 수 있습니다.',
         swapTitle: '홈·로컬 교체', swapCap: (h, l) => `메인 시각과 6시 듀얼타임을 맞바꿨습니다 — 홈 ${h}, 로컬 ${l}.`, logSwap: 'A+B 동시 → 홈·로컬 교체',
         crown1PressTitle: '용두 1단', crown1PressCap: '이 상태에서는 A·B가 동작하지 않습니다. 용두를 돌려 모드를 고르세요.',
+        chrPullTitle: 'CHR 정지 · 리셋', chrPullCap: '측정 중에 용두를 뽑으면 즉시 정지하고 누적값이 0으로 돌아갑니다.', chrPullLog: '용두 뽑기 → CHR 정지·리셋',
         chrStopTitle: 'CHR 정지', chrStopLog: (s) => `CHR 정지 ${s}초`, chrStopCap: (s) => `정지 ${s}초. 정지 중에는 9시 바늘이 1/20초를 가리킵니다. A를 누르면 리셋.`,
         chrStartLog: 'CHR 시작', chrStartTitle: 'CHR 계측', chrStartCap: '스톱워치가 돌아갑니다. B로 정지, A로 리셋.',
         chrRunTitle: 'CHR', chrRunCap: '돌아가는 중에는 리셋되지 않습니다. B로 먼저 정지하세요.',
@@ -4877,12 +4880,15 @@
         cityCap: (off, sec, tg) => `${off} · bezel ${sec} s position. Push the crown to 0 to apply as ${tg} city.`,
         logCity: (code, off) => `Crown turn → ${code} ${off}`,
         alarmTimeTitle: 'Alarm time', alarmTimeCap: (hhmm) => `${hhmm} set. (6 o’clock dial, 24-hour)`,
-        setAdjustTitle: 'Manual adjust', setAdjustCap: (name, off) => `Adjusting ${name} · minute hand ${off >= 0 ? '+' : ''}${off} min`,
+        setAdjustTitle: 'Manual adjust', setAdjustCap: (name, info) => `Adjusting ${name} · ${info}`,
+        setInfoHM: (hhmm, off) => `${hhmm} · minute hand ${off >= 0 ? '+' : ''}${off} min`, setInfoDate: (d, wd) => `${d} (${wd})`, setInfoYM: (y, m) => `${m}/${y}`, setInfoWd: (wd) => wd,
+        f950ResetAllConfirm: 'Reset home/local city, DST and alarm settings to defaults?',
         setTargets: ['hour·min', 'date', 'year·month', 'weekday'],
         chrCrown2Title: 'Crown 2', chrCrown2Cap: 'In CHR mode, crown position 2 is the home-position check state.',
         abLockTitle: 'A+B together', abLockCap: 'Home and local can be swapped only in TME (or LLI) with the crown at 0.',
         swapTitle: 'Home / Local swap', swapCap: (h, l) => `Swapped the main time and the 6 o’clock dual time — home ${h}, local ${l}.`, logSwap: 'A+B together → home/local swap',
         crown1PressTitle: 'Crown 1', crown1PressCap: 'A and B do not work in this state. Turn the crown to choose a mode.',
+        chrPullTitle: 'CHR stop · reset', chrPullCap: 'Pulling the crown during a measurement stops it immediately and resets the elapsed time to 0.', chrPullLog: 'Crown pulled → CHR stop·reset',
         chrStopTitle: 'CHR Stop', chrStopLog: (s) => `CHR stop ${s} s`, chrStopCap: (s) => `Stopped at ${s} s. While stopped, the 9 o’clock hand shows 1/20 seconds. Press A to reset.`,
         chrStartLog: 'CHR start', chrStartTitle: 'CHR Running', chrStartCap: 'The stopwatch is running. B to stop, A to reset.',
         chrRunTitle: 'CHR', chrRunCap: 'It cannot be reset while running. Stop it with B first.',
@@ -4923,12 +4929,15 @@
         cityCap: (off, sec, tg) => `${off}・ベゼル ${sec}秒位置。リューズを0段に押し戻すと${tg}都市として適用されます。`,
         logCity: (code, off) => `リューズ回転 → ${code} ${off}`,
         alarmTimeTitle: 'アラーム時刻', alarmTimeCap: (hhmm) => `${hhmm} に合わせました。（6時ダイヤル24時間制）`,
-        setAdjustTitle: '手動補正', setAdjustCap: (name, off) => `${name} を補正中・分針 ${off >= 0 ? '+' : ''}${off}分`,
+        setAdjustTitle: '手動補正', setAdjustCap: (name, info) => `${name} を補正中・${info}`,
+        setInfoHM: (hhmm, off) => `${hhmm}・分針 ${off >= 0 ? '+' : ''}${off}分`, setInfoDate: (d, wd) => `${d}（${wd}）`, setInfoYM: (y, m) => `${y}年${m}月`, setInfoWd: (wd) => `${wd}曜日`,
+        f950ResetAllConfirm: 'ホーム・ローカルの都市、DST、アラーム設定をすべて初期値に戻しますか？',
         setTargets: ['時・分', '日付', '年・月', '曜日'],
         chrCrown2Title: 'リューズ2段', chrCrown2Cap: 'CHRモードのリューズ2段は基準位置点検の状態です。',
         abLockTitle: 'A＋B同時', abLockCap: 'TME（またはLLI）・リューズ0段でのみホーム・ローカルを入れ替えられます。',
         swapTitle: 'ホーム・ローカル入替', swapCap: (h, l) => `メイン時刻と6時のデュアルタイムを入れ替えました — ホーム ${h}、ローカル ${l}。`, logSwap: 'A＋B同時 → ホーム・ローカル入替',
         crown1PressTitle: 'リューズ1段', crown1PressCap: 'この状態ではA・Bは動作しません。リューズを回してモードを選んでください。',
+        chrPullTitle: 'CHR 停止・リセット', chrPullCap: '計測中にリューズを引くと即座に停止し、積算値が0に戻ります。', chrPullLog: 'リューズを引く → CHR 停止・リセット',
         chrStopTitle: 'CHR 停止', chrStopLog: (s) => `CHR 停止 ${s}秒`, chrStopCap: (s) => `停止 ${s}秒。停止中は9時針が1/20秒を指します。Aを押すとリセット。`,
         chrStartLog: 'CHR 開始', chrStartTitle: 'CHR 計測', chrStartCap: 'ストップウォッチが動いています。Bで停止、Aでリセット。',
         chrRunTitle: 'CHR', chrRunCap: '動作中はリセットできません。先にBで停止してください。',
@@ -5135,6 +5144,7 @@
         if (typeof s.homeName === 'string') homeName = s.homeName;
         if (typeof s.localName === 'string') localName = s.localName;
         if (typeof s.alarmOn === 'boolean') alarmOn = s.alarmOn;
+        if (typeof s.alarmMin === 'number' && isFinite(s.alarmMin) && s.alarmMin >= 0 && s.alarmMin < 1440) mAlarmMin = Math.round(s.alarmMin);
         if (typeof s.dstOn === 'boolean') dstOn = s.dstOn;
         if (typeof s.localDstOn === 'boolean') localDstOn = s.localDstOn;
         if (typeof s.localCityKey === 'string') localCityKey = s.localCityKey;
@@ -5145,7 +5155,7 @@
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify({
           homeOffset, localOffset, homeName, localName,
-          alarmOn, dstOn, localDstOn, localCityKey, watchId: activeWatchId
+          alarmOn, alarmMin: mAlarmMin, dstOn, localDstOn, localCityKey, watchId: activeWatchId
         }));
       } catch (e) {}
     }
@@ -5156,40 +5166,49 @@
        시연 종료/중지/시트 닫기/시계 전환 시 스냅샷으로 100% 복원한다. */
     let demoSavedState = null;
     function snapshotDemoState() {
-      return { homeOffset, localOffset, homeName, localName, alarmOn, dstOn, localDstOn, localCityKey };
+      return { homeOffset, localOffset, homeName, localName, alarmOn, alarmMin: mAlarmMin, dstOn, localDstOn, localCityKey };
     }
     function restoreDemoState() {
       if (!demoSavedState) return false;
       const s = demoSavedState;
       homeOffset = s.homeOffset; localOffset = s.localOffset;
       homeName = s.homeName; localName = s.localName;
-      alarmOn = s.alarmOn; dstOn = s.dstOn; localDstOn = s.localDstOn;
+      alarmOn = s.alarmOn; if (typeof s.alarmMin === 'number') mAlarmMin = s.alarmMin;
+      dstOn = s.dstOn; localDstOn = s.localDstOn;
       localCityKey = s.localCityKey;
       demoSavedState = null;
       syncLocalUI();
       updateLiveClocks();
       return true;
     }
-    /* v34: 현재 시각 복귀 — 오염된 홈/로컬·DST·알람 설정을 기본값으로 1탭 복원 */
+    /* v54 (#04): 현재 시각 복귀 — 진행 중인 시연/조작만 끊고 실시간 표시로 되돌린다.
+       홈·로컬 도시, DST, 알람 설정은 그대로 유지한다(설정 초기화는 resetF950AllSettings로 분리). */
     function resetF950Defaults() {
       if (activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera') return;
-      if (activeDemoId || demoSavedState) resetToLive();
+      if (activeDemoId || demoSavedState) resetToLive(); /* 시연 진입 시 스냅샷(사용자 설정)으로 복원 */
       demoSavedState = null;
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
       handsFrozen = false; overrideHands = false;
-      homeOffset = 9; homeName = '서울/도쿄';
-      localOffset = -5; localName = '뉴욕'; localCityKey = 'NYC';
-      dstOn = false; localDstOn = false; alarmOn = false;
-      mMode = 'TME'; mCrown = 0; mTarget = 'home'; mReadout = null; mSetMinOffset = 0;
+      mMode = 'TME'; mCrown = 0; mTarget = 'home'; mReadout = null;
+      mSetMinOffset = 0; mSetTarget = 0; resetF950SetState();
       mChronoReset();
       mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
       setCrownVisual(0);
-      saveState();
       syncLocalUI();
+      updateLiveClocks();
       modeBadge.textContent = 'MODE · TME';
       if (interactMode === 'manual') mStateLine();
-      updateLiveClocks();
       toast(t('f950ResetToast'));
+    }
+    /* v54 (#04): 전체 설정 초기화 — 기존 기본값 복원(별도 동작, 확인을 거쳐 호출) */
+    function resetF950AllSettings(skipConfirm) {
+      if (!skipConfirm && typeof confirm === 'function' && !confirm(t('f950ResetAllConfirm'))) return false;
+      homeOffset = 9; homeName = '서울/도쿄';
+      localOffset = -5; localName = '뉴욕'; localCityKey = 'NYC';
+      dstOn = false; localDstOn = false; alarmOn = false; mAlarmMin = 7 * 60;
+      saveState(); syncLocalUI(); updateLiveClocks();
+      resetF950Defaults();
+      return true;
     }
 
     // 시연 엔진 상태
@@ -5353,7 +5372,7 @@
       digHM.textContent = `${pad2(hDate.getHours())}:${pad2(hDate.getMinutes())}`;
       digZone.textContent = `${t('homeWord')}: ${tCityName(homeName)} (UTC${hOff >= 0 ? '+' + hOff : hOff})`;
       localSummary.textContent = `${tCityName(localName)} ${pad2(lDate.getHours())}:${pad2(lDate.getMinutes())}`;
-      almSummary.textContent = alarmOn ? 'ON (07:00)' : 'OFF';
+      almSummary.textContent = alarmOn ? ('ON (' + pad2(Math.floor(mAlarmMin / 60) % 24) + ':' + pad2(mAlarmMin % 60) + ')') : 'OFF';
       dstSummary.textContent = dstOn ? 'ON (+1h)' : 'OFF';
 
       const dateEl = document.getElementById('dateNum');
@@ -5981,7 +6000,9 @@
       startDemo(long ? 'gps' : 'battery');
     }
     function hotspotCrown(long) {
-      if (interactMode === 'manual') {
+      /* v54 (#05): 조작(ADJUST) 화면에서는 용두가 한 칸씩 0→1→2→0 순차 이동. 가이드에서만 시연을 시작한다 */
+      const inAdjust = document.body.classList.contains('view-adjust');
+      if (activeWatchId === 'f950' && (interactMode === 'manual' || inAdjust)) {
         if (long) mRotate(1); else mSetCrown((mCrown + 1) % 3);
         return;
       }
@@ -5996,8 +6017,27 @@
     const ZOOM_STEPS = [1, 1.25, 1.5];
     const watchZoomWrap = document.getElementById('watchZoomWrap');
     const heroSection = document.querySelector('.hero-section');
+    /* v54 (#30): 투명 누끼 여백 편차 보정 후 실제 케이스 지름 기준으로 기본 배율을 맞춘다
+       - 쇼케이스(view-hero): 실물 케이스 mm 비율 그대로 (F950 44.0mm = 1.000, 문워치 42.0 = 0.955, 로얄오크·서브 41.0 = 0.932, SPB143 40.5 = 0.920, 까레라 39.0 = 0.886)
+       - GUIDE · ADJUST: 6종 모두 같은 작업 크기(케이스 지름 1.0 통일) — 작은 시계도 1.25x 없이 큼직하게 조작·감상
+       기준(이미지 좌표계, 1060px 캔버스) 실측 케이스 지름: F950 956 · SPB143 846 · Submariner 668 · Moonwatch 674 · Royal Oak 882 · Carrera 716 */
+    const WATCH_CASE_D = { f950: 956, seiko: 846, sub: 668, moon: 674, royal: 882, carrera: 716 };
+    const WATCH_CASE_MM = { f950: 44.0, seiko: 40.5, sub: 41.0, moon: 42.0, royal: 41.0, carrera: 39.0 };
+    const WORK_CASE_TARGET = 850; /* GUIDE·ADJUST 공통 작업 크기(케이스 지름, 이미지 좌표계) */
+    const WATCH_HERO_SCALE = {};
+    const WATCH_WORK_SCALE = {};
+    Object.keys(WATCH_CASE_D).forEach((k) => {
+      WATCH_HERO_SCALE[k] = (WATCH_CASE_D.f950 * (WATCH_CASE_MM[k] / WATCH_CASE_MM.f950)) / WATCH_CASE_D[k];
+      WATCH_WORK_SCALE[k] = WORK_CASE_TARGET / WATCH_CASE_D[k];
+    });
+    function watchBaseScale() {
+      const workView = document.body.classList.contains('view-guide') || document.body.classList.contains('view-adjust');
+      const tbl = workView ? WATCH_WORK_SCALE : WATCH_HERO_SCALE;
+      return tbl[activeWatchId] || 1;
+    }
     function applyZoomTransform() {
-      watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${watchZoom})`;
+      const k = watchZoom * watchBaseScale();
+      watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${k})`;
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);
       if (heroSection) heroSection.classList.toggle('is-zoomed', watchZoom > 1);
     }
@@ -6222,29 +6262,48 @@
         }
       });
     }
+    /* v54 (#03): 완료·완료일을 한 기록(f950_care_log_v1)에서 읽고, 각 행의 고유 data-care-key와 정확히 일치하는 행만 복원한다
+       (이전에는 onclick 부분 일치라 'clean'이 'spb_clean'까지 체크했고, 완료 상태가 별도 키에 흩어져 있었다) */
     function toggleCareCheck(el, key) {
       const done = el.classList.toggle('done');
-      try { localStorage.setItem('f950_care_' + key, done ? '1' : '0'); } catch (e) {}
       const log = loadCareLog();
       const def = CARE_DEFS.find(d => d.key === key) || { interval: 30 };
       if (done) {
         const t = todayISO();
-        log[key] = { last: t, next: addDaysISO(t, def.interval) };
-      } else if (log[key]) {
-        log[key].done = false;
+        log[key] = { last: t, next: addDaysISO(t, def.interval), done: true };
+      } else {
+        const prev = log[key] || {};
+        log[key] = Object.assign({}, prev, { done: false });
       }
       saveCareLog(log);
       renderCareMeta();
     }
-    ['sun', 'gps', 'clean', 'spb_bezel', 'spb_water', 'spb_overhaul', 'spb_clean', 'sub_crown', 'sub_rinse', 'sub_clean', 'sub_service', 'moon_water', 'moon_rinse', 'moon_clean', 'moon_service', 'ro_crown', 'ro_rinse', 'ro_water', 'ro_overhaul', 'car_crown', 'car_rinse', 'car_water', 'car_service'].forEach((k) => {
-      try {
-        const v = localStorage.getItem('f950_care_' + k);
-        if (v !== null) {
-          const row = document.querySelector('#sheetCare .check-row[onclick*="' + k + '"]');
-          if (row) row.classList.toggle('done', v === '1');
+    function restoreCareChecks() {
+      const log = loadCareLog();
+      document.querySelectorAll('#sheetCare .check-row[data-care-key]').forEach((row) => {
+        const key = row.getAttribute('data-care-key');
+        const rec = log[key];
+        if (rec) {
+          row.classList.toggle('done', rec.done !== false && !!rec.last);
+          return;
         }
-      } catch (e) {}
-    });
+        /* 이전 버전의 개별 키(f950_care_<key>)만 있는 경우 1회 이관 */
+        try {
+          const v = localStorage.getItem('f950_care_' + key);
+          if (v === '1') {
+            const t0 = todayISO();
+            const def = CARE_DEFS.find(d => d.key === key) || { interval: 30 };
+            log[key] = { last: t0, next: addDaysISO(t0, def.interval), done: true };
+            row.classList.add('done');
+          } else if (v === '0') {
+            row.classList.remove('done');
+          }
+        } catch (e) {}
+      });
+      saveCareLog(log);
+      renderCareMeta();
+    }
+    restoreCareChecks();
 
     /* ── 시계 컬렉션 슬롯 ── */
     function renderWatchSlots() {
@@ -6285,7 +6344,33 @@
       SET: '수동 시각·달력 보정',
       UTC: '6시 듀얼타임을 UTC로 고정'
     };
-    let mSetMinOffset = 0;
+    let mSetMinOffset = 0; /* v54: 표시에는 쓰지 않음(하위 호환) — 대상별 상태는 mSetState로 분리 */
+    let mSetState = { hourMin: 0, year: 0, month: 0, day: 0, weekday: 0 };
+    let mSetActive = false;
+    const M_WD_NAMES = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'] };
+    function resetF950SetState() { mSetState = { hourMin: 0, year: 0, month: 0, day: 0, weekday: 0 }; mSetActive = false; mSetTarget = 0; mSetMinOffset = 0; }
+    /* v54 (#06): 대상별(연/월/일/요일/시·분) 상태를 분리한 실제 달력 계산 — 윤년·2월 말·연말 넘김은 Date가 처리 */
+    function mEffectiveCalendar() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const base = new Date(utc + (homeOffset + (dstOn ? 1 : 0)) * 3600000);
+      const withMin = new Date(base.getTime() + mSetState.hourMin * 60000);
+      const y = base.getFullYear() + mSetState.year;
+      const m0 = base.getMonth() + mSetState.month;
+      const dim = new Date(y, m0 + 1, 0).getDate();
+      const dt = new Date(y, m0, Math.min(base.getDate(), dim), withMin.getHours(), withMin.getMinutes(), withMin.getSeconds());
+      dt.setDate(dt.getDate() + mSetState.day);
+      const wd = (((dt.getDay() + mSetState.weekday) % 7) + 7) % 7;
+      return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate(), hh: dt.getHours(), mm: dt.getMinutes(), ss: dt.getSeconds(), wd };
+    }
+    function mSetAdjustInfo(target) {
+      const c = mEffectiveCalendar();
+      const wdName = (M_WD_NAMES[lang] || M_WD_NAMES.ko)[c.wd];
+      if (target === 0) return mt('setInfoHM', `${pad2(c.hh)}:${pad2(c.mm)}`, mSetState.hourMin);
+      if (target === 1) return mt('setInfoDate', `${c.y}-${pad2(c.m)}-${pad2(c.d)}`, wdName);
+      if (target === 2) return mt('setInfoYM', c.y, c.m);
+      return mt('setInfoWd', wdName);
+    }
     mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
 
     function mLog(text) {
@@ -6348,6 +6433,15 @@
       mCrown = n;
       setCrownVisual(n);
       mReadout = null;
+      /* v54 (#08): CHR 측정 중 용두를 뽑으면(1·2단) 즉시 정지하고 누적값을 0으로 리셋 */
+      if (mMode === 'CHR' && n !== 0 && prev === 0) {
+        mChronoReset();
+        mLog(mt('chrPullLog'));
+        mCaption(mt('chrPullTitle'), mt('chrPullCap'));
+        mStateLine();
+        updateLiveClocks();
+        return;
+      }
       if (prev === 2 && n === 0) {
         if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
           if (mTarget === 'home') applyCityToHome(mCity());
@@ -6373,7 +6467,7 @@
         const i = M_MODES.indexOf(mMode);
         mMode = M_MODES[(i + dir + M_MODES.length) % M_MODES.length];
         if (mMode !== 'CHR') mChronoReset();
-        mSetMinOffset = 0;
+        resetF950SetState();
         mCaption(mt('modeTitle', mMode), mt('modeDesc', mMode));
         mLog(mt('logMode', mMode));
         mStateLine();
@@ -6391,11 +6485,18 @@
         mLog(mt('logCity', c.code, fmtOff(c.off)));
       } else if (mMode === 'ALM') {
         mAlarmMin = (mAlarmMin + dir * 5 + 1440) % 1440;
+        saveState(); /* v54 (#07): 알람 시각을 단일 소스(mAlarmMin)로 저장 */
+        mLog(mt('alarmTimeTitle') + ` ${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)}`);
         mCaption(mt('alarmTimeTitle'), mt('alarmTimeCap', `${pad2(Math.floor(mAlarmMin / 60))}:${pad2(mAlarmMin % 60)}`));
       } else if (mMode === 'SET') {
-        mSetMinOffset += dir;
+        /* v54 (#06): 대상별 상태를 따로 움직인다 — 날짜는 분침이 아니라 실제 날짜가 바뀐다 */
+        mSetActive = true;
+        if (mSetTarget === 0) mSetState.hourMin += dir;
+        else if (mSetTarget === 1) mSetState.day += dir;
+        else if (mSetTarget === 2) mSetState.month += dir;
+        else mSetState.weekday += dir;
         const names = mt('setTargets');
-        mCaption(mt('setAdjustTitle'), mt('setAdjustCap', names[mSetTarget], mSetMinOffset));
+        mCaption(mt('setAdjustTitle'), mt('setAdjustCap', names[mSetTarget], mSetAdjustInfo(mSetTarget)));
       } else {
         mCaption(mt('chrCrown2Title'), mt('chrCrown2Cap'));
       }
@@ -6656,10 +6757,18 @@
       }
       if (mMode === 'SET') {
         if (btn === 'A') {
-          mSetTarget = (mSetTarget + 1) % 4;
           const names = mt('setTargets');
-          mCaption(mt('setTargetTitle', names[mSetTarget]), mt('setTargetCap', names[mSetTarget]));
-          mLog(mt('setTargetLog', names[mSetTarget]));
+          if (isLong) {
+            /* v54 (#06): A 길게 = 보정 진입 (첫 대상 시·분) */
+            mSetActive = true; mSetTarget = 0;
+            mCaption(mt('setAdjustTitle'), mt('setAdjustCap', names[0], mSetAdjustInfo(0)));
+            mLog(mt('setTargetLog', names[0]));
+          } else {
+            mSetActive = true;
+            mSetTarget = (mSetTarget + 1) % 4;
+            mCaption(mt('setTargetTitle', names[mSetTarget]), mt('setTargetCap', names[mSetTarget]) + ' · ' + mSetAdjustInfo(mSetTarget));
+            mLog(mt('setTargetLog', names[mSetTarget]));
+          }
         }
         updateLiveClocks();
         return;
@@ -6687,16 +6796,18 @@
     function updateManualHands() {
       const now = new Date();
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      const hDate = new Date(utc + (homeOffset + (dstOn ? 1 : 0)) * 3600000);
+      const eff = mEffectiveCalendar();
       const lDate = new Date(utc + (localOffset + (localDstOn ? 1 : 0)) * 3600000);
-      const hh = hDate.getHours(), mm = hDate.getMinutes(), ss = hDate.getSeconds();
+      const hh = eff.hh, mm = eff.mm, ss = eff.ss;
+      const dateElM = document.getElementById('dateNum');
+      if (dateElM) dateElM.textContent = eff.d;
 
       setHand(mainHourHand, ((hh % 12) + mm / 60) * 30, 485, 678);
-      setHand(mainMinHand, (mm + mSetMinOffset) * 6 + ss * 0.1, 485, 678);
+      setHand(mainMinHand, (mm + ss / 60) * 6, 485, 678);
       setHand(sub3Hand, M_MODE_ANG[mMode] || 0, 676, 683);
 
       let secAng = ss * 6;
-      let s9 = WEEKDAY_ANGLES[hDate.getDay()];
+      let s9 = WEEKDAY_ANGLES[eff.wd];
       let s6h = ((lDate.getHours() % 24) + lDate.getMinutes() / 60) * 15;
       let s6m = lDate.getMinutes() * 6;
 
@@ -6705,10 +6816,11 @@
         secAng = Math.floor(ms / 1000) % 60 * 6;
         s6m = ((ms / 60000) % 60) * 6;
         s6h = ((ms / 3600000) % 24) * 15;
-        s9 = mChronoRun ? 0 : Math.min(180, (ms % 1000) / 1000 * 360);
+        /* v54 (#08): 정지 중 9시 바늘은 1/20초(18° 간격, 0~342°) — 0.55초=198°, 0.95초=342° */
+        s9 = mChronoRun ? 0 : Math.floor((ms % 1000) / 50) * 18;
       } else if (mMode === 'ALM') {
         s6h = (mAlarmMin / 60) * 15;
-        s6m = 0;
+        s6m = (mAlarmMin % 60) * 6; /* v54 (#07): 알람 분침도 실제 시각(07:05 → 30°) */
       } else if (mMode === 'LLI') {
         s9 = BATT_ANG[4];
       } else if (mMode === 'UTC') {
@@ -6724,6 +6836,15 @@
           s9 = (mTarget === 'home' ? dstOn : localDstOn) ? ANG.DST_ON : ANG.DST_OFF;
         } else if (mMode === 'CHR') {
           secAng = 0; s9 = 0; s6h = 0; s6m = 0;
+        } else if (mMode === 'ALM') {
+          /* v54 (#07): 2단에서도 초침이 알람 ON(234°) / OFF(216°)를 바로 보여준다 */
+          secAng = alarmOn ? ANG.ALM_ON : ANG.ALM_OFF;
+          s6h = (mAlarmMin / 60) * 15;
+          s6m = (mAlarmMin % 60) * 6;
+        } else if (mMode === 'SET') {
+          /* v54 (#06): 연·월 대상은 초침이 월(1~12시 방향), 요일은 9시 바늘이 요일 */
+          secAng = mSetTarget === 2 ? ((eff.m % 12) * 30) : 180;
+          s9 = WEEKDAY_ANGLES[eff.wd];
         } else {
           secAng = 180;
         }
@@ -6787,7 +6908,7 @@
         if (grid) grid.style.display = 'none';
         if (chips) chips.style.display = 'none';
         mCrown = 0; mMode = 'TME'; mTarget = 'home';
-        mReadout = null; mSetMinOffset = 0; mSetTarget = 0;
+        mReadout = null; resetF950SetState();
         mChronoReset();
         mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
         setCrownVisual(0);
@@ -6899,7 +7020,9 @@
       ko: {
         liveTitle: 'SPB143 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
         heroStatus: 'DIVER 200M · 70H', crown0: '용두 0단 (잠금)', crown1: '용두 1단 (날짜)', crown2: '용두 2단 (시각)',
-        crownS0: '0단 · 잠금', crownS1: '1단 · 날짜 조정', crownS2: '2단 · 시각 조정',
+        crownS0: '0단 · 잠금', crownS1: '1단 · 날짜 조정', crownS2: '2단 · 시각 조정', crownS0Wind: '0단 · 수동 감기', crown0Unlocked: '용두 0단 (풀림)',
+        turnUnit: '바퀴', crownUnlocked: '잠금을 풀었습니다 — 0단에서 시계 방향으로 돌리면 수동 감기, 한 번 더 누르면 1단 날짜입니다.', crownLocked: '용두를 0단까지 잠갔습니다 (200m 방수 유지).',
+        dateDanger: '지금은 밤 9시~새벽 1시(21:00~01:00) 사이입니다 — 이 시간에 날짜를 바꾸면 날짜가 넘어가지 않을 수 있어요. 2단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 날짜를 맞추세요.',
         elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 핍 정렬',
         soundOn: '소리 ON', soundOff: '소리 OFF', crown0Locked: '용두 0단에서는 회전해도 시각·날짜가 바뀌지 않습니다. 1·2단으로 뽑거나, 0단에서 태엽을 감을 수 있습니다.',
         demoWord: 'Demo', modeAuto: '6R35 · AUTO',
@@ -6954,7 +7077,9 @@
       en: {
         liveTitle: 'SPB143 running live', capIdle: 'Tap a feature card above to see the step-by-step instructions here.',
         heroStatus: 'DIVER 200M · 70H', crown0: 'Crown 0 (Locked)', crown1: 'Crown 1 (Date)', crown2: 'Crown 2 (Time)',
-        crownS0: '0 · Locked', crownS1: '1 · Date set', crownS2: '2 · Time set',
+        crownS0: '0 · Locked', crownS1: '1 · Date set', crownS2: '2 · Time set', crownS0Wind: '0 · Manual winding', crown0Unlocked: 'Crown 0 (Unlocked)',
+        turnUnit: ' turns', crownUnlocked: 'Crown unlocked — turn clockwise at position 0 to wind by hand, or tap again for position 1 date.', crownLocked: 'Crown screwed down to position 0 (200 m water resistance kept).',
+        dateDanger: 'It is between 9 p.m. and 1 a.m. (21:00–01:00) — setting the date now may stop the date from changing on the next day. Move the time to a safe hour at position 2 first, then set the date.',
         elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · pip at 12',
         soundOn: 'Sound ON', soundOff: 'Sound OFF', crown0Locked: 'Turning the crown at position 0 changes neither the time nor the date. Pull it to position 1 or 2, or wind the mainspring at position 0.',
         demoWord: 'Demo', modeAuto: '6R35 · AUTO',
@@ -7009,7 +7134,9 @@
       ja: {
         liveTitle: 'SPB143 リアルタイム作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
         heroStatus: 'DIVER 200M · 70H', crown0: 'リューズ 0段（ロック）', crown1: 'リューズ 1段（日付）', crown2: 'リューズ 2段（時刻）',
-        crownS0: '0段・ロック', crownS1: '1段・日付調整', crownS2: '2段・時刻調整',
+        crownS0: '0段・ロック', crownS1: '1段・日付調整', crownS2: '2段・時刻調整', crownS0Wind: '0段・手巻き', crown0Unlocked: 'リューズ0段（解除）',
+        turnUnit: '回転', crownUnlocked: 'ロックを解除しました — 0段で時計回りに回すと手巻き、もう一度押すと1段の日付です。', crownLocked: 'リューズを0段まで締めました（200m防水を維持）。',
+        dateDanger: '今は午後9時〜午前1時（21:00〜01:00）の間です — この時間に日付を変えると、翌日に日付が変わらないことがあります。2段で時刻を安全な時間帯に移してから日付を合わせてください。',
         elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時ピップ一致',
         soundOn: 'サウンド ON', soundOff: 'サウンド OFF', crown0Locked: 'リューズ0段では回しても時刻・日付は変わりません。1・2段に引くか、0段で手巻きができます。',
         demoWord: 'デモ', modeAuto: '6R35 · AUTO',
@@ -7113,9 +7240,12 @@
       const CX = 530, CY = 690;
       const st = {
         bezelClicks: 0,   // 반시계 클릭 수 (1클릭 = 3°, 120클릭 = 360°)
-        crownPos: 0,      // 0 잠금 · 1 날짜 · 2 시각(해킹)
+        crownPos: 0,      // 0 수동 감기(잠금 해제 시) · 1 날짜 · 2 시각(해킹)
+        locked: true,     // v54 (#11): 잠금 상태와 용두 단수를 분리
+        windTurns: 0,     // 0단 수동 감기 횟수
         dateAdd: 0,       // 날짜 보정(일)
         timeAddMin: 0,    // 시각 보정(분)
+        hackBaseMs: null, // v54 (#09): 시각 조정 중 고정된 표시 시각(ms)
         lume: false,
         sound: true,
         active: false
@@ -7135,7 +7265,7 @@
         Object.values(SPB_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
       function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
 
       function cache() {
@@ -7204,15 +7334,13 @@
 
       function paint() {
         if (!els.svg) return;
-        const d = nowDate();
+        const d = nowDate(); /* v54 (#09): 2단(해킹) 중에는 hackBaseMs로 시각 전체가 고정 → 초침이 12시로 튀지 않는다 */
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
-        const hacked = st.crownPos === 2;
-        const ss = hacked ? 0 : ssRaw;
         const hh = d.getHours(), mm = d.getMinutes();
-        const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
-        const mAng = mm * 6 + ss * 0.1;
-        const sAng = hacked ? 0 : Math.floor(ssRaw * 6); // 6진동: 1초에 6번, 1°씩 스텝
+        const hAng = ((hh % 12) + mm / 60 + ssRaw / 3600) * 30;
+        const mAng = mm * 6 + ssRaw * 0.1;
+        const sAng = Math.floor(ssRaw * 6); // 6진동: 1초에 6번, 1°씩 스텝
         if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
         if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);
@@ -7236,9 +7364,9 @@
         const d = nowDate();
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? 'CROWN · SET' : (st.crownPos === 1 ? 'CROWN · DATE' : T('modeAuto'));
-        if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
-        if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos);
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? 'CROWN · SET' : (st.crownPos === 1 ? 'CROWN · DATE' : (st.locked ? T('modeAuto') : 'CROWN · WIND'));
+        if (els.crownPill) els.crownPill.textContent = st.crownPos === 0 ? (st.locked ? T('crown0') : T('crown0Unlocked')) : T('crown' + st.crownPos);
+        if (els.adjCrown) els.adjCrown.textContent = (st.crownPos === 0 ? (st.locked ? T('crownS0') : T('crownS0Wind')) : T('crownS' + st.crownPos)) + (st.crownPos === 0 && !st.locked && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
         if (els.adjBezel) els.adjBezel.textContent = elapsedText();
         if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
@@ -7310,26 +7438,68 @@
         bez.addEventListener('pointercancel', end);
       }
 
-      /* ── 용두: 0/1/2단 ── */
+      /* ── 용두: 잠금(스크루다운)과 단수를 분리 (#11)
+         풀기 → 0단 수동 감기 → 1단 날짜 → 2단 시각(해킹) → 다시 잠그기 ── */
+      function enterHack() { if (st.hackBaseMs == null) st.hackBaseMs = Date.now() + st.timeAddMin * 60000; }
+      function leaveHack() {
+        if (st.hackBaseMs == null) return;
+        st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; /* 멈춘 시각부터 재진행 */
+        st.hackBaseMs = null;
+      }
       function setCrown(pos, silent) {
-        st.crownPos = ((pos % 3) + 3) % 3;
+        const prev = st.crownPos;
+        const next = ((pos % 3) + 3) % 3;
+        if (next === 2 && prev !== 2) enterHack();
+        if (prev === 2 && next !== 2) leaveHack();
+        st.crownPos = next;
+        if (next > 0) st.locked = false;
         if (!silent) { clickFeedback(); flashHot('crown'); }
         paint(); renderAdjust();
         return st.crownPos;
       }
-      function crownNext() { if (!st.active) return; setCrown(st.crownPos + 1); }
+      function crownNext() {
+        if (!st.active) return;
+        if (st.locked) {
+          /* 1) 풀기: 잠금만 해제, 0단 수동 감기 상태 */
+          st.locked = false;
+          clickFeedback(); flashHot('crown'); toast(T('crownUnlocked'));
+          paint(); renderAdjust();
+          return;
+        }
+        if (st.crownPos === 0) { setCrown(1); return; }          /* 2) 0단 → 1단 날짜 */
+        if (st.crownPos === 1) { setCrown(2); return; }          /* 3) 1단 → 2단 시각 */
+        /* 4) 2단 → 다시 잠그기 (0단 잠금) */
+        setCrown(0);
+        st.locked = true;
+        clickFeedback(); flashHot('crown'); toast(T('crownLocked'));
+        paint(); renderAdjust();
+      }
       function crownBy(dir) {
         if (!st.active) return;
-        if (st.crownPos === 0) { toast(T('crown0Locked')); return; }
-        /* 6R35 공식 설명서: 1단 날짜는 용두를 반시계 방향(dir=-1)으로 돌려 진행한다 */
-        if (st.crownPos === 1) st.dateAdd += (dir < 0 ? 1 : -1);   // 1단: 반시계 = 날짜 +1일
-        else st.timeAddMin += dir;                                  // 2단: 시계 방향 = 바늘 전진
+        if (st.locked) { toast(T('crown0Locked')); return; }
+        if (st.crownPos === 0) {
+          /* 잠금 해제된 0단: 시계 방향 = 수동 감기 */
+          if (dir > 0) { st.windTurns += 1; clickFeedback(); flashHot('crown'); paint(); renderAdjust(); }
+          else { toast(T('noWind')); }
+          return;
+        }
+        if (st.crownPos === 1) {
+          /* v54 (#10): 21:00~01:00에는 변경 전에 경고하고 날짜를 바꾸지 않는다 */
+          const dh = nowDate().getHours();
+          if (dh >= 21 || dh < 1) { toast(T('dateDanger')); flashHot('crown'); return; }
+          /* 6R35 공식 설명서: 1단 날짜는 용두를 반시계 방향(dir=-1)으로 돌려 진행한다 */
+          st.dateAdd += (dir < 0 ? 1 : -1);   // 1단: 반시계 = 날짜 +1일
+        } else {
+          /* 2단: 해킹 중 고정 시각에서 용두로 바꾼 만큼만 이동 */
+          if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
+        }
         clickFeedback();
         flashHot('crown');
         paint(); renderAdjust();
       }
       function resetOffsets() {
         st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0;
+        st.locked = true; st.windTurns = 0; st.hackBaseMs = null;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust();
       }
@@ -7402,10 +7572,16 @@
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
-        if (typeof stp.crown === 'number') st.crownPos = stp.crown;
+        if (typeof stp.crown === 'number') {
+          const nx = ((stp.crown % 3) + 3) % 3;
+          if (nx === 2 && st.crownPos !== 2) enterHack();
+          if (st.crownPos === 2 && nx !== 2) leaveHack();
+          st.crownPos = nx;
+          if (nx > 0) st.locked = false;
+        }
         if (typeof stp.bezel === 'number') st.bezelClicks = mod120(stp.bezel);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
         const stageEl = document.getElementById('spbStage');
         if (stageEl) stageEl.classList.toggle('winding', !!stp.wind);
@@ -7445,7 +7621,7 @@
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
-        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.locked = true; st.hackBaseMs = null;
         setLumeVisual(false);
         setHot(null);
         { const se = document.getElementById('spbStage'); if (se) se.classList.remove('winding'); }
@@ -7476,7 +7652,7 @@
       function activate() {
         if (!els.svg) cache();
         st.active = true;
-        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.locked = true; st.hackBaseMs = null;
         initBezelDrag();
         initHotspotBind();
         startLoop();
@@ -7785,6 +7961,7 @@
         dateAdd: 0,       // 날짜 보정(일)
         timeAddMin: 0,    // 시각 보정(분)
         windTurns: 0,     // 1단 수동 감기 횟수
+        hackBaseMs: null, // v54 (#09): 3단 시각 조정 중 고정된 표시 시각(ms)
         lume: false,
         sound: true,
         active: false
@@ -7804,7 +7981,7 @@
         Object.values(SUB_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
       function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
 
       function cache() {
@@ -7873,15 +8050,14 @@
 
       function paint() {
         if (!els.svg) return;
-        const d = nowDate();
+        const d = nowDate(); /* v54 (#09): 3단(스톱세컨즈) 중에는 고정된 hackBaseMs를 표시 — 초침이 12시로 튀지 않는다 */
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
-        const hacked = st.crownPos === 3;         /* 3단: 스톱세컨즈(초침 정지) */
-        const ss = hacked ? 0 : ssRaw;
+        const ss = ssRaw;
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
         const mAng = mm * 6 + ss * 0.1;
-        const sAng = hacked ? 0 : Math.floor(ssRaw * 8) * 0.75;   /* 8스텝/초(하이비트) 초침 */
+        const sAng = Math.floor(ssRaw * 8) * 0.75;   /* 8스텝/초(하이비트) 초침 */
         if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
         if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);
@@ -7985,7 +8161,10 @@
 
       /* ── 용두: 0 잠금 · 1 수동 감기 · 2 날짜 · 3 시각(해킹) ── */
       function setCrown(pos, silent) {
-        st.crownPos = ((pos % 4) + 4) % 4;
+        const next = ((pos % 4) + 4) % 4;
+        if (next === 3 && st.crownPos !== 3) st.hackBaseMs = Date.now() + st.timeAddMin * 60000; /* #09: 현재 시각을 그대로 고정 */
+        if (st.crownPos === 3 && next !== 3 && st.hackBaseMs != null) { st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; st.hackBaseMs = null; } /* 멈춘 시각부터 재진행 */
+        st.crownPos = next;
         if (!silent) { clickFeedback(); flashHot('crown'); }
         paint(); renderAdjust();
         return st.crownPos;
@@ -8001,15 +8180,15 @@
           /* 2단: 시계 방향으로만 날짜가 바뀐다(반시계는 효과 없음) */
           if (dir > 0) { st.dateAdd += 1; } else { toast(T('noDateCCW')); }
         } else {
-          /* 3단: 어느 방향으로 돌려도 시·분침이 움직인다 */
-          st.timeAddMin += dir;
+          /* 3단: 어느 방향으로 돌려도 시·분침이 움직인다 (해킹 중 고정 시각에서 이동) */
+          if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
         }
         clickFeedback();
         flashHot('crown');
         paint(); renderAdjust();
       }
       function resetOffsets() {
-        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0; st.windTurns = 0;
+        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.bezelClicks = 0; st.windTurns = 0; st.hackBaseMs = null;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust();
       }
@@ -8082,10 +8261,10 @@
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
-        if (typeof stp.crown === 'number') st.crownPos = stp.crown;
+        if (typeof stp.crown === 'number') setCrown(stp.crown, true);
         if (typeof stp.bezel === 'number') st.bezelClicks = mod120(stp.bezel);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
         const stageEl = document.getElementById('subStage');
         if (stageEl) stageEl.classList.toggle('winding', !!stp.wind);
@@ -8124,7 +8303,7 @@
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
-        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.hackBaseMs = null;
         setLumeVisual(false);
         setHot(null);
         { const se = document.getElementById('subStage'); if (se) se.classList.remove('winding'); }
@@ -8155,7 +8334,7 @@
       function activate() {
         if (!els.svg) cache();
         st.active = true;
-        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        st.bezelClicks = 0; st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.hackBaseMs = null;
         initBezelDrag();
         initHotspotBind();
         startLoop();
@@ -8512,6 +8691,7 @@
         crownPos: 0,       // 0 = 수동 와인딩, 1 = 시각 설정(스톱세컨즈)
         timeAddMin: 0,     // 시각 보정(분)
         freezeSecAng: 0,   // 1단에서 스몰 세컨즈가 멈춘 각도
+        hackBaseMs: null,  // v54 (#09): 1단 시각 조정 중 고정된 표시 시각(ms)
         chronoRun: false,  // 크로노그래프 작동 여부
         chronoAccum: 0,    // 누적 경과(ms)
         chronoStart: 0,    // 시작 시각(ms)
@@ -8535,7 +8715,7 @@
         Object.values(MOON_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
       function chronoMs() { return Math.max(0, st.chronoAccum + (st.chronoRun ? (Date.now() - st.chronoStart) : 0)); }
       function fmtChrono(ms) {
         const t = Math.max(0, ms);
@@ -8650,10 +8830,10 @@
 
       function paint() {
         if (!els.svg) return;
-        const d = nowDate();
+        const d = nowDate(); /* v54 (#09): 1단(스톱세컨즈) 중에는 고정된 hackBaseMs를 표시 */
         const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
-        const stop = st.crownPos === 1;                 /* 1단: 스톱세컨즈 */
-        const ss = stop ? 0 : ssRaw;
+        const stop = st.crownPos === 1;
+        const ss = ssRaw;
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
         const mAng = mm * 6 + ss * 0.1;
@@ -8731,7 +8911,15 @@
       }
       function setCrown(pos, silent) {
         const next = pos ? 1 : 0;
-        if (next === 1 && st.crownPos === 0) st.freezeSecAng = currentSecAng();
+        if (next === 1 && st.crownPos === 0) {
+          /* v54 (#09): 현재 시각 전체를 그대로 고정(해킹) — 초침 각도 유지 */
+          st.hackBaseMs = Date.now() + st.timeAddMin * 60000;
+          st.freezeSecAng = currentSecAng();
+        }
+        if (next === 0 && st.crownPos === 1 && st.hackBaseMs != null) {
+          st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; /* 멈춘 시각부터 재진행 */
+          st.hackBaseMs = null;
+        }
         st.crownPos = next;
         if (!silent) { clickFeedback(); flashHot('Crown'); }
         if (manualMode && !silent) manualLog(L().logCrown(st.crownPos));
@@ -8753,7 +8941,7 @@
             clickFeedback();
           }
         } else {
-          st.timeAddMin += dir;
+          if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
           if (manualMode) manualLog(L().logTime(dir > 0 ? 1 : -1));
           clickFeedback(); flashHot('Crown');
         }
@@ -8761,7 +8949,7 @@
       }
       function resetOffsets() {
         st.timeAddMin = 0; st.crownPos = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 50;
+        st.windTurns = 0; st.powerHours = 50; st.hackBaseMs = null; st.freezeSecAng = 0;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust();
       }
@@ -8886,11 +9074,8 @@
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
-        if (typeof stp.crown === 'number') {
-          if (stp.crown === 1 && st.crownPos === 0) st.freezeSecAng = currentSecAng();
-          st.crownPos = stp.crown ? 1 : 0;
-        }
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (typeof stp.crown === 'number') setCrown(stp.crown ? 1 : 0, true);
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (stp.chrono === 'start') { if (!st.chronoRun) { st.chronoStart = Date.now(); st.chronoRun = true; } }
         if (stp.chrono === 'stop') { if (st.chronoRun) { st.chronoAccum += Date.now() - st.chronoStart; st.chronoRun = false; } }
         if (stp.chrono === 'reset') { st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0; }
@@ -8936,7 +9121,7 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
         st.crownPos = 0; st.timeAddMin = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 50;
+        st.windTurns = 0; st.powerHours = 50; st.hackBaseMs = null; st.freezeSecAng = 0;
         setLumeVisual(false);
         setHot(null);
         const se = q('moonStage'); if (se) se.classList.remove('winding');
@@ -8976,7 +9161,7 @@
         if (!els.svg) cache();
         st.active = true;
         st.crownPos = 0; st.timeAddMin = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 50;
+        st.windTurns = 0; st.powerHours = 50; st.hackBaseMs = null; st.freezeSecAng = 0;
         manualMode = false;
         initHotspotBind();
         initManualBtnBind();
@@ -9347,6 +9532,7 @@
         dateAdd: 0,       // 날짜 보정(일)
         timeAddMin: 0,    // 시각 보정(분)
         windTurns: 0,     // 1단 수동 감기 횟수
+        hackBaseMs: null, // v54 (#09): 3단(D) 시각 조정 중 고정된 표시 시각(ms)
         lume: false,
         sound: true,
         active: false
@@ -9366,7 +9552,7 @@
         Object.values(RO_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
       function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
 
       function cache() {
@@ -9428,15 +9614,14 @@
 
       function paint() {
         if (!els.svg) return;
-        const d = nowDate();
+        const d = nowDate(); /* v54 (#09): 3단(D·스톱세컨즈) 중에는 고정된 hackBaseMs를 표시 — 초침이 12시로 튀지 않는다 */
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
-        const hacked = st.crownPos === 3;         /* 3단(D): 스톱세컨즈 — 초침 정지 */
-        const ss = hacked ? 0 : ssRaw;
+        const ss = ssRaw;
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
         const mAng = mm * 6 + ss * 0.1;
-        const sAng = hacked ? 0 : Math.floor(ssRaw * 8) * 0.75;   /* 4 Hz(28,800 vph) = 8스텝/초 초침 */
+        const sAng = Math.floor(ssRaw * 8) * 0.75;   /* 4 Hz(28,800 vph) = 8스텝/초 초침 */
         if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
         if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);
@@ -9479,7 +9664,10 @@
 
       /* ── 용두: 0 잠금(스크류다운) · 1 수동 와인딩 · 2 날짜 · 3 시각(스톱세컨즈) ── */
       function setCrown(pos, silent) {
-        st.crownPos = ((pos % 4) + 4) % 4;
+        const next = ((pos % 4) + 4) % 4;
+        if (next === 3 && st.crownPos !== 3) st.hackBaseMs = Date.now() + st.timeAddMin * 60000; /* #09: 현재 시각 고정 */
+        if (st.crownPos === 3 && next !== 3 && st.hackBaseMs != null) { st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; st.hackBaseMs = null; }
+        st.crownPos = next;
         if (!silent) { clickFeedback(); flashHot('crown'); }
         paint(); renderAdjust(); manualRender();
         return st.crownPos;
@@ -9497,14 +9685,14 @@
             if (dh >= 18 || dh < 1) toast(T('dateDanger'));
           } else { toast(T('noDateCCW')); }
         } else {
-          st.timeAddMin += dir;
+          if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
         }
         clickFeedback();
         flashHot('crown');
         paint(); renderAdjust(); manualRender();
       }
       function resetOffsets() {
-        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.windTurns = 0;
+        st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.windTurns = 0; st.hackBaseMs = null;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust(); manualRender();
       }
@@ -9624,9 +9812,9 @@
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
-        if (typeof stp.crown === 'number') st.crownPos = stp.crown;
+        if (typeof stp.crown === 'number') setCrown(stp.crown, true);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
         const stageEl = document.getElementById('roStage');
         if (stageEl) stageEl.classList.toggle('winding', !!stp.wind);
@@ -9664,7 +9852,7 @@
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
-        st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.hackBaseMs = null;
         setLumeVisual(false);
         setHot(null);
         { const se = document.getElementById('roStage'); if (se) se.classList.remove('winding'); }
@@ -9695,7 +9883,7 @@
       function activate() {
         if (!els.svg) cache();
         st.active = true;
-        st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0;
+        st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.windTurns = 0; st.hackBaseMs = null;
         initHotspotBind();
         startLoop();
         resetLive();
@@ -10095,6 +10283,7 @@
         dateAdd: 0,        // 날짜 보정(일)
         timeAddMin: 0,     // 시각 보정(분)
         freezeSecAng: 0,   // 2단에서 스몰 세컨즈가 멈춘 각도
+        hackBaseMs: null,  // v54 (#09): 2단 시각 조정 중 고정된 표시 시각(ms)
         chronoRun: false,  // 크로노그래프 작동 여부
         chronoAccum: 0,    // 누적 경과(ms)
         chronoStart: 0,    // 시작 시각(ms)
@@ -10117,7 +10306,7 @@
         Object.values(CAR_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
       function fmtDate(d) { return L().monthFmt(d.getMonth() + 1, d.getDate()); }
       function chronoMs() { return Math.max(0, st.chronoAccum + (st.chronoRun ? (Date.now() - st.chronoStart) : 0)); }
       function fmtChrono(ms) {
@@ -10238,11 +10427,11 @@
 
       function paint() {
         if (!els.svg) return;
-        const d = nowDate();
+        const d = nowDate(); /* v54 (#09): 2단(스톱세컨즈) 중에는 고정된 hackBaseMs를 표시 */
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         const ssRaw = d.getSeconds() + d.getMilliseconds() / 1000;
-        const stop = st.crownPos === 2;                 /* 2단: 스톱세컨즈 — 스몰 세컨즈 정지 */
-        const ss = stop ? 0 : ssRaw;
+        const stop = st.crownPos === 2;
+        const ss = ssRaw;
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;
         const mAng = mm * 6 + ss * 0.1;
@@ -10329,7 +10518,15 @@
       /* ── 용두: 0단 수동 와인딩(시계 방향) · 1단 날짜(시계 방향) · 2단 시각(양방향 · 스톱세컨즈) ── */
       function setCrown(pos, silent) {
         const next = ((pos % 3) + 3) % 3;
-        if (next === 2 && st.crownPos !== 2) st.freezeSecAng = currentSecAng();
+        if (next === 2 && st.crownPos !== 2) {
+          /* v54 (#09): 현재 시각 전체를 그대로 고정(해킹) */
+          st.hackBaseMs = Date.now() + st.timeAddMin * 60000;
+          st.freezeSecAng = currentSecAng();
+        }
+        if (st.crownPos === 2 && next !== 2 && st.hackBaseMs != null) {
+          st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; /* 멈춘 시각부터 재진행 */
+          st.hackBaseMs = null;
+        }
         st.crownPos = next;
         if (!silent) { clickFeedback(); flashHot('Crown'); }
         if (manualMode && !silent) manualLog(L().logCrown(st.crownPos));
@@ -10362,7 +10559,7 @@
             clickFeedback();
           }
         } else {
-          st.timeAddMin += dir;
+          if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
           if (manualMode) manualLog(L().logTime(dir > 0 ? 1 : -1));
           clickFeedback(); flashHot('Crown');
         }
@@ -10370,7 +10567,7 @@
       }
       function resetOffsets() {
         st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 80;
+        st.windTurns = 0; st.powerHours = 80; st.hackBaseMs = null; st.freezeSecAng = 0;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust(); manualRender();
       }
@@ -10495,12 +10692,9 @@
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
-        if (typeof stp.crown === 'number') {
-          if (stp.crown === 2 && st.crownPos !== 2) st.freezeSecAng = currentSecAng();
-          st.crownPos = stp.crown;
-        }
+        if (typeof stp.crown === 'number') setCrown(stp.crown, true);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (stp.chrono === 'start') { if (!st.chronoRun) { st.chronoStart = Date.now(); st.chronoRun = true; } }
         if (stp.chrono === 'stop') { if (st.chronoRun) { st.chronoAccum += Date.now() - st.chronoStart; st.chronoRun = false; } }
         if (stp.chrono === 'reset') { st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0; }
@@ -10546,7 +10740,7 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
         st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 80;
+        st.windTurns = 0; st.powerHours = 80; st.hackBaseMs = null; st.freezeSecAng = 0;
         setLumeVisual(false);
         setHot(null);
         { const se = q('carStage'); if (se) se.classList.remove('winding'); }
@@ -10586,7 +10780,7 @@
         if (!els.svg) cache();
         st.active = true;
         st.crownPos = 0; st.dateAdd = 0; st.timeAddMin = 0; st.chronoRun = false; st.chronoAccum = 0; st.chronoStart = 0;
-        st.windTurns = 0; st.powerHours = 80;
+        st.windTurns = 0; st.powerHours = 80; st.hackBaseMs = null; st.freezeSecAng = 0;
         manualMode = false;
         initHotspotBind();
         initManualBtnBind();
@@ -10721,7 +10915,7 @@
         de.style.minHeight = '';
       } catch (e) {}
       /* v30: 홈(hero)에는 배율 컨트롤이 없으므로 hero로 돌아올 때는 항상 1x·팬 0으로 되돌린다 */
-      if (v === 'hero') resetWatchZoomToDefault();
+      if (v === 'hero') resetWatchZoomToDefault(); else applyZoomTransform(); /* v54 (#30): GUIDE·ADJUST 작업 크기로 즉시 반영 */
     }
 
     /* ── v31: 시계 위치·크기 부드러운 전환(FLIP) — 시트 열기 0.42s / 닫기 0.34s 와 같은 곡선으로 시계가 미끄러지듯 이동 ── */
@@ -10738,19 +10932,22 @@
       if (!w || !hs || !fromRect || !fromRect.width || !fromRect.height) return;
       const to = w.getBoundingClientRect();
       if (!to.width || !to.height) return;
-      const scale = fromRect.width / to.width;
+      /* v54 (#30): 기본 배율(베이스 스케일)이 시계·화면마다 달라도 FLIP 이음새 없이 전환: 시작 = 이전 시각 폭 / 박스 폭, 끝 = 새 기본 배율 */
+      const boxW = w.offsetWidth || to.width;
+      const s1 = (typeof watchBaseScale === 'function' ? watchBaseScale() : 1) * watchZoom;
+      const s0 = fromRect.width / boxW;
       const dx = (fromRect.left + fromRect.width / 2) - (to.left + to.width / 2);
       const dy = (fromRect.top + fromRect.height / 2) - (to.top + to.height / 2);
-      if (Math.abs(scale - 1) < 0.002 && Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+      if (Math.abs(s0 - s1) < 0.002 && Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
       clearTimeout(watchMorphTimer);
       hs.classList.add('watch-morph');
       w.classList.add('is-morphing');
       w.style.transition = 'none';
       w.style.transformOrigin = '50% 50%';
-      w.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
+      w.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + s0.toFixed(4) + ')';
       void w.offsetWidth;
       w.style.transition = 'transform ' + (dur / 1000).toFixed(3) + 's ' + (easing || 'cubic-bezier(0.22, 1, 0.36, 1)');
-      w.style.transform = 'translate3d(0,0,0) scale(1)';
+      w.style.transform = 'translate3d(0,0,0) scale(' + s1.toFixed(4) + ')';
       watchMorphTimer = setTimeout(() => {
         w.style.transition = '';
         w.style.transformOrigin = '';
@@ -11013,6 +11210,7 @@
       }
       /* v37: 쇼케이스 헤더·찜 별·빠른 전환 칩 갱신 (v37 블록 초기화 후에만) */
       if (window.__v37Ready) { updateShowHeaderText(); syncFavBtn(); renderQuickSwitch(); }
+      if (typeof applyZoomTransform === 'function' && typeof watchZoomWrap !== 'undefined' && watchZoomWrap) applyZoomTransform(); /* v54 (#30): 시계별 기본 배율 즉시 적용 */
     }
     /* v36: 서브마리너 Pro 실동작 미리보기 — 5초 동안 실제로 조작 가능한 서브마리너를 보여준 뒤 Pro 잠금 모달 */
     let subPreview = null;
@@ -11343,7 +11541,7 @@
     const CAT_BRANDS = [{"key": "patek", "fs": 15.5, "ls": ".11em", "wt": 600, "name": "PATEK PHILIPPE", "mono": "PP", "serif": true, "accent": "#cbb68a", "emblem": "diamond", "since": 1839, "lines": "Nautilus · Aquanaut · Calatrava · Complications", "tag": {"ko": "1839년부터 이어온 오트 오를로제리", "en": "Haute horlogerie since 1839", "ja": "1839年から続くオート・オルロジュリー"}, "cond": false, "it": false}, {"key": "vc", "fs": 12.5, "ls": ".08em", "wt": 500, "name": "VACHERON CONSTANTIN", "mono": "VC", "serif": true, "accent": "#b7a37a", "emblem": "star4", "since": 1755, "lines": "Overseas · Patrimony · Traditionnelle · Historiques", "tag": {"ko": "1755년, 가장 오래된 시계 제작사의 오버시즈", "en": "The oldest manufacture, est. 1755 — Overseas", "ja": "1755年創業、最古のマニュファクチュール — オーヴァーシーズ"}, "cond": false, "it": false}, {"key": "ap", "fs": 14.5, "ls": ".15em", "wt": 600, "name": "AUDEMARS PIGUET", "mono": "AP", "serif": false, "accent": "#8fa3bd", "emblem": "octagon", "thumb": "thumbs/royal.webp", "since": 1875, "lines": "Royal Oak · Royal Oak Offshore · Code 11.59", "tag": {"ko": "오크 케이스의 스틸 스포츠 아이콘", "en": "The steel sports icon with the octagonal bezel", "ja": "八角ベゼルのスチールスポーツの象徴"}, "cond": false, "it": false}, {"key": "rolex", "fs": 16.5, "ls": ".15em", "wt": 700, "name": "ROLEX", "mono": "R", "serif": true, "accent": "#c9a25a", "emblem": "crown", "thumb": "thumbs/sub.webp", "since": 1905, "lines": "Submariner · GMT-Master II · Daytona · Datejust", "tag": {"ko": "다이버·GMT·크로노그래프의 기준", "en": "The benchmark for divers, GMT and chronographs", "ja": "ダイバー・GMT・クロノグラフの基準"}, "cond": false, "it": false}, {"key": "cartier", "fs": 15.5, "ls": ".22em", "wt": 500, "name": "CARTIER", "mono": "C", "serif": true, "accent": "#c7a56a", "emblem": "shield", "since": 1847, "lines": "Santos · Tank · Ballon Bleu · Panthère", "tag": {"ko": "산토스·탱크, 사각 케이스의 원형", "en": "Santos and Tank — the original shaped watches", "ja": "サントス・タンク、スクエアケースの原型"}, "cond": false, "it": false}, {"key": "jlc", "fs": 12.5, "ls": ".11em", "wt": 500, "name": "JAEGER-LECOULTRE", "mono": "JL", "serif": false, "accent": "#b9c2cc", "emblem": "reverso", "since": 1833, "lines": "Reverso · Master Ultra Thin · Master Control · Polaris", "tag": {"ko": "리베르소의 기계식 미학", "en": "The mechanical art of the Reverso", "ja": "レベルソの機械式美学"}, "cond": false, "it": false}, {"key": "omega", "fs": 15.5, "ls": ".30em", "wt": 700, "name": "OMEGA", "mono": "Ω", "serif": false, "accent": "#b8c0cc", "emblem": "omega", "thumb": "thumbs/moon.webp", "since": 1848, "lines": "Speedmaster · Seamaster · Constellation · De Ville", "tag": {"ko": "달에 간 스피드마스터, 바다의 씨마스터", "en": "Speedmaster to the Moon, Seamaster in the deep", "ja": "月へ行ったスピードマスター、海のシーマスター"}, "cond": false, "it": false}, {"key": "iwc", "fs": 15.5, "ls": ".32em", "wt": 800, "name": "IWC", "mono": "I", "serif": false, "accent": "#9aa7b5", "emblem": "compass", "since": 1868, "lines": "Portugieser · Pilot’s · Ingenieur · Aquatimer", "tag": {"ko": "포르투기저와 파일럿 워치의 엔지니어링", "en": "Engineering of the Portugieser and Pilot’s watches", "ja": "ポルトギーゼとパイロットウォッチのエンジニアリング"}, "cond": false, "it": false}, {"key": "breitling", "fs": 15.0, "ls": ".20em", "wt": 700, "name": "BREITLING", "mono": "B", "serif": false, "accent": "#c4aa6c", "emblem": "wings", "since": 1884, "lines": "Navitimer · Chronomat · Superocean · Avenger", "tag": {"ko": "나비티머와 슈퍼오션, 항공과 바다", "en": "Navitimer and Superocean — air and sea", "ja": "ナビタイマーとスーパーオーシャン、空と海"}, "cond": false, "it": true}, {"key": "gs", "fs": 14.5, "ls": ".20em", "wt": 600, "name": "GRAND SEIKO", "mono": "GS", "serif": true, "accent": "#b6c2d0", "emblem": "sunburst", "since": 1960, "lines": "Heritage · Evolution 9 · Elegance · Sport", "tag": {"ko": "일본의 정밀, 스프링 드라이브와 하이비트", "en": "Japanese precision — Spring Drive and Hi-Beat", "ja": "日本の精密、スプリングドライブとハイビート"}, "cond": false, "it": false}, {"key": "tudor", "fs": 15.5, "ls": ".24em", "wt": 800, "name": "TUDOR", "mono": "T", "serif": false, "accent": "#b08a6c", "emblem": "hexrose", "since": 1926, "lines": "Black Bay · Pelagos · Ranger · Royal", "tag": {"ko": "블랙 베이와 펠라고스, 견고한 다이버", "en": "Black Bay and Pelagos — robust divers", "ja": "ブラックベイとペラゴス、堅牢なダイバー"}, "cond": false, "it": false}, {"key": "tag", "fs": 15.5, "ls": ".08em", "wt": 800, "name": "TAG HEUER", "mono": "TH", "serif": false, "accent": "#b78f6a", "emblem": "chevron", "thumb": "thumbs/carrera.webp", "since": 1860, "lines": "Carrera · Monaco · Aquaracer · Formula 1", "tag": {"ko": "까레라와 모나코의 레이싱 헤리티지", "en": "Racing heritage of Carrera and Monaco", "ja": "カレラとモナコのレーシング・ヘリテージ"}, "cond": true, "it": false}, {"key": "longines", "fs": 15.0, "ls": ".20em", "wt": 500, "name": "LONGINES", "mono": "L", "serif": true, "accent": "#9db0c4", "emblem": "hourglass", "since": 1832, "lines": "HydroConquest · Conquest · Spirit · Master Collection", "tag": {"ko": "1832년, 스위스 클래식의 정석", "en": "Swiss classic since 1832", "ja": "1832年、スイスクラシックの王道"}, "cond": false, "it": false}, {"key": "seiko", "fs": 15.5, "ls": ".26em", "wt": 700, "name": "SEIKO", "mono": "S", "serif": false, "accent": "#8ea6c0", "emblem": "wave", "thumb": "thumbs/seiko.webp", "since": 1881, "lines": "Prospex · Presage · Seiko 5 · King Seiko", "tag": {"ko": "프로스펙스에서 프레사지까지", "en": "From Prospex to Presage", "ja": "プロスペックスからプレザージュまで"}, "cond": false, "it": false}, {"key": "citizen", "fs": 15.5, "ls": ".22em", "wt": 600, "name": "CITIZEN", "mono": "C", "serif": false, "accent": "#8fa9c4", "emblem": "gps", "thumb": "thumbs/f950.webp", "since": 1918, "lines": "Attesa · Promaster · Eco-Drive", "tag": {"ko": "아테사 GPS 솔라와 프로마스터", "en": "Attesa GPS Solar and Promaster", "ja": "アテッサ GPSソーラーとプロマスター"}, "cond": false, "it": false}, {"key": "gshock", "fs": 17.0, "ls": ".04em", "wt": 900, "name": "G-SHOCK", "mono": "G", "serif": false, "accent": "#a7b1bd", "emblem": "squareG", "since": 1983, "lines": "DW-5600 · GA-2100 · Master of G · MT-G", "tag": {"ko": "1983년부터 흔들림에 강한 터프 워치", "en": "Tough since 1983 — shock-resistant watches", "ja": "1983年から続くタフな耐衝撃ウォッチ"}, "cond": true, "it": true}];
     const BRAND_RANK = {}; CAT_BRANDS.forEach((b, i) => { BRAND_RANK[b.key] = i; });
     function brandRank(key) { return BRAND_RANK[key] === undefined ? 99 : BRAND_RANK[key]; }
-    const CATALOG = [{"id": "sub", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 126610LN", "ref": "126610LN", "cal": "Cal. 3235", "wr": "300m", "case": "41mm", "ko": "서브마리너 126610LN", "ja": "サブマリーナー 126610LN", "live": "sub", "free": false, "thumb": "thumbs/sub.webp", "kw": "rolex submariner date 126610ln 3235 롤렉스 서브마리너 ロレックス サブマリーナー"}, {"id": "rlx-124060", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 124060", "ref": "124060", "cal": "Cal. 3230", "wr": "300m", "case": "41mm"}, {"id": "rlx-126613lb", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner Date 126613LB", "ref": "126613LB", "cal": "Cal. 3235", "wr": "300m", "case": "41mm"}, {"id": "rlx-126600", "brand": "rolex", "line": "Sea-Dweller", "cat": "diver", "name": "Sea-Dweller 126600", "ref": "126600", "cal": "Cal. 3235", "wr": "1,220m", "case": "43mm"}, {"id": "rlx-136660", "brand": "rolex", "line": "Deepsea", "cat": "diver", "name": "Deepsea 136660", "ref": "136660", "cal": "Cal. 3235", "wr": "3,900m", "case": "44mm"}, {"id": "rlx-126622", "brand": "rolex", "line": "Yacht-Master", "cat": "sport", "name": "Yacht-Master 40 126622", "ref": "126622", "cal": "Cal. 3235", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blro", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLRO", "ref": "126710BLRO", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLNR", "ref": "126710BLNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126720vtnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126720VTNR", "ref": "126720VTNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-226570", "brand": "rolex", "line": "Explorer II", "cat": "gmt", "name": "Explorer II 226570", "ref": "226570", "cal": "Cal. 3285", "wr": "100m", "case": "42mm"}, {"id": "rlx-126500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 126500LN", "ref": "126500LN", "cal": "Cal. 4131", "wr": "100m", "case": "40mm"}, {"id": "rlx-116500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 116500LN", "ref": "116500LN", "cal": "Cal. 4130", "wr": "100m", "case": "40mm"}, {"id": "rlx-126234", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 36 126234", "ref": "126234", "cal": "Cal. 3235", "wr": "100m", "case": "36mm"}, {"id": "rlx-126334", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 41 126334", "ref": "126334", "cal": "Cal. 3235", "wr": "100m", "case": "41mm"}, {"id": "rlx-228238", "brand": "rolex", "line": "Day-Date", "cat": "dress", "name": "Day-Date 40 228238", "ref": "228238", "cal": "Cal. 3255", "wr": "100m", "case": "40mm"}, {"id": "rlx-126000", "brand": "rolex", "line": "Oyster Perpetual", "cat": "dress", "name": "Oyster Perpetual 36 126000", "ref": "126000", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-124270", "brand": "rolex", "line": "Explorer", "cat": "sport", "name": "Explorer 124270", "ref": "124270", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-326934", "brand": "rolex", "line": "Sky-Dweller", "cat": "gmt", "name": "Sky-Dweller 326934", "ref": "326934", "cal": "Cal. 9002", "wr": "100m", "case": "42mm"}, {"id": "rlx-52508", "brand": "rolex", "line": "1908", "cat": "dress", "name": "1908 52508", "ref": "52508", "cal": "Cal. 7140", "wr": "50m", "case": "39mm"}, {"id": "moon", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Moonwatch Professional 310.30.42.50.01.001", "ref": "310.30.42.50.01.001", "cal": "Cal. 3861", "wr": "50m", "case": "42mm", "ko": "스피드마스터 문워치 프로페셔널", "ja": "スピードマスター ムーンウォッチ プロフェッショナル", "live": "moon", "free": false, "thumb": "thumbs/moon.webp", "kw": "omega speedmaster moonwatch 3861 hesalite 헤잘라이트 오메가 문워치 オメガ スピードマスター"}, {"id": "omg-33210415101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster '57 332.10.41.51.01.001", "ref": "332.10.41.51.01.001", "cal": "Cal. 9906", "wr": "50m", "case": "40.5mm"}, {"id": "omg-32930445101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Racing 329.30.44.51.01.001", "ref": "329.30.44.51.01.001", "cal": "Cal. 9900", "wr": "50m", "case": "44.25mm"}, {"id": "omg-21030422001001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.01.001", "ref": "210.30.42.20.01.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422003001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.03.001", "ref": "210.30.42.20.03.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422004001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.04.001", "ref": "210.30.42.20.04.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21530442101001", "brand": "omega", "line": "Seamaster Planet Ocean", "cat": "diver", "name": "Seamaster Planet Ocean 600M 215.30.44.21.01.001", "ref": "215.30.44.21.01.001", "cal": "Cal. 8900", "wr": "600m", "case": "43.5mm"}, {"id": "omg-23430412101001", "brand": "omega", "line": "Seamaster 300", "cat": "diver", "name": "Seamaster 300 234.30.41.21.01.001", "ref": "234.30.41.21.01.001", "cal": "Cal. 8912", "wr": "300m", "case": "41mm"}, {"id": "omg-22010412103001", "brand": "omega", "line": "Seamaster Aqua Terra", "cat": "dress", "name": "Seamaster Aqua Terra 150M 220.10.41.21.03.001", "ref": "220.10.41.21.03.001", "cal": "Cal. 8900", "wr": "150m", "case": "41mm"}, {"id": "omg-13130412103001", "brand": "omega", "line": "Constellation", "cat": "dress", "name": "Constellation 131.30.41.21.03.001", "ref": "131.30.41.21.03.001", "cal": "Cal. 8900", "wr": "50m", "case": "41mm"}, {"id": "omg-43413402002001", "brand": "omega", "line": "De Ville Prestige", "cat": "dress", "name": "De Ville Prestige 434.13.40.20.02.001", "ref": "434.13.40.20.02.001", "cal": "Cal. 8800", "wr": "30m", "case": "40mm"}, {"id": "royal", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak Selfwinding 41mm 15510ST", "ref": "15510ST.OO.1320ST.01", "cal": "Cal. 4302", "wr": "50m", "case": "41mm", "ko": "로열 오크 셀프와인딩 41mm 15510ST", "ja": "ロイヤル オーク セルフワインディング 41mm 15510ST", "live": "royal", "free": false, "thumb": "thumbs/royal.webp", "kw": "audemars piguet ap royal oak 15510st 15510 4302 bleu nuit nuage 50 grande tapisserie 오드마피게 오데마 피게 로열 오크 オーデマ ピゲ ロイヤル オーク"}, {"id": "ap-15510st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15510ST", "ref": "15510ST.OO.1220ST.04", "cal": "Cal. 4302", "wr": "50m", "case": "41mm"}, {"id": "ap-16202st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak Jumbo 16202ST", "ref": "16202ST.OO.1240ST.01", "cal": "Cal. 7121", "wr": "50m", "case": "39mm"}, {"id": "ap-15450st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15450ST", "ref": "15450ST.OO.1256ST.01", "cal": "Cal. 3120", "wr": "50m", "case": "37mm"}, {"id": "ap-26331st", "brand": "ap", "line": "Royal Oak", "cat": "chrono", "name": "Royal Oak Chronograph 26331ST", "ref": "26331ST.OO.1220ST.01", "cal": "Cal. 2385", "wr": "50m", "case": "41mm"}, {"id": "ap-26470st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "chrono", "name": "Royal Oak Offshore Chronograph 26470ST", "ref": "26470ST.OO.A027CA.01", "cal": "Cal. 3126/3840", "wr": "100m", "case": "42mm"}, {"id": "ap-15720st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "diver", "name": "Royal Oak Offshore Diver 15720ST", "ref": "15720ST.OO.A027CA.01", "cal": "Cal. 4308", "wr": "300m", "case": "42mm"}, {"id": "ap-15210cr", "brand": "ap", "line": "Code 11.59", "cat": "dress", "name": "Code 11.59 15210CR", "ref": "15210CR.OO.A002CR.01", "cal": "Cal. 4302", "wr": "30m", "case": "41mm"}, {"id": "pp-5711", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5711/1A-010", "ref": "5711/1A-010", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5811", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5811/1G-001", "ref": "5811/1G-001", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "41mm"}, {"id": "pp-5712", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5712/1A-001", "ref": "5712/1A-001", "cal": "Cal. 240 PS IRM C LU", "wr": "60m", "case": "40mm"}, {"id": "pp-5167a", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5167A-001", "ref": "5167A-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5168g", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5168G-001", "ref": "5168G-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "42.2mm"}, {"id": "pp-5227g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5227G-001", "ref": "5227G-001", "cal": "Cal. 324 S C", "wr": "30m", "case": "39mm"}, {"id": "pp-5196g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5196G-001", "ref": "5196G-001", "cal": "Cal. 215 PS", "wr": "30m", "case": "37mm"}, {"id": "pp-5396g", "brand": "patek", "line": "Complications", "cat": "dress", "name": "Annual Calendar 5396G-011", "ref": "5396G-011", "cal": "Cal. 26-330 S QA LU", "wr": "30m", "case": "38.5mm"}, {"id": "pp-5330g", "brand": "patek", "line": "Complications", "cat": "gmt", "name": "World Time 5330G-001", "ref": "5330G-001", "cal": "Cal. 240 HU C", "wr": "30m", "case": "40mm"}, {"id": "pp-5270p", "brand": "patek", "line": "Grand Complications", "cat": "chrono", "name": "Grand Complications 5270P-001", "ref": "5270P-001", "cal": "Cal. CH 29-535 PS Q", "wr": "30m", "case": "41mm"}, {"id": "pp-5821a", "brand": "patek", "line": "Cubitus", "cat": "sport", "name": "Cubitus 5821/1A-001", "ref": "5821/1A-001", "cal": "Cal. 26-330 S C", "wr": "30m", "case": "45mm"}, {"id": "vc-4500v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B128", "ref": "4500V/110A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4500v-b483", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B483", "ref": "4500V/110A-B483", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4520v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4520V/210A-B128", "ref": "4520V/210A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-5500v-b148", "brand": "vc", "line": "Overseas", "cat": "chrono", "name": "Overseas Chronograph 5500V/110A-B148", "ref": "5500V/110A-B148", "cal": "Cal. 5200", "wr": "150m", "case": "42.5mm"}, {"id": "vc-7900v-b334", "brand": "vc", "line": "Overseas", "cat": "gmt", "name": "Overseas Dual Time 7900V/110A-B334", "ref": "7900V/110A-B334", "cal": "Cal. 5110 DT", "wr": "150m", "case": "41mm"}, {"id": "vc-85180", "brand": "vc", "line": "Patrimony", "cat": "dress", "name": "Patrimony 85180/000R-9248", "ref": "85180/000R-9248", "cal": "Cal. 2450 Q6", "wr": "30m", "case": "40mm"}, {"id": "vc-82172", "brand": "vc", "line": "Traditionnelle", "cat": "dress", "name": "Traditionnelle 82172/000R-9382", "ref": "82172/000R-9382", "cal": "Cal. 4400 AS", "wr": "30m", "case": "38mm"}, {"id": "vc-82035", "brand": "vc", "line": "Historiques", "cat": "dress", "name": "Historiques American 1921 82035/000R-9359", "ref": "82035/000R-9359", "cal": "Cal. 4400 AS", "wr": "30m", "case": "40mm"}, {"id": "iwc-371605", "brand": "iwc", "line": "Portugieser", "cat": "chrono", "name": "Portugieser Chronograph IW371605", "ref": "IW371605", "cal": "Cal. 69355", "wr": "30m", "case": "41mm"}, {"id": "iwc-500705", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Automatic IW500705", "ref": "IW500705", "cal": "Cal. 52010", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-503302", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Perpetual Calendar IW503302", "ref": "IW503302", "cal": "Cal. 52610", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-329301", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch 43 IW329301", "ref": "IW329301", "cal": "Cal. 82100", "wr": "100m", "case": "43mm"}, {"id": "iwc-501001", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch IW501001", "ref": "IW501001", "cal": "Cal. 52110", "wr": "60m", "case": "46.2mm"}, {"id": "iwc-388101", "brand": "iwc", "line": "Pilot’s Watch", "cat": "chrono", "name": "Pilot’s Watch Chronograph 41 IW388101", "ref": "IW388101", "cal": "Cal. 69385", "wr": "100m", "case": "41mm"}, {"id": "iwc-328201", "brand": "iwc", "line": "Pilot’s Watch", "cat": "pilot", "name": "Pilot’s Watch Mark XX IW328201", "ref": "IW328201", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328901", "brand": "iwc", "line": "Ingenieur", "cat": "sport", "name": "Ingenieur Automatic 40 IW328901", "ref": "IW328901", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328802", "brand": "iwc", "line": "Aquatimer", "cat": "diver", "name": "Aquatimer Automatic 42 IW328802", "ref": "IW328802", "cal": "Cal. 32111", "wr": "300m", "case": "42mm"}, {"id": "iwc-356501", "brand": "iwc", "line": "Portofino", "cat": "dress", "name": "Portofino Automatic IW356501", "ref": "IW356501", "cal": "Cal. 35111", "wr": "30m", "case": "40mm"}, {"id": "car-wssa0018", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Large WSSA0018", "ref": "WSSA0018", "cal": "Cal. 1847 MC", "wr": "100m", "case": "39.8mm"}, {"id": "car-wssa0029", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Medium WSSA0029", "ref": "WSSA0029", "cal": "Cal. 1847 MC", "wr": "100m", "case": "35.1mm"}, {"id": "car-wssa0017", "brand": "cartier", "line": "Santos de Cartier", "cat": "chrono", "name": "Santos Chronograph WSSA0017", "ref": "WSSA0017", "cal": "Cal. 1904-CH MC", "wr": "100m", "case": ""}, {"id": "car-wsta0041", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Large WSTA0041", "ref": "WSTA0041", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsta0042", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Small WSTA0042", "ref": "WSTA0042", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wspa0009", "brand": "cartier", "line": "Panthère de Cartier", "cat": "dress", "name": "Panthère de Cartier Medium WSPA0009", "ref": "WSPA0009", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsbb0049", "brand": "cartier", "line": "Ballon Bleu", "cat": "dress", "name": "Ballon Bleu de Cartier 42 WSBB0049", "ref": "WSBB0049", "cal": "Cal. 1847 MC", "wr": "30m", "case": "42mm"}, {"id": "jlc-q3978480", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Tribute Small Seconds Q3978480", "ref": "Q3978480", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q3848420", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Classic Large Q3848420", "ref": "Q3848420", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q1368430", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Moon Q1368430", "ref": "Q1368430", "cal": "Cal. 925/AA", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1218420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Small Seconds Q1218420", "ref": "Q1218420", "cal": "Cal. 896/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1238420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Date Q1238420", "ref": "Q1238420", "cal": "Cal. 899/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q4018420", "brand": "jlc", "line": "Master Control", "cat": "dress", "name": "Master Control Date Q4018420", "ref": "Q4018420", "cal": "Cal. 899/1", "wr": "50m", "case": "40mm"}, {"id": "jlc-q906863j", "brand": "jlc", "line": "Polaris", "cat": "diver", "name": "Polaris Date Q906863J", "ref": "Q906863J", "cal": "Cal. 899/1", "wr": "200m", "case": "42mm"}, {"id": "jlc-q9008480", "brand": "jlc", "line": "Polaris", "cat": "sport", "name": "Polaris Automatic Q9008480", "ref": "Q9008480", "cal": "Cal. 898E/1", "wr": "100m", "case": "41mm"}, {"id": "gs-sbga211", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “Snowflake” SBGA211", "ref": "SBGA211", "cal": "Cal. 9R65 Spring Drive", "wr": "100m", "case": "41mm"}, {"id": "gs-slgh005", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “White Birch” SLGH005", "ref": "SLGH005", "cal": "Cal. 9SA5", "wr": "100m", "case": "40mm"}, {"id": "gs-slga009", "brand": "gs", "line": "Evolution 9", "cat": "dress", "name": "Evolution 9 “White Birch” SLGA009", "ref": "SLGA009", "cal": "Cal. 9RA2 Spring Drive", "wr": "100m", "case": "40mm"}, {"id": "gs-sbgy007", "brand": "gs", "line": "Elegance", "cat": "dress", "name": "Elegance “Omiwatari” SBGY007", "ref": "SBGY007", "cal": "Cal. 9R31 Spring Drive", "wr": "30m", "case": "38.5mm"}, {"id": "gs-slga015", "brand": "gs", "line": "Evolution 9", "cat": "diver", "name": "Evolution 9 Diver SLGA015", "ref": "SLGA015", "cal": "Cal. 9RA5 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbga229", "brand": "gs", "line": "Sport", "cat": "diver", "name": "Sport Diver SBGA229", "ref": "SBGA229", "cal": "Cal. 9R65 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbge201", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGE201", "ref": "SBGE201", "cal": "Cal. 9R66 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbgj237", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGJ237", "ref": "SBGJ237", "cal": "Cal. 9S86", "wr": "200m", "case": ""}, {"id": "seiko", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Seiko SPB143", "ref": "SPB143", "cal": "Cal. 6R35", "wr": "200m", "case": "40.5mm", "ko": "Seiko SPB143", "ja": "セイコー SPB143", "live": "seiko", "free": true, "thumb": "thumbs/seiko.webp", "kw": "seiko prospex spb143 6r35 diver 200m 세이코 프로스펙스 セイコー プロスペックス"}, {"id": "sk-spb103", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Sumo” SPB103J1", "ref": "SPB103J1", "cal": "Cal. 6R35", "wr": "200m", "case": "45mm"}, {"id": "sk-srpe93", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Turtle” SRPE93K1", "ref": "SRPE93K1", "cal": "Cal. 4R36", "wr": "200m", "case": "45mm"}, {"id": "sk-spb153", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex SPB153J1", "ref": "SPB153J1", "cal": "Cal. 6R35", "wr": "200m", "case": "42.7mm"}, {"id": "sk-spb121", "brand": "seiko", "line": "Prospex", "cat": "sport", "name": "Prospex Alpinist SPB121J1", "ref": "SPB121J1", "cal": "Cal. 6R35", "wr": "200m", "case": "39.5mm"}, {"id": "sk-ssc911", "brand": "seiko", "line": "Prospex", "cat": "chrono", "name": "Prospex Speedtimer SSC911P1", "ref": "SSC911P1", "cal": "Cal. V192 Solar", "wr": "100m", "case": "39mm"}, {"id": "sk-srpd55", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPD55K1", "ref": "SRPD55K1", "cal": "Cal. 4R36", "wr": "100m", "case": "42.5mm"}, {"id": "sk-ssk001", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "gmt", "name": "Seiko 5 Sports GMT SSK001", "ref": "SSK001", "cal": "Cal. 4R34", "wr": "100m", "case": "42.5mm"}, {"id": "sk-srpe53", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPE53K1", "ref": "SRPE53K1", "cal": "Cal. 4R36", "wr": "100m", "case": "40mm"}, {"id": "sk-srpb43", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Cocktail Time SRPB43J1", "ref": "SRPB43J1", "cal": "Cal. 4R35", "wr": "50m", "case": "40.5mm"}, {"id": "sk-spb165", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Sharp Edged SPB165J1", "ref": "SPB165J1", "cal": "Cal. 6R35", "wr": "100m", "case": "39.3mm"}, {"id": "sk-sje083", "brand": "seiko", "line": "King Seiko", "cat": "dress", "name": "King Seiko SJE083J1", "ref": "SJE083J1", "cal": "Cal. 6L35", "wr": "50m", "case": "38.1mm"}, {"id": "f950", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa F950", "ref": "CC4000-59E", "cal": "Cal. F950", "wr": "10 bar (100m)", "case": "", "ko": "Attesa F950", "ja": "Attesa F950", "live": "f950", "free": true, "thumb": "thumbs/f950.webp", "kw": "attesa f950 citizen cc4000 cc4000-59e eco-drive radio gps 시티즌 아테사 シチズン アテッサ"}, {"id": "cit-cc9015-54e", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CC9015-54E", "ref": "CC9015-54E", "cal": "Cal. F900", "wr": "10 bar (100m)", "case": "43.5mm"}, {"id": "cit-cb1120-50l", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CB1120-50L", "ref": "CB1120-50L", "cal": "Cal. H149", "wr": "10 bar (100m)", "case": "38mm"}, {"id": "cit-bn0151-09l", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster Dive BN0151-09L", "ref": "BN0151-09L", "cal": "Cal. E168 Eco-Drive", "wr": "200m", "case": "44mm"}, {"id": "cit-ny0040-09e", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster NY0040-09E", "ref": "NY0040-09E", "cal": "Cal. 8203", "wr": "200m", "case": "42mm"}, {"id": "cit-jy8078-52l", "brand": "citizen", "line": "Promaster", "cat": "pilot", "name": "Promaster Skyhawk A-T JY8078-52L", "ref": "JY8078-52L", "cal": "Cal. U680", "wr": "200m", "case": "46mm"}, {"id": "carrera", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Chronograph CBS2210.FC6534", "ref": "CBS2210.FC6534", "cal": "Cal. TH20-00", "wr": "100m", "case": "39mm", "ko": "까레라 크로노그래프 39mm", "ja": "カレラ クロノグラフ 39mm", "live": "carrera", "free": false, "thumb": "thumbs/carrera.webp", "kw": "tag heuer carrera chronograph th20-00 cbs2210 fc6534 glassbox 태그호이어 까레라 크로노그래프 タグ・ホイヤー カレラ"}, {"id": "tag-cbs2212", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Chronograph CBS2212.FC6535", "ref": "CBS2212.FC6535", "cal": "Cal. TH20-00", "wr": "100m", "case": "39mm", "ko": "까레라 크로노그래프 39mm 블루", "ja": "カレラ クロノグラフ 39mm ブルー"}, {"id": "tag-wbn2110", "brand": "tag", "line": "Carrera", "cat": "dress", "name": "Carrera Date WBN2110", "ref": "WBN2110.BA0639", "cal": "Cal. 5", "wr": "100m", "case": "39mm"}, {"id": "tag-caw211p", "brand": "tag", "line": "Monaco", "cat": "chrono", "name": "Monaco Calibre 11 CAW211P", "ref": "CAW211P.FC6356", "cal": "Cal. 11", "wr": "100m", "case": ""}, {"id": "tag-wbp201a", "brand": "tag", "line": "Aquaracer", "cat": "diver", "name": "Aquaracer Professional 300 WBP201A", "ref": "WBP201A.BA0632", "cal": "Cal. 5", "wr": "300m", "case": "43mm"}, {"id": "tag-wbp1120", "brand": "tag", "line": "Aquaracer", "cat": "gps", "name": "Aquaracer Professional 200 Solargraph WBP1120", "ref": "WBP1120.BA0627", "cal": "Cal. TH50-00 Solar", "wr": "200m", "case": "40mm"}, {"id": "tag-waz1010", "brand": "tag", "line": "Formula 1", "cat": "chrono", "name": "Formula 1 Chronograph WAZ1010", "ref": "WAZ1010.BA0842", "cal": "Quartz", "wr": "200m", "case": "43mm"}, {"id": "tud-79030n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 58 M79030N", "ref": "M79030N-0001", "cal": "Cal. MT5402", "wr": "200m", "case": "39mm"}, {"id": "tud-79230n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 41 M79230N", "ref": "M79230N-0009", "cal": "Cal. MT5602", "wr": "200m", "case": "41mm"}, {"id": "tud-79000n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 54 M79000N", "ref": "M79000N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "37mm"}, {"id": "tud-79830rb", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay GMT M79830RB", "ref": "M79830RB-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "41mm"}, {"id": "tud-79470", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay Pro M79470", "ref": "M79470-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "39mm"}, {"id": "tud-79360n", "brand": "tudor", "line": "Black Bay", "cat": "chrono", "name": "Black Bay Chrono M79360N", "ref": "M79360N-0001", "cal": "Cal. MT5813", "wr": "200m", "case": "41mm"}, {"id": "tud-25407n", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos 39 M25407N", "ref": "M25407N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "39mm"}, {"id": "tud-25600tn", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos M25600TN", "ref": "M25600TN-0001", "cal": "Cal. MT5612", "wr": "500m", "case": "42mm"}, {"id": "tud-79950", "brand": "tudor", "line": "Ranger", "cat": "sport", "name": "Ranger M79950", "ref": "M79950-0001", "cal": "Cal. MT5402", "wr": "100m", "case": "39mm"}, {"id": "tud-28600", "brand": "tudor", "line": "Royal", "cat": "dress", "name": "Royal 41 M28600", "ref": "M28600-0005", "cal": "Cal. T601", "wr": "100m", "case": "41mm"}, {"id": "brl-ab0138241c1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer B01 Chronograph 43 AB0138241C1A1", "ref": "AB0138241C1A1", "cal": "Cal. B01", "wr": "30m", "case": "43mm"}, {"id": "brl-a17326211b1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer Automatic 41 A17326211B1A1", "ref": "A17326211B1A1", "cal": "Cal. 17", "wr": "30m", "case": "41mm"}, {"id": "brl-ab0134101b1a1", "brand": "breitling", "line": "Chronomat", "cat": "chrono", "name": "Chronomat B01 42 AB0134101B1A1", "ref": "AB0134101B1A1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-ab2010121b1a1", "brand": "breitling", "line": "Superocean Heritage", "cat": "diver", "name": "Superocean Heritage B20 Automatic 42 AB2010121B1A1", "ref": "AB2010121B1A1", "cal": "Cal. B20", "wr": "150m", "case": "42mm"}, {"id": "brl-a17375e71c1a1", "brand": "breitling", "line": "Superocean", "cat": "diver", "name": "Superocean Automatic 42 A17375E71C1A1", "ref": "A17375E71C1A1", "cal": "Cal. 17", "wr": "300m", "case": "42mm"}, {"id": "brl-a32320101b1a1", "brand": "breitling", "line": "Avenger", "cat": "gmt", "name": "Avenger Automatic GMT 43 A32320101B1A1", "ref": "A32320101B1A1", "cal": "", "wr": "300m", "case": "43mm"}, {"id": "brl-ab0118221b1p1", "brand": "breitling", "line": "Premier", "cat": "chrono", "name": "Premier B01 Chronograph 42 AB0118221B1P1", "ref": "AB0118221B1P1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-x82310d91b1s1", "brand": "breitling", "line": "Endurance Pro", "cat": "sport", "name": "Endurance Pro X82310D91B1S1", "ref": "X82310D91B1S1", "cal": "Cal. 82", "wr": "100m", "case": "44mm"}, {"id": "brl-e79363101b1e1", "brand": "breitling", "line": "Aerospace", "cat": "pilot", "name": "Aerospace Evo E79363101B1E1", "ref": "E79363101B1E1", "cal": "Cal. 79", "wr": "100m", "case": "43mm"}, {"id": "lng-l37424566", "brand": "longines", "line": "HydroConquest", "cat": "diver", "name": "HydroConquest 41 L3.742.4.56.6", "ref": "L3.742.4.56.6", "cal": "Cal. L888", "wr": "300m", "case": "41mm"}, {"id": "lng-l37744502", "brand": "longines", "line": "Legend Diver", "cat": "diver", "name": "Legend Diver 42 L3.774.4.50.2", "ref": "L3.774.4.50.2", "cal": "Cal. L888", "wr": "300m", "case": "42mm"}, {"id": "lng-l28364529", "brand": "longines", "line": "Ultra-Chron", "cat": "diver", "name": "Ultra-Chron L2.836.4.52.9", "ref": "L2.836.4.52.9", "cal": "Cal. L836", "wr": "300m", "case": "43mm"}, {"id": "lng-l38304526", "brand": "longines", "line": "Conquest", "cat": "sport", "name": "Conquest 41 L3.830.4.52.6", "ref": "L3.830.4.52.6", "cal": "Cal. L888", "wr": "100m", "case": "41mm"}, {"id": "lng-l38124636", "brand": "longines", "line": "Spirit", "cat": "gmt", "name": "Spirit Zulu Time 42 L3.812.4.63.6", "ref": "L3.812.4.63.6", "cal": "Cal. L844.4", "wr": "100m", "case": "42mm"}, {"id": "lng-l38104936", "brand": "longines", "line": "Spirit", "cat": "pilot", "name": "Spirit 40 L3.810.4.93.6", "ref": "L3.810.4.93.6", "cal": "Cal. L888.4", "wr": "100m", "case": "40mm"}, {"id": "lng-l29094783", "brand": "longines", "line": "Master Collection", "cat": "dress", "name": "Master Collection Moonphase L2.909.4.78.3", "ref": "L2.909.4.78.3", "cal": "Cal. L899", "wr": "30m", "case": "40mm"}, {"id": "gs-dw5600e", "brand": "gshock", "line": "DW-5600", "cat": "sport", "name": "DW-5600E-1 “Square”", "ref": "DW-5600E-1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio square 쥐샥 카시오"}, {"id": "gs-ga2100", "brand": "gshock", "line": "GA-2100", "cat": "sport", "name": "GA-2100-1A1 “CasiOak”", "ref": "GA-2100-1A1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio casioak 쥐샥 카시오"}, {"id": "gs-gwm5610u", "brand": "gshock", "line": "GW-M5610", "cat": "gps", "name": "GW-M5610U-1 Solar", "ref": "GW-M5610U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gw5000u", "brand": "gshock", "line": "GW-5000", "cat": "gps", "name": "GW-5000U-1 Solar", "ref": "GW-5000U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gmwb5000d", "brand": "gshock", "line": "GMW-B5000", "cat": "gps", "name": "GMW-B5000D-1 Full Metal", "ref": "GMW-B5000D-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gab2100", "brand": "gshock", "line": "GA-B2100", "cat": "gps", "name": "GA-B2100-1A Solar", "ref": "GA-B2100-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-ga110", "brand": "gshock", "line": "GA-110", "cat": "sport", "name": "GA-110-1B", "ref": "GA-110-1B", "cal": "Quartz", "wr": "200m", "case": ""}, {"id": "gs-gw9400", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GW-9400-1 Rangeman", "ref": "GW-9400-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gwg2000", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GWG-2000-1A1 Mudmaster", "ref": "GWG-2000-1A1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-mtgb3000", "brand": "gshock", "line": "MT-G", "cat": "gps", "name": "MTG-B3000-1A", "ref": "MTG-B3000-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gbd200", "brand": "gshock", "line": "GBD-200", "cat": "sport", "name": "GBD-200-1", "ref": "GBD-200-1", "cal": "Quartz", "wr": "200m", "case": ""}];
+    const CATALOG = [{"id": "sub", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 126610LN", "ref": "126610LN", "cal": "Cal. 3235", "wr": "300m", "case": "41mm", "ko": "서브마리너 126610LN", "ja": "サブマリーナー 126610LN", "live": "sub", "free": false, "thumb": "thumbs/sub.webp", "kw": "rolex submariner date 126610ln 3235 롤렉스 서브마리너 ロレックス サブマリーナー"}, {"id": "rlx-124060", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner 124060", "ref": "124060", "cal": "Cal. 3230", "wr": "300m", "case": "41mm"}, {"id": "rlx-126613lb", "brand": "rolex", "line": "Submariner", "cat": "diver", "name": "Submariner Date 126613LB", "ref": "126613LB", "cal": "Cal. 3235", "wr": "300m", "case": "41mm"}, {"id": "rlx-126600", "brand": "rolex", "line": "Sea-Dweller", "cat": "diver", "name": "Sea-Dweller 126600", "ref": "126600", "cal": "Cal. 3235", "wr": "1,220m", "case": "43mm"}, {"id": "rlx-136660", "brand": "rolex", "line": "Deepsea", "cat": "diver", "name": "Deepsea 136660", "ref": "136660", "cal": "Cal. 3235", "wr": "3,900m", "case": "44mm"}, {"id": "rlx-126622", "brand": "rolex", "line": "Yacht-Master", "cat": "sport", "name": "Yacht-Master 40 126622", "ref": "126622", "cal": "Cal. 3235", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blro", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLRO", "ref": "126710BLRO", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126710blnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126710BLNR", "ref": "126710BLNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-126720vtnr", "brand": "rolex", "line": "GMT-Master II", "cat": "gmt", "name": "GMT-Master II 126720VTNR", "ref": "126720VTNR", "cal": "Cal. 3285", "wr": "100m", "case": "40mm"}, {"id": "rlx-226570", "brand": "rolex", "line": "Explorer II", "cat": "gmt", "name": "Explorer II 226570", "ref": "226570", "cal": "Cal. 3285", "wr": "100m", "case": "42mm"}, {"id": "rlx-126500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 126500LN", "ref": "126500LN", "cal": "Cal. 4131", "wr": "100m", "case": "40mm"}, {"id": "rlx-116500ln", "brand": "rolex", "line": "Cosmograph Daytona", "cat": "chrono", "name": "Cosmograph Daytona 116500LN", "ref": "116500LN", "cal": "Cal. 4130", "wr": "100m", "case": "40mm"}, {"id": "rlx-126234", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 36 126234", "ref": "126234", "cal": "Cal. 3235", "wr": "100m", "case": "36mm"}, {"id": "rlx-126334", "brand": "rolex", "line": "Datejust", "cat": "dress", "name": "Datejust 41 126334", "ref": "126334", "cal": "Cal. 3235", "wr": "100m", "case": "41mm"}, {"id": "rlx-228238", "brand": "rolex", "line": "Day-Date", "cat": "dress", "name": "Day-Date 40 228238", "ref": "228238", "cal": "Cal. 3255", "wr": "100m", "case": "40mm"}, {"id": "rlx-126000", "brand": "rolex", "line": "Oyster Perpetual", "cat": "dress", "name": "Oyster Perpetual 36 126000", "ref": "126000", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-124270", "brand": "rolex", "line": "Explorer", "cat": "sport", "name": "Explorer 124270", "ref": "124270", "cal": "Cal. 3230", "wr": "100m", "case": "36mm"}, {"id": "rlx-326934", "brand": "rolex", "line": "Sky-Dweller", "cat": "gmt", "name": "Sky-Dweller 326934", "ref": "326934", "cal": "Cal. 9002", "wr": "100m", "case": "42mm"}, {"id": "rlx-52508", "brand": "rolex", "line": "1908", "cat": "dress", "name": "1908 52508", "ref": "52508", "cal": "Cal. 7140", "wr": "50m", "case": "39mm"}, {"id": "moon", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Moonwatch Professional 310.30.42.50.01.001", "ref": "310.30.42.50.01.001", "cal": "Cal. 3861", "wr": "50m", "case": "42mm", "ko": "스피드마스터 문워치 프로페셔널", "ja": "スピードマスター ムーンウォッチ プロフェッショナル", "live": "moon", "free": false, "thumb": "thumbs/moon.webp", "kw": "omega speedmaster moonwatch 3861 hesalite 헤잘라이트 오메가 문워치 オメガ スピードマスター"}, {"id": "omg-33210415101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster '57 332.10.41.51.01.001", "ref": "332.10.41.51.01.001", "cal": "Cal. 9906", "wr": "50m", "case": "40.5mm"}, {"id": "omg-32930445101001", "brand": "omega", "line": "Speedmaster", "cat": "chrono", "name": "Speedmaster Racing 329.30.44.51.01.001", "ref": "329.30.44.51.01.001", "cal": "Cal. 9900", "wr": "50m", "case": "44.25mm"}, {"id": "omg-21030422001001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.01.001", "ref": "210.30.42.20.01.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422003001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.03.001", "ref": "210.30.42.20.03.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21030422004001", "brand": "omega", "line": "Seamaster Diver 300M", "cat": "diver", "name": "Seamaster Diver 300M 210.30.42.20.04.001", "ref": "210.30.42.20.04.001", "cal": "Cal. 8800", "wr": "300m", "case": "42mm"}, {"id": "omg-21530442101001", "brand": "omega", "line": "Seamaster Planet Ocean", "cat": "diver", "name": "Seamaster Planet Ocean 600M 215.30.44.21.01.001", "ref": "215.30.44.21.01.001", "cal": "Cal. 8900", "wr": "600m", "case": "43.5mm"}, {"id": "omg-23430412101001", "brand": "omega", "line": "Seamaster 300", "cat": "diver", "name": "Seamaster 300 234.30.41.21.01.001", "ref": "234.30.41.21.01.001", "cal": "Cal. 8912", "wr": "300m", "case": "41mm"}, {"id": "omg-22010412103001", "brand": "omega", "line": "Seamaster Aqua Terra", "cat": "dress", "name": "Seamaster Aqua Terra 150M 220.10.41.21.03.001", "ref": "220.10.41.21.03.001", "cal": "Cal. 8900", "wr": "150m", "case": "41mm"}, {"id": "omg-13130412103001", "brand": "omega", "line": "Constellation", "cat": "dress", "name": "Constellation 131.30.41.21.03.001", "ref": "131.30.41.21.03.001", "cal": "Cal. 8900", "wr": "50m", "case": "41mm"}, {"id": "omg-43413402002001", "brand": "omega", "line": "De Ville Prestige", "cat": "dress", "name": "De Ville Prestige 434.13.40.20.02.001", "ref": "434.13.40.20.02.001", "cal": "Cal. 8800", "wr": "30m", "case": "40mm"}, {"id": "royal", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak Selfwinding 41mm 15510ST", "ref": "15510ST.OO.1320ST.01", "cal": "Cal. 4302", "wr": "50m", "case": "41mm", "ko": "로열 오크 셀프와인딩 41mm 15510ST", "ja": "ロイヤル オーク セルフワインディング 41mm 15510ST", "live": "royal", "free": false, "thumb": "thumbs/royal.webp", "kw": "audemars piguet ap royal oak 15510st 15510 4302 bleu nuit nuage 50 grande tapisserie 오드마피게 오데마 피게 로열 오크 オーデマ ピゲ ロイヤル オーク"}, {"id": "ap-15510st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15510ST", "ref": "15510ST.OO.1220ST.04", "cal": "Cal. 4302", "wr": "50m", "case": "41mm"}, {"id": "ap-16202st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak Jumbo 16202ST", "ref": "16202ST.OO.1240ST.01", "cal": "Cal. 7121", "wr": "50m", "case": "39mm"}, {"id": "ap-15450st", "brand": "ap", "line": "Royal Oak", "cat": "sport", "name": "Royal Oak 15450ST", "ref": "15450ST.OO.1256ST.01", "cal": "Cal. 3120", "wr": "50m", "case": "37mm"}, {"id": "ap-26331st", "brand": "ap", "line": "Royal Oak", "cat": "chrono", "name": "Royal Oak Chronograph 26331ST", "ref": "26331ST.OO.1220ST.01", "cal": "Cal. 2385", "wr": "50m", "case": "41mm"}, {"id": "ap-26470st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "chrono", "name": "Royal Oak Offshore Chronograph 26470ST", "ref": "26470ST.OO.A027CA.01", "cal": "Cal. 3126/3840", "wr": "100m", "case": "42mm"}, {"id": "ap-15720st", "brand": "ap", "line": "Royal Oak Offshore", "cat": "diver", "name": "Royal Oak Offshore Diver 15720ST", "ref": "15720ST.OO.A027CA.01", "cal": "Cal. 4308", "wr": "300m", "case": "42mm"}, {"id": "ap-15210cr", "brand": "ap", "line": "Code 11.59", "cat": "dress", "name": "Code 11.59 15210CR", "ref": "15210CR.OO.A002CR.01", "cal": "Cal. 4302", "wr": "30m", "case": "41mm"}, {"id": "pp-5711", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5711/1A-010", "ref": "5711/1A-010", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5811", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5811/1G-001", "ref": "5811/1G-001", "cal": "Cal. 26-330 S C", "wr": "120m", "case": "41mm"}, {"id": "pp-5712", "brand": "patek", "line": "Nautilus", "cat": "sport", "name": "Nautilus 5712/1A-001", "ref": "5712/1A-001", "cal": "Cal. 240 PS IRM C LU", "wr": "60m", "case": "40mm"}, {"id": "pp-5167a", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5167A-001", "ref": "5167A-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "40mm"}, {"id": "pp-5168g", "brand": "patek", "line": "Aquanaut", "cat": "sport", "name": "Aquanaut 5168G-001", "ref": "5168G-001", "cal": "Cal. 324 S C", "wr": "120m", "case": "42.2mm"}, {"id": "pp-5227g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5227G-001", "ref": "5227G-001", "cal": "Cal. 324 S C", "wr": "30m", "case": "39mm"}, {"id": "pp-5196g", "brand": "patek", "line": "Calatrava", "cat": "dress", "name": "Calatrava 5196G-001", "ref": "5196G-001", "cal": "Cal. 215 PS", "wr": "30m", "case": "37mm"}, {"id": "pp-5396g", "brand": "patek", "line": "Complications", "cat": "dress", "name": "Annual Calendar 5396G-011", "ref": "5396G-011", "cal": "Cal. 26-330 S QA LU", "wr": "30m", "case": "38.5mm"}, {"id": "pp-5330g", "brand": "patek", "line": "Complications", "cat": "gmt", "name": "World Time 5330G-001", "ref": "5330G-001", "cal": "Cal. 240 HU C", "wr": "30m", "case": "40mm"}, {"id": "pp-5270p", "brand": "patek", "line": "Grand Complications", "cat": "chrono", "name": "Grand Complications 5270P-001", "ref": "5270P-001", "cal": "Cal. CH 29-535 PS Q", "wr": "30m", "case": "41mm"}, {"id": "pp-5821a", "brand": "patek", "line": "Cubitus", "cat": "sport", "name": "Cubitus 5821/1A-001", "ref": "5821/1A-001", "cal": "Cal. 26-330 S C", "wr": "30m", "case": "45mm"}, {"id": "vc-4500v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B128", "ref": "4500V/110A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4500v-b483", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4500V/110A-B483", "ref": "4500V/110A-B483", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-4520v-b128", "brand": "vc", "line": "Overseas", "cat": "sport", "name": "Overseas 4520V/210A-B128", "ref": "4520V/210A-B128", "cal": "Cal. 5100", "wr": "150m", "case": "41mm"}, {"id": "vc-5500v-b148", "brand": "vc", "line": "Overseas", "cat": "chrono", "name": "Overseas Chronograph 5500V/110A-B148", "ref": "5500V/110A-B148", "cal": "Cal. 5200", "wr": "150m", "case": "42.5mm"}, {"id": "vc-7900v-b334", "brand": "vc", "line": "Overseas", "cat": "gmt", "name": "Overseas Dual Time 7900V/110A-B334", "ref": "7900V/110A-B334", "cal": "Cal. 5110 DT", "wr": "150m", "case": "41mm"}, {"id": "vc-85180", "brand": "vc", "line": "Patrimony", "cat": "dress", "name": "Patrimony 85180/000R-9248", "ref": "85180/000R-9248", "cal": "Cal. 2450 Q6", "wr": "30m", "case": "40mm"}, {"id": "vc-82172", "brand": "vc", "line": "Traditionnelle", "cat": "dress", "name": "Traditionnelle 82172/000R-9382", "ref": "82172/000R-9382", "cal": "Cal. 4400 AS", "wr": "30m", "case": "38mm"}, {"id": "vc-82035", "brand": "vc", "line": "Historiques", "cat": "dress", "name": "Historiques American 1921 82035/000R-9359", "ref": "82035/000R-9359", "cal": "Cal. 4400 AS", "wr": "30m", "case": "40mm"}, {"id": "iwc-371605", "brand": "iwc", "line": "Portugieser", "cat": "chrono", "name": "Portugieser Chronograph IW371605", "ref": "IW371605", "cal": "Cal. 69355", "wr": "30m", "case": "41mm"}, {"id": "iwc-500705", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Automatic IW500705", "ref": "IW500705", "cal": "Cal. 52010", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-503302", "brand": "iwc", "line": "Portugieser", "cat": "dress", "name": "Portugieser Perpetual Calendar IW503302", "ref": "IW503302", "cal": "Cal. 52610", "wr": "30m", "case": "42.3mm"}, {"id": "iwc-329301", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch 43 IW329301", "ref": "IW329301", "cal": "Cal. 82100", "wr": "100m", "case": "43mm"}, {"id": "iwc-501001", "brand": "iwc", "line": "Big Pilot’s Watch", "cat": "pilot", "name": "Big Pilot’s Watch IW501001", "ref": "IW501001", "cal": "Cal. 52110", "wr": "60m", "case": "46.2mm"}, {"id": "iwc-388101", "brand": "iwc", "line": "Pilot’s Watch", "cat": "chrono", "name": "Pilot’s Watch Chronograph 41 IW388101", "ref": "IW388101", "cal": "Cal. 69385", "wr": "100m", "case": "41mm"}, {"id": "iwc-328201", "brand": "iwc", "line": "Pilot’s Watch", "cat": "pilot", "name": "Pilot’s Watch Mark XX IW328201", "ref": "IW328201", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328901", "brand": "iwc", "line": "Ingenieur", "cat": "sport", "name": "Ingenieur Automatic 40 IW328901", "ref": "IW328901", "cal": "Cal. 32111", "wr": "100m", "case": "40mm"}, {"id": "iwc-328802", "brand": "iwc", "line": "Aquatimer", "cat": "diver", "name": "Aquatimer Automatic 42 IW328802", "ref": "IW328802", "cal": "Cal. 32111", "wr": "300m", "case": "42mm"}, {"id": "iwc-356501", "brand": "iwc", "line": "Portofino", "cat": "dress", "name": "Portofino Automatic IW356501", "ref": "IW356501", "cal": "Cal. 35111", "wr": "30m", "case": "40mm"}, {"id": "car-wssa0018", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Large WSSA0018", "ref": "WSSA0018", "cal": "Cal. 1847 MC", "wr": "100m", "case": "39.8mm"}, {"id": "car-wssa0029", "brand": "cartier", "line": "Santos de Cartier", "cat": "sport", "name": "Santos de Cartier Medium WSSA0029", "ref": "WSSA0029", "cal": "Cal. 1847 MC", "wr": "100m", "case": "35.1mm"}, {"id": "car-wssa0017", "brand": "cartier", "line": "Santos de Cartier", "cat": "chrono", "name": "Santos Chronograph WSSA0017", "ref": "WSSA0017", "cal": "Cal. 1904-CH MC", "wr": "100m", "case": ""}, {"id": "car-wsta0041", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Large WSTA0041", "ref": "WSTA0041", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsta0042", "brand": "cartier", "line": "Tank Must", "cat": "dress", "name": "Tank Must Small WSTA0042", "ref": "WSTA0042", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wspa0009", "brand": "cartier", "line": "Panthère de Cartier", "cat": "dress", "name": "Panthère de Cartier Medium WSPA0009", "ref": "WSPA0009", "cal": "Quartz", "wr": "30m", "case": ""}, {"id": "car-wsbb0049", "brand": "cartier", "line": "Ballon Bleu", "cat": "dress", "name": "Ballon Bleu de Cartier 42 WSBB0049", "ref": "WSBB0049", "cal": "Cal. 1847 MC", "wr": "30m", "case": "42mm"}, {"id": "jlc-q3978480", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Tribute Small Seconds Q3978480", "ref": "Q3978480", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q3848420", "brand": "jlc", "line": "Reverso", "cat": "dress", "name": "Reverso Classic Large Q3848420", "ref": "Q3848420", "cal": "Cal. 822/2", "wr": "30m", "case": ""}, {"id": "jlc-q1368430", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Moon Q1368430", "ref": "Q1368430", "cal": "Cal. 925/AA", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1218420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Small Seconds Q1218420", "ref": "Q1218420", "cal": "Cal. 896/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q1238420", "brand": "jlc", "line": "Master Ultra Thin", "cat": "dress", "name": "Master Ultra Thin Date Q1238420", "ref": "Q1238420", "cal": "Cal. 899/1", "wr": "50m", "case": "39mm"}, {"id": "jlc-q4018420", "brand": "jlc", "line": "Master Control", "cat": "dress", "name": "Master Control Date Q4018420", "ref": "Q4018420", "cal": "Cal. 899/1", "wr": "50m", "case": "40mm"}, {"id": "jlc-q906863j", "brand": "jlc", "line": "Polaris", "cat": "diver", "name": "Polaris Date Q906863J", "ref": "Q906863J", "cal": "Cal. 899/1", "wr": "200m", "case": "42mm"}, {"id": "jlc-q9008480", "brand": "jlc", "line": "Polaris", "cat": "sport", "name": "Polaris Automatic Q9008480", "ref": "Q9008480", "cal": "Cal. 898E/1", "wr": "100m", "case": "41mm"}, {"id": "gs-sbga211", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “Snowflake” SBGA211", "ref": "SBGA211", "cal": "Cal. 9R65 Spring Drive", "wr": "100m", "case": "41mm"}, {"id": "gs-slgh005", "brand": "gs", "line": "Heritage", "cat": "dress", "name": "Heritage “White Birch” SLGH005", "ref": "SLGH005", "cal": "Cal. 9SA5", "wr": "100m", "case": "40mm"}, {"id": "gs-slga009", "brand": "gs", "line": "Evolution 9", "cat": "dress", "name": "Evolution 9 “White Birch” SLGA009", "ref": "SLGA009", "cal": "Cal. 9RA2 Spring Drive", "wr": "100m", "case": "40mm"}, {"id": "gs-sbgy007", "brand": "gs", "line": "Elegance", "cat": "dress", "name": "Elegance “Omiwatari” SBGY007", "ref": "SBGY007", "cal": "Cal. 9R31 Spring Drive", "wr": "30m", "case": "38.5mm"}, {"id": "gs-slga015", "brand": "gs", "line": "Evolution 9", "cat": "diver", "name": "Evolution 9 Diver SLGA015", "ref": "SLGA015", "cal": "Cal. 9RA5 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbga229", "brand": "gs", "line": "Sport", "cat": "diver", "name": "Sport Diver SBGA229", "ref": "SBGA229", "cal": "Cal. 9R65 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbge201", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGE201", "ref": "SBGE201", "cal": "Cal. 9R66 Spring Drive", "wr": "200m", "case": ""}, {"id": "gs-sbgj237", "brand": "gs", "line": "Sport", "cat": "gmt", "name": "Sport GMT SBGJ237", "ref": "SBGJ237", "cal": "Cal. 9S86", "wr": "200m", "case": ""}, {"id": "seiko", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Seiko SPB143", "ref": "SPB143", "cal": "Cal. 6R35", "wr": "200m", "case": "40.5mm", "ko": "Seiko SPB143", "ja": "セイコー SPB143", "live": "seiko", "free": true, "thumb": "thumbs/seiko.webp", "kw": "seiko prospex spb143 6r35 diver 200m 세이코 프로스펙스 セイコー プロスペックス"}, {"id": "sk-spb103", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Sumo” SPB103J1", "ref": "SPB103J1", "cal": "Cal. 6R35", "wr": "200m", "case": "45mm"}, {"id": "sk-srpe93", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex “Turtle” SRPE93K1", "ref": "SRPE93K1", "cal": "Cal. 4R36", "wr": "200m", "case": "45mm"}, {"id": "sk-spb153", "brand": "seiko", "line": "Prospex", "cat": "diver", "name": "Prospex SPB153J1", "ref": "SPB153J1", "cal": "Cal. 6R35", "wr": "200m", "case": "42.7mm"}, {"id": "sk-spb121", "brand": "seiko", "line": "Prospex", "cat": "sport", "name": "Prospex Alpinist SPB121J1", "ref": "SPB121J1", "cal": "Cal. 6R35", "wr": "200m", "case": "39.5mm"}, {"id": "sk-ssc911", "brand": "seiko", "line": "Prospex", "cat": "chrono", "name": "Prospex Speedtimer SSC911P1", "ref": "SSC911P1", "cal": "Cal. V192 Solar", "wr": "100m", "case": "39mm"}, {"id": "sk-srpd55", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPD55K1", "ref": "SRPD55K1", "cal": "Cal. 4R36", "wr": "100m", "case": "42.5mm"}, {"id": "sk-ssk001", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "gmt", "name": "Seiko 5 Sports GMT SSK001", "ref": "SSK001", "cal": "Cal. 4R34", "wr": "100m", "case": "42.5mm"}, {"id": "sk-srpe53", "brand": "seiko", "line": "Seiko 5 Sports", "cat": "sport", "name": "Seiko 5 Sports SRPE53K1", "ref": "SRPE53K1", "cal": "Cal. 4R36", "wr": "100m", "case": "40mm"}, {"id": "sk-srpb43", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Cocktail Time SRPB43J1", "ref": "SRPB43J1", "cal": "Cal. 4R35", "wr": "50m", "case": "40.5mm"}, {"id": "sk-spb165", "brand": "seiko", "line": "Presage", "cat": "dress", "name": "Presage Sharp Edged SPB165J1", "ref": "SPB165J1", "cal": "Cal. 6R35", "wr": "100m", "case": "39.3mm"}, {"id": "sk-sje083", "brand": "seiko", "line": "King Seiko", "cat": "dress", "name": "King Seiko SJE083J1", "ref": "SJE083J1", "cal": "Cal. 6L35", "wr": "50m", "case": "38.1mm"}, {"id": "f950", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa F950", "ref": "CC4000-59E", "cal": "Cal. F950", "wr": "10 bar (100m)", "case": "", "ko": "Attesa F950", "ja": "Attesa F950", "live": "f950", "free": true, "thumb": "thumbs/f950.webp", "kw": "attesa f950 citizen cc4000 cc4000-59e eco-drive radio gps 시티즌 아테사 シチズン アテッサ"}, {"id": "cit-cc9015-54e", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CC9015-54E", "ref": "CC9015-54E", "cal": "Cal. F900", "wr": "10 bar (100m)", "case": "43.5mm"}, {"id": "cit-cb1120-50l", "brand": "citizen", "line": "Attesa", "cat": "gps", "name": "Attesa CB1120-50L", "ref": "CB1120-50L", "cal": "Cal. H149", "wr": "10 bar (100m)", "case": "38mm"}, {"id": "cit-bn0151-09l", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster Dive BN0151-09L", "ref": "BN0151-09L", "cal": "Cal. E168 Eco-Drive", "wr": "200m", "case": "44mm"}, {"id": "cit-ny0040-09e", "brand": "citizen", "line": "Promaster", "cat": "diver", "name": "Promaster NY0040-09E", "ref": "NY0040-09E", "cal": "Cal. 8203", "wr": "200m", "case": "42mm"}, {"id": "cit-jy8078-52l", "brand": "citizen", "line": "Promaster", "cat": "pilot", "name": "Promaster Skyhawk A-T JY8078-52L", "ref": "JY8078-52L", "cal": "Cal. U680", "wr": "200m", "case": "46mm"}, {"id": "carrera", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Chronograph CBS2210.FC6534", "ref": "CBS2210.FC6534", "cal": "Cal. TH20-00", "wr": "100m", "case": "39mm", "ko": "까레라 크로노그래프 39mm", "ja": "カレラ クロノグラフ 39mm", "live": "carrera", "free": false, "thumb": "thumbs/carrera.webp", "kw": "tag heuer carrera chronograph th20-00 cbs2210 fc6534 glassbox 태그호이어 까레라 크로노그래프 タグ・ホイヤー カレラ"}, {"id": "tag-cbs2212", "brand": "tag", "line": "Carrera", "cat": "chrono", "name": "Carrera Chronograph CBS2212.FC6535", "ref": "CBS2212.FC6535", "cal": "Cal. TH20-00", "wr": "100m", "case": "39mm", "ko": "까레라 크로노그래프 39mm 블루", "ja": "カレラ クロノグラフ 39mm ブルー"}, {"id": "tag-wbn2110", "brand": "tag", "line": "Carrera", "cat": "dress", "name": "Carrera Date WBN2110", "ref": "WBN2110.BA0639", "cal": "Cal. 5", "wr": "100m", "case": "39mm"}, {"id": "tag-caw211p", "brand": "tag", "line": "Monaco", "cat": "chrono", "name": "Monaco Calibre 11 CAW211P", "ref": "CAW211P.FC6356", "cal": "Cal. 11", "wr": "100m", "case": ""}, {"id": "tag-wbp201a", "brand": "tag", "line": "Aquaracer", "cat": "diver", "name": "Aquaracer Professional 300 WBP201A", "ref": "WBP201A.BA0632", "cal": "Cal. 5", "wr": "300m", "case": "43mm"}, {"id": "tag-wbp1120", "brand": "tag", "line": "Aquaracer", "cat": "gps", "name": "Aquaracer Professional 200 Solargraph WBP1120", "ref": "WBP1120.BA0627", "cal": "Cal. TH50-00 Solar", "wr": "200m", "case": "40mm"}, {"id": "tag-waz1010", "brand": "tag", "line": "Formula 1", "cat": "chrono", "name": "Formula 1 Chronograph WAZ1010", "ref": "WAZ1010.BA0842", "cal": "Quartz", "wr": "200m", "case": "43mm"}, {"id": "tud-79030n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 58 M79030N", "ref": "M79030N-0001", "cal": "Cal. MT5402", "wr": "200m", "case": "39mm"}, {"id": "tud-79230n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 41 M79230N", "ref": "M79230N-0009", "cal": "Cal. MT5602", "wr": "200m", "case": "41mm"}, {"id": "tud-79000n", "brand": "tudor", "line": "Black Bay", "cat": "diver", "name": "Black Bay 54 M79000N", "ref": "M79000N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "37mm"}, {"id": "tud-79830rb", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay GMT M79830RB", "ref": "M79830RB-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "41mm"}, {"id": "tud-79470", "brand": "tudor", "line": "Black Bay", "cat": "gmt", "name": "Black Bay Pro M79470", "ref": "M79470-0001", "cal": "Cal. MT5652", "wr": "200m", "case": "39mm"}, {"id": "tud-79360n", "brand": "tudor", "line": "Black Bay", "cat": "chrono", "name": "Black Bay Chrono M79360N", "ref": "M79360N-0001", "cal": "Cal. MT5813", "wr": "200m", "case": "41mm"}, {"id": "tud-25407n", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos 39 M25407N", "ref": "M25407N-0001", "cal": "Cal. MT5400", "wr": "200m", "case": "39mm"}, {"id": "tud-25600tn", "brand": "tudor", "line": "Pelagos", "cat": "diver", "name": "Pelagos M25600TN", "ref": "M25600TN-0001", "cal": "Cal. MT5612", "wr": "500m", "case": "42mm"}, {"id": "tud-79950", "brand": "tudor", "line": "Ranger", "cat": "sport", "name": "Ranger M79950", "ref": "M79950-0001", "cal": "Cal. MT5402", "wr": "100m", "case": "39mm"}, {"id": "tud-28600", "brand": "tudor", "line": "Royal", "cat": "dress", "name": "Royal 41 M28600", "ref": "M28600-0005", "cal": "Cal. T601", "wr": "100m", "case": "41mm"}, {"id": "brl-ab0138241c1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer B01 Chronograph 43 AB0138241C1A1", "ref": "AB0138241C1A1", "cal": "Cal. B01", "wr": "30m", "case": "43mm"}, {"id": "brl-a17326211b1a1", "brand": "breitling", "line": "Navitimer", "cat": "pilot", "name": "Navitimer Automatic 41 A17326211B1A1", "ref": "A17326211B1A1", "cal": "Cal. 17", "wr": "30m", "case": "41mm"}, {"id": "brl-ab0134101b1a1", "brand": "breitling", "line": "Chronomat", "cat": "chrono", "name": "Chronomat B01 42 AB0134101B1A1", "ref": "AB0134101B1A1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-ab2010121b1a1", "brand": "breitling", "line": "Superocean Heritage", "cat": "diver", "name": "Superocean Heritage B20 Automatic 42 AB2010121B1A1", "ref": "AB2010121B1A1", "cal": "Cal. B20", "wr": "150m", "case": "42mm"}, {"id": "brl-a17375e71c1a1", "brand": "breitling", "line": "Superocean", "cat": "diver", "name": "Superocean Automatic 42 A17375E71C1A1", "ref": "A17375E71C1A1", "cal": "Cal. 17", "wr": "300m", "case": "42mm"}, {"id": "brl-a32320101b1a1", "brand": "breitling", "line": "Avenger", "cat": "gmt", "name": "Avenger Automatic GMT 44 A32320101B1A1", "ref": "A32320101B1A1", "cal": "Cal. Breitling 32", "wr": "300m", "case": "44mm", "kw": "breitling avenger gmt 44 브라이틀링 어벤져 44mm"}, {"id": "brl-ab0118221b1p1", "brand": "breitling", "line": "Premier", "cat": "chrono", "name": "Premier B01 Chronograph 42 AB0118221B1P1", "ref": "AB0118221B1P1", "cal": "Cal. B01", "wr": "100m", "case": "42mm"}, {"id": "brl-x82310d91b1s1", "brand": "breitling", "line": "Endurance Pro", "cat": "sport", "name": "Endurance Pro X82310D91B1S1", "ref": "X82310D91B1S1", "cal": "Cal. 82", "wr": "100m", "case": "44mm"}, {"id": "brl-e79363101b1e1", "brand": "breitling", "line": "Aerospace", "cat": "pilot", "name": "Aerospace Evo E79363101B1E1", "ref": "E79363101B1E1", "cal": "Cal. 79", "wr": "100m", "case": "43mm"}, {"id": "lng-l37424566", "brand": "longines", "line": "HydroConquest", "cat": "diver", "name": "HydroConquest 41 L3.742.4.56.6", "ref": "L3.742.4.56.6", "cal": "Cal. L888", "wr": "300m", "case": "41mm"}, {"id": "lng-l37744502", "brand": "longines", "line": "Legend Diver", "cat": "diver", "name": "Legend Diver 42 L3.774.4.50.2", "ref": "L3.774.4.50.2", "cal": "Cal. L888", "wr": "300m", "case": "42mm"}, {"id": "lng-l28364529", "brand": "longines", "line": "Ultra-Chron", "cat": "diver", "name": "Ultra-Chron L2.836.4.52.9", "ref": "L2.836.4.52.9", "cal": "Cal. L836", "wr": "300m", "case": "43mm"}, {"id": "lng-l38304526", "brand": "longines", "line": "Conquest", "cat": "sport", "name": "Conquest 41 L3.830.4.52.6", "ref": "L3.830.4.52.6", "cal": "Cal. L888", "wr": "100m", "case": "41mm"}, {"id": "lng-l38124636", "brand": "longines", "line": "Spirit", "cat": "gmt", "name": "Spirit Zulu Time 42 L3.812.4.63.6", "ref": "L3.812.4.63.6", "cal": "Cal. L844.4", "wr": "100m", "case": "42mm"}, {"id": "lng-l38104936", "brand": "longines", "line": "Spirit", "cat": "pilot", "name": "Spirit 40 L3.810.4.93.6", "ref": "L3.810.4.93.6", "cal": "Cal. L888.4", "wr": "100m", "case": "40mm"}, {"id": "lng-l29094783", "brand": "longines", "line": "Master Collection", "cat": "dress", "name": "Master Collection Moonphase L2.909.4.78.3", "ref": "L2.909.4.78.3", "cal": "Cal. L899", "wr": "30m", "case": "40mm"}, {"id": "gs-dw5600e", "brand": "gshock", "line": "DW-5600", "cat": "sport", "name": "DW-5600E-1 “Square”", "ref": "DW-5600E-1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio square 쥐샥 카시오"}, {"id": "gs-ga2100", "brand": "gshock", "line": "GA-2100", "cat": "sport", "name": "GA-2100-1A1 “CasiOak”", "ref": "GA-2100-1A1", "cal": "Quartz", "wr": "200m", "case": "", "kw": "gshock casio casioak 쥐샥 카시오"}, {"id": "gs-gwm5610u", "brand": "gshock", "line": "GW-M5610", "cat": "gps", "name": "GW-M5610U-1 Solar", "ref": "GW-M5610U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gw5000u", "brand": "gshock", "line": "GW-5000", "cat": "gps", "name": "GW-5000U-1 Solar", "ref": "GW-5000U-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gmwb5000d", "brand": "gshock", "line": "GMW-B5000", "cat": "gps", "name": "GMW-B5000D-1 Full Metal", "ref": "GMW-B5000D-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gab2100", "brand": "gshock", "line": "GA-B2100", "cat": "gps", "name": "GA-B2100-1A Solar", "ref": "GA-B2100-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-ga110", "brand": "gshock", "line": "GA-110", "cat": "sport", "name": "GA-110-1B", "ref": "GA-110-1B", "cal": "Quartz", "wr": "200m", "case": ""}, {"id": "gs-gw9400", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GW-9400-1 Rangeman", "ref": "GW-9400-1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gwg2000", "brand": "gshock", "line": "Master of G", "cat": "gps", "name": "GWG-2000-1A1 Mudmaster", "ref": "GWG-2000-1A1", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-mtgb3000", "brand": "gshock", "line": "MT-G", "cat": "gps", "name": "MTG-B3000-1A", "ref": "MTG-B3000-1A", "cal": "Tough Solar", "wr": "200m", "case": ""}, {"id": "gs-gbd200", "brand": "gshock", "line": "GBD-200", "cat": "sport", "name": "GBD-200-1", "ref": "GBD-200-1", "cal": "Quartz", "wr": "200m", "case": ""}];
     const CAT_ORDER = ['diver', 'gmt', 'chrono', 'dress', 'gps', 'sport', 'pilot'];
     const CAT_LABEL_KEY = { diver: 'catDiver', gmt: 'catGmt', chrono: 'catChrono', dress: 'catDress', gps: 'catGps', sport: 'catSport', pilot: 'catPilot' };
     const EMBLEMS = {
@@ -11390,10 +11588,27 @@
     }
     function catThumbCls(m) { return m.thumb ? '' : ' mono'; }
     function catCountText(n) { return t('colCountFmt').replace('{n}', n); }
+    /* v54 (#14): 한글 브랜드명·별칭·분류명·공백/구두점 제거 참조번호까지 색인 */
+    const CAT_BRAND_ALIAS = {
+      patek: '파텍필립 파텍 필립', vc: '바쉐론콘스탄틴 바쉐론 콘스탄틴', ap: '오드마피게 오데마피게 AP', rolex: '롤렉스',
+      cartier: '까르띠에', jlc: '예거르쿨트르 예거 르쿨트르', omega: '오메가', iwc: '아이더블유씨 IWC', breitling: '브라이틀링',
+      gs: '그랜드 GS', tudor: '튜더', tag: '태그호이어', longines: '론진 롱진', seiko: '세이코', citizen: '시티즌', gshock: '지샥 쥐샥 G-SHOCK'
+    };
+    const CAT_CAT_ALIAS = {
+      diver: '다이버 diver ダイバー', gmt: 'gmt タイムゾーン', chrono: '크로노그래프 크로노 chronograph クロノグラフ',
+      dress: '드레스 정장 dress ドレス', gps: 'gps 위성 솔라', sport: '스포츠 sport スポーツ', pilot: '파일럿 pilot パイロット'
+    };
+    function catNormStr(v) { return String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
     function catHay(m) {
-      const parts = [m.id, m.brand, catBrandName(m), m.line, m.ref, m.cal, m.wr, m.case, m.kw || '', m.name];
+      const parts = [m.id, m.brand, catBrandName(m), m.line, m.ref, m.cal, m.wr, m.case, m.kw || '', m.name, CAT_BRAND_ALIAS[m.brand] || '', CAT_CAT_ALIAS[m.cat] || ''];
       if (m.ko) parts.push(m.ko); if (m.ja) parts.push(m.ja);
       return parts.join(' ').toLowerCase();
+    }
+    const CAT_NORM_HAY = new WeakMap();
+    function catNormHay(m) {
+      let v = CAT_NORM_HAY.get(m);
+      if (v === undefined) { v = catNormStr(catHay(m)); CAT_NORM_HAY.set(m, v); }
+      return v;
     }
     function catBadgeHtml(m) {
       if (m.live) {
@@ -11800,7 +12015,8 @@
     function renderSearch() {
       const listEl = document.getElementById('srchList'); if (!listEl) return;
       const q = (srchQuery || '').trim().toLowerCase();
-      let res = q ? CATALOG.filter(m => catHay(m).indexOf(q) !== -1) : CATALOG.slice();
+      const qn = catNormStr(q);
+      let res = q ? CATALOG.filter(m => catHay(m).indexOf(q) !== -1 || (qn && catNormHay(m).indexOf(qn) !== -1)) : CATALOG.slice();
       /* v38: 실동작 우선 → 같은 연관도는 네임밸류 순서(BRAND_RANK, CAT_BRANDS 단일 원본) */
       res = res.slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || brandRank(a.brand) - brandRank(b.brand));
       const cnt = document.getElementById('srchCount'); if (cnt) cnt.textContent = catCountText(res.length);
