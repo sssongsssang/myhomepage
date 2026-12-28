@@ -379,16 +379,16 @@ try{
   /* 단어장 모아보기 */
   .wb-box{max-height:78vh;display:flex;flex-direction:column}
   .wb-list{overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
-  .wb-empty{margin:18px 0;text-align:center;font-size:13px;line-height:1.7;color:var(--fg3)}
+  .wb-empty{margin:18px 0;text-align:center;font-size:calc(13px * var(--fs));line-height:1.7;color:var(--fg3)}
   .wb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
   .wb-item:first-child{border-top:0}
   .wb-main{flex:1 1 auto;min-width:0}
   .wb-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .wb-word{font-family:var(--han);font-size:16px;font-weight:600;color:var(--fg)}
-  .wb-date{font-size:11px;font-weight:600;color:var(--fg3)}
-  .wb-py{margin-top:1px;font-family:var(--mono);font-size:11.5px;color:var(--fg3);overflow-wrap:anywhere}
-  .wb-mean{margin-top:2px;font-size:13px;line-height:1.5;color:var(--fg2);word-break:keep-all;overflow-wrap:anywhere}
-  .wb-remove{flex:none;margin-top:2px;font-size:16px}
+  .wb-word{font-family:var(--han);font-size:calc(16px * var(--fs));font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+  .wb-date{font-size:calc(11px * var(--fs));font-weight:600;color:var(--fg3)}
+  .wb-py{margin-top:1px;font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--fg3);overflow-wrap:anywhere}
+  .wb-mean{margin-top:2px;font-size:calc(13px * var(--fs));line-height:1.5;color:var(--fg2);word-break:keep-all;overflow-wrap:anywhere}
+  .wb-remove{flex:none;margin-top:2px;font-size:calc(16px * var(--fs))}
 
   /* 부연 */
   .note + .note{margin-top:18px}
