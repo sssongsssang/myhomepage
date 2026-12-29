@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=59">
+  <link rel="manifest" href="manifest.webmanifest?v=60">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -1397,6 +1397,18 @@
       white-space: nowrap;
     }
     .hero-status svg { width: 14px; height: 14px; stroke: #e9c377; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    /* v60: DST +1h 배지 — 조작·시연 중 DST가 켜졌을 때만 시계 무대 좌상단에 표시, 평소(dstOn=false)에는 숨김 */
+    .dst-float-badge {
+      position: absolute; top: 8px; left: 10px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 22px; padding: 0 9px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(64, 50, 24, 0.88), rgba(32, 27, 16, 0.92));
+      border: 1px solid rgba(233, 195, 119, 0.78);
+      color: #f0c15c; font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+      white-space: nowrap; pointer-events: none;
+      box-shadow: 0 0 12px rgba(217, 164, 65, 0.28);
+    }
+    .dst-float-badge[hidden] { display: none !important; }
     /* 3) 3개 액션 필 버튼 확대 (묵직한 유리 질감) */
     .hero-actions { padding: 8px 12px 8px; gap: 9px; }
     .hero-pill {
@@ -3499,6 +3511,8 @@
     <div id="tab-demo" class="tab-pane">
 
       <section class="hero-section">
+        <!-- v60: DST ON일 때만 보이는 DST +1h 배지 -->
+        <div class="dst-float-badge" id="dstBadge" role="status" aria-live="polite" hidden>DST +1h</div>
         <div class="left-note" id="leftNote" aria-hidden="true">
           <div class="ln-step" id="lnStep">LIVE</div>
           <div class="ln-title" id="lnTitle"></div>
@@ -4795,7 +4809,7 @@
         infoToast:'Watch Box #07 · 매트 카본 & 건메탈 티타늄',
         lume:'야광', lumeOn:'야광 켜짐', adjust:'조작', guide:'가이드', colActive:'착용 중', colMine:'브랜드',
         dcShortLong:'짧게·길게', dcCrownPull:'용두 뽑기', adjHome:'홈 타임', adjLocal:'로컬 (6시 다이얼)', adjAlarm:'알람 · DST', adjBattery:'배터리',
-        dcTitle:'직접 조작', f950Reset:'현재 시각 복귀', f950ResetToast:'현재 시각 표시로 되돌렸습니다 (도시·DST·알람 설정은 유지)', adjNote:'A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.',
+        dcTitle:'직접 조작', f950Reset:'현재 시각 복귀', f950ResetToast:'기기 현재 시각·기본 설정으로 복귀했습니다', adjNote:'A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.',
         spSlow:'느림', spNormal:'보통', spFast:'빠름', modeAuto:'자동 시연', modeManual:'직접 조작', msHint:'A·B 짧게 / 길게',
         catSat:'위성·시간', catSet:'시계·설정', catMeasure:'계측·알림', catStatus:'상태·점검',
         tabDemo:'기능 시연', tabCare:'관리 가이드', navHome:'브랜드', navSearch:'검색', navCollection:'쇼케이스', navStats:'보관함', navSettings:'설정',
@@ -4848,7 +4862,7 @@
         infoToast:'Watch Box #07 · Matte Carbon & Gunmetal Titanium',
         lume:'Lume', lumeOn:'Lume ON', adjust:'Adjust', guide:'Guide', colActive:'ACTIVE', colMine:'BRANDS',
         dcShortLong:'Short / Long', dcCrownPull:'Crown Pull', adjHome:'Home', adjLocal:'Local (6 o’clock dial)', adjAlarm:'Alarm · DST', adjBattery:'Battery',
-        dcTitle:'DIRECT CONTROL', f950Reset:'Reset to live', f950ResetToast:'Returned to live time display (city, DST and alarm settings kept)', adjNote:'Press A·B briefly for a short press, hold for a long press. Tap the crown to cycle 0→1→2, hold to rotate (manual mode). You can also tap B, Crown and A on the watch directly.',
+        dcTitle:'DIRECT CONTROL', f950Reset:'Reset to live', f950ResetToast:'Returned to device time and default settings', adjNote:'Press A·B briefly for a short press, hold for a long press. Tap the crown to cycle 0→1→2, hold to rotate (manual mode). You can also tap B, Crown and A on the watch directly.',
         spSlow:'Slow', spNormal:'Normal', spFast:'Fast', modeAuto:'Auto Demo', modeManual:'Manual', msHint:'A·B short / long',
         catSat:'Satellite', catSet:'Settings', catMeasure:'Timer', catStatus:'Status',
         tabDemo:'Demo Guide', tabCare:'Care guide', navHome:'Brands', navSearch:'Search', navCollection:'Showcase', navStats:'Vault', navSettings:'Settings',
@@ -4901,7 +4915,7 @@
         infoToast:'Watch Box #07 · マットカーボン & ガンメタルチタン',
         lume:'夜光', lumeOn:'夜光 オン', adjust:'操作', guide:'ガイド', colActive:'着用中', colMine:'ブランド',
         dcShortLong:'短押し・長押し', dcCrownPull:'リューズを引く', adjHome:'ホームタイム', adjLocal:'ローカル (6時ダイヤル)', adjAlarm:'アラーム · DST', adjBattery:'バッテリー',
-        dcTitle:'直接操作', f950Reset:'現在時刻に戻す', f950ResetToast:'現在時刻の表示に戻しました（都市・DST・アラーム設定は保持）', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
+        dcTitle:'直接操作', f950Reset:'現在時刻に戻す', f950ResetToast:'端末の現在時刻・基本設定に戻しました', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
         spSlow:'遅い', spNormal:'普通', spFast:'速い', modeAuto:'自動デモ', modeManual:'直接操作', msHint:'A·B 短押し / 長押し',
         catSat:'衛星・時刻', catSet:'時計・設定', catMeasure:'計測・アラーム', catStatus:'状態・点検',
         tabDemo:'機能デモ', tabCare:'お手入れガイド', navHome:'ブランド', navSearch:'検索', navCollection:'ショーケース', navStats:'マイリスト', navSettings:'設定',
@@ -4968,8 +4982,8 @@
     const STEP_ST = {"gps": ["holdB", "receiving", "done"], "rxtime": ["holdA", "done"], "leap": ["holdA7", "receiving", "done"], "swap": ["pressAB", "swapping"], "world": ["crown2", "selectCity", "crownPush"], "setmode": ["crown1", "crown2", "holdA", "selectTarget", "done"], "dst": ["crown2", "dstToggle", "pressB", "crownPush"], "utc": ["crown1", "crownPush"], "chrono": ["crown1", "crownPush", "pressB", "stopped", "reset"], "alarm": ["crown1", "crownPush", "pressA", "almToggle"], "almtest": ["crown1", "holdB", "done"], "battery": ["pressB", "levelCheck"], "lli": ["crown1", "crownPush", "pressB"], "rxres": ["pressA", "done"], "refpos": ["crown2", "crownPush"], "allreset": ["holdAB", "done", "homePos"], "autorx": ["auto", "receiving", "done"], "powersave": ["auto", "sleeping", "waking"], "chgwarn": ["lowBattery", "tick", "needCharge"], "rollover": ["crown1", "pressB", "done"]};
     const ST_I18N = {"ko": {"holdB": "B 2초 길게 누르기", "holdA": "A 2초 길게 누르기", "holdA7": "A 7초 길게 누르기", "receiving": "위성 신호 수신 중", "done": "완료", "pressAB": "A+B 동시에 짧게", "swapping": "홈·로컬 교체 중", "crown2": "용두 2단 뽑기", "selectCity": "도시 선택 중", "crownPush": "용두 0단으로 넣기", "crown1": "용두 1단 뽑기", "selectTarget": "보정 대상 선택", "dstToggle": "DST 전환", "pressB": "B 버튼 누르기", "pressA": "A 버튼 누르기", "stopped": "계측 정지", "reset": "크로노 리셋", "almToggle": "알람 ON/OFF", "levelCheck": "잔량 확인 중", "holdAB": "A+B 4초 길게 누르기", "homePos": "기준 위치 보정", "auto": "자동 동작", "sleeping": "파워 세이브 동작", "waking": "시각 표시 복귀", "lowBattery": "충전 경고", "tick": "2초 운침 중", "needCharge": "충전 필요"}, "en": {"holdB": "Hold B for 2 s", "holdA": "Hold A for 2 s", "holdA7": "Hold A for 7 s", "receiving": "Receiving satellite signal", "done": "Complete", "pressAB": "Press A+B together", "swapping": "Swapping home/local", "crown2": "Pull crown to 2", "selectCity": "Selecting city", "crownPush": "Push crown in", "crown1": "Pull crown to 1", "selectTarget": "Selecting target", "dstToggle": "Toggling DST", "pressB": "Press B", "pressA": "Press A", "stopped": "Measurement stopped", "reset": "Chrono reset", "almToggle": "Alarm ON/OFF", "levelCheck": "Checking battery level", "holdAB": "Hold A+B for 4 s", "homePos": "Home-position adjustment", "auto": "Automatic", "sleeping": "Power save active", "waking": "Returning to time", "lowBattery": "Charge warning", "tick": "2-second tick", "needCharge": "Charging needed"}, "ja": {"holdB": "Bを2秒長押し", "holdA": "Aを2秒長押し", "holdA7": "Aを7秒長押し", "receiving": "衛星信号を受信中", "done": "完了", "pressAB": "A+Bを同時に短押し", "swapping": "ホーム・ローカル入替中", "crown2": "リューズを2段引き", "selectCity": "都市を選択中", "crownPush": "リューズを0段に戻す", "crown1": "リューズを1段引き", "selectTarget": "補正対象を選択", "dstToggle": "DST切替", "pressB": "Bを押す", "pressA": "Aを押す", "stopped": "計測停止", "reset": "クロノリセット", "almToggle": "アラーム ON/OFF", "levelCheck": "残量確認中", "holdAB": "A+Bを4秒長押し", "homePos": "基準位置補正", "auto": "自動動作", "sleeping": "パワーセーブ作動", "waking": "時刻表示へ復帰", "lowBattery": "充電警告", "tick": "2秒運針中", "needCharge": "充電必要"}};
     const MODE_I18N = {"en": {"7초 유지": "Hold 7 s", "SET 준비": "SET Ready", "SET 2단": "SET 2nd", "SET 보정": "SET Adjust", "SET 대상 선택": "SET Select", "DST 확인": "DST Check", "DST 전환": "DST Toggle", "DST 로컬": "DST Local", "UTC 준비": "UTC Ready", "CHR 준비": "CHR Ready", "CHR 계측": "CHR Running", "CHR 정지": "CHR Stopped", "CHR 리셋": "CHR Reset", "ALM 준비": "ALM Ready", "ALM 확인": "ALM Check", "ALM 상태": "ALM Status", "ALM 설정": "ALM Set", "LLI 준비": "LLI Ready", "TME · 복귀": "TME · Return", "RESET 완료": "RESET Done", "REF POS 보정": "REF POS Adjust", "AUTO RX 대기": "AUTO RX Standby", "TME 복귀": "TME Return", "2초 운침": "2 s Tick", "충전 필요": "Charge Needed", "롤오버 확인": "Rollover Check"}, "ja": {"7초 유지": "7秒長押し", "SET 준비": "SET 準備", "SET 2단": "SET 2段", "SET 보정": "SET 補正", "SET 대상 선택": "SET 対象選択", "DST 확인": "DST 確認", "DST 전환": "DST 切替", "DST 로컬": "DST ローカル", "UTC 준비": "UTC 準備", "CHR 준비": "CHR 準備", "CHR 계측": "CHR 計測", "CHR 정지": "CHR 停止", "CHR 리셋": "CHR リセット", "ALM 준비": "ALM 準備", "ALM 확인": "ALM 確認", "ALM 상태": "ALM 状態", "ALM 설정": "ALM 設定", "LLI 준비": "LLI 準備", "TME · 복귀": "TME · 復帰", "RESET 완료": "RESET 完了", "REF POS 보정": "REF POS 補正", "AUTO RX 대기": "AUTO RX 待機", "TME 복귀": "TME 復帰", "2초 운침": "2秒運針", "충전 필요": "充電必要", "롤오버 확인": "ロールオーバー確認"}};
-    const CITY_EN = {"런던": "London", "파리": "Paris", "아테네": "Athens", "리야드": "Riyadh", "테헤란": "Tehran", "두바이": "Dubai", "카불": "Kabul", "카라치": "Karachi", "델리": "Delhi", "카트만두": "Kathmandu", "다카": "Dhaka", "양곤": "Yangon", "방콕": "Bangkok", "베이징·홍콩": "Beijing · Hong Kong", "평양": "Pyongyang", "유클라": "Eucla", "도쿄(서울)": "Tokyo (Seoul)", "애들레이드": "Adelaide", "시드니": "Sydney", "로드하우섬": "Lord Howe Island", "누메아": "Nouméa", "오클랜드": "Auckland", "채템제도": "Chatham Islands", "누쿠알로파": "Nuku'alofa", "키리티마티": "Kiritimati", "베이커섬": "Baker Island", "미드웨이": "Midway", "호놀룰루": "Honolulu", "마르키즈제도": "Marquesas Islands", "앵커리지": "Anchorage", "로스앤젤레스": "Los Angeles", "덴버": "Denver", "시카고": "Chicago", "뉴욕": "New York", "마나우스": "Manaus", "세인트존스": "St. John's", "리우데자네이루": "Rio de Janeiro", "페르난두지노로냐": "Fernando de Noronha", "아조레스": "Azores", "서울/도쿄": "Seoul/Tokyo"};
-    const CITY_JA = {"런던": "ロンドン", "파리": "パリ", "아테네": "アテネ", "리야드": "リヤド", "테헤란": "テヘラン", "두바이": "ドバイ", "카불": "カブール", "카라치": "カラチ", "델리": "デリー", "카트만두": "カトマンズ", "다카": "ダッカ", "양곤": "ヤンゴン", "방콕": "バンコク", "베이징·홍콩": "北京・香港", "평양": "平壌", "유클라": "ユークラ", "도쿄(서울)": "東京（ソウル）", "애들레이드": "アデレード", "시드니": "シドニー", "로드하우섬": "ロードハウ島", "누메아": "ヌメア", "오클랜드": "オークランド", "채템제도": "チャタム諸島", "누쿠알로파": "ヌクアロファ", "키리티마티": "キリティマティ", "베이커섬": "ベーカー島", "미드웨이": "ミッドウェー", "호놀룰루": "ホノルル", "마르키즈제도": "マルキーズ諸島", "앵커리지": "アンカレッジ", "로스앤젤레스": "ロサンゼルス", "덴버": "デンバー", "시카고": "シカゴ", "뉴욕": "ニューヨーク", "마나우스": "マナウス", "세인트존스": "セントジョンズ", "리우데자네이루": "リオデジャネイロ", "페르난두지노로냐": "フェルナンド・デ・ノローニャ", "아조레스": "アゾレス", "서울/도쿄": "ソウル/東京"};
+    const CITY_EN = {"런던": "London", "파리": "Paris", "아테네": "Athens", "리야드": "Riyadh", "테헤란": "Tehran", "두바이": "Dubai", "카불": "Kabul", "카라치": "Karachi", "델리": "Delhi", "카트만두": "Kathmandu", "다카": "Dhaka", "양곤": "Yangon", "방콕": "Bangkok", "베이징·홍콩": "Beijing · Hong Kong", "평양": "Pyongyang", "유클라": "Eucla", "도쿄(서울)": "Tokyo (Seoul)", "애들레이드": "Adelaide", "시드니": "Sydney", "로드하우섬": "Lord Howe Island", "누메아": "Nouméa", "오클랜드": "Auckland", "채템제도": "Chatham Islands", "누쿠알로파": "Nuku'alofa", "키리티마티": "Kiritimati", "베이커섬": "Baker Island", "미드웨이": "Midway", "호놀룰루": "Honolulu", "마르키즈제도": "Marquesas Islands", "앵커리지": "Anchorage", "로스앤젤레스": "Los Angeles", "덴버": "Denver", "시카고": "Chicago", "뉴욕": "New York", "마나우스": "Manaus", "세인트존스": "St. John's", "리우데자네이루": "Rio de Janeiro", "페르난두지노로냐": "Fernando de Noronha", "아조레스": "Azores", "서울/도쿄": "Seoul/Tokyo", "서울": "Seoul", "도쿄": "Tokyo"};
+    const CITY_JA = {"런던": "ロンドン", "파리": "パリ", "아테네": "アテネ", "리야드": "リヤド", "테헤란": "テヘラン", "두바이": "ドバイ", "카불": "カブール", "카라치": "カラチ", "델리": "デリー", "카트만두": "カトマンズ", "다카": "ダッカ", "양곤": "ヤンゴン", "방콕": "バンコク", "베이징·홍콩": "北京・香港", "평양": "平壌", "유클라": "ユークラ", "도쿄(서울)": "東京（ソウル）", "애들레이드": "アデレード", "시드니": "シドニー", "로드하우섬": "ロードハウ島", "누메아": "ヌメア", "오클랜드": "オークランド", "채템제도": "チャタム諸島", "누쿠알로파": "ヌクアロファ", "키리티마티": "キリティマティ", "베이커섬": "ベーカー島", "미드웨이": "ミッドウェー", "호놀룰루": "ホノルル", "마르키즈제도": "マルキーズ諸島", "앵커리지": "アンカレッジ", "로스앤젤레스": "ロサンゼルス", "덴버": "デンバー", "시카고": "シカゴ", "뉴욕": "ニューヨーク", "마나우스": "マナウス", "세인트존스": "セントジョンズ", "리우데자네이루": "リオデジャネイロ", "페르난두지노로냐": "フェルナンド・デ・ノローニャ", "아조레스": "アゾレス", "서울/도쿄": "ソウル/東京", "서울": "ソウル", "도쿄": "東京"};
     const STEP_FMT = {
       ko: (i, n, s) => `${i}/${n} 단계${s ? ' · ' + s : ''}`,
       en: (i, n, s) => `Step ${i}/${n}${s ? ' · ' + s : ''}`,
@@ -5313,6 +5327,83 @@
     const fmtOff = (o) => `UTC${o >= 0 ? '+' : ''}${o}`;
     const BATT_ANG = [108.5, 84, 60, 35.5, 10.5];  // Lv.0 ~ Lv.4
 
+    /* ══════════════════════════════════════════════════════════════════
+       v60: 기기(폰) 현재 시간대 자동 감지 — 해외에 있으면 현지 시각·도시명 자동 반영
+       · devOff = -getTimezoneOffset()/60 (기기 DST가 이미 포함된 값)
+       · dstOn 기본값은 항상 false → DST +1h 중복 가산 방지
+       ══════════════════════════════════════════════════════════════════ */
+    const TZ_CITY_KO = {
+      'Asia/Seoul': '서울', 'Asia/Tokyo': '도쿄', 'Asia/Pyongyang': '평양',
+      'Asia/Shanghai': '베이징·홍콩', 'Asia/Hong_Kong': '베이징·홍콩', 'Asia/Taipei': '베이징·홍콩', 'Asia/Macau': '베이징·홍콩', 'Asia/Ulaanbaatar': '베이징·홍콩',
+      'Asia/Bangkok': '방콕', 'Asia/Singapore': '방콕', 'Asia/Jakarta': '방콕', 'Asia/Kuala_Lumpur': '방콕', 'Asia/Manila': '방콕', 'Asia/Ho_Chi_Minh': '방콕', 'Asia/Saigon': '방콕', 'Asia/Phnom_Penh': '방콕', 'Asia/Vientiane': '방콕',
+      'Asia/Yangon': '양곤', 'Asia/Dhaka': '다카', 'Asia/Kolkata': '델리', 'Asia/Calcutta': '델리', 'Asia/Kathmandu': '카트만두', 'Asia/Karachi': '카라치', 'Asia/Kabul': '카불', 'Asia/Tehran': '테헤란',
+      'Asia/Dubai': '두바이', 'Asia/Muscat': '두바이', 'Asia/Riyadh': '리야드', 'Asia/Kuwait': '리야드', 'Asia/Qatar': '리야드', 'Asia/Baghdad': '리야드',
+      'Europe/London': '런던', 'Europe/Lisbon': '런던', 'Europe/Dublin': '런던',
+      'Europe/Paris': '파리', 'Europe/Berlin': '파리', 'Europe/Madrid': '파리', 'Europe/Rome': '파리', 'Europe/Amsterdam': '파리', 'Europe/Brussels': '파리', 'Europe/Vienna': '파리', 'Europe/Zurich': '파리', 'Europe/Stockholm': '파리', 'Europe/Oslo': '파리', 'Europe/Copenhagen': '파리', 'Europe/Warsaw': '파리', 'Europe/Prague': '파리', 'Europe/Budapest': '파리', 'Europe/Belgrade': '파리',
+      'Europe/Athens': '아테네', 'Europe/Helsinki': '아테네', 'Europe/Kyiv': '아테네', 'Europe/Kiev': '아테네', 'Europe/Bucharest': '아테네', 'Europe/Sofia': '아테네', 'Europe/Riga': '아테네', 'Europe/Tallinn': '아테네', 'Europe/Vilnius': '아테네', 'Europe/Istanbul': '아테네', 'Europe/Minsk': '아테네',
+      'Europe/Moscow': '리야드', 'Europe/Samara': '두바이',
+      'Australia/Sydney': '시드니', 'Australia/Melbourne': '시드니', 'Australia/Brisbane': '시드니', 'Australia/Hobart': '시드니', 'Australia/Adelaide': '애들레이드', 'Australia/Darwin': '애들레이드', 'Australia/Eucla': '유클라', 'Australia/Lord_Howe': '로드하우섬',
+      'Pacific/Auckland': '오클랜드', 'Pacific/Chatham': '채템제도', 'Pacific/Tongatapu': '누쿠알로파', 'Pacific/Kiritimati': '키리티마티', 'Pacific/Noumea': '누메아', 'Pacific/Honolulu': '호놀룰루', 'Pacific/Midway': '미드웨이', 'Pacific/Pago_Pago': '미드웨이',
+      'America/Anchorage': '앵커리지', 'America/Los_Angeles': '로스앤젤레스', 'America/Vancouver': '로스앤젤레스', 'America/Denver': '덴버', 'America/Phoenix': '덴버', 'America/Chicago': '시카고', 'America/Mexico_City': '시카고', 'America/New_York': '뉴욕', 'America/Toronto': '뉴욕', 'America/Detroit': '뉴욕', 'America/Manaus': '마나우스', 'America/St_Johns': '세인트존스', 'America/Halifax': '세인트존스', 'America/Sao_Paulo': '리우데자네이루', 'America/Argentina/Buenos_Aires': '리우데자네이루', 'America/Montevideo': '리우데자네이루', 'America/Noronha': '페르난두지노로냐', 'Atlantic/Azores': '아조레스'
+    };
+    function getDeviceDefaultHome() {
+      const now = new Date();
+      let devOff = -now.getTimezoneOffset() / 60;
+      if (!isFinite(devOff)) devOff = 9;
+      if (devOff === 0) devOff = 0; /* -0 방지 (런던 UTC+0) */
+      let tz = '';
+      try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+      let name = TZ_CITY_KO[tz] || null;
+      if (!name && tz) { /* 매칭 안 되는 IANA 시간대 → IANA 도시명 표시 */
+        const seg = tz.split('/').pop().replace(/_/g, ' ');
+        if (seg && seg.length <= 20) name = seg;
+      }
+      if (!name) { /* 그래도 없으면 오프셋 대표 도시, 아니면 UTC+X */
+        const hit = CITIES.find(c => c.off === devOff);
+        name = hit ? hit.name : ('UTC' + (devOff >= 0 ? '+' : '') + devOff);
+      }
+      /* 로컬(6시 다이얼) 대표 도시: 기본 뉴욕 — 홈(뉴욕/런던·같은 오프셋)과 겹치면 비충돌 도시로 */
+      let lc = CITIES.find(c => c.key === 'NYC') || CITIES[0];
+      if (name === '뉴욕' || lc.off === devOff) lc = CITIES.find(c => c.key === 'LON') || lc;
+      if (name === '런던' || lc.off === devOff) lc = CITIES.find(c => c.key === 'TYO') || lc;
+      if (lc.off === devOff) lc = CITIES.find(c => c.off !== devOff) || lc;
+      return { homeOffset: devOff, homeName: name, localOffset: lc.off, localName: lc.name, localCityKey: lc.key, alarmMin: 7 * 60 };
+    }
+    /* F950 시각 상태를 항상 기기 기본값(현지 시간대 · DST OFF · 알람 OFF)으로 되돌린다 — 오염된 저장값·시연/조작 잔존 차단 */
+    function applyF950DeviceDefaultTime() {
+      const d = getDeviceDefaultHome();
+      homeOffset = d.homeOffset; homeName = d.homeName;
+      localOffset = d.localOffset; localName = d.localName; localCityKey = d.localCityKey;
+      dstOn = false; localDstOn = false;
+      alarmOn = false; mAlarmMin = d.alarmMin;
+      mCrown = 0; mMode = 'TME'; mTarget = 'home'; mReadout = null;
+      mSetMinOffset = 0; mSetTarget = 0;
+      resetF950SetState();
+      mChronoReset();
+      const ci = CITIES.findIndex(c => c.off === d.homeOffset);
+      mCityIdx = ci >= 0 ? ci : Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
+      demoSavedState = null;
+      const db = document.getElementById('dstBadge');
+      if (db) db.hidden = true;
+      saveState(); /* 오염된 저장값(dstOn·homeOffset 등)을 깨끗한 {watchId}로 즉시 덮어쓴다 */
+    }
+    /* 기기 기본 시각 상태 복원 + 화면 반영(손 상태·조작 UI 포함) */
+    function restoreF950DeviceState() {
+      applyF950DeviceDefaultTime();
+      syncLocalUI();
+      if (typeof crownStem !== 'undefined' && crownStem && typeof crownStatePill !== 'undefined' && crownStatePill) setCrownVisual(0);
+      if (typeof pressHardware === 'function') pressHardware(null);
+      if (typeof modeBadge !== 'undefined' && modeBadge) modeBadge.textContent = 'MODE · TME';
+      updateLiveClocks();
+      if (interactMode === 'manual' && typeof mStateLine === 'function') mStateLine();
+    }
+    /* 조작(ADJUST)·가이드 시연을 빠져나갈 때(다른 탭·시트·시계·설정 이동) 기기 기본 상태로 자동 복원 */
+    function leaveF950Interaction() {
+      if (activeWatchId !== 'f950') return;
+      if (interactMode === 'manual') { setInteractMode('auto'); return; } /* auto 전환 → resetToLive()가 기기 기본값으로 복원 */
+      if (activeDemoId || demoSavedState || document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide')) resetToLive();
+    }
+
     /* 다중 시계 컬렉션 (앞으로 추가할 시계 자리) */
     const WATCHES = [
       { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', hero: 'ATTESA F950 · CC4000-59E', ready: true },
@@ -5329,24 +5420,15 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-        if (typeof s.homeOffset === 'number') homeOffset = s.homeOffset;
-        if (typeof s.localOffset === 'number') localOffset = s.localOffset;
-        if (typeof s.homeName === 'string') homeName = s.homeName;
-        if (typeof s.localName === 'string') localName = s.localName;
-        if (typeof s.alarmOn === 'boolean') alarmOn = s.alarmOn;
-        if (typeof s.alarmMin === 'number' && isFinite(s.alarmMin) && s.alarmMin >= 0 && s.alarmMin < 1440) mAlarmMin = Math.round(s.alarmMin);
-        if (typeof s.dstOn === 'boolean') dstOn = s.dstOn;
-        if (typeof s.localDstOn === 'boolean') localDstOn = s.localDstOn;
-        if (typeof s.localCityKey === 'string') localCityKey = s.localCityKey;
         if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
+      /* v60: 저장된 과거 시각 상태(homeOffset·dstOn·알람 등)는 복원하지 않는다 — 앱을 열면 항상 기기 현재 시간대 기본값(dstOn=false)으로 시작 */
+      applyF950DeviceDefaultTime();
     }
     function saveState() {
       try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({
-          homeOffset, localOffset, homeName, localName,
-          alarmOn, alarmMin: mAlarmMin, dstOn, localDstOn, localCityKey, watchId: activeWatchId
-        }));
+        /* v60: 조작·시연 중 바꾼 도시·DST·알람은 영구 저장하지 않는다(착용 시계 watchId만 보관) */
+        localStorage.setItem(STORE_KEY, JSON.stringify({ watchId: activeWatchId }));
       } catch (e) {}
     }
 
@@ -5371,32 +5453,21 @@
       updateLiveClocks();
       return true;
     }
-    /* v54 (#04): 현재 시각 복귀 — 진행 중인 시연/조작만 끊고 실시간 표시로 되돌린다.
-       홈·로컬 도시, DST, 알람 설정은 그대로 유지한다(설정 초기화는 resetF950AllSettings로 분리). */
+    /* v60: 현재 시각 복귀 — 진행 중인 시연·조작을 멈추고 도시·DST·알람까지 기기 현재 시각·기본값으로 한 번에 초기화 */
     function resetF950Defaults() {
-      if (activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera') return;
-      if (activeDemoId || demoSavedState) resetToLive(); /* 시연 진입 시 스냅샷(사용자 설정)으로 복원 */
+      if (activeWatchId !== 'f950') return;
+      if (activeDemoId || demoSavedState) resetToLive();
       demoSavedState = null;
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
       handsFrozen = false; overrideHands = false;
-      mMode = 'TME'; mCrown = 0; mTarget = 'home'; mReadout = null;
-      mSetMinOffset = 0; mSetTarget = 0; resetF950SetState();
-      mChronoReset();
-      mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
-      setCrownVisual(0);
-      syncLocalUI();
-      updateLiveClocks();
-      modeBadge.textContent = 'MODE · TME';
+      restoreF950DeviceState();
+      if (modeBadge) modeBadge.textContent = 'MODE · TME';
       if (interactMode === 'manual') mStateLine();
       toast(t('f950ResetToast'));
     }
-    /* v54 (#04): 전체 설정 초기화 — 기존 기본값 복원(별도 동작, 확인을 거쳐 호출) */
+    /* v60: 전체 설정 초기화 — 기기 현재 시간대 기본값으로 복원(별도 동작, 확인을 거쳐 호출) */
     function resetF950AllSettings(skipConfirm) {
       if (!skipConfirm && typeof confirm === 'function' && !confirm(t('f950ResetAllConfirm'))) return false;
-      homeOffset = 9; homeName = '서울/도쿄';
-      localOffset = -5; localName = '뉴욕'; localCityKey = 'NYC';
-      dstOn = false; localDstOn = false; alarmOn = false; mAlarmMin = 7 * 60;
-      saveState(); syncLocalUI(); updateLiveClocks();
       resetF950Defaults();
       return true;
     }
@@ -5547,7 +5618,7 @@
     }
     function updateHeroStatus() {
       const el = document.getElementById('heroStatusText');
-      if (el) el.innerHTML = `${heroStatusWord()} · ${BATTERY_PCT}% <span class="ex-tag">${t('exTag')}</span>`; /* v55 (#22): GPS·배터리 85%는 연습용 예시값 */
+      if (el) el.innerHTML = `${dstOn === true ? 'DST +1h · ' : ''}${heroStatusWord()} · ${BATTERY_PCT}% <span class="ex-tag">${t('exTag')}</span>`; /* v55 (#22): GPS·배터리 85%는 연습용 예시값 · v60: DST ON이면 DST +1h */
     }
 
     function updateLiveClocks() {
@@ -5561,6 +5632,8 @@
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
+      const dstBadgeEl = document.getElementById('dstBadge');
+      if (dstBadgeEl) dstBadgeEl.hidden = !(dstOn === true); /* v60: DST ON일 때만 DST +1h 배지 표시, 평소 숨김 */
       const hDate = new Date(utc + hOff * 3600000);
       const lDate = new Date(utc + (localOffset + (localDstOn ? 1 : 0)) * 3600000);
 
@@ -6178,7 +6251,7 @@
       setDemoPillText('LIVE');
       demoCaption.textContent = t('capIdle');
       setLeftNote('LIVE', t('liveTitle'));
-      restoreDemoState(); /* v34: 시연 중 바뀐 실제 상태를 진입 시점 스냅샷으로 복원 (+syncLocalUI/updateLiveClocks) */
+      restoreF950DeviceState(); /* v60: 시연·조작을 빠져나오면 기기 현재 시간대 기본값(홈·로컬·DST OFF·알람 OFF)으로 복원 */
       renderFeatGrid();
       updateLiveClocks();
     }
@@ -6370,7 +6443,7 @@
       document.body.classList.add('tab-switching');
       clearTimeout(window.__tabAnimT);
       window.__tabAnimT = setTimeout(() => document.body.classList.remove('tab-switching'), 40);
-      if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive(); /* 시연 중이면 실제 상태로 복원 */
+      if (activeWatchId === 'f950') leaveF950Interaction(); /* v60: 다른 탭(브랜드·검색·보관함·쇼케이스) 이동 시 시연·조작 상태를 기기 기본값으로 자동 복원 */
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById('tab-' + id);
       pane.classList.add('active');
@@ -7161,14 +7234,13 @@
         demoSteps = [];
         demoIndex = -1;
         demoPaused = false;
-        restoreDemoState(); /* v34: 시연에서 직접 조작으로 전환할 때 실제 상태 복원 */
+        restoreF950DeviceState(); /* v60: 직접 조작 시작 상태는 항상 기기 현재 시간대 기본값 */
         if (panel) panel.hidden = false;
         if (grid) grid.style.display = 'none';
         if (chips) chips.style.display = 'none';
         mCrown = 0; mMode = 'TME'; mTarget = 'home';
         mReadout = null; resetF950SetState();
         mChronoReset();
-        mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
         setCrownVisual(0);
         lightHardware(null);
         hdrDot.classList.remove('syncing');
@@ -11082,6 +11154,7 @@
       applyUISize(v);
     }
     function openSettings() {
+      if (activeWatchId === 'f950') leaveF950Interaction(); /* v60: 설정으로 이동하면 조작·시연 상태 자동 복원 */
       const m = document.getElementById('settingsModal');
       if (!m) return;
       document.querySelectorAll('#uiLangSeg [data-lang-opt]').forEach(b => b.classList.toggle('active', b.dataset.langOpt === lang));
@@ -11248,8 +11321,15 @@
       if (!sheet) return;
       /* 이미 같은 시트가 열려 있으면 다시 올리지 않고 상태만 갱신 */
       const alreadyOpen = !isClosing && document.body.classList.contains('view-' + name) && sheet.classList.contains('sheet-open');
-      /* v34: 기능 시연 중 조작 시트로 전환하면 시연을 중단하고 실제 상태로 복원 */
-      if (name === 'adjust' && activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive();
+      /* v60: F950 조작 시트는 직접 조작 모드로 진입(용두·A·B가 실제 동작) · 다른 시트로 옮기면 조작·시연 상태를 기기 기본값으로 복원 */
+      if (activeWatchId === 'f950') {
+        if (name === 'adjust') {
+          if (activeDemoId || demoSavedState) resetToLive();
+          if (interactMode !== 'manual') setInteractMode('manual');
+        } else {
+          leaveF950Interaction();
+        }
+      }
       if (!alreadyOpen) {
         const token = ++sheetAnimToken;
         isClosing = false;
@@ -11288,8 +11368,8 @@
     function finishSheetClose() {
       resetSheetMotion();
       isClosing = false;
-      /* v34: 가이드 시트를 닫으면 진행 중인 시연을 정지하고 실제 상태를 복원 */
-      if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive();
+      /* v60: 시트를 닫으면 시연·조작을 정지하고 기기 현재 시간대 기본값으로 복원 */
+      if (activeWatchId === 'f950') leaveF950Interaction();
       const fromRect = closingWatchRect;
       const dur = closingWatchDur;
       closingWatchRect = null;
@@ -11374,8 +11454,8 @@
         clearInterval(subPreview.timer); subPreview = null;
         if (typeof showSubPreviewBadge === 'function') showSubPreviewBadge(null);
       }
-      /* v34: F950 시연 중 다른 시계로 바꾸면 먼저 시연을 정지하고 실제 상태를 복원 */
-      if (activeWatchId === 'f950' && (activeDemoId || demoSavedState)) resetToLive();
+      /* v60: F950 시연·조작 중 다른 시계로 바꾸면 먼저 기기 기본 상태로 복원 */
+      if (activeWatchId === 'f950' && id !== 'f950') leaveF950Interaction();
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
       if (typeof SPB !== 'undefined') SPB.stopDemo();
       if (typeof SUB !== 'undefined') SUB.stopDemo();
