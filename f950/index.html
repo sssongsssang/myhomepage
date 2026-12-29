@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=66">
+  <link rel="manifest" href="manifest.webmanifest?v=67">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3537,6 +3537,7 @@
     /* ══════════════════════════════════════════════════════════════
        v65 (2026-12-29): 6종 공통 ADJUST(조작) 시트 — 위쪽 고정 / 맨 아래 안내 글자만 독립 스크롤 + 콤팩트 간격
        v66 (2026-12-29): GPT 선택 18건 일괄 — ADJUST 핫스팟 1회 동작 · ALM 확인 전용 · 자정 달력 · SET 잠금/윤년 · RO 날짜 로그 · SW 설치 안전 · A+B 모드 제한 · 날짜 경고 · 소리 · 검색 · 키보드 · 잔량 · 안내 · 확대 · 스펙 · RO 중복 소리 · 도감 준비 상태
+       v67 (2026-12-29): GUIDE 카드 순서 정렬 — SPB143·Submariner(set) / Royal Oak(sat) 만 0단 잠금 → 1단 감기 → 2단 날짜 → 3단 시각 → 잔량/전체 순서로 배열 재배치 (문구·로직·시연 단계 불변)
        · 고정 영역(#adjFixed, flex: 0 0 auto): 시각·칩·용두 배지 + 2×2 정보 그리드 + 직접 조작
          + 용두 [0단][1단]… + 1줄 설명 + 모든 조작 버튼
        · 독립 스크롤 영역(#adjScroll, flex: 1; min-height: 0; overflow-y: auto): 맨 아래 안내 문단(note)만
@@ -7981,6 +7982,13 @@
         ] }
       ],
       set: [
+        { id: 'spbCrown0', key: 'Crown 0', steps: [
+          { crown: 1, locked: false, dur: 2000 },
+          { crown: 0, locked: true, dur: 2200 }
+        ] },
+        { id: 'spbWind', key: 'Winding', steps: [
+          { crown: 0, locked: false, wind: true, dur: 2400 }
+        ] },
         { id: 'spbDate', key: 'Crown 1', steps: [
           { crown: 0, locked: false, dateBy: 0, dur: 1800 },
           { crown: 1, dateBy: -1, dur: 2000 },
@@ -7990,13 +7998,6 @@
           { crown: 2, timeBy: 0, dur: 1600 },
           { crown: 2, timeBy: 17, dur: 2200 },
           { crown: 0, locked: true, timeBy: 0, dur: 1800 }
-        ] },
-        { id: 'spbWind', key: 'Winding', steps: [
-          { crown: 0, locked: false, wind: true, dur: 2400 }
-        ] },
-        { id: 'spbCrown0', key: 'Crown 0', steps: [
-          { crown: 1, locked: false, dur: 2000 },
-          { crown: 0, locked: true, dur: 2200 }
         ] }
       ],
       measure: [
@@ -8716,27 +8717,27 @@
         ] }
       ],
       set: [
-        { id: 'subTime', key: 'Crown 3', steps: [
-          { crown: 3, timeBy: 0, dur: 1600 },
-          { crown: 3, timeBy: 17, dur: 2200 },
-          { crown: 0, timeBy: 0, dur: 1800 }
+        { id: 'subCrown0', key: 'Triplock', steps: [
+          { crown: 1, dur: 2000 },
+          { crown: 0, dur: 2200 }
+        ] },
+        { id: 'subWind', key: 'Crown 1', steps: [
+          { crown: 1, wind: true, dur: 2400 }
         ] },
         { id: 'subDate', key: 'Crown 2', steps: [
           { crown: 2, dateBy: 0, dur: 1800 },
           { crown: 2, dateBy: 1, dur: 2000 },
           { crown: 0, dateBy: 0, dur: 1800 }
         ] },
-        { id: 'subWind', key: 'Crown 1', steps: [
-          { crown: 1, wind: true, dur: 2400 }
+        { id: 'subTime', key: 'Crown 3', steps: [
+          { crown: 3, timeBy: 0, dur: 1600 },
+          { crown: 3, timeBy: 17, dur: 2200 },
+          { crown: 0, timeBy: 0, dur: 1800 }
         ] },
         { id: 'subInitOrder', key: '1) 감기 → 2) 시각 → 3) 날짜', steps: [
           { crown: 1, wind: true, dur: 1900 },
           { crown: 3, timeBy: 17, dur: 2200 },
           { crown: 2, dateBy: 1, dur: 2000 }
-        ] },
-        { id: 'subCrown0', key: 'Triplock', steps: [
-          { crown: 1, dur: 2000 },
-          { crown: 0, dur: 2200 }
         ] }
       ],
       measure: [
@@ -10292,30 +10293,30 @@
 
         const RO_FEATURES = {
       sat: [
-        { id: 'roWind', key: 'Crown 1', steps: [
-          { crown: 1, pr: 34, lume: false, dur: 2400 }, /* v64 M5: 첫 단계는 34h 표시 유지 */
-          { crown: 1, wind: true, lume: false, dur: 2400 },
-          { crown: 1, wind: true, lume: false, dur: 2400 }
-        ] },
         { id: 'roLock', key: 'Crown 0', steps: [
           { crown: 1, dur: 1800 },
           { crown: 0, dur: 2200 },
           { crown: 0, dur: 2000 }
         ] },
-        { id: 'roPower', key: '70 h', steps: [
-          { crown: 1, pr: 70, dur: 2200 },
-          { crown: 1, pr: 35, dur: 2300 },
-          { crown: 0, pr: 7, dur: 2300 }
+        { id: 'roWind', key: 'Crown 1', steps: [
+          { crown: 1, pr: 34, lume: false, dur: 2400 }, /* v64 M5: 첫 단계는 34h 표시 유지 */
+          { crown: 1, wind: true, lume: false, dur: 2400 },
+          { crown: 1, wind: true, lume: false, dur: 2400 }
+        ] },
+        { id: 'roDate', key: 'Crown 2', steps: [
+          { crown: 2, dateBy: 0, dur: 1700 },
+          { crown: 2, dateBy: 1, dur: 2100 },
+          { crown: 0, dateBy: 0, dur: 1800 }
         ] },
         { id: 'roTime', key: 'Crown 3', steps: [
           { crown: 3, timeBy: 0, dur: 1700 },
           { crown: 3, timeBy: 17, dur: 2300 },
           { crown: 0, timeBy: 0, dur: 1800 }
         ] },
-        { id: 'roDate', key: 'Crown 2', steps: [
-          { crown: 2, dateBy: 0, dur: 1700 },
-          { crown: 2, dateBy: 1, dur: 2100 },
-          { crown: 0, dateBy: 0, dur: 1800 }
+        { id: 'roPower', key: '70 h', steps: [
+          { crown: 1, pr: 70, dur: 2200 },
+          { crown: 1, pr: 35, dur: 2300 },
+          { crown: 0, pr: 7, dur: 2300 }
         ] },
         { id: 'roMidnight', key: 'Midnight', steps: [
           { crown: 3, dur: 1700 },
