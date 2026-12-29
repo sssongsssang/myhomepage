@@ -34,14 +34,14 @@
       #22 ADJUST_RULES 실행 직결 + 검사 파일 저장소 사본(tests/audit-watchbox.py) + 캐시 v68
   16. v69: 6종 소리 기준 100% 통일 — 6종 모두 직접 조작 + 자동 시연 단계 전환(applyStep)에서
       오디오 호출(clickFeedback / f950Click('click'))이 존재하고, F950 알람 톤 단계(BEEP!/sound==='alarm')는
-      중복 클릭 없이 f950Click('alarm') 1회만 · soundOn===false면 0회(가드) · 캐시 v70
+      중복 클릭 없이 f950Click('alarm') 1회만 · soundOn===false면 0회(가드) · 캐시 v71
   17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종(SPB·SUB·RO·CAR) 공통 헬퍼 dateChangeGuard → wbConfirm 모달(중단/계속)
       (Submariner 무경고 변경 버그 수정 · dateDanger 문구 키 통일 · dateAdvice 제거) / #3 msHintCar 'A·B 푸셔 · 용두' /
       #4 F950 ADJUST 용두 반시계·시계 버튼(mRotate ±1) + adjNote / #5 Carrera·Moonwatch 카운터 3단계 원형 링(.dial-ring)
       차례로 점등 + 쉬운 말 캡션 3언어 / #6 320px .crown-pill 넘침 0 + 568px 이하 #adjScroll 확보(hero 불변) /
       #7 .feat-desc 2줄(-webkit-line-clamp:2) / #8 F950 직접 조작 A·B·용두 700ms 잔광(flashHardware) /
       #9 용두 단수 1줄 설명·배지 용어 통일(수동 감기·날짜 조정·시각 조정) / #10 Submariner subInitOrder 1단계: 2단계: 3단계: /
-      #11 F950 상태·점검 카드 정렬(rxres·autorx → 위성·시간, rollover → 시계·설정) · 캐시 v70
+      #11 F950 상태·점검 카드 정렬(rxres·autorx → 위성·시간, rollover → 시계·설정) · 캐시 v71
   ▶ 하나라도 실패하면 non-zero exit (1)
 
 의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
@@ -808,8 +808,8 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v70" not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
-        v64c.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
+    if "attesa-f950-v71" not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src:
+        v64c.append('캐시 v71: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
     a.add(not v64c, '11. v64 S3·S4·S6·M9·M10·M11·L2~L7 + 캐시 v65: 서울 TZ TYO 0 · 야광 자동 OFF · noWind 3언어 · hot/sec 보정 · 야광 카드 · 캡션/로그 유지 · 문구 통일', '; '.join(v64c))
@@ -921,8 +921,8 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
-        v65.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src:
+        v65.append('캐시 v71: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
           '; '.join(v65))
@@ -1088,8 +1088,8 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v66.append('캐시 v70/manifest/DEV_UNLOCK_ALL 확인 실패')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v66.append('캐시 v71/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
           '13. v66: GPT 선택 18건 재발 방지 — #01 핫스팟 1회 · #02 ALM 확인 전용 · #03 자정 달력 · #04 SET 잠금/윤년 · #05 RO 날짜 로그 · #06 SW 설치 안전 · #07 A+B 제한 · #08 날짜 경고 · #10 클릭음 · #11 초기화음 · #12 도시 검색 · #13 키보드 · #15 잔량 · #16 저장 안내 · #18 확대 드래그 · #19 스펙 · #20 RO 소리 · #21 도감 준비 · #22 규칙표',
@@ -1125,8 +1125,8 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
-        v67.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src:
+        v67.append('캐시 v71: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
     a.add(not v67,
@@ -1275,8 +1275,8 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v68.append('캐시 v70/manifest v69/DEV_UNLOCK_ALL 확인 실패')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v68.append('캐시 v71/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
           '15. v68: #18 베젤 사각 입력 OFF+실물 실측 SVG 링 / #08 경고 모달 초점·배경 inert·Tab 트랩·Esc=중단·초점 복원·문맥 변경 취소 / #15 복귀 후 연습 잔량 18·28·30h / v65jp 320px 일본어 버튼 수용+aria 전체 문구 / #22 ADJUST_RULES 실행 직결+tests/audit-watchbox.py 저장소 포함',
@@ -1372,11 +1372,11 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v69.append('캐시 v70/manifest v69/DEV_UNLOCK_ALL 확인 실패')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v69.append('캐시 v71/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
-          '16. v69: 6종 소리 기준 통일 — 6종 직접 조작+자동 시연 단계 전환 오디오 호출(clickFeedback/f950Click click) · F950 알람 단계는 alarm 1회만 · soundOn 가드 · 캐시 v70',
+          '16. v69: 6종 소리 기준 통일 — 6종 직접 조작+자동 시연 단계 전환 오디오 호출(clickFeedback/f950Click click) · F950 알람 단계는 alarm 1회만 · soundOn 가드 · 캐시 v71',
           '; '.join(v69))
 
     # ── 17) v70: 11건 통일·마무리 ──
@@ -1613,11 +1613,11 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v70.append('캐시 v70/manifest v70/DEV_UNLOCK_ALL 확인 실패')
+    if 'attesa-f950-v71' not in sw_txt or 'manifest.webmanifest?v=71' not in sw_txt or 'manifest.webmanifest?v=71' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v70.append('캐시 v71/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
-          '17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종 공통 wbConfirm 모달(Sub 수정) · #3 msHintCar · #4 F950 용두 회전 버튼+adjNote · #5 카운터 링 3단계+쉬운 캡션 · #6 crown-pill 넘침 0+짧은 화면 adjScroll · #7 feat-desc 2줄 · #8 F950 A·B 700ms 잔광 · #9 용두 용어 통일 · #10 subInitOrder 1단계: · #11 F950 카드 정렬 · 캐시 v70',
+          '17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종 공통 wbConfirm 모달(Sub 수정) · #3 msHintCar · #4 F950 용두 회전 버튼+adjNote · #5 카운터 링 3단계+쉬운 캡션 · #6 crown-pill 넘침 0+짧은 화면 adjScroll · #7 feat-desc 2줄 · #8 F950 A·B 700ms 잔광 · #9 용두 용어 통일 · #10 subInitOrder 1단계: · #11 F950 카드 정렬 · 캐시 v71',
           '; '.join(v70))
 
     # ── 결과 요약 + non-zero exit

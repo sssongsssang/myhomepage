@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=70">
+  <link rel="manifest" href="manifest.webmanifest?v=71">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3705,7 +3705,7 @@
         <!-- v60: DST ON일 때만 보이는 DST +1h 배지 -->
         <div class="dst-float-badge" id="dstBadge" role="status" aria-live="polite" hidden>서머타임 +1h</div>
         <div class="left-note" id="leftNote" aria-hidden="true">
-          <div class="ln-step" id="lnStep">LIVE</div>
+          <div class="ln-step" id="lnStep">실시간</div>
           <div class="ln-title" id="lnTitle"></div>
           <div class="ln-body" id="lnBody"></div>
         </div>
@@ -4351,7 +4351,7 @@
         <div class="sheet-handle" id="handleGuide" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body">
           <div class="live-box">
-            <span class="live-pill" id="demoStepPill"><span class="lp-tx">LIVE</span></span>
+            <span class="live-pill" id="demoStepPill"><span class="lp-tx">실시간</span></span>
             <span class="demo-title vc-tx" id="demoTitle">실시간 시계 작동 중</span>
           </div>
           <div class="mode-switch moon-switch">
@@ -5085,7 +5085,7 @@
         catSat:'위성·시간', catSet:'시계·설정', catMeasure:'계측·알림', catStatus:'상태·점검',
         tabDemo:'기능 시연', tabCare:'관리 가이드', navHome:'브랜드', navSearch:'검색', navCollection:'쇼케이스', navStats:'보관함', navSettings:'설정',
         crown0:'용두 0단 · 기본', crown1:'용두 1단 · 모드 선택', crown2:'용두 2단 · 도시',
-        liveTitle:'실시간 시계 작동 중', liveCaption:'아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.',
+        liveTitle:'실시간 시계 작동 중', livePill:'실시간', liveCaption:'아래 카테고리에서 기능을 고르거나 시계 오른쪽 A·용두·B를 직접 눌러 보세요.',
         capIdle:'위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
         cityEmpty:'검색 결과가 없습니다', homeWord:'홈',
         proPrevEyebrow:'PRO 컬렉션 미리보기', proPrevTitle:'미리보기', proPrevText:'5초 뒤 Pro 잠금 안내가 표시됩니다.', cancel:'취소',
@@ -5138,7 +5138,7 @@
         catSat:'Satellite', catSet:'Settings', catMeasure:'Timer', catStatus:'Status',
         tabDemo:'Demo Guide', tabCare:'Care guide', navHome:'Brands', navSearch:'Search', navCollection:'Showcase', navStats:'Vault', navSettings:'Settings',
         crown0:'Crown 0 · Default', crown1:'Crown 1 · Mode', crown2:'Crown 2 · City',
-        liveTitle:'Live watch running', liveCaption:'Pick a feature below, or tap A · Crown · B on the right side of the watch.',
+        liveTitle:'Live watch running', livePill:'LIVE', liveCaption:'Pick a feature below, or tap A · Crown · B on the right side of the watch.',
         capIdle:'Tap a feature card above to see the step-by-step instructions here.',
         cityEmpty:'No matching cities', homeWord:'Home',
         proPrevEyebrow:'PRO COLLECTION PREVIEW', proPrevTitle:'preview', proPrevText:'Pro lock notice appears after 5 seconds.', cancel:'Cancel',
@@ -5191,7 +5191,7 @@
         catSat:'衛星・時刻', catSet:'時計・設定', catMeasure:'計測・アラーム', catStatus:'状態・点検',
         tabDemo:'機能デモ', tabCare:'お手入れガイド', navHome:'ブランド', navSearch:'検索', navCollection:'ショーケース', navStats:'マイリスト', navSettings:'設定',
         crown0:'リューズ0段・基本', crown1:'リューズ1段・モード', crown2:'リューズ2段・都市',
-        liveTitle:'リアルタイム時計作動中', liveCaption:'下のカテゴリから機能を選ぶか、時計右側のA・リューズ・Bを直接押してください。',
+        liveTitle:'リアルタイム時計作動中', livePill:'ライブ', liveCaption:'下のカテゴリから機能を選ぶか、時計右側のA・リューズ・Bを直接押してください。',
         capIdle:'上の機能カードを押すと、手順の説明がここに表示されます。',
         cityEmpty:'検索結果がありません', homeWord:'ホーム',
         proPrevEyebrow:'PRO コレクション プレビュー', proPrevTitle:'プレビュー', proPrevText:'5秒後にProロック案内が表示されます。', cancel:'キャンセル',
@@ -5268,8 +5268,7 @@
     }
     function demoTitleText(f) {
       if (!f) return '';
-      const fx = FEATX[lang] && FEATX[lang][f.name];
-      return fillHomeTokens(`${t('demoWord')}: ${tFeat(f.name)} · ${fx ? fx[0] : f.key}`);
+      return fillHomeTokens(`${t('demoWord')}: ${tFeat(f.name)}`);
     }
     function capOf(fid, i) {
       if (i < 0 || !fid) return '';
@@ -5553,8 +5552,8 @@
       } else {
         if (title) title.textContent = t('liveTitle');
         if (cap) cap.textContent = t('capIdle');
-        setLeftNote('LIVE', t('liveTitle'));
-        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText('LIVE'); }
+        setLeftNote(t('livePill'), t('liveTitle'));
+        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText(t('livePill')); }
         if (interactMode !== 'manual') modeBadge.textContent = 'MODE · TME';
       }
       const badge = document.getElementById('hdrBadge'); if (badge) badge.textContent = document.body.classList.contains('view-guide') ? 'GUIDE' : (document.body.classList.contains('view-care') ? 'CARE' : 'ADJUST');
@@ -6733,9 +6732,9 @@
       modeBadge.textContent = 'MODE · TME';
       demoTitle.textContent = t('liveTitle');
       demoStepPill.dataset.done = '';
-      setDemoPillText('LIVE');
+      setDemoPillText(t('livePill'));
       demoCaption.textContent = t('capIdle');
-      setLeftNote('LIVE', t('liveTitle'));
+      setLeftNote(t('livePill'), t('liveTitle'));
       restoreF950DeviceState(); /* v60: 시연·조작을 빠져나오면 기기 현재 시간대 기본값(홈·로컬·DST OFF·알람 OFF)으로 복원 */
       renderFeatGrid();
       updateLiveClocks();
@@ -8459,8 +8458,7 @@
         applyStep(stp);
         demoStepPill.dataset.done = '';
         setDemoPillText(demoPillWord());
-        const fx = tFeatX(f.id);
-        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
         setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         renderFeatGrid();
@@ -8544,8 +8542,7 @@
         if (!st.active) return;
         const f = demoId ? findFeat(demoId) : null;
         if (f) {
-          const fx = tFeatX(f.id);
-          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
           demoCaption.textContent = capOf(demoId, demoIdx);
           setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         } else {
@@ -9170,8 +9167,7 @@
         applyStep(stp);
         demoStepPill.dataset.done = '';
         setDemoPillText(demoPillWord());
-        const fx = tFeatX(f.id);
-        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
         setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         renderFeatGrid();
@@ -9246,8 +9242,7 @@
         if (!st.active) return;
         const f = demoId ? findFeat(demoId) : null;
         if (f) {
-          const fx = tFeatX(f.id);
-          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
           demoCaption.textContent = capOf(demoId, demoIdx);
           setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         } else {
@@ -9990,8 +9985,7 @@
         applyStep(stp);
         demoStepPill.dataset.done = '';
         setDemoPillText(demoPillWord());
-        const fx = tFeatX(f.id);
-        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
         setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         renderFeatGrid();
@@ -10082,8 +10076,7 @@
         }
         const f = demoId ? findFeat(demoId) : null;
         if (f) {
-          const fx = tFeatX(f.id);
-          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
           demoCaption.textContent = capOf(demoId, demoIdx);
           setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         } else {
@@ -10752,8 +10745,7 @@
         applyStep(stp);
         demoStepPill.dataset.done = '';
         setDemoPillText(demoPillWord());
-        const fx = tFeatX(f.id);
-        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
         setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         renderFeatGrid();
@@ -10837,8 +10829,7 @@
         }
         const f = demoId ? findFeat(demoId) : null;
         if (f) {
-          const fx = tFeatX(f.id);
-          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
           demoCaption.textContent = capOf(demoId, demoIdx);
           setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         } else {
@@ -11661,8 +11652,7 @@
         applyStep(stp);
         demoStepPill.dataset.done = '';
         setDemoPillText(demoPillWord());
-        const fx = tFeatX(f.id);
-        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+        demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
         demoCaption.textContent = capOf(demoId, demoIdx);
         setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         renderFeatGrid();
@@ -11754,8 +11744,7 @@
         }
         const f = demoId ? findFeat(demoId) : null;
         if (f) {
-          const fx = tFeatX(f.id);
-          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)} · ${fx[0]}`;
+          demoTitle.textContent = `${T('demoWord')}: ${tFeatN(f.id)}`;
           demoCaption.textContent = capOf(demoId, demoIdx);
           setLeftNote(stepLabel(demoIdx + 1, demoSteps.length, ''), tFeatN(f.id));
         } else {
@@ -11886,7 +11875,7 @@
       renderCareMeta();
       syncLocalUI();
       document.querySelectorAll('.ms-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'auto'));
-      setLeftNote('LIVE', t('liveTitle'));
+      setLeftNote(t('livePill'), t('liveTitle'));
       if (lnBody) lnBody.textContent = t('capIdle');
       updateLiveClocks();
       if (typeof applyWatchUI === 'function') applyWatchUI();
