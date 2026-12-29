@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=58">
+  <link rel="manifest" href="manifest.webmanifest?v=59">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3463,7 +3463,7 @@
     <div class="hdr-hero">
       <div class="hdr-title">
         <div class="t1"><svg class="hdr-watch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/><path d="M12 10.2v2.1l1.4.8"/></svg><span>Watch Box</span></div>
-        <div class="t2"><span class="hdr-brand" id="listHdrSub">BRAND COLLECTION</span></div>
+        <div class="t2"><span class="hdr-brand" id="listHdrSub">브랜드 컬렉션</span></div>
       </div>
       <span class="hdr-live-pill"><i></i>6 LIVE</span>
     </div>
@@ -4048,7 +4048,7 @@
             <button class="dc-btn" id="roCrownCW" onclick="roCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
             <button class="dc-btn" id="roResetBtn" onclick="roCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">실시간 복귀</span></button>
           </div>
-          <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단(B)에서 시계 방향으로 30번 감습니다 → 3단(D)까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단(C)으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단(A)으로 누르며 시계 방향으로 잠급니다.</div>
+          <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
 
           <div class="adj-grid car-only" id="carAdjGrid">
             <div class="adj-cell">
@@ -4260,7 +4260,7 @@
         </div>
         <div class="warn-box ro-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="roWarnTitle">나사 잠금식 크라운을 0단까지 꼭 잠그세요 (50m)</span></strong><br>
-          <span data-i18n="roWarnBody">50m 방수는 나사 잠금식 용두가 0단(A)으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀거나 조작하지 마세요. 땀·바닷물·먼지는 민물에 적신 부드러운 천이나 솔로 씻고 마른 천으로 닦으며, 온천·사우나의 뜨거운 김·유황·화학용품은 피합니다. 자성(스마트폰·스피커 등)과 강한 충격도 피하고, 정기 점검은 오드마피게 공식 서비스센터에서 받으세요.</span>
+          <span data-i18n="roWarnBody">50m 방수는 나사 잠금식 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀거나 조작하지 마세요. 땀·바닷물·먼지는 민물에 적신 부드러운 천이나 솔로 씻고 마른 천으로 닦으며, 온천·사우나의 뜨거운 김·유황·화학용품은 피합니다. 자성(스마트폰·스피커 등)과 강한 충격도 피하고, 정기 점검은 오드마피게 공식 서비스센터에서 받으세요.</span>
         </div>
         <div class="warn-box car-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="carWarnTitle">푸셔·용두는 물속에서 조작 금지 (10 bar · 100m)</span></strong><br>
@@ -4793,7 +4793,7 @@
       ko: {
         soonAlarm:'알림은 준비 중입니다', soonSearch:'검색은 준비 중입니다', soonStats:'통계는 준비 중입니다', soonSettings:'설정은 준비 중입니다',
         infoToast:'Watch Box #07 · 매트 카본 & 건메탈 티타늄',
-        lume:'야광', lumeOn:'야광 ON', adjust:'조작', guide:'가이드', colActive:'ACTIVE', colMine:'BRANDS',
+        lume:'야광', lumeOn:'야광 켜짐', adjust:'조작', guide:'가이드', colActive:'착용 중', colMine:'브랜드',
         dcShortLong:'짧게·길게', dcCrownPull:'용두 뽑기', adjHome:'홈 타임', adjLocal:'로컬 (6시 다이얼)', adjAlarm:'알람 · DST', adjBattery:'배터리',
         dcTitle:'직접 조작', f950Reset:'현재 시각 복귀', f950ResetToast:'현재 시각 표시로 되돌렸습니다 (도시·DST·알람 설정은 유지)', adjNote:'A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.',
         spSlow:'느림', spNormal:'보통', spFast:'빠름', modeAuto:'자동 시연', modeManual:'직접 조작', msHint:'A·B 짧게 / 길게',
@@ -4813,7 +4813,7 @@
         ariaLume:'야광', ariaZoom:'시계 배율', zoom1Title:'기본 크기 (1배)', zoom125Title:'1.25배 (다시 누르면 1x)', zoom15Title:'1.5배 (다시 누르면 1x)',
         ariaSheetAdjust:'조작 시트', ariaSheetGuide:'가이드 시트', handleTitle:'위아래로 끌어 높이 조절',
         ariaPlay:'재생', ariaPause:'일시정지', ariaPrev:'이전', ariaNext:'다음', ariaReset:'실시간으로 복귀', ariaSpeed:'시연 속도',
-        demoWord:'Demo', doneWord:'완료', localWord:'로컬', homeDefault:'서울/도쿄', secUnit:'초', statSync:'GPS 동기화', statPowerSave:'파워 세이브',
+        demoWord:'시연', doneWord:'완료', localWord:'로컬', homeDefault:'서울/도쿄', secUnit:'초', statSync:'GPS 동기화', statPowerSave:'파워 세이브',
         citySearchPh:'도시 코드·이름·UTC로 검색 (TYO, 뉴욕, +9)',
         careWarnTitle:'온천·사우나 입욕 시 착용 금지', careWarnBody:'10기압 방수지만 유황 성분과 뜨거운 김은 방수 패킹을 상하게 합니다. 입욕 전엔 꼭 풀어 두세요.',
         careColTitle:'보관함', wcNote:'시계를 바꾸면 헤더·시연이 그 시계 기준으로 바뀝니다.', watchRolex:'Rolex (예정)', watchAdd:'+ 시계 추가',
@@ -4826,14 +4826,14 @@
         specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','LA UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
-        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 ON', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 잠금 풀기 → 0단 수동 감기 → 1단 날짜 → 2단 시각 → 다시 잠금 순으로 바뀝니다. 0단 수동 감기·잠금은 시계 방향, 날짜 조정은 반시계이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'시각·날짜', spbCatLume:'야광', spbCatSpec:'스펙·관리', ariaHotMoonA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotMoonB:'B 푸셔 (4시): 크로노그래프 리셋 (정지 상태에서만)', ariaHotMoonCrown:'용두 (3시): 0단 수동 와인딩 · 1단 시각 설정', moonCatChrono:'크로노그래프', moonCatSet:'용두·설정', moonCatLume:'야광', moonCatSpec:'스펙·관리', moonAdjChrono:'크로노그래프', moonAdjPower:'파워리저브', moonAdjCrownL:'용두', moonAdjCrown:'0단(위치1) · 수동 와인딩', moonAdjWaterV:'5 bar (50m) · 헤잘라이트', moonAdjWRL:'방수 / 유리', moonDCA:'시작/정지', moonDCB:'리셋', moonDCCrown:'용두 0/1단(위치1/2)', moonAdjNote:'A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.', moonWarnTitle:'푸셔·용두는 물속에서 조작 금지 (5 bar · 50m)', moonWarnBody:'방수 5 bar(50m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 용두와 크로노그래프 푸셔는 물속에서 절대 조작하지 마세요. 바닷물에 닿은 뒤에는 민물로 헹구고, 금속 브레이슬릿은 비눗물과 부드러운 칫솔로 닦은 뒤 마른 천으로 닦으세요. 온천·사우나의 뜨거운 김, 유황, 화학용품은 피하고, 1년에 한 번 오메가 공식 서비스센터에서 방수 점검을 받으세요.', moonChk1T:'방수 점검 (연 1회 공식 서비스센터)', moonChk1D:'용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검', moonChk2T:'바닷물 헹굼 (민물)', moonChk2D:'바닷물·수영 후 민물로 헹구고 마른 천으로 닦기', moonChk3T:'브레이슬릿 세척 (비눗물 · 칫솔)', moonChk3D:'비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조', moonChk4T:'정기 서비스 (오버홀 5~8년)', moonChk4D:'공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 스펙', moonSpecMoveV:'Cal. 3861 수동 와인딩 · 코-액시얼 마스터 크로노미터', moonSpecPRL:'파워리저브', moonSpecPRV:'최대 50시간', moonSpecAccV:'METAS 마스터 크로노미터 0/+5초/일 · 항자성 15,000가우스', moonSpecMatV:'스틸 42mm · 두께 13.54mm · 헤잘라이트 크리스털 · 134g', moonSpecWRV:'5 bar (50m) · 크로노그래프 · 스몰 세컨즈 · 타키미터', moonSpecBraceL:'브레이슬릿', moonSpecBraceV:'스틸 5열 아치형 링크 · 편안한 조절식 폴딩 클래스프 · 러그 20mm', moonMctlCrown:'용두', moonBtn0:'0단(위치1) · 와인딩', moonBtn1:'1단(위치2) · 시각', moonCrownRot:'용두 회전', moonMA:'A · 시작/정지', moonMB:'B · 리셋', msHintMoon:'A·B 푸셔 · 용두', moonSpecWRL:'방수 · 기능', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'시각·날짜', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'자가 점검 (권장 6개월)', subChk4D:'방수·용두 잠금·브레이슬릿 세척 상태 스스로 확인 (권장 6개월)', subChk5T:'제조사 정기 오버홀 (약 10년)', subChk5D:'롤렉스 FAQ 안내: 모델·사용량에 따라 약 10년 — 공식 리테일러·서비스센터 점검', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX', setTitle:'화면 설정', setIconSize:'버튼·글씨 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
-        roCatCrown:'용두·와인딩', roCatSet:'날짜·시각', roCatLume:'야광', roCatSpec:'스펙·관리', msHintRoyal:'용두 0·1·2·3단', ariaHotCrownRoyal:'용두 (3시): 짧게=다음 단, 길게=3단 시각 조정', roAdjPowerL:'파워리저브', roAdjWaterV:'5 bar (50m) · 사파이어', roDCCrown:'용두 0/1/2/3단', roAdjNote:'공식 안내서 순서: 용두 나사를 풀어 1단(B)에서 시계 방향으로 30번 감습니다 → 3단(D)까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단(C)으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단(A)으로 누르며 시계 방향으로 잠급니다.', roMctlCrown:'용두', roBtn0:'0단 · 잠금', roBtn1:'1단 · 와인딩', roBtn2:'2단 · 날짜', roBtn3:'3단 · 시각', roCrownRot:'용두 회전', roWarnTitle:'나사 잠금식 크라운을 0단까지 꼭 잠그세요 (50m)', roWarnBody:'50m 방수는 나사 잠금식 용두가 0단(A)으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀거나 조작하지 마세요. 땀·바닷물·먼지는 민물에 적신 부드러운 천이나 솔로 씻고 마른 천으로 닦으며, 온천·사우나의 뜨거운 김·유황·화학용품은 피합니다. 자성(스마트폰·스피커 등)과 강한 충격도 피하고, 정기 점검은 오드마피게 공식 서비스센터에서 받으세요.', roChk1T:'나사 잠금식 용두 0단 잠금 확인 (50m)', roChk1D:'입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인', roChk2T:'사용 후 헹굼 · 세척 (민물)', roChk2D:'땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 마른 천으로 건조', roChk3T:'방수 점검 (연 1회 · 공식 서비스센터)', roChk3D:'개스킷·용두 나사·케이스백 상태 점검 — 오드마피게 공식 서비스센터', roChk4T:'오버홀 · 정기 서비스 (5~7년 주기)', roChk4D:'무브먼트 분해 청소·급유·조정, 케이스 연마·방수 성능 확인 — 사용 환경에 따라 주기 단축', roSpecWRL:'방수 / 유리', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) 스펙', roSpecMoveV:'Cal. 4302 오토매틱(셀프와인딩) · 시·분·센터 세컨즈·날짜', roSpecPRL:'파워리저브', roSpecPRV:'최대 70시간', roSpecVibL:'진동수 · 보석', roSpecVibV:'28,800회/시 (4 Hz) · 32석 · 부품수 257', roSpecDiaL:'무브먼트 크기', roSpecDiaV:'지름 32mm · 두께 4.9mm', roSpecMatL:'케이스', roSpecMatV:'스테인리스 스틸 41mm · 두께 10.5mm · 반사 방지 사파이어 크리스털 & 케이스백 · 나사 잠금식 크라운', roSpecWRV:'50m (5 bar) / 사파이어 크리스털(앞·뒤, 반사 방지 코팅)', roSpecDialL:'다이얼', roSpecDialV:'“그랑드 타피스리(Grande Tapisserie)” 블루 뉘, 뉘아주 50 · 화이트 골드 아워 마커 & 로열 오크 핸드(발광 코팅)', roSpecBraceL:'브레이슬릿', roSpecBraceV:'스테인리스 스틸 로열 오크 브레이슬릿 · AP 접이식 클래스프 · 보증 2년',
+        mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'실시간 복귀', spbSoundOn:'소리 켜짐', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 탭하면 잠금 풀기 → 0단 수동 감기 → 1단 날짜 → 2단 시각 → 다시 잠금 순으로 바뀝니다. 0단 수동 감기·잠금은 시계 방향, 날짜 조정은 반시계이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'용두·날짜·시각', spbCatLume:'야광', spbCatSpec:'스펙·관리', ariaHotMoonA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotMoonB:'B 푸셔 (4시): 크로노그래프 리셋 (정지 상태에서만)', ariaHotMoonCrown:'용두 (3시): 0단 수동 와인딩 · 1단 시각 설정', moonCatChrono:'크로노그래프', moonCatSet:'용두·설정', moonCatLume:'야광', moonCatSpec:'스펙·관리', moonAdjChrono:'크로노그래프', moonAdjPower:'파워리저브', moonAdjCrownL:'용두', moonAdjCrown:'0단(위치1) · 수동 와인딩', moonAdjWaterV:'5 bar (50m) · 헤잘라이트', moonAdjWRL:'방수 / 유리', moonDCA:'시작/정지', moonDCB:'리셋', moonDCCrown:'용두 0/1단(위치1/2)', moonAdjNote:'A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.', moonWarnTitle:'푸셔·용두는 물속에서 조작 금지 (5 bar · 50m)', moonWarnBody:'방수 5 bar(50m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 용두와 크로노그래프 푸셔는 물속에서 절대 조작하지 마세요. 바닷물에 닿은 뒤에는 민물로 헹구고, 금속 브레이슬릿은 비눗물과 부드러운 칫솔로 닦은 뒤 마른 천으로 닦으세요. 온천·사우나의 뜨거운 김, 유황, 화학용품은 피하고, 1년에 한 번 오메가 공식 서비스센터에서 방수 점검을 받으세요.', moonChk1T:'방수 점검 (연 1회 공식 서비스센터)', moonChk1D:'용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검', moonChk2T:'바닷물 헹굼 (민물)', moonChk2D:'바닷물·수영 후 민물로 헹구고 마른 천으로 닦기', moonChk3T:'브레이슬릿 세척 (비눗물 · 칫솔)', moonChk3D:'비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조', moonChk4T:'정기 서비스 (오버홀 5~8년)', moonChk4D:'공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 스펙', moonSpecMoveV:'Cal. 3861 수동 와인딩 · 코-액시얼 마스터 크로노미터', moonSpecPRL:'파워리저브', moonSpecPRV:'최대 50시간', moonSpecAccV:'METAS 마스터 크로노미터 0/+5초/일 · 항자성 15,000가우스', moonSpecMatV:'스틸 42mm · 두께 13.54mm · 헤잘라이트 크리스털 · 134g', moonSpecWRV:'5 bar (50m) · 크로노그래프 · 스몰 세컨즈 · 타키미터', moonSpecBraceL:'브레이슬릿', moonSpecBraceV:'스틸 5열 아치형 링크 · 편안한 조절식 폴딩 클래스프 · 러그 20mm', moonMctlCrown:'용두', moonBtn0:'0단(위치1) · 와인딩', moonBtn1:'1단(위치2) · 시각', moonCrownRot:'용두 회전', moonMA:'A · 시작/정지', moonMB:'B · 리셋', msHintMoon:'A·B 푸셔 · 용두', moonSpecWRL:'방수 · 기능', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 탭하면 0단(잠금)→1단(수동 감기)→2단(날짜)→3단(시각) 순으로 바뀌고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'용두·날짜·시각', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'자가 점검 (권장 6개월)', subChk4D:'방수·용두 잠금·브레이슬릿 세척 상태 스스로 확인 (권장 6개월)', subChk5T:'제조사 정기 오버홀 (약 10년)', subChk5D:'롤렉스 FAQ 안내: 모델·사용량에 따라 약 10년 — 공식 리테일러·서비스센터 점검', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX', setTitle:'화면 설정', setIconSize:'버튼·글씨 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
+        roCatCrown:'용두·날짜·시각', roCatSet:'날짜·시각', roCatLume:'야광', roCatSpec:'스펙·관리', msHintRoyal:'용두 0·1·2·3단', ariaHotCrownRoyal:'용두 (3시): 짧게=다음 단, 길게=3단 시각 조정', roAdjPowerL:'파워리저브', roAdjWaterV:'5 bar (50m) · 사파이어', roDCCrown:'용두 0/1/2/3단', roAdjNote:'공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.', roMctlCrown:'용두', roBtn0:'0단 · 잠금', roBtn1:'1단 · 와인딩', roBtn2:'2단 · 날짜', roBtn3:'3단 · 시각', roCrownRot:'용두 회전', roWarnTitle:'나사 잠금식 크라운을 0단까지 꼭 잠그세요 (50m)', roWarnBody:'50m 방수는 나사 잠금식 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀거나 조작하지 마세요. 땀·바닷물·먼지는 민물에 적신 부드러운 천이나 솔로 씻고 마른 천으로 닦으며, 온천·사우나의 뜨거운 김·유황·화학용품은 피합니다. 자성(스마트폰·스피커 등)과 강한 충격도 피하고, 정기 점검은 오드마피게 공식 서비스센터에서 받으세요.', roChk1T:'나사 잠금식 용두 0단 잠금 확인 (50m)', roChk1D:'입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인', roChk2T:'사용 후 헹굼 · 세척 (민물)', roChk2D:'땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 마른 천으로 건조', roChk3T:'방수 점검 (연 1회 · 공식 서비스센터)', roChk3D:'개스킷·용두 나사·케이스백 상태 점검 — 오드마피게 공식 서비스센터', roChk4T:'오버홀 · 정기 서비스 (5~7년 주기)', roChk4D:'무브먼트 분해 청소·급유·조정, 케이스 연마·방수 성능 확인 — 사용 환경에 따라 주기 단축', roSpecWRL:'방수 / 유리', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) 스펙', roSpecMoveV:'Cal. 4302 오토매틱(셀프와인딩) · 시·분·센터 세컨즈·날짜', roSpecPRL:'파워리저브', roSpecPRV:'최대 70시간', roSpecVibL:'진동수 · 보석', roSpecVibV:'28,800회/시 (4 Hz) · 32석 · 부품수 257', roSpecDiaL:'무브먼트 크기', roSpecDiaV:'지름 32mm · 두께 4.9mm', roSpecMatL:'케이스', roSpecMatV:'스테인리스 스틸 41mm · 두께 10.5mm · 반사 방지 사파이어 크리스털 & 케이스백 · 나사 잠금식 크라운', roSpecWRV:'50m (5 bar) / 사파이어 크리스털(앞·뒤, 반사 방지 코팅)', roSpecDialL:'다이얼', roSpecDialV:'“그랑드 타피스리(Grande Tapisserie)” 블루 뉘, 뉘아주 50 · 화이트 골드 아워 마커 & 로열 오크 핸드(발광 코팅)', roSpecBraceL:'브레이슬릿', roSpecBraceV:'스테인리스 스틸 로열 오크 브레이슬릿 · AP 접이식 클래스프 · 보증 2년',
         carCatChrono:'크로노그래프', carCatCrown:'용두·날짜·시각', carCatLume:'야광', carCatSpec:'스펙·관리', msHintCar:'A·B 짧게 / 길게', ariaHotCarA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotCarB:'B 푸셔 (4시): 크로노그래프 리셋', ariaHotCarCrown:'용두 (3시): 0단 와인딩 · 1단 날짜 · 2단 시각', carAdjWaterV:'10 bar (100m) · 사파이어', carDCA:'시작/정지', carDCB:'리셋', carDCCrown:'용두 0/1/2단', carAdjNote:'공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.', carMctlCrown:'용두', carBtn0:'0단', carBtn1:'1단', carBtn2:'2단', carCrownRot:'용두 회전', carMA:'A · 시작/정지', carMB:'B · 리셋', carWarnTitle:'푸셔·용두는 물속에서 조작 금지 (10 bar · 100m)', carWarnBody:'방수 10 bar(100m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 크로노그래프 푸셔와 용두는 물속에서 조작하지 말고, 젖은 상태나 물속에서는 용두를 뽑지 마세요. 바닷물·염소 물에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으며, 가죽 스트랩은 물·화장품·땀에 약하니 젖으면 통풍시켜 말리고 열로 건조하지 마세요. 온천·사우나의 뜨거운 김과 화학용품, 강한 자기장(스마트폰·스피커 등)과 큰 충격을 피하고, 오버홀은 5~6년마다, 방수 점검은 2년마다 타그호이어 공식 서비스센터에서 받으세요.', carChk1T:'용두 0단 완전히 눌림 확인 (100m)', carChk1D:'입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효', carChk2T:'가죽 스트랩 관리 (물·땀·화장품)', carChk2D:'퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제', carChk3T:'방수 점검 (2년마다 · 공식 서비스센터)', carChk3D:'개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)', carChk4T:'오버홀 · 정기 서비스 (5~6년 주기)', carChk4D:'분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검', carSpecTitle:'Carrera Chronograph 39mm (CBS2210.FC6534 · Cal. TH20-00) 스펙', carSpecMoveV:'Cal. TH20-00 오토매틱 인하우스 크로노그래프 · 컬럼 휠 + 버티컬 클러치 · 양방향 로터', carSpecPRL:'파워리저브', carSpecPRV:'80시간', carSpecVibL:'진동수 · 보석', carSpecVibV:'28,800회/시 (4 Hz) · 33석 · 크로노그래프 1/4초', carSpecCaseL:'케이스', carSpecCaseV:'스테인리스 스틸 39mm · 두께 13.9mm · 러그 간격 20.7mm · 스크루다운 사파이어 케이스백', carSpecWRL:'방수 / 유리', carSpecWRV:'100m (10 bar) / 돔형 사파이어 크리스털(이중 반사 방지 코팅) · 베젤 없는 글래스박스', carSpecDialL:'다이얼', carSpecDialV:'블랙 서큘러 브러시드 · 블랙 플랜지(60초·분 눈금 + 타키미터) · 실버 아주라주 3 카운터 · 베이지 Super-LumiNova', carSpecStrapL:'스트랩', carSpecStrapV:'블랙 퍼포레이티드 송아지 가죽 · 폴리시드 스틸 폴딩 클래스프(더블 푸시)', carSpecFuncL:'기능', carSpecFuncV:'시·분·스몰 세컨즈(6시) · 날짜(12시) · 크로노그래프(중앙 초·30분 카운터 3시·12시간 카운터 9시) · 보증 5년',
         colTitle:'브랜드', colCountFmt:'{n}종', colAll:'전체', colFree:'무료', colWearing:'착용 중',
         searchPh:'모델·브랜드·레퍼런스·칼리버 검색', searchEmpty:'검색 결과가 없습니다',
         statsNow:'현재 착용 중', statsRecent:'최근 착용·확인', statWear:'착용', statView:'열람', statsToday:'오늘', statsWears:'착용 횟수', statsEmpty:'아직 기록이 없습니다. 시계를 착용하거나 컬렉션에서 미리보기를 열어 보세요.',
         navBrands:'브랜드', navShowcase:'쇼케이스', navVault:'보관함', careBtn:'관리', tabCareGuide:'관리 가이드', ariaSheetCare:'관리 시트', ariaFav:'찜하기', ariaUnfav:'찜 해제',
-        hdrBrandsSub:'BRAND COLLECTION', hdrSearchSub:'SEARCH', hdrVaultSub:'VAULT · FAVORITES · RECENT · STATS',
+        hdrBrandsSub:'브랜드 컬렉션', hdrSearchSub:'검색', hdrVaultSub:'보관함 · 찜 · 최근 · 통계',
         bhomeTitle:'브랜드', bhomeCount:'{b} 브랜드 · {m} 모델', bhomeLead:'대표 브랜드를 한눈에. 브랜드를 누르면 라인별 전체 모델이 펼쳐지고, 실동작 모델은 바로 쇼케이스로 열립니다.',
         catAll:'전체', catDiver:'다이버', catGmt:'GMT·여행', catChrono:'크로노그래프', catDress:'드레스·클래식', catGps:'GPS·솔라', catSport:'스포츠', catPilot:'파일럿·아비에이션',
         modelsUnit:'{n} 모델', moreBtn:'더 보기', lessBtn:'접기', liveTag:'실동작', liveFree:'무료', catalogTag:'정보',
@@ -4879,8 +4879,8 @@
         specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','LA UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
-        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle unlock → position 0 hand-winding → 1 (date) → 2 (time) → lock again. Wind and lock clockwise at position 0; set the date counter-clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Time · Date', spbCatLume:'Lume', spbCatSpec:'Specs · Care', ariaHotMoonA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotMoonB:'B pusher (4 o’clock): reset the chronograph (only when stopped)', ariaHotMoonCrown:'Crown (3 o’clock): position 0 manual winding · position 1 time setting', moonCatChrono:'Chronograph', moonCatSet:'Crown · Setting', moonCatLume:'Lume', moonCatSpec:'Specs · Care', moonAdjChrono:'Chronograph', moonAdjPower:'Power reserve', moonAdjCrownL:'Crown', moonAdjCrown:'0 (pos. 1) · Manual winding', moonAdjWaterV:'5 bar (50m) · Hesalite', moonAdjWRL:'Water resistance / Crystal', moonDCA:'Start/Stop', moonDCB:'Reset', moonDCCrown:'Crown 0/1 (pos. 1/2)', moonAdjNote:'The A pusher (2 o’clock) starts and stops the chronograph each time it is pressed. The B pusher (4 o’clock) resets it to zero only while stopped (never press it while running). At position 0 (pos. 1) turn the crown forward to wind manually; pull to position 1 (pos. 2) to set the time — the small seconds hand stops.', moonWarnTitle:'Never use the pushers or crown in water (5 bar · 50m)', moonWarnBody:'5 bar (50 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown or chronograph pushers under water. Rinse in fresh water after the sea; clean the metal bracelet with soapy water and a soft toothbrush, then dry with a soft cloth. Avoid hot steam, sulfur and chemicals, and have water resistance tested once a year by an authorised OMEGA service centre.', moonChk1T:'Water-resistance check (yearly, OMEGA service centre)', moonChk1D:'Check the crown is at position 0 · inspect gaskets for ageing and shock', moonChk2T:'Fresh-water rinse (after the sea)', moonChk2D:'Rinse in fresh water after sea water or swimming and wipe with a soft cloth', moonChk3T:'Bracelet cleaning (soapy water · toothbrush)', moonChk3D:'Clean case and bracelet with soapy water and a soft toothbrush, then dry with a soft cloth', moonChk4T:'Regular service (overhaul every 5–8 years)', moonChk4D:'At an authorised OMEGA service centre — every 5 to 8 years depending on use', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) specs', moonSpecMoveV:'Cal. 3861 manual-winding · Co-Axial Master Chronometer', moonSpecPRL:'Power reserve', moonSpecPRV:'Up to 50 hours', moonSpecAccV:'METAS Master Chronometer 0/+5 s per day · 15,000 gauss anti-magnetic', moonSpecMatV:'Steel 42 mm · 13.54 mm thick · Hesalite crystal · 134 g', moonSpecWRV:'5 bar (50m) · Chronograph · Small seconds · Tachymeter', moonSpecBraceL:'Bracelet', moonSpecBraceV:'Steel five-arched-link bracelet · folding clasp with comfort setting · 20 mm lugs', moonMctlCrown:'Crown', moonBtn0:'0 (pos. 1) · Wind', moonBtn1:'1 (pos. 2) · Time', moonCrownRot:'Rotate crown', moonMA:'A · Start/Stop', moonMB:'B · Reset', msHintMoon:'A·B pushers · crown', moonSpecWRL:'Water resistance · Functions', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Tap the crown to cycle position 0 (screwed down) → 1 (manual winding) → 2 (date) → 3 (time); use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Time · Date', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Self-check (every 6 months recommended)', subChk4D:'Check water resistance, crown seal and bracelet condition yourself (6-month recommendation)', subChk5T:'Manufacturer overhaul (about 10 years)', subChk5D:'Rolex FAQ: about every 10 years depending on model and use — Official Rolex Retailer / Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX', setTitle:'Display settings', setIconSize:'Buttons & text', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
-        roCatCrown:'Crown · Winding', roCatSet:'Date · Time', roCatLume:'Lume', roCatSpec:'Specs · Care', msHintRoyal:'Crown 0·1·2·3', ariaHotCrownRoyal:'Crown (3 o’clock): short = next position, long = position 3 time setting', roAdjPowerL:'Power reserve', roAdjWaterV:'5 bar (50m) · sapphire', roDCCrown:'Crown 0/1/2/3', roAdjNote:'Official guide order: unscrew the crown to position 1 (B) and turn it clockwise 30 times to wind → pull to position 3 (D), where the seconds hand stops; turn clockwise to find midnight (the date jumps) and set the time → push back to position 2 (C) and turn clockwise to set the date (never change the date between 6 p.m. and 1 a.m., 18:00–01:00) → press and screw the crown back to position 0 (A).', roMctlCrown:'Crown', roBtn0:'0 · Locked', roBtn1:'1 · Wind', roBtn2:'2 · Date', roBtn3:'3 · Time', roCrownRot:'Rotate crown', roWarnTitle:'Always screw the crown fully to position 0 (50m)', roWarnBody:'50 m water resistance is guaranteed only with the screw-locked crown fully screwed down at position 0 (A). Never unscrew or operate the crown while wet or underwater. Wipe sweat, sea water and dust with a soft cloth or brush moistened with fresh water and dry with a soft cloth; avoid hot steam from spas and saunas, sulphur and chemicals. Avoid magnets (phones, speakers) and strong shocks, and have the watch serviced by an authorised Audemars Piguet service centre.', roChk1T:'Screw-locked crown fully locked at 0 (50m)', roChk1D:'Before entering water or cleaning, check the crown is pressed in and screwed clockwise fully home', roChk2T:'Rinse & clean after wear (fresh water)', roChk2D:'Wipe sweat, dust and sea water with a soft cloth moistened with fresh water; clean the bracelet with a soft brush and dry with a soft cloth', roChk3T:'Water-resistance check (yearly · authorised service centre)', roChk3D:'Gaskets, crown thread and case back — Audemars Piguet service centre', roChk4T:'Overhaul · regular service (every 5–7 years)', roChk4D:'Movement cleaning, lubrication, adjustment, case polishing and water-resistance check — more often depending on use', roSpecWRL:'Water resistance / Glass', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) specs', roSpecMoveV:'Cal. 4302 selfwinding automatic · hours, minutes, centre seconds, date', roSpecPRL:'Power reserve', roSpecPRV:'Up to 70 hours', roSpecVibL:'Frequency · Jewels', roSpecVibV:'28,800 vph (4 Hz) · 32 jewels · 257 parts', roSpecDiaL:'Movement size', roSpecDiaV:'32 mm diameter · 4.9 mm thick', roSpecMatL:'Case', roSpecMatV:'Stainless steel 41 mm · 10.5 mm thick · glareproofed sapphire crystal & case back · screw-locked crown', roSpecWRV:'50 m (5 bar) / sapphire crystal (front & back, anti-reflective coating)', roSpecDialL:'Dial', roSpecDialV:'“Grande Tapisserie” “Bleu Nuit, Nuage 50” · 18k white gold applied hour markers & Royal Oak hands with luminescent coating', roSpecBraceL:'Bracelet', roSpecBraceV:'Stainless steel Royal Oak bracelet · AP folding clasp · 2-year guarantee',
+        mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Back to live time', spbSoundOn:'Sound ON', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Tap the crown to cycle unlock → position 0 hand-winding → 1 (date) → 2 (time) → lock again. Wind and lock clockwise at position 0; set the date counter-clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Crown · Date · Time', spbCatLume:'Lume', spbCatSpec:'Specs · Care', ariaHotMoonA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotMoonB:'B pusher (4 o’clock): reset the chronograph (only when stopped)', ariaHotMoonCrown:'Crown (3 o’clock): position 0 manual winding · position 1 time setting', moonCatChrono:'Chronograph', moonCatSet:'Crown · Setting', moonCatLume:'Lume', moonCatSpec:'Specs · Care', moonAdjChrono:'Chronograph', moonAdjPower:'Power reserve', moonAdjCrownL:'Crown', moonAdjCrown:'0 (pos. 1) · Manual winding', moonAdjWaterV:'5 bar (50m) · Hesalite', moonAdjWRL:'Water resistance / Crystal', moonDCA:'Start/Stop', moonDCB:'Reset', moonDCCrown:'Crown 0/1 (pos. 1/2)', moonAdjNote:'The A pusher (2 o’clock) starts and stops the chronograph each time it is pressed. The B pusher (4 o’clock) resets it to zero only while stopped (never press it while running). At position 0 (pos. 1) turn the crown forward to wind manually; pull to position 1 (pos. 2) to set the time — the small seconds hand stops.', moonWarnTitle:'Never use the pushers or crown in water (5 bar · 50m)', moonWarnBody:'5 bar (50 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown or chronograph pushers under water. Rinse in fresh water after the sea; clean the metal bracelet with soapy water and a soft toothbrush, then dry with a soft cloth. Avoid hot steam, sulfur and chemicals, and have water resistance tested once a year by an authorised OMEGA service centre.', moonChk1T:'Water-resistance check (yearly, OMEGA service centre)', moonChk1D:'Check the crown is at position 0 · inspect gaskets for ageing and shock', moonChk2T:'Fresh-water rinse (after the sea)', moonChk2D:'Rinse in fresh water after sea water or swimming and wipe with a soft cloth', moonChk3T:'Bracelet cleaning (soapy water · toothbrush)', moonChk3D:'Clean case and bracelet with soapy water and a soft toothbrush, then dry with a soft cloth', moonChk4T:'Regular service (overhaul every 5–8 years)', moonChk4D:'At an authorised OMEGA service centre — every 5 to 8 years depending on use', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) specs', moonSpecMoveV:'Cal. 3861 manual-winding · Co-Axial Master Chronometer', moonSpecPRL:'Power reserve', moonSpecPRV:'Up to 50 hours', moonSpecAccV:'METAS Master Chronometer 0/+5 s per day · 15,000 gauss anti-magnetic', moonSpecMatV:'Steel 42 mm · 13.54 mm thick · Hesalite crystal · 134 g', moonSpecWRV:'5 bar (50m) · Chronograph · Small seconds · Tachymeter', moonSpecBraceL:'Bracelet', moonSpecBraceV:'Steel five-arched-link bracelet · folding clasp with comfort setting · 20 mm lugs', moonMctlCrown:'Crown', moonBtn0:'0 (pos. 1) · Wind', moonBtn1:'1 (pos. 2) · Time', moonCrownRot:'Rotate crown', moonMA:'A · Start/Stop', moonMB:'B · Reset', msHintMoon:'A·B pushers · crown', moonSpecWRL:'Water resistance · Functions', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Tap the crown to cycle position 0 (screwed down) → 1 (manual winding) → 2 (date) → 3 (time); use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Crown · Date · Time', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Self-check (every 6 months recommended)', subChk4D:'Check water resistance, crown seal and bracelet condition yourself (6-month recommendation)', subChk5T:'Manufacturer overhaul (about 10 years)', subChk5D:'Rolex FAQ: about every 10 years depending on model and use — Official Rolex Retailer / Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX', setTitle:'Display settings', setIconSize:'Buttons & text', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
+        roCatCrown:'Crown · Date · Time', roCatSet:'Date · Time', roCatLume:'Lume', roCatSpec:'Specs · Care', msHintRoyal:'Crown 0·1·2·3', ariaHotCrownRoyal:'Crown (3 o’clock): short = next position, long = position 3 time setting', roAdjPowerL:'Power reserve', roAdjWaterV:'5 bar (50m) · sapphire', roDCCrown:'Crown 0/1/2/3', roAdjNote:'Official guide order: unscrew the crown to position 1 and turn it clockwise 30 times to wind → pull to position 3, where the seconds hand stops; turn clockwise to find midnight (the date jumps) and set the time → push back to position 2 and turn clockwise to set the date (never change the date between 6 p.m. and 1 a.m., 18:00–01:00) → press and screw the crown back to position 0.', roMctlCrown:'Crown', roBtn0:'0 · Locked', roBtn1:'1 · Wind', roBtn2:'2 · Date', roBtn3:'3 · Time', roCrownRot:'Rotate crown', roWarnTitle:'Always screw the crown fully to position 0 (50m)', roWarnBody:'50 m water resistance is guaranteed only with the screw-locked crown fully screwed down at position 0. Never unscrew or operate the crown while wet or underwater. Wipe sweat, sea water and dust with a soft cloth or brush moistened with fresh water and dry with a soft cloth; avoid hot steam from spas and saunas, sulphur and chemicals. Avoid magnets (phones, speakers) and strong shocks, and have the watch serviced by an authorised Audemars Piguet service centre.', roChk1T:'Screw-locked crown fully locked at 0 (50m)', roChk1D:'Before entering water or cleaning, check the crown is pressed in and screwed clockwise fully home', roChk2T:'Rinse & clean after wear (fresh water)', roChk2D:'Wipe sweat, dust and sea water with a soft cloth moistened with fresh water; clean the bracelet with a soft brush and dry with a soft cloth', roChk3T:'Water-resistance check (yearly · authorised service centre)', roChk3D:'Gaskets, crown thread and case back — Audemars Piguet service centre', roChk4T:'Overhaul · regular service (every 5–7 years)', roChk4D:'Movement cleaning, lubrication, adjustment, case polishing and water-resistance check — more often depending on use', roSpecWRL:'Water resistance / Glass', roSpecTitle:'Royal Oak Selfwinding 41mm (15510ST · Cal. 4302) specs', roSpecMoveV:'Cal. 4302 selfwinding automatic · hours, minutes, centre seconds, date', roSpecPRL:'Power reserve', roSpecPRV:'Up to 70 hours', roSpecVibL:'Frequency · Jewels', roSpecVibV:'28,800 vph (4 Hz) · 32 jewels · 257 parts', roSpecDiaL:'Movement size', roSpecDiaV:'32 mm diameter · 4.9 mm thick', roSpecMatL:'Case', roSpecMatV:'Stainless steel 41 mm · 10.5 mm thick · glareproofed sapphire crystal & case back · screw-locked crown', roSpecWRV:'50 m (5 bar) / sapphire crystal (front & back, anti-reflective coating)', roSpecDialL:'Dial', roSpecDialV:'“Grande Tapisserie” “Bleu Nuit, Nuage 50” · 18k white gold applied hour markers & Royal Oak hands with luminescent coating', roSpecBraceL:'Bracelet', roSpecBraceV:'Stainless steel Royal Oak bracelet · AP folding clasp · 2-year guarantee',
         carCatChrono:'Chronograph', carCatCrown:'Crown · Date · Time', carCatLume:'Lume', carCatSpec:'Specs · Care', msHintCar:'A·B short / long', ariaHotCarA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotCarB:'B pusher (4 o’clock): reset the chronograph', ariaHotCarCrown:'Crown (3 o’clock): position 0 winding · 1 date · 2 time', carAdjWaterV:'10 bar (100m) · sapphire', carDCA:'Start/Stop', carDCB:'Reset', carDCCrown:'Crown 0/1/2', carAdjNote:'Official guide order (Cal. TH20-00): at position 0 turn the crown clockwise several times to wind → pull to position 1 and turn clockwise to set the date → pull to position 2 and turn either way to set the time → push the crown fully home to position 0. A (2 o’clock) starts · stops, B (4 o’clock) resets only while stopped.', carMctlCrown:'Crown', carBtn0:'0', carBtn1:'1', carBtn2:'2', carCrownRot:'Rotate crown', carMA:'A · Start/Stop', carMB:'B · Reset', carWarnTitle:'Never use the pushers or crown in water (10 bar · 100 m)', carWarnBody:'100 m (10 bar) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the chronograph pushers or the crown under water or while wet. After salt or chlorinated water, rinse in fresh water and dry with a soft cloth. The perforated calfskin strap dislikes water, cosmetics and sweat — let it air-dry and never dry it with heat. Avoid hot steam from spas and saunas, chemicals, strong magnetic fields (phones, speakers) and hard shocks. Have an overhaul every 5–6 years and a water-resistance test every 2 years at a TAG Heuer service centre.', carChk1T:'Crown pushed fully home to position 0 (100 m)', carChk1D:'Before water use or cleaning, confirm the crown is pushed fully in at position 0 — water resistance only holds when it is', carChk2T:'Leather strap care (water · sweat · cosmetics)', carChk2D:'Perforated calfskin — air-dry if wet, never heat or direct sun; take it off for swimming and saunas', carChk3T:'Water-resistance test (every 2 years · service centre)', carChk3D:'Gaskets age and corrode — have watches used in water tested every 2 years (official guide)', carChk4T:'Overhaul · regular service (every 5–6 years)', carChk4D:'Disassembly, cleaning, lubrication, adjustment, gasket replacement — service promptly if accuracy or behaviour changes', carSpecTitle:'Carrera Chronograph 39mm (CBS2210.FC6534 · Cal. TH20-00) specs', carSpecMoveV:'Cal. TH20-00 automatic in-house chronograph · column wheel + vertical clutch · bidirectional rotor', carSpecPRL:'Power reserve', carSpecPRV:'80 hours', carSpecVibL:'Frequency · jewels', carSpecVibV:'28,800 vph (4 Hz) · 33 jewels · 1/4-second chronograph', carSpecCaseL:'Case', carSpecCaseV:'Stainless steel 39mm · 13.9mm thick · 20.7mm lug width · screw-down sapphire case back', carSpecWRL:'Water resistance / crystal', carSpecWRV:'100m (10 bar) / domed sapphire crystal (double AR coating) · bezel-less glassbox', carSpecDialL:'Dial', carSpecDialV:'Black circular-brushed · black flange (60-sec/min track + tachymeter) · silver azurage 3 counters · beige Super-LumiNova', carSpecStrapL:'Strap', carSpecStrapV:'Black perforated calfskin · polished steel folding clasp (double safety push buttons)', carSpecFuncL:'Functions', carSpecFuncV:'Hours, minutes, small seconds (6) · date (12) · chronograph (centre seconds, 30-min counter at 3, 12-hour counter at 9) · 5-year warranty',
         colTitle:'Brands', colCountFmt:'{n} watches', colAll:'All', colFree:'Free', colWearing:'Wearing',
         searchPh:'Search model, brand, reference, caliber', searchEmpty:'No results found',
@@ -4899,7 +4899,7 @@
       ja: {
         soonAlarm:'通知は準備中です', soonSearch:'検索は準備中です', soonStats:'統計は準備中です', soonSettings:'設定は準備中です',
         infoToast:'Watch Box #07 · マットカーボン & ガンメタルチタン',
-        lume:'夜光', lumeOn:'夜光 ON', adjust:'操作', guide:'ガイド', colActive:'ACTIVE', colMine:'BRANDS',
+        lume:'夜光', lumeOn:'夜光 オン', adjust:'操作', guide:'ガイド', colActive:'着用中', colMine:'ブランド',
         dcShortLong:'短押し・長押し', dcCrownPull:'リューズを引く', adjHome:'ホームタイム', adjLocal:'ローカル (6時ダイヤル)', adjAlarm:'アラーム · DST', adjBattery:'バッテリー',
         dcTitle:'直接操作', f950Reset:'現在時刻に戻す', f950ResetToast:'現在時刻の表示に戻しました（都市・DST・アラーム設定は保持）', adjNote:'A・Bは短く押すと短押し、長く押すと長押しとして動作します。リューズはタップで0→1→2段、長押しで回転（直接操作モード）です。時計のB・リューズ・Aを直接押しても操作できます。',
         spSlow:'遅い', spNormal:'普通', spFast:'速い', modeAuto:'自動デモ', modeManual:'直接操作', msHint:'A·B 短押し / 長押し',
@@ -4932,14 +4932,14 @@
         specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','LA UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
-        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド ON', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップでロック解除 → 0段の手巻き → 1段（日付）→ 2段（時刻）→ 再ロックの順に切り替わります。0段の手巻き・ロックは時計回り、日付調整は反時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'時刻・日付', spbCatLume:'夜光', spbCatSpec:'仕様・管理', ariaHotMoonA:'A プッシャー（2時）：クロノグラフ開始・停止', ariaHotMoonB:'B プッシャー（4時）：クロノグラフ リセット（停止中のみ）', ariaHotMoonCrown:'リューズ（3時）：0段 手巻き · 1段 時刻合わせ', moonCatChrono:'クロノグラフ', moonCatSet:'リューズ・設定', moonCatLume:'夜光', moonCatSpec:'仕様・管理', moonAdjChrono:'クロノグラフ', moonAdjPower:'パワーリザーブ', moonAdjCrownL:'リューズ', moonAdjCrown:'0段（位置1）・手巻き', moonAdjWaterV:'5 bar (50m)・ヘサライト', moonAdjWRL:'防水・風防', moonDCA:'開始/停止', moonDCB:'リセット', moonDCCrown:'リューズ 0/1段（位置1/2）', moonAdjNote:'A プッシャー（2時）は押すたびにクロノグラフを開始・停止します。B プッシャー（4時）は停止中のみゼロにリセットします（作動中は押さないでください）。リューズは0段（位置1）で時計回りに手巻き、1段（位置2）に引くとスモールセコンドが止まり時刻を合わせられます。', moonWarnTitle:'プッシャー・リューズは水中で操作しない（5 bar・50m）', moonWarnBody:'5 bar（50m）防水はリューズが0段まで完全に押し込まれているときだけ保証されます。水中ではリューズとクロノグラフ プッシャーを絶対に操作しないでください。海水に触れた後は真水ですすぎ、金属ブレスレットは石けん水と柔らかい歯ブラシで洗って乾いた布で拭きます。熱い蒸気・硫黄・化学薬品を避け、年1回はオメガ正規サービスセンターで防水点検を受けてください。', moonChk1T:'防水点検（年1回・正規サービスセンター）', moonChk1D:'リューズが0段に収まっているか確認・パッキンの劣化や衝撃を点検', moonChk2T:'真水ですすぐ（海水の後）', moonChk2D:'海水・水泳の後は真水ですすぎ、乾いた布で拭く', moonChk3T:'ブレスレット洗浄（石けん水・歯ブラシ）', moonChk3D:'石けん水と柔らかい歯ブラシでケース・ブレスレットを洗い、乾いた布で乾燥', moonChk4T:'定期サービス（オーバーホール5〜8年）', moonChk4D:'オメガ正規サービスセンターで定期点検 — 使用環境により5〜8年ごと', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 仕様', moonSpecMoveV:'Cal. 3861 手巻き · コーアクシャル マスタークロノメーター', moonSpecPRL:'パワーリザーブ', moonSpecPRV:'最大50時間', moonSpecAccV:'METAS マスタークロノメーター 0/+5秒/日 · 耐磁性 15,000ガウス', moonSpecMatV:'スチール 42mm · 厚さ13.54mm · ヘサライトクリスタル · 134g', moonSpecWRV:'5 bar (50m) · クロノグラフ · スモールセコンド · タキメーター', moonSpecBraceL:'ブレスレット', moonSpecBraceV:'スチール 5列アーチ型リンク · コンフォート調整式フォールディングクラスプ · ラグ幅20mm', moonMctlCrown:'リューズ', moonBtn0:'0段（位置1）・手巻き', moonBtn1:'1段（位置2）・時刻', moonCrownRot:'リューズ回転', moonMA:'A・開始/停止', moonMB:'B・リセット', msHintMoon:'A・B プッシャー・リューズ', moonSpecWRL:'防水・機能', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズはタップで0段（ねじ込み）→1段（手巻き）→2段（日付）→3段（時刻）の順に切り替わり、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'時刻・日付', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'自己点検（6か月ごと推奨）', subChk4D:'防水・リューズの締まり・ブレスレットの状態を自分で確認（6か月ごと推奨）', subChk5T:'メーカー定期オーバーホール（約10年）', subChk5D:'ロレックスのFAQ案内：モデル・使用状況により約10年 — 正規販売店・サービスセンター点検', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX', setTitle:'画面設定', setIconSize:'ボタン・文字サイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
-        roCatCrown:'リューズ・巻き上げ', roCatSet:'日付・時刻', roCatLume:'夜光', roCatSpec:'仕様・管理', msHintRoyal:'リューズ 0・1・2・3段', ariaHotCrownRoyal:'リューズ（3時）：短押し＝次の段、長押し＝3段 時刻合わせ', roAdjPowerL:'パワーリザーブ', roAdjWaterV:'5 bar (50m)・サファイア', roDCCrown:'リューズ 0/1/2/3段', roAdjNote:'公式ガイドの順序：リューズを1段（B）まで緩めて時計回りに30回巻く → 3段（D）まで引き、秒針を止めて時計回りに日付が変わる瞬間（午前0時）を探して時刻を合わせる → 2段（C）に戻し、時計回りに日付を合わせる（午後6時〜午前1時、18:00〜01:00 は日付を変えない） → 0段（A）に押し込んで時計回りに締める。', roMctlCrown:'リューズ', roBtn0:'0段・ロック', roBtn1:'1段・巻き上げ', roBtn2:'2段・日付', roBtn3:'3段・時刻', roCrownRot:'リューズ回転', roWarnTitle:'ねじ込み式リューズは必ず0段まで締める（50m）', roWarnBody:'50m防水はねじ込み式リューズが0段（A）まで完全に締まっているときだけ保証されます。濡れた状態や水中ではリューズを緩めたり操作しないでください。汗・海水・汚れは真水に濡らした柔らかい布やブラシで拭き、乾いた布で乾かします。温泉・サウナの熱い蒸気・硫黄・化学薬品を避け、磁気（スマートフォン・スピーカーなど）や強い衝撃も避けてください。定期点検はオーデマ ピゲ正規サービスセンターで。', roChk1T:'ねじ込み式リューズの0段ロック確認（50m）', roChk1D:'入水・洗浄の前にリューズをケース側へ押し込み、時計回りに最後まで締まっているか確認', roChk2T:'使用後のすすぎ・洗浄（真水）', roChk2D:'汗・汚れ・海水は真水に濡らした柔らかい布で拭き、ブレスレットは柔らかいブラシで洗って乾いた布で乾燥', roChk3T:'防水点検（年1回・正規サービスセンター）', roChk3D:'パッキン・リューズねじ・ケースバックの状態を点検 — オーデマ ピゲ正規サービスセンター', roChk4T:'オーバーホール・定期点検（5〜7年ごと）', roChk4D:'ムーブメントの分解洗浄・給油・調整、ケースの研磨・防水性能の確認 — 使用環境により短縮', roSpecWRL:'防水・ガラス', roSpecTitle:'ロイヤル オーク セルフワインディング 41mm（15510ST・Cal. 4302）仕様', roSpecMoveV:'Cal. 4302 自動巻き（セルフワインディング）・時・分・センターセコンド・日付', roSpecPRL:'パワーリザーブ', roSpecPRV:'最大70時間', roSpecVibL:'振動数・石数', roSpecVibV:'28,800回/時（4 Hz）・32石・部品数257', roSpecDiaL:'ムーブメントサイズ', roSpecDiaV:'直径32mm・厚さ4.9mm', roSpecMatL:'ケース', roSpecMatV:'ステンレススティール 41mm・厚さ10.5mm・反射防止サファイアクリスタル＆ケースバック・ねじ込み式リューズ', roSpecWRV:'50m（5 bar）/ サファイアクリスタル（表・裏、反射防止コーティング）', roSpecDialL:'文字盤', roSpecDialV:'「グランドタピスリー」ブルー ニュイ、ニュアージュ50・ホワイトゴールドのアワーマーカー＆ロイヤル オーク針（夜光塗装）', roSpecBraceL:'ブレスレット', roSpecBraceV:'ステンレススティール ロイヤル オーク ブレスレット・AP フォールディングクラスプ・保証2年',
+        mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'ライブ時刻に戻す', spbSoundOn:'サウンド オン', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズはタップでロック解除 → 0段の手巻き → 1段（日付）→ 2段（時刻）→ 再ロックの順に切り替わります。0段の手巻き・ロックは時計回り、日付調整は反時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'リューズ・日付・時刻', spbCatLume:'夜光', spbCatSpec:'仕様・管理', ariaHotMoonA:'A プッシャー（2時）：クロノグラフ開始・停止', ariaHotMoonB:'B プッシャー（4時）：クロノグラフ リセット（停止中のみ）', ariaHotMoonCrown:'リューズ（3時）：0段 手巻き · 1段 時刻合わせ', moonCatChrono:'クロノグラフ', moonCatSet:'リューズ・設定', moonCatLume:'夜光', moonCatSpec:'仕様・管理', moonAdjChrono:'クロノグラフ', moonAdjPower:'パワーリザーブ', moonAdjCrownL:'リューズ', moonAdjCrown:'0段（位置1）・手巻き', moonAdjWaterV:'5 bar (50m)・ヘサライト', moonAdjWRL:'防水・風防', moonDCA:'開始/停止', moonDCB:'リセット', moonDCCrown:'リューズ 0/1段（位置1/2）', moonAdjNote:'A プッシャー（2時）は押すたびにクロノグラフを開始・停止します。B プッシャー（4時）は停止中のみゼロにリセットします（作動中は押さないでください）。リューズは0段（位置1）で時計回りに手巻き、1段（位置2）に引くとスモールセコンドが止まり時刻を合わせられます。', moonWarnTitle:'プッシャー・リューズは水中で操作しない（5 bar・50m）', moonWarnBody:'5 bar（50m）防水はリューズが0段まで完全に押し込まれているときだけ保証されます。水中ではリューズとクロノグラフ プッシャーを絶対に操作しないでください。海水に触れた後は真水ですすぎ、金属ブレスレットは石けん水と柔らかい歯ブラシで洗って乾いた布で拭きます。熱い蒸気・硫黄・化学薬品を避け、年1回はオメガ正規サービスセンターで防水点検を受けてください。', moonChk1T:'防水点検（年1回・正規サービスセンター）', moonChk1D:'リューズが0段に収まっているか確認・パッキンの劣化や衝撃を点検', moonChk2T:'真水ですすぐ（海水の後）', moonChk2D:'海水・水泳の後は真水ですすぎ、乾いた布で拭く', moonChk3T:'ブレスレット洗浄（石けん水・歯ブラシ）', moonChk3D:'石けん水と柔らかい歯ブラシでケース・ブレスレットを洗い、乾いた布で乾燥', moonChk4T:'定期サービス（オーバーホール5〜8年）', moonChk4D:'オメガ正規サービスセンターで定期点検 — 使用環境により5〜8年ごと', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 仕様', moonSpecMoveV:'Cal. 3861 手巻き · コーアクシャル マスタークロノメーター', moonSpecPRL:'パワーリザーブ', moonSpecPRV:'最大50時間', moonSpecAccV:'METAS マスタークロノメーター 0/+5秒/日 · 耐磁性 15,000ガウス', moonSpecMatV:'スチール 42mm · 厚さ13.54mm · ヘサライトクリスタル · 134g', moonSpecWRV:'5 bar (50m) · クロノグラフ · スモールセコンド · タキメーター', moonSpecBraceL:'ブレスレット', moonSpecBraceV:'スチール 5列アーチ型リンク · コンフォート調整式フォールディングクラスプ · ラグ幅20mm', moonMctlCrown:'リューズ', moonBtn0:'0段（位置1）・手巻き', moonBtn1:'1段（位置2）・時刻', moonCrownRot:'リューズ回転', moonMA:'A・開始/停止', moonMB:'B・リセット', msHintMoon:'A・B プッシャー・リューズ', moonSpecWRL:'防水・機能', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズはタップで0段（ねじ込み）→1段（手巻き）→2段（日付）→3段（時刻）の順に切り替わり、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'リューズ・日付・時刻', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'自己点検（6か月ごと推奨）', subChk4D:'防水・リューズの締まり・ブレスレットの状態を自分で確認（6か月ごと推奨）', subChk5T:'メーカー定期オーバーホール（約10年）', subChk5D:'ロレックスのFAQ案内：モデル・使用状況により約10年 — 正規販売店・サービスセンター点検', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX', setTitle:'画面設定', setIconSize:'ボタン・文字サイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
+        roCatCrown:'リューズ・日付・時刻', roCatSet:'日付・時刻', roCatLume:'夜光', roCatSpec:'仕様・管理', msHintRoyal:'リューズ 0・1・2・3段', ariaHotCrownRoyal:'リューズ（3時）：短押し＝次の段、長押し＝3段 時刻合わせ', roAdjPowerL:'パワーリザーブ', roAdjWaterV:'5 bar (50m)・サファイア', roDCCrown:'リューズ 0/1/2/3段', roAdjNote:'公式ガイドの順序：リューズを1段まで緩めて時計回りに30回巻く → 3段まで引き、秒針を止めて時計回りに日付が変わる瞬間（午前0時）を探して時刻を合わせる → 2段に戻し、時計回りに日付を合わせる（午後6時〜午前1時、18:00〜01:00 は日付を変えない） → 0段に押し込んで時計回りに締める。', roMctlCrown:'リューズ', roBtn0:'0段・ロック', roBtn1:'1段・巻き上げ', roBtn2:'2段・日付', roBtn3:'3段・時刻', roCrownRot:'リューズ回転', roWarnTitle:'ねじ込み式リューズは必ず0段まで締める（50m）', roWarnBody:'50m防水はねじ込み式リューズが0段まで完全に締まっているときだけ保証されます。濡れた状態や水中ではリューズを緩めたり操作しないでください。汗・海水・汚れは真水に濡らした柔らかい布やブラシで拭き、乾いた布で乾かします。温泉・サウナの熱い蒸気・硫黄・化学薬品を避け、磁気（スマートフォン・スピーカーなど）や強い衝撃も避けてください。定期点検はオーデマ ピゲ正規サービスセンターで。', roChk1T:'ねじ込み式リューズの0段ロック確認（50m）', roChk1D:'入水・洗浄の前にリューズをケース側へ押し込み、時計回りに最後まで締まっているか確認', roChk2T:'使用後のすすぎ・洗浄（真水）', roChk2D:'汗・汚れ・海水は真水に濡らした柔らかい布で拭き、ブレスレットは柔らかいブラシで洗って乾いた布で乾燥', roChk3T:'防水点検（年1回・正規サービスセンター）', roChk3D:'パッキン・リューズねじ・ケースバックの状態を点検 — オーデマ ピゲ正規サービスセンター', roChk4T:'オーバーホール・定期点検（5〜7年ごと）', roChk4D:'ムーブメントの分解洗浄・給油・調整、ケースの研磨・防水性能の確認 — 使用環境により短縮', roSpecWRL:'防水・ガラス', roSpecTitle:'ロイヤル オーク セルフワインディング 41mm（15510ST・Cal. 4302）仕様', roSpecMoveV:'Cal. 4302 自動巻き（セルフワインディング）・時・分・センターセコンド・日付', roSpecPRL:'パワーリザーブ', roSpecPRV:'最大70時間', roSpecVibL:'振動数・石数', roSpecVibV:'28,800回/時（4 Hz）・32石・部品数257', roSpecDiaL:'ムーブメントサイズ', roSpecDiaV:'直径32mm・厚さ4.9mm', roSpecMatL:'ケース', roSpecMatV:'ステンレススティール 41mm・厚さ10.5mm・反射防止サファイアクリスタル＆ケースバック・ねじ込み式リューズ', roSpecWRV:'50m（5 bar）/ サファイアクリスタル（表・裏、反射防止コーティング）', roSpecDialL:'文字盤', roSpecDialV:'「グランドタピスリー」ブルー ニュイ、ニュアージュ50・ホワイトゴールドのアワーマーカー＆ロイヤル オーク針（夜光塗装）', roSpecBraceL:'ブレスレット', roSpecBraceV:'ステンレススティール ロイヤル オーク ブレスレット・AP フォールディングクラスプ・保証2年',
         carCatChrono:'クロノグラフ', carCatCrown:'リューズ・日付・時刻', carCatLume:'夜光', carCatSpec:'仕様・管理', msHintCar:'A・B 短押し／長押し', ariaHotCarA:'Aプッシャー（2時）：クロノグラフ 開始・停止', ariaHotCarB:'Bプッシャー（4時）：クロノグラフ リセット', ariaHotCarCrown:'リューズ（3時）：0段 巻き上げ・1段 日付・2段 時刻', carAdjWaterV:'10 bar（100m）・サファイア', carDCA:'開始/停止', carDCB:'リセット', carDCCrown:'リューズ 0/1/2段', carAdjNote:'公式説明書（Cal. TH20-00）の順序：0段でリューズを時計回りに数回回してぜんまいを巻く → 1段に引いて時計回りで日付合わせ → 2段に引いて左右どちらかに回して時刻合わせ → リューズを0段まで確実に押し込む。A（2時）は開始・停止、B（4時）は停止状態でのみリセット。', carMctlCrown:'リューズ', carBtn0:'0段', carBtn1:'1段', carBtn2:'2段', carCrownRot:'リューズ回転', carMA:'A・開始/停止', carMB:'B・リセット', carWarnTitle:'水中ではプッシャー・リューズを操作しない（10 bar・100m）', carWarnBody:'100m（10 bar）防水はリューズが0段に完全に押し込まれているときのみ保証されます。水中・濡れた状態でクロノグラフ プッシャーやリューズを操作しないでください。海水・塩素水に触れた後は真水ですすぎ、柔らかい布で拭きます。穴あきカーフレザーストラップは水・化粧品・汗に弱いため、濡れたら風通しの良い場所で自然乾燥させ、熱や直射日光は避けます。温泉・サウナの蒸気、化学薬品、強い磁場（スマホ・スピーカー）、衝撃を避け、オーバーホールは5〜6年ごと、防水点検は2年ごとにタグ・ホイヤー正規サービスセンターで受けます。', carChk1T:'リューズ0段 完全に押し込まれているか確認（100m）', carChk1D:'入水・洗浄の前に、リューズがケースに完全に押し込まれ0段であることを確認 — 防水はその状態でのみ有効', carChk2T:'レザーストラップのケア（水・汗・化粧品）', carChk2D:'穴あきカーフレザー — 濡れたら風通し良く自然乾燥、熱・直射日光は禁止。水泳・サウナでは外す', carChk3T:'防水点検（2年ごと・正規サービスセンター）', carChk3D:'パッキンは経年劣化・腐食する — 水を使う時計は2年ごとに防水点検（公式説明書）', carChk4T:'オーバーホール・定期整備（5〜6年周期）', carChk4D:'分解洗浄・給油・調整、防水パッキン交換 — 精度低下や異常を感じたら早めに点検', carSpecTitle:'カレラ クロノグラフ 39mm（CBS2210.FC6534・Cal. TH20-00）仕様', carSpecMoveV:'Cal. TH20-00 自動巻き自社製クロノグラフ・コラムホイール＋バーティカルクラッチ・両方向ローター', carSpecPRL:'パワーリザーブ', carSpecPRV:'80時間', carSpecVibL:'振動数・石数', carSpecVibV:'28,800回/時（4 Hz）・33石・クロノグラフ 1/4秒', carSpecCaseL:'ケース', carSpecCaseV:'ステンレススティール 39mm・厚さ13.9mm・ラグ幅20.7mm・スクリューバック サファイアケースバック', carSpecWRL:'防水 / 風防', carSpecWRV:'100m（10 bar）／ドーム型サファイアクリスタル（両面反射防止コーティング）・ベゼルなしのグラスボックス', carSpecDialL:'文字盤', carSpecDialV:'ブラック サーキュラーブラッシュ・ブラック フランジ（60秒・分目盛＋タキメーター）・シルバー アジュラージュ 3カウンター・ベージュ Super-LumiNova', carSpecStrapL:'ストラップ', carSpecStrapV:'ブラック パンチング カーフレザー・ポリッシュ スチール フォールディングクラスプ（ダブルプッシュ）', carSpecFuncL:'機能', carSpecFuncV:'時・分・スモールセコンド（6時）・日付（12時）・クロノグラフ（中央秒・30分カウンター3時・12時間カウンター9時）・保証5年',
         colTitle:'ブランド', colCountFmt:'{n}本', colAll:'すべて', colFree:'無料', colWearing:'着用中',
         searchPh:'モデル・ブランド・型番・キャリバーで検索', searchEmpty:'検索結果がありません',
         statsNow:'現在着用中', statsRecent:'最近の着用・確認', statWear:'着用', statView:'プレビュー', statsToday:'今日', statsWears:'着用回数', statsEmpty:'まだ記録がありません。時計を着用するか、コレクションでプレビューを開いてみてください。',
         navBrands:'ブランド', navShowcase:'ショーケース', navVault:'マイリスト', careBtn:'管理', tabCareGuide:'お手入れガイド', ariaSheetCare:'管理シート', ariaFav:'お気に入りに追加', ariaUnfav:'お気に入りから削除',
-        hdrBrandsSub:'BRAND COLLECTION', hdrSearchSub:'SEARCH', hdrVaultSub:'VAULT · FAVORITES · RECENT · STATS',
+        hdrBrandsSub:'ブランド コレクション', hdrSearchSub:'検索', hdrVaultSub:'保管庫 · お気に入り · 最近 · 統計',
         bhomeTitle:'ブランド', bhomeCount:'{b} ブランド · {m} モデル', bhomeLead:'主要ブランドを一覧で。ブランドを押すとライン別の全モデルが開き、実動作モデルはそのままショーケースで開きます。',
         catAll:'すべて', catDiver:'ダイバー', catGmt:'GMT・トラベル', catChrono:'クロノグラフ', catDress:'ドレス・クラシック', catGps:'GPS・ソーラー', catSport:'スポーツ', catPilot:'パイロット・アビエーション',
         modelsUnit:'{n} モデル', moreBtn:'もっと見る', lessBtn:'閉じる', liveTag:'実動作', liveFree:'無料', catalogTag:'詳細',
@@ -4965,7 +4965,7 @@
 
     /* ══ v26: 시연 단계 캡션 60개 KO/EN/JA · 단계 상태 · 모드 · 도시명 번역 ══ */
     const CAPS = {"en": {"gps": ["Step 1: In TME (or UTC) mode with the crown at 0, press and hold B (2 o’clock) for 2 seconds or more. The second hand moves to RX-GPS (1–2 o’clock, 46.5° = 7.75 s). Release to start reception.", "Step 2: Receives location (latitude/longitude) and time from 4 or more GPS satellites for 30 seconds to 2 minutes. The second hand stays at RX-GPS during reception.", "Step 3: When reception finishes, the second hand points to the newly set time zone (e.g. TYO = 21 s, 126°), then returns to showing seconds."], "rxtime": ["Step 1: In TME (or UTC) with the crown at 0, press and hold A (4 o’clock) for 2 seconds or more. The second hand moves to RX-TME (10–11 o’clock, 312° = −48°, 52 s).", "Step 2: In about 3–30 seconds it receives time and date; the second hand points to the result OK (17.6°, just right of 12), then returns to showing seconds."], "leap": ["Step 1: In TME (or UTC) with the crown at 0, hold A (4 o’clock) for 7 seconds or more. The second hand points to RX-TME (312°) and makes one more full turn.", "Step 2: When the second hand completes a turn and points to RX-TME (312°) again, release. Leap-second reception begins (about 36 s – 13 min).", "Step 3: When reception finishes, the second hand points to the result OK (17.6°), then returns to showing seconds."], "swap": ["Step 1: In TME (or LLI) with the crown at 0, briefly press A and B together once. A confirmation tone sounds and the time switches.", "Step 2: The main hour/minute hands and the 6 o’clock dual time cross-rotate to swap home and local time. The date and weekday also change to the new home time."], "world": ["Step 1: In TME (or LLI) mode, pull the crown to position 2. The second hand points to the current home city code (TYO, 21 s = 126°) and the 9 o’clock hand shows the DST setting.", "Step 2: Turn the crown to the desired city code (e.g. LON = 0 s, PAR = 2 s, NYC = 50 s). Press B to switch to local time-zone setting.", "Step 3: Push the crown back to position 0. The selected city’s time is applied and the second hand returns to showing seconds."], "setmode": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with SET.", "Step 2: Pull the crown to position 2; the second hand stops.", "Step 3: Press and hold A (4 o’clock) for 2 seconds or more; the minute hand moves slightly and time/calendar adjustment mode begins.", "Step 4: Each press of A cycles the target: hour·minute → date → year·month → weekday. Turn the crown to adjust (year·month is shown by the second hand) and push the crown in to 0 on the time signal.", "Step 5: Return the mode to TME; the second hand resumes showing seconds and you are done."], "dst": ["Step 1: In TME (or LLI) mode, pull the crown to position 2. The 9 o’clock function hand shows the home DST setting: ON = 210.5° (about 7 o’clock), OFF = 147° (about 5 o’clock).", "Step 2: Each press of A (4 o’clock) toggles DST ON/OFF. When ON, home time advances by 1 hour.", "Step 3: Press B (2 o’clock) to switch the target to local time (the minute hand moves slightly); use A to toggle local DST separately.", "Step 4: Push the crown back to position 0 to return to the time with the DST setting applied."], "utc": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with UTC.", "Step 2: Push the crown to position 0; the 6 o’clock dual time always shows UTC in 24-hour format. Home time, date and weekday stay unchanged."], "chrono": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with CHR.", "Step 2: Push the crown to position 0; the chronograph hands point to 0.00 s. (Pulling the crown stops and resets the measurement.)", "Step 3: Press B (2 o’clock) to start/stop! The main second hand shows chrono seconds and the 6 o’clock dual time shows chrono minutes·hours.", "Step 4: Press B again to stop. Only while stopped does the 9 o’clock function hand show 1/20 seconds (e.g. 0.35 s = 126°).", "Step 5: After stopping, press A (4 o’clock) to reset all chrono hands to 0.00."], "alarm": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with ALM.", "Step 2: Push the crown to position 0; the 6 o’clock dial shows the current alarm time (07:00) in 24-hour format.", "Step 3: Press A (4 o’clock); the second hand points to the current alarm setting: ON = 234° (39 s), OFF = 216° (36 s). After 10 seconds it returns to showing seconds automatically.", "Step 4: Pull the crown to position 2 and press A to toggle ALM ON/OFF. Turn the crown to set the alarm time, return the mode to TME and push the crown to position 0."], "almtest": ["Step 1: Pull the crown to position 1 to align the 3 o’clock mode hand with ALM, then push the crown to position 0.", "Step 2: Press and hold B (2 o’clock) for 2 seconds or more; the alarm monitor sounds so you can preview the chime.", "Step 3: Return the mode to TME to go back to the current time display."], "battery": ["Step 1: In TME (or UTC) with the crown at 0, briefly press B (2 o’clock) once. The 9 o’clock function hand points to charge Lv.4 (10.5°, full) and the second hand to the home city code (TYO = 21 s, 126°).", "Step 2: The levels are Lv.4 = 10.5° · Lv.3 = 35.5° · Lv.2 = 60° · Lv.1 = 84° · Lv.0 = 108.5°. Press B again or wait 10 seconds to return to showing seconds automatically."], "lli": ["Step 1: Pull the crown to position 1; the second hand stops at 30 seconds. Turn the crown to align the 3 o’clock mode hand with LLI.", "Step 2: Push the crown to position 0; the 9 o’clock function hand points to the current charge level (power-reserve level).", "Step 3: Press B (2 o’clock); the second hand points to the light-generation level, from Lv.0 = 0° (12 o’clock) to Lv.6 = 180° (6 o’clock) in 30° steps, e.g. Lv.5 = 150° (5 o’clock). Returns automatically after 30 seconds."], "rxres": ["Step 1: In TME (or UTC) mode with the crown at 0, press A (4 o’clock) once; the second hand points to the last reception result. OK = 17.6° (just right of 12), NO = 342.1° (just left of 12).", "Step 2: The result is kept for the last 6 days, after which it shows NO. Press A again or wait 10 seconds to return to showing seconds automatically."], "refpos": ["Step 1: In CHR mode, pull the crown to position 2; the second hand, function hand and dual time move to the 0 position and stop. Then hold A (4 o’clock); all hands and the date move to the current home position.", "Step 2: If the home position is correct, push the crown to position 0 and return to TME. If not, use A to select the target (function hand·date → dual time → hour·minute → second) and correct it with the crown."], "allreset": ["Step 1: In CHR mode with the crown at position 2, press and hold A and B together for 4 seconds or more, then release.", "Step 2: On release, the alarm sounds and everything moves to the home position and resets — calendar: leap year January (second hand 5 s = 30°), world time: LON, reception result: NO, DST: OFF, alarm: OFF·0:00.", "Step 3: After the reset the watch enters home-position correction mode. Use A to choose the target, correct the home position with the crown, then set the world time again."], "autorx": ["Step 1 (auto): When all of these match, it receives by itself without any touch — ① no satellite signal for 6 days or more ② strong direct sunlight on the dial for 20 seconds or more ③ crown at 0 and mode TME (or UTC) ④ home time 06:00–18:00 ⑤ the second hand is not in 2-second tick.", "Step 2 (auto): The second hand moves to RX-TME (312°) and receives the time automatically. It stays there during reception.", "Step 3 (auto): When reception ends, the second hand briefly points to OK (17.6°), then returns to showing seconds. To turn off auto reception, set a mode other than TME·UTC."], "powersave": ["Step 1 (auto): If the dial stays dark for a long time, the hour, minute and second hands stop automatically. The internal circuit keeps running so the time and calendar stay accurate, and the alarm does not sound in this state.", "Step 2: Even with the hands stopped, time keeps passing. Power save does not operate while the crown is pulled to position 1 or 2.", "Step 3: When light starts generating power or a button is pressed, power save is released and the hands immediately return to the current time."], "chgwarn": ["Step 1 (auto): When the battery is nearly empty, the second hand moves one step every 2 seconds (2-second tick). The time and date remain accurate.", "Step 2: In this state satellite reception and position acquisition are unavailable; only charge check, world-time setting, manual time setting and all reset work. Charge right away in direct sunlight.", "Step 3: After 5 days without charging it stops completely. If more than 30 days pass after stopping, over-discharge protection prevents charging, so keep it in a place with light."], "rollover": ["Step 1: Pull the crown to position 1 to align the 3 o’clock mode hand with SET, then pull the crown to position 2; the second hand stops.", "Step 2: Holding B (2 o’clock) for 2 seconds or more shows the leap-year setting with the second·minute hands; holding for 7 seconds or more makes the second hand point to the current rollover number (0–5). In 2026 it is generation 1 (2019-07-04 – 2038-11-21).", "Step 3: The rollover number is normally updated automatically, so you do not need to check it in daily use. Return the mode to TME and push the crown to position 0 to finish."]}, "ja": {"gps": ["ステップ1：TME（またはUTC）モード・リューズ0段でBボタン（2時）を2秒以上長押しすると、秒針がRX-GPS（1〜2時、46.5°＝7.75秒）へ移動します。離すと受信が始まります。", "ステップ2：GPS衛星4機以上から位置（緯度・経度）と時刻を30秒〜2分間受信します。受信中は秒針がRX-GPSに留まります。", "ステップ3：受信が終わると秒針が新しく設定されたタイムゾーン（例：TYO＝21秒、126°）を指し、その後、秒表示に戻ります。"], "rxtime": ["ステップ1：TME（またはUTC）・リューズ0段でAボタン（4時）を2秒以上長押しすると、秒針がRX-TME（10〜11時、312°＝−48°、52秒）へ移動します。", "ステップ2：約3〜30秒で時刻・カレンダーを受信し、秒針が結果OK（17.6°＝12時のすぐ右）を指してから秒表示に戻ります。"], "leap": ["ステップ1：TME（またはUTC）・リューズ0段でAボタン（4時）を7秒以上長押しします。秒針がRX-TME（312°）を指した後、もう一周回転します。", "ステップ2：秒針が一周して再びRX-TME（312°）を指したら離します。うるう秒の受信が始まります（約36秒〜13分）。", "ステップ3：受信が終わると秒針が結果OK（17.6°）を指してから秒表示に戻ります。"], "swap": ["ステップ1：TME（またはLLI）・リューズ0段でA・Bボタンを同時に1回短く押します。確認音とともに時刻が切り替わります。", "ステップ2：メインの時・分針と6時のデュアルタイムが交差回転し、ホーム・ローカルの時刻が入れ替わります。日付・曜日も新しいホームタイム基準に変わります。"], "world": ["ステップ1：TME（またはLLI）モードでリューズを2段まで引くと、秒針が現在のホーム都市コード（TYO、21秒＝126°）を指し、9時針はサマータイム設定を示します。", "ステップ2：リューズを回して目的の都市コードに合わせます（例：LON＝0秒、PAR＝2秒、NYC＝50秒）。Bボタンを押すとローカルタイムゾーン設定に切り替わります。", "ステップ3：リューズを0段に押し戻すと、選んだ都市の時刻が適用され、秒針が秒表示に戻ります。"], "setmode": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をSETに合わせます。", "ステップ2：リューズを2段まで引くと秒針が止まります。", "ステップ3：Aボタン（4時）を2秒以上押し続けると分針がわずかに動き、時刻・カレンダー補正モードになります。", "ステップ4：Aボタンを押すたびに対象が時・分 → 日付 → 年・月 → 曜日 の順に変わります。リューズで合わせ（年・月は秒針で表示）、時報に合わせてリューズを0段に戻します。", "ステップ5：モードをTMEに戻すと秒針が秒表示に戻り、完了です。"], "dst": ["ステップ1：TME（またはLLI）モードでリューズを2段引くと、9時の機能針がホームタイムのサマータイム（DST）設定を示します。ON＝210.5°（約7時）、OFF＝147°（約5時）。", "ステップ2：Aボタン（4時）を押すたびにDST ON/OFFが切り替わります。ONならホームタイムの時刻が＋1時間になります。", "ステップ3：Bボタン（2時）を押すと対象がローカルタイムに変わり（分針がわずかに動く）、AボタンでローカルのDSTを個別に切り替えます。", "ステップ4：リューズを0段に戻すと、サマータイム設定が反映された時刻に戻ります。"], "utc": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をUTCに合わせます。", "ステップ2：リューズを0段に戻すと、6時のデュアルタイムは常にUTC時刻を24時間表示します。ホームタイム・日付・曜日はそのままです。"], "chrono": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をCHRに合わせます。", "ステップ2：リューズを0段に戻すと、クロノグラフ針が0.00秒を指します。（リューズを引くと計測は停止・リセットされます。）", "ステップ3：Bボタン（2時）でスタート／ストップ！メイン秒針はクロノ秒、6時のデュアルタイムはクロノ分・時を表示します。", "ステップ4：Bボタンをもう一度押すと停止します。停止中のみ9時の機能針が1/20秒を表示します（例：0.35秒＝126°）。", "ステップ5：停止後にAボタン（4時）を押すと、すべてのクロノ針が0.00にリセットされます。"], "alarm": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をALMに合わせます。", "ステップ2：リューズを0段に戻すと、6時ダイヤルが現在のアラーム時刻（07:00）を24時間形式で示します。", "ステップ3：Aボタン（4時）を押すと、秒針が現在のアラーム設定を指します。ON＝234°（39秒）、OFF＝216°（36秒）。10秒後に自動で秒表示に戻ります。", "ステップ4：リューズを2段引いてAボタンを押すとALM ON/OFFが切り替わります。リューズを回してアラーム時刻を合わせ、TMEモードに戻してリューズを0段に戻します。"], "almtest": ["ステップ1：リューズを1段引いて3時のモード針をALMに合わせ、リューズを0段に戻します。", "ステップ2：Bボタン（2時）を2秒以上長押しするとアラームモニター音が鳴り、ベルの音を事前に聞けます。", "ステップ3：モードをTMEに戻すと現在時刻の表示に戻ります。"], "battery": ["ステップ1：TME（またはUTC）・リューズ0段でBボタン（2時）を短く1回押すと、9時の機能針が残量Lv.4（10.5°、満充電）を、秒針がホーム都市コード（TYO＝21秒、126°）を指します。", "ステップ2：残量目盛りはLv.4＝10.5°・Lv.3＝35.5°・Lv.2＝60°・Lv.1＝84°・Lv.0＝108.5°です。Bをもう一度押すか10秒後に自動で秒表示に戻ります。"], "lli": ["ステップ1：リューズを1段引くと秒針が30秒で止まります。リューズを回して3時のモード針をLLIに合わせます。", "ステップ2：リューズを0段に戻すと、9時の機能針が現在の充電残量（パワーリザーブレベル）を指します。", "ステップ3：Bボタン（2時）を押すと、秒針が発電量レベルを指します。Lv.0＝0°（12時）からLv.6＝180°（6時）まで30°間隔、例：Lv.5＝150°（5時方向）。30秒後に自動復帰。"], "rxres": ["ステップ1：TME（またはUTC）モード・リューズ0段でAボタン（4時）を1回押すと、秒針が直前の受信結果を指します。OK＝17.6°（12時のすぐ右）、NO＝342.1°（12時のすぐ左）。", "ステップ2：結果は直近6日間保持され、その後はNOを指します。Aをもう一度押すか10秒後に自動で秒表示に戻ります。"], "refpos": ["ステップ1：CHRモードでリューズを2段引くと、秒針・機能針・デュアルタイムが0位置へ移動して止まります。続いてAボタン（4時）を長押しすると、すべての針と日付が現在の基準位置へ移動します。", "ステップ2：基準位置が合っていればリューズを0段に戻し、TMEに戻ります。ずれていればAボタンで対象（機能針・日付 → デュアルタイム → 時・分針 → 秒針）を選び、リューズで補正します。"], "allreset": ["ステップ1：CHRモードでリューズを2段引いた状態で、A・Bボタンを同時に4秒以上押してから離します。", "ステップ2：離すとアラーム音とともに基準位置へ移動し初期化されます — カレンダー：閏年1月（秒針5秒＝30°）、世界時：LON、受信結果：NO、DST：OFF、アラーム：OFF・0:00。", "ステップ3：初期化後は基準位置補正モードになります。Aボタンで対象を選び、リューズで基準位置を補正してから、続けて世界時（ワールドタイム）を再設定します。"], "autorx": ["ステップ1（自動）：次の条件がすべて揃うと、手を触れなくても自動で受信します — ①6日以上衛星信号を受けていない ②ダイヤルに強い直射日光が20秒以上当たっている ③リューズ0段・モードTME（またはUTC）④ホームタイムが06:00〜18:00 ⑤秒針が2秒運針でない。", "ステップ2（自動）：秒針がRX-TME（312°）へ移動し、時刻を自動受信します。受信中は秒針がその位置に留まります。", "ステップ3（自動）：受信が終わると秒針がOK（17.6°）をしばらく指してから秒表示に戻ります。自動受信を止めたいときは、モードをTME・UTC以外にします。"], "powersave": ["ステップ1（自動）：ダイヤルに長く光が当たらないと、時・分・秒針が自動で止まります。内部回路は動き続けるため時刻・カレンダーは正確に保たれ、この状態ではアラームも鳴りません。", "ステップ2：針が止まっていても時刻は進み続けています。リューズを1・2段に引くとパワーセーブは働きません。", "ステップ3：光を受けて発電が始まるかボタンを押すと、パワーセーブが解除され、針は現在時刻へすぐに戻ります。"], "chgwarn": ["ステップ1（自動）：電池がほぼ空になると、秒針が2秒ごとに1目盛りずつ動きます（2秒運針）。時刻・日付の表示は正確なままです。", "ステップ2：この状態では衛星受信・位置取得などは使えず、発電量確認・世界時設定・手動時刻合わせ・オールリセットだけが可能です。直射日光ですぐに充電してください。", "ステップ3：充電せずに5日経つと完全に止まります。止まってから30日を超えると過放電防止で充電できなくなるため、光の当たる場所に置いてください。"], "rollover": ["ステップ1：リューズを1段引いて3時のモード針をSETに合わせた後、リューズを2段まで引くと秒針が止まります。", "ステップ2：Bボタン（2時）を2秒以上押すと秒針・分針が閏年設定を、続けて7秒以上押すと秒針が現在のロールオーバー番号（0〜5）を指します。2026年現在は第1世代（2019-07-04〜2038-11-21）です。", "ステップ3：ロールオーバー番号は通常自動で更新されるため、普段見る必要はありません。モードをTMEに戻し、リューズを0段に戻して終わりです。"]}};
-    const STEP_ST = {"gps": ["holdB", "receiving", "done"], "rxtime": ["holdA", "done"], "leap": ["holdA7", "receiving", "done"], "swap": ["pressAB", "swapping"], "world": ["crown2", "selectCity", "crownPush"], "setmode": ["crown1", "crown2", "holdA", "selectTarget", "done"], "dst": ["crown2", "dstToggle", "pressB", "crownPush"], "utc": ["crown1", "crownPush"], "chrono": ["crown1", "crownPush", "pressB", "stopped", "reset"], "alarm": ["crown1", "crownPush", "pressA", "almToggle"], "almtest": ["crownPush", "holdB", "done"], "battery": ["pressB", "levelCheck"], "lli": ["crown1", "crownPush", "pressB"], "rxres": ["pressA", "done"], "refpos": ["crown2", "crownPush"], "allreset": ["holdAB", "done", "homePos"], "autorx": ["auto", "receiving", "done"], "powersave": ["auto", "sleeping", "waking"], "chgwarn": ["lowBattery", "tick", "needCharge"], "rollover": ["crown2", "pressB", "done"]};
+    const STEP_ST = {"gps": ["holdB", "receiving", "done"], "rxtime": ["holdA", "done"], "leap": ["holdA7", "receiving", "done"], "swap": ["pressAB", "swapping"], "world": ["crown2", "selectCity", "crownPush"], "setmode": ["crown1", "crown2", "holdA", "selectTarget", "done"], "dst": ["crown2", "dstToggle", "pressB", "crownPush"], "utc": ["crown1", "crownPush"], "chrono": ["crown1", "crownPush", "pressB", "stopped", "reset"], "alarm": ["crown1", "crownPush", "pressA", "almToggle"], "almtest": ["crown1", "holdB", "done"], "battery": ["pressB", "levelCheck"], "lli": ["crown1", "crownPush", "pressB"], "rxres": ["pressA", "done"], "refpos": ["crown2", "crownPush"], "allreset": ["holdAB", "done", "homePos"], "autorx": ["auto", "receiving", "done"], "powersave": ["auto", "sleeping", "waking"], "chgwarn": ["lowBattery", "tick", "needCharge"], "rollover": ["crown1", "pressB", "done"]};
     const ST_I18N = {"ko": {"holdB": "B 2초 길게 누르기", "holdA": "A 2초 길게 누르기", "holdA7": "A 7초 길게 누르기", "receiving": "위성 신호 수신 중", "done": "완료", "pressAB": "A+B 동시에 짧게", "swapping": "홈·로컬 교체 중", "crown2": "용두 2단 뽑기", "selectCity": "도시 선택 중", "crownPush": "용두 0단으로 넣기", "crown1": "용두 1단 뽑기", "selectTarget": "보정 대상 선택", "dstToggle": "DST 전환", "pressB": "B 버튼 누르기", "pressA": "A 버튼 누르기", "stopped": "계측 정지", "reset": "크로노 리셋", "almToggle": "알람 ON/OFF", "levelCheck": "잔량 확인 중", "holdAB": "A+B 4초 길게 누르기", "homePos": "기준 위치 보정", "auto": "자동 동작", "sleeping": "파워 세이브 동작", "waking": "시각 표시 복귀", "lowBattery": "충전 경고", "tick": "2초 운침 중", "needCharge": "충전 필요"}, "en": {"holdB": "Hold B for 2 s", "holdA": "Hold A for 2 s", "holdA7": "Hold A for 7 s", "receiving": "Receiving satellite signal", "done": "Complete", "pressAB": "Press A+B together", "swapping": "Swapping home/local", "crown2": "Pull crown to 2", "selectCity": "Selecting city", "crownPush": "Push crown in", "crown1": "Pull crown to 1", "selectTarget": "Selecting target", "dstToggle": "Toggling DST", "pressB": "Press B", "pressA": "Press A", "stopped": "Measurement stopped", "reset": "Chrono reset", "almToggle": "Alarm ON/OFF", "levelCheck": "Checking battery level", "holdAB": "Hold A+B for 4 s", "homePos": "Home-position adjustment", "auto": "Automatic", "sleeping": "Power save active", "waking": "Returning to time", "lowBattery": "Charge warning", "tick": "2-second tick", "needCharge": "Charging needed"}, "ja": {"holdB": "Bを2秒長押し", "holdA": "Aを2秒長押し", "holdA7": "Aを7秒長押し", "receiving": "衛星信号を受信中", "done": "完了", "pressAB": "A+Bを同時に短押し", "swapping": "ホーム・ローカル入替中", "crown2": "リューズを2段引き", "selectCity": "都市を選択中", "crownPush": "リューズを0段に戻す", "crown1": "リューズを1段引き", "selectTarget": "補正対象を選択", "dstToggle": "DST切替", "pressB": "Bを押す", "pressA": "Aを押す", "stopped": "計測停止", "reset": "クロノリセット", "almToggle": "アラーム ON/OFF", "levelCheck": "残量確認中", "holdAB": "A+Bを4秒長押し", "homePos": "基準位置補正", "auto": "自動動作", "sleeping": "パワーセーブ作動", "waking": "時刻表示へ復帰", "lowBattery": "充電警告", "tick": "2秒運針中", "needCharge": "充電必要"}};
     const MODE_I18N = {"en": {"7초 유지": "Hold 7 s", "SET 준비": "SET Ready", "SET 2단": "SET 2nd", "SET 보정": "SET Adjust", "SET 대상 선택": "SET Select", "DST 확인": "DST Check", "DST 전환": "DST Toggle", "DST 로컬": "DST Local", "UTC 준비": "UTC Ready", "CHR 준비": "CHR Ready", "CHR 계측": "CHR Running", "CHR 정지": "CHR Stopped", "CHR 리셋": "CHR Reset", "ALM 준비": "ALM Ready", "ALM 확인": "ALM Check", "ALM 상태": "ALM Status", "ALM 설정": "ALM Set", "LLI 준비": "LLI Ready", "TME · 복귀": "TME · Return", "RESET 완료": "RESET Done", "REF POS 보정": "REF POS Adjust", "AUTO RX 대기": "AUTO RX Standby", "TME 복귀": "TME Return", "2초 운침": "2 s Tick", "충전 필요": "Charge Needed", "롤오버 확인": "Rollover Check"}, "ja": {"7초 유지": "7秒長押し", "SET 준비": "SET 準備", "SET 2단": "SET 2段", "SET 보정": "SET 補正", "SET 대상 선택": "SET 対象選択", "DST 확인": "DST 確認", "DST 전환": "DST 切替", "DST 로컬": "DST ローカル", "UTC 준비": "UTC 準備", "CHR 준비": "CHR 準備", "CHR 계측": "CHR 計測", "CHR 정지": "CHR 停止", "CHR 리셋": "CHR リセット", "ALM 준비": "ALM 準備", "ALM 확인": "ALM 確認", "ALM 상태": "ALM 状態", "ALM 설정": "ALM 設定", "LLI 준비": "LLI 準備", "TME · 복귀": "TME · 復帰", "RESET 완료": "RESET 完了", "REF POS 보정": "REF POS 補正", "AUTO RX 대기": "AUTO RX 待機", "TME 복귀": "TME 復帰", "2초 운침": "2秒運針", "충전 필요": "充電必要", "롤오버 확인": "ロールオーバー確認"}};
     const CITY_EN = {"런던": "London", "파리": "Paris", "아테네": "Athens", "리야드": "Riyadh", "테헤란": "Tehran", "두바이": "Dubai", "카불": "Kabul", "카라치": "Karachi", "델리": "Delhi", "카트만두": "Kathmandu", "다카": "Dhaka", "양곤": "Yangon", "방콕": "Bangkok", "베이징·홍콩": "Beijing · Hong Kong", "평양": "Pyongyang", "유클라": "Eucla", "도쿄(서울)": "Tokyo (Seoul)", "애들레이드": "Adelaide", "시드니": "Sydney", "로드하우섬": "Lord Howe Island", "누메아": "Nouméa", "오클랜드": "Auckland", "채템제도": "Chatham Islands", "누쿠알로파": "Nuku'alofa", "키리티마티": "Kiritimati", "베이커섬": "Baker Island", "미드웨이": "Midway", "호놀룰루": "Honolulu", "마르키즈제도": "Marquesas Islands", "앵커리지": "Anchorage", "로스앤젤레스": "Los Angeles", "덴버": "Denver", "시카고": "Chicago", "뉴욕": "New York", "마나우스": "Manaus", "세인트존스": "St. John's", "리우데자네이루": "Rio de Janeiro", "페르난두지노로냐": "Fernando de Noronha", "아조레스": "Azores", "서울/도쿄": "Seoul/Tokyo"};
@@ -5493,8 +5493,7 @@
       const on = { A: false, B: false, C: false };
       [hwLit, hwPress].forEach((w) => {
         if (!w) return;
-        if (w === 'AB') { on.A = true; on.B = true; return; }
-        if (on[w] !== undefined) on[w] = true;
+        for (const ch of String(w)) if (on[ch] !== undefined) on[ch] = true;
       });
       if (hotA) hotA.classList.toggle('lit', on.A);
       if (hotB) hotB.classList.toggle('lit', on.B);
@@ -5715,7 +5714,7 @@
               cap: '2단계: 용두를 2단까지 빼면 초침이 멈춥니다.' },
             { hw: 'A', crown: 2, mode: 'SET 보정', s3: ANG.MODE_SET, s9day: true, dur: 1700,
               cap: '3단계: A버튼(4시)을 2초 이상 누르고 있으면 분침이 살짝 움직이며 시각·달력 보정 모드가 됩니다.' },
-            { hw: 'A', crown: 2, mode: 'SET 대상 선택', s3: ANG.MODE_SET, s9day: true, dur: 1800,
+            { hw: 'AC', crown: 2, mode: 'SET 대상 선택', s3: ANG.MODE_SET, s9day: true, dur: 1800,
               cap: '4단계: A버튼을 누를 때마다 대상이 시·분 → 날짜 → 연·월 → 요일 순으로 바뀝니다. 용두를 돌려 맞추고(연·월은 초침으로 표시) 시보에 맞춰 용두를 0단으로 넣습니다.' },
             { hw: null, crown: 0, mode: 'TME', s3: ANG.MODE_TME, sec: NOW_SEC_ANGLE, s9day: true, dur: 1400,
               cap: '5단계: 모드를 TME로 되돌리면 초침이 초 표시로 돌아오며 완료됩니다.' }
@@ -5729,9 +5728,9 @@
           steps: [
             { hw: 'C', crown: 2, mode: 'DST 확인', sec: 126, s3: ANG.MODE_TME, s9dst: true, dur: 1700,
               cap: '1단계: TME(또는 LLI) 모드에서 용두를 2단 빼면 9시 기능 바늘이 홈 타임의 서머타임(DST) 설정을 보여줍니다. ON = 210.5°(약 7시), OFF = 147°(약 5시).' },
-            { hw: 'A', crown: 2, mode: 'DST 전환', sec: 126, s3: ANG.MODE_TME, s9dst: true, action: 'dstToggle', dur: 1900,
+            { hw: 'AC', crown: 2, mode: 'DST 전환', sec: 126, s3: ANG.MODE_TME, s9dst: true, action: 'dstToggle', dur: 1900,
               cap: '2단계: A버튼(4시)을 누를 때마다 DST ON / OFF가 바뀝니다. ON이면 홈 타임 시각이 +1시간 됩니다.' },
-            { hw: 'B', crown: 2, mode: 'DST 로컬', sec: 126, s3: ANG.MODE_TME, s9dst: true, dur: 1600,
+            { hw: 'BC', crown: 2, mode: 'DST 로컬', sec: 126, s3: ANG.MODE_TME, s9dst: true, dur: 1600,
               cap: '3단계: B버튼(2시)을 누르면 대상이 로컬 타임으로 바뀌고(분침이 살짝 움직임), A버튼으로 로컬의 DST를 따로 켜고 끕니다.' },
             { hw: null, crown: 0, mode: 'TME', sec: NOW_SEC_ANGLE, s3: ANG.MODE_TME, s9day: true, dur: 1500,
               cap: '4단계: 용두를 0단으로 넣으면 서머타임 설정이 적용된 시각으로 돌아갑니다.' }
@@ -5781,7 +5780,7 @@
               cap: '2단계: 용두를 0단으로 넣으면 6시 다이얼이 현재 알람 시각(07:00)을 24시간 형식으로 보여줍니다.' },
             { hw: 'A', crown: 0, mode: 'ALM 상태', s3: ANG.MODE_ALM, s9day: true, s6h: 105, s6m: 0, secalm: true, dur: 1900,
               cap: '3단계: A버튼(4시)을 누르면 초침이 현재 알람 설정을 가리킵니다. ON = 234°(39초), OFF = 216°(36초). 10초 후 자동으로 초 표시로 돌아갑니다.' },
-            { hw: 'A', crown: 2, mode: 'ALM 설정', s3: ANG.MODE_ALM, sec: 126, s9day: true, s6h: 105, s6m: 0, action: 'almToggle', secalm: true, dur: 2000,
+            { hw: 'AC', crown: 2, mode: 'ALM 설정', s3: ANG.MODE_ALM, sec: 126, s9day: true, s6h: 105, s6m: 0, action: 'almToggle', secalm: true, dur: 2000,
               cap: '4단계: 용두를 2단 빼고 A버튼을 누르면 ALM ON / OFF가 바뀝니다. 용두를 돌려 알람 시각을 맞춘 뒤, TME 모드로 되돌리고 용두를 0단으로 넣습니다.' }
           ]
         },
@@ -5845,7 +5844,7 @@
           key: 'CHR+용두2단+A',
           desc: '모든 바늘 12시(0시)·기능침 0.0 정렬 검증',
           steps: [
-            { hw: 'C', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2300,
+            { hw: 'AC', crown: 2, mode: 'REF POS', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2300,
               cap: '1단계: CHR 모드에서 용두를 2단 빼면 초침·기능침·듀얼타임이 0 위치로 이동해 멈춥니다. 이어 A버튼(4시)을 길게 누르면 모든 바늘과 날짜가 현재 기준 위치로 이동합니다.' },
             { hw: null, crown: 0, mode: 'TME · 복귀', s3: ANG.MODE_TME, s9day: true, dur: 1600,
               cap: '2단계: 기준 위치가 맞으면 용두를 0단으로 넣고 TME로 돌아갑니다. 틀리면 A버튼으로 대상(기능침·날짜 → 듀얼타임 → 시·분침 → 초침)을 골라 용두로 보정합니다.' }
@@ -5857,7 +5856,7 @@
           key: 'CHR+용두2단+AB 4초',
           desc: '모든 설정 초기화 후 기준 위치 보정 모드로 진입',
           steps: [
-            { hw: 'AB', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
+            { hw: 'ABC', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
               cap: '1단계: CHR 모드에서 용두를 2단 뺀 상태에서 A·B 버튼을 동시에 4초 이상 누른 뒤 뗍니다.' },
             { hw: null, crown: 2, mode: 'RESET 완료', mh: 0, mm: 0, sec: 30, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
               cap: '2단계: 떼면 알람음과 함께 기준 위치로 이동·초기화됩니다 — 달력: 윤년 1월(초침 5초=30°), 세계시: LON, 수신 결과: NO, DST: OFF, 알람: OFF·0:00.' },
@@ -7278,13 +7277,13 @@
     const SPB_I18N = {
       ko: {
         liveTitle: 'SPB143 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
-        heroStatus: 'DIVER 200M · 70H', crown0: '용두 0단 (잠금)', crown1: '용두 1단 (날짜)', crown2: '용두 2단 (시각)',
+        heroStatus: '다이버 200M · 70시간', crown0: '용두 0단 (잠금)', crown1: '용두 1단 (날짜)', crown2: '용두 2단 (시각)',
         crownS0: '0단 · 잠금', crownS1: '1단 · 날짜 조정', crownS2: '2단 · 시각 조정', crownS0Wind: '0단 · 수동 감기', crown0Unlocked: '용두 0단 (풀림)',
         turnUnit: '바퀴', crownUnlocked: '잠금을 풀었습니다 — 0단에서 시계 방향으로 돌리면 수동 감기, 한 번 더 누르면 1단 날짜입니다.', crownLocked: '용두를 0단까지 잠갔습니다 (200m 방수 유지).',
         dateDanger: '지금은 밤 9시~새벽 1시(21:00~01:00) 사이입니다 — 이 시간에 날짜를 바꾸면 날짜가 넘어가지 않을 수 있어요. 2단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 날짜를 맞추세요.',
         elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 핍 정렬',
-        soundOn: '소리 ON', soundOff: '소리 OFF', crown0Locked: '용두 0단에서는 회전해도 시각·날짜가 바뀌지 않습니다. 1·2단으로 뽑거나, 0단에서 태엽을 감을 수 있습니다.',
-        demoWord: 'Demo', modeAuto: '6R35 · AUTO',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', crown0Locked: '용두 0단에서는 회전해도 시각·날짜가 바뀌지 않습니다. 1·2단으로 뽑거나, 0단에서 태엽을 감을 수 있습니다.',
+        demoWord: '시연', modeAuto: '6R35 · 오토', modeBadgeSet: '용두 · 시각', modeBadgeDate: '용두 · 날짜', modeBadgeWind: '용두 · 감기', livePill: '실시간',
         monthFmt: (m, d) => `${m}월 ${d}일`,
         featN: { spbElapsed: '경과시간 측정', spbZero: '베젤 12시 정렬', spbDate: '용두 1단 · 날짜 조정', spbTime: '용두 2단 · 시각 조정', spbWind: '0단 · 수동 태엽 감기', spbLume: 'LumiBrite 야광', spbCrown0: '스크류다운 용두 잠금' },
         featX: {
@@ -7317,19 +7316,15 @@
             '3단계: 기계식은 목표 시각보다 조금 뒤로 돌렸다가 다시 앞으로 돌려 정확히 맞춘 뒤, 시보에 맞춰 0단으로 밀어 넣고 시계 방향으로 잠급니다. 초침이 즉시 움직입니다.'
           ],
           spbWind: [
-            '1단계: 용두를 반시계 방향으로 돌려 잠금을 풀고 0단 상태에서, 용두를 시계 방향으로 천천히 돌려 태엽을 감습니다. 반시계 방향으로는 감기지 않습니다.',
-            '2단계: 멈춰 있던 시계는 손으로 20바퀴쯤 감으면 초침이 움직입니다. 끝까지 감으면 약 70시간 갑니다. 시계를 걸기 전에 날짜와 시각을 먼저 맞추세요.',
-            '3단계: 착용 중에는 손목 움직임으로 자동으로 감깁니다. 멈춰 있는 상태로 두지 말고, 하루 10시간 이상 착용하지 않을 때는 하루에 한 번쯤 태엽을 감아 정확도를 유지하세요.'
+            '1단계: 용두를 반시계 방향으로 돌려 잠금을 풀고 0단 상태에서 시계 방향으로 천천히 돌려 태엽을 감습니다. 멈춰 있던 시계는 약 20바퀴 감으면 초침이 움직이고, 끝까지 감으면 약 70시간 갑니다(반시계 방향으로는 감기지 않습니다). 날짜와 시각은 시계를 걸기 전에 먼저 맞추세요.'
           ],
           spbLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고 인덱스 12개의 LumiBrite 도료가 녹색으로 빛납니다.',
-            '2단계: 시·분침과 초침의 야광부, 베젤 12시 핍도 함께 빛납니다 — 어두운 물속에서도 시간과 경과 시간을 읽을 수 있습니다.',
-            '3단계: 약 500럭스 이상 빛에 10분쯤 충전하면 3~5시간 빛나고 서서히 어두워집니다. 무해한 축광 도료로 방사성 물질은 들어 있지 않습니다.'
+            '1단계: 야광을 켜면 다이얼이 어두워지고 인덱스 12개의 LumiBrite 도료가 녹색으로 빛납니다. 시·분침과 초침의 야광부, 베젤 12시 핍도 함께 빛납니다 — 어두운 물속에서도 시간과 경과 시간을 읽을 수 있습니다.',
+            '2단계: 야광을 끄면 원래 다이얼로 돌아옵니다. 약 500럭스 이상 빛에 10분쯤 충전하면 3~5시간 빛나고 서서히 어두워집니다. 무해한 축광 도료로 방사성 물질은 들어 있지 않습니다.'
           ],
           spbCrown0: [
-            '1단계: 용두 잠금을 풀 때는 반시계 방향으로 돌려 나사를 풉니다. 그다음 1·2단으로 뽑아 조작합니다. 젖은 상태나 물속에서는 용두를 조작하지 마세요.',
-            '2단계: 조작 후에는 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 돌려 끝까지 잠급니다. 힘으로 밀어 넣지 마세요 — 나사산이 상할 수 있습니다.',
-            '3단계: 200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 입수 전에는 용두 나사·베젤 회전·유리와 밴드 상태를 반드시 확인하세요.'
+            '1단계: 용두 잠금을 풀 때는 반시계 방향으로 돌려 나사를 풉니다. 이어서 1·2단으로 뽑아 조작합니다. 젖은 상태나 물속에서는 용두를 조작하지 마세요.',
+            '2단계: 조작 후에는 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 끝까지 잠급니다 — 200m 다이버 방수가 유효한 상태입니다. 힘으로 밀어 넣지 마세요(나사산이 상할 수 있습니다).'
           ]
         }
       },
@@ -7341,7 +7336,7 @@
         dateDanger: 'It is between 9 p.m. and 1 a.m. (21:00–01:00) — setting the date now may stop the date from changing on the next day. Move the time to a safe hour at position 2 first, then set the date.',
         elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · pip at 12',
         soundOn: 'Sound ON', soundOff: 'Sound OFF', crown0Locked: 'Turning the crown at position 0 changes neither the time nor the date. Pull it to position 1 or 2, or wind the mainspring at position 0.',
-        demoWord: 'Demo', modeAuto: '6R35 · AUTO',
+        demoWord: 'Demo', modeAuto: '6R35 · AUTO', modeBadgeSet: 'CROWN · SET', modeBadgeDate: 'CROWN · DATE', modeBadgeWind: 'CROWN · WIND', livePill: 'LIVE',
         monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
         featN: { spbElapsed: 'Elapsed-time measurement', spbZero: 'Align bezel to 12', spbDate: 'Crown 1 · Date setting', spbTime: 'Crown 2 · Time setting', spbWind: 'Position 0 · Manual winding', spbLume: 'LumiBrite lume', spbCrown0: 'Screw-down crown lock' },
         featX: {
@@ -7374,31 +7369,27 @@
             'Step 3: With a mechanical watch, turn the minute hand a little behind the desired time and advance it to the exact time. Push the crown back to position 0 on a time signal and lock it clockwise. The seconds hand starts immediately.'
           ],
           spbWind: [
-            'Step 1: Unscrew the crown counter-clockwise, then at position 0 turn the crown slowly clockwise to wind the mainspring. Turning it counter-clockwise will not wind it.',
-            'Step 2: A stopped watch starts with about 20 turns by hand. Fully wound, it runs about 70 hours. Set the date and time before wearing it.',
-            'Step 3: Worn on the wrist, the mainspring is wound automatically by arm movement. If you do not wear it more than 10 hours a day, wind it by hand at a fixed time each day to keep steady accuracy.'
+            'Step 1: Unscrew the crown counter-clockwise, then at position 0 turn it slowly clockwise to wind the mainspring. A stopped watch starts with about 20 turns; fully wound, it runs about 70 hours (counter-clockwise does not wind). Set the date and time before wearing it.'
           ],
           spbLume: [
-            'Step 1: Turn on Lume — the dial dims and the LumiBrite paint on the 12 indices glows green.',
-            'Step 2: The lume on the hour, minute and second hands and the bezel 12 o’clock pip glows too, so time and elapsed time stay readable in the dark.',
-            'Step 3: About 10 minutes of light above 500 lux charges it for 3–5 hours of glow that gradually fades. It is harmless luminous paint with no radioactive substances.'
+            'Step 1: Turn on Lume — the dial dims and the LumiBrite paint on the 12 indices glows green. The lume on the hour, minute and second hands and the bezel 12 o’clock pip glows too, so time and elapsed time stay readable in the dark.',
+            'Step 2: Turn off Lume to return to the normal dial. About 10 minutes of light above 500 lux charges it for 3–5 hours of glow that gradually fades. It is harmless luminous paint with no radioactive substances.'
           ],
           spbCrown0: [
             'Step 1: To unlock, turn the crown counter-clockwise to unscrew it, then pull it to position 1 or 2 to operate. Never operate the crown while wet or underwater.',
-            'Step 2: After operating, press the crown gently toward the case and turn it clockwise slowly until it stops. Do not push it in forcefully — the screw threads may be damaged.',
-            'Step 3: 200 m diver’s water resistance holds only while the crown is locked. Before diving, check the crown screw, that the bezel turns smoothly, and the glass and band for cracks.'
+            'Step 2: After operating, press the crown gently toward the case and turn it clockwise slowly until it stops — 200 m diver’s water resistance is now active. Do not push it in forcefully (the screw threads may be damaged).'
           ]
         }
       },
       ja: {
         liveTitle: 'SPB143 リアルタイム作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
-        heroStatus: 'DIVER 200M · 70H', crown0: 'リューズ 0段（ロック）', crown1: 'リューズ 1段（日付）', crown2: 'リューズ 2段（時刻）',
+        heroStatus: 'ダイバー 200M · 70時間', crown0: 'リューズ 0段（ロック）', crown1: 'リューズ 1段（日付）', crown2: 'リューズ 2段（時刻）',
         crownS0: '0段・ロック', crownS1: '1段・日付調整', crownS2: '2段・時刻調整', crownS0Wind: '0段・手巻き', crown0Unlocked: 'リューズ0段（解除）',
         turnUnit: '回転', crownUnlocked: 'ロックを解除しました — 0段で時計回りに回すと手巻き、もう一度押すと1段の日付です。', crownLocked: 'リューズを0段まで締めました（200m防水を維持）。',
         dateDanger: '今は午後9時〜午前1時（21:00〜01:00）の間です — この時間に日付を変えると、翌日に日付が変わらないことがあります。2段で時刻を安全な時間帯に移してから日付を合わせてください。',
         elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時ピップ一致',
-        soundOn: 'サウンド ON', soundOff: 'サウンド OFF', crown0Locked: 'リューズ0段では回しても時刻・日付は変わりません。1・2段に引くか、0段で手巻きができます。',
-        demoWord: 'デモ', modeAuto: '6R35 · AUTO',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', crown0Locked: 'リューズ0段では回しても時刻・日付は変わりません。1・2段に引くか、0段で手巻きができます。',
+        demoWord: 'デモ', modeAuto: '6R35 · オート', modeBadgeSet: 'リューズ・時刻', modeBadgeDate: 'リューズ・日付', modeBadgeWind: 'リューズ・手巻き', livePill: 'ライブ',
         monthFmt: (m, d) => `${m}月${d}日`,
         featN: { spbElapsed: '経過時間の計測', spbZero: 'ベゼル12時合わせ', spbDate: 'リューズ1段・日付合わせ', spbTime: 'リューズ2段・時刻合わせ', spbWind: '0段・手巻き', spbLume: 'ルミブライト夜光', spbCrown0: 'スクリューダウンリューズのロック' },
         featX: {
@@ -7431,26 +7422,22 @@
             'ステップ3：機械式は目標時刻より少し後ろに戻してから再び進めて正確に合わせ、時報に合わせて0段に押し込み時計回りに締めます。秒針がすぐに動き出します。'
           ],
           spbWind: [
-            'ステップ1：リューズを反時計回りに回してロックを外し、0段のまま時計回りにゆっくり回してゼンマイを巻きます。反時計回りでは巻けません。',
-            'ステップ2：止まっていた時計は手巻き約20回転で秒針が動き出します。最後まで巻くと約70時間動きます。腕に付ける前に日付と時刻を合わせてください。',
-            'ステップ3：装着中は腕の動きで自動的に巻かれます。1日10時間以上装着しない日は、毎日決まった時刻に手巻きして精度を保ってください。'
+            'ステップ1：リューズを反時計回りに回してロックを外し、0段のまま時計回りにゆっくり回してゼンマイを巻きます。止まっていた時計は約20回転で秒針が動き出し、最後まで巻くと約70時間動きます（反時計回りでは巻けません）。腕に付ける前に日付と時刻を合わせてください。'
           ],
           spbLume: [
-            'ステップ1：夜光をオンにするとダイヤルが暗くなり、12個のインデックスのルミブライトが緑色に光ります。',
-            'ステップ2：時・分・秒針の夜光部とベゼル12時のピップも光り、暗い水中でも時刻と経過時間が読めます。',
-            'ステップ3：約500ルクス以上の光で10分ほど充電すると3〜5時間発光し、徐々に暗くなります。放射性物質を含まない無害な蓄光塗料です。'
+            'ステップ1：夜光をオンにするとダイヤルが暗くなり、12個のインデックスのルミブライトが緑色に光ります。時・分・秒針の夜光部とベゼル12時のピップも光り、暗い水中でも時刻と経過時間が読めます。',
+            'ステップ2：夜光をオフにすると元のダイヤルに戻ります。約500ルクス以上の光で10分ほど充電すると3〜5時間発光し、徐々に暗くなります。放射性物質を含まない無害な蓄光塗料です。'
           ],
           spbCrown0: [
             'ステップ1：ロックを外すときはリューズを反時計回りに回してねじを緩めます。その後1・2段へ引いて操作します。濡れているときや水中ではリューズを操作しないでください。',
-            'ステップ2：操作後はケース側へ軽く押しながら時計回りにゆっくり回して最後まで締めます。力で押し込まないでください — ねじ山が傷むことがあります。',
-            'ステップ3：200mダイバー防水はリューズが締まっているときだけ保たれます。入水前にはリューズのねじ・ベゼルの回転・ガラスとバンドの状態を必ず確認してください。'
+            'ステップ2：操作後はケース側へ軽く押しながら時計回りにゆっくり最後まで締めます — 200mダイバー防水が有効になります。力で押し込まないでください（ねじ山が傷むことがあります）。'
           ]
         }
       }
     };
 
     /* 3핸즈 다이버 공통 기능 카탈로그 — Step 3 서브마리너도 같은 id/스텝 구조를 재사용 */
-    const SPB_FEATURES = {
+        const SPB_FEATURES = {
       sat: [
         { id: 'spbElapsed', key: 'Bezel CCW', steps: [
           { crown: 0, bezel: 0, lume: false, dur: 1700 },
@@ -7474,23 +7461,17 @@
           { crown: 0, timeBy: 0, dur: 1800 }
         ] },
         { id: 'spbWind', key: 'Winding', steps: [
-          { crown: 0, wind: true, dur: 2000 },
-          { crown: 0, wind: true, dur: 2200 },
           { crown: 0, wind: true, dur: 2400 }
+        ] },
+        { id: 'spbCrown0', key: 'Crown 0', steps: [
+          { crown: 1, locked: false, dur: 2000 },
+          { crown: 0, locked: true, dur: 2200 }
         ] }
       ],
       measure: [
         { id: 'spbLume', key: 'Lume', steps: [
           { lume: true, dur: 2200 },
-          { lume: true, dur: 2200 },
           { lume: false, dur: 1700 }
-        ] }
-      ],
-      status: [
-        { id: 'spbCrown0', key: 'Crown 0', steps: [
-          { crown: 0, dur: 2000 },
-          { crown: 0, dur: 2200 },
-          { crown: 0, dur: 2000 }
         ] }
       ]
     };
@@ -7624,7 +7605,7 @@
         const d = nowDate();
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? 'CROWN · SET' : (st.crownPos === 1 ? 'CROWN · DATE' : (st.locked ? T('modeAuto') : 'CROWN · WIND'));
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? T('modeBadgeSet') : (st.crownPos === 1 ? T('modeBadgeDate') : (st.locked ? T('modeAuto') : T('modeBadgeWind')));
         if (els.crownPill) els.crownPill.textContent = st.crownPos === 0 ? (st.locked ? T('crown0') : T('crown0Unlocked')) : T('crown' + st.crownPos);
         if (els.adjCrown) els.adjCrown.textContent = (st.crownPos === 0 ? (st.locked ? T('crownS0') : T('crownS0Wind')) : T('crownS' + st.crownPos)) + (st.crownPos === 0 && !st.locked && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
@@ -7839,6 +7820,8 @@
           st.crownPos = nx;
           if (nx > 0) st.locked = false;
         }
+        if (stp.locked === true) st.locked = true;
+        else if (stp.locked === false) st.locked = false;
         if (typeof stp.bezel === 'number') st.bezelClicks = mod120(stp.bezel);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
         if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
@@ -7886,9 +7869,9 @@
         setHot(null);
         { const se = document.getElementById('spbStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
+        demoStepPill.dataset.done = ''; setDemoPillText(T('livePill'));
         demoCaption.textContent = T('capIdle');
-        setLeftNote('LIVE', T('liveTitle'));
+        setLeftNote(T('livePill'), T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint();
       }
 
@@ -7903,8 +7886,8 @@
         } else {
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
-          setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
+          setLeftNote(T('livePill'), T('liveTitle'));
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : T('livePill'));
         }
         renderFeatGrid(); renderAdjust();
       }
@@ -7957,22 +7940,22 @@
     const SUB_I18N = {
       ko: {
         liveTitle: '서브마리너 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
-        heroStatus: '300M · 70H',
+        heroStatus: '300M 방수 · 70시간',
         crown0: '용두 0단 (잠금)', crown1: '용두 1단 (수동 감기)', crown2: '용두 2단 (날짜)', crown3: '용두 3단 (시각)',
         crownS0: '0단 · 잠금', crownS1: '1단 · 수동 감기', crownS2: '2단 · 날짜 조정', crownS3: '3단 · 시각 조정',
         elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 삼각형 정렬',
-        soundOn: '소리 ON', soundOff: '소리 OFF',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐',
         crown0Locked: '용두가 0단(잠금)입니다. 반시계 방향으로 풀어 1단에서 태엽을 감거나, 2·3단으로 뽑아 날짜·시각을 맞춥니다.',
         noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 1단에서 시계 방향으로 돌리세요.',
         noDateCCW: '날짜는 2단에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
         turnUnit: '바퀴',
-        demoWord: 'Demo', modeAuto: '3235 · AUTO',
+        demoWord: '시연', modeAuto: '3235 · 오토', modeBadgeSet: '용두 · 시각', modeBadgeDate: '용두 · 날짜', modeBadgeWind: '용두 · 감기', livePill: '실시간',
         monthFmt: (m, d) => `${m}월 ${d}일`,
         previewBadge: (n) => `Pro 미리보기 · ${n}초`,
         featN: {
           subElapsed: '경과시간 측정', subZero: '베젤 12시 정렬',
           subTime: '3단 · 시각 맞추기 (해킹)', subDate: '2단 · 날짜 맞추기',
-          subWind: '1단 · 수동 태엽 감기', subInitOrder: '처음 맞추는 순서 A→B→C',
+          subWind: '1단 · 수동 태엽 감기', subInitOrder: '처음 맞추는 순서 1) 감기 → 2) 시각 → 3) 날짜',
           subLume: '크로마라이트 야광', subCrown0: '트리플록 용두 풀기·잠금'
         },
         featX: {
@@ -7981,7 +7964,7 @@
           subTime: ['3단 · 초침 정지', '3단으로 뽑아 초침을 멈추고, 날짜가 바뀌는 순간을 자정으로 삼아 시각을 맞춥니다'],
           subDate: ['2단 · 시계 방향', '2단에서 시계 방향으로 돌려 날짜를 맞춥니다 (반대 방향은 효과 없음, 시계는 계속 작동)'],
           subWind: ['1단 · 시계 방향', '잠금을 풀고 1단에서 시계 방향으로 천천히 돌려 태엽을 감습니다 (최소 25바퀴)'],
-          subInitOrder: ['A 감기 → B 시각 → C 날짜', '처음 착용 전: 1단 수동 감기 → 자정 날짜 변화를 확인하며 시각 설정 → 날짜 설정'],
+          subInitOrder: ['1) 감기 → 2) 시각 → 3) 날짜', '처음 착용 전: 1단 수동 감기 → 자정 날짜 변화를 확인하며 시각 설정 → 날짜 설정'],
           subLume: ['크로마라이트', '인덱스·시·분·초침·베젤 12시 캡슐이 푸른빛으로 빛납니다'],
           subCrown0: ['반시계 풀기 · 시계 방향 잠금', '조작 후 1단으로 돌려 놓고 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다']
         },
@@ -8006,24 +7989,20 @@
             '3단계: 날짜를 맞춘 뒤 1단으로 돌려 넣고, 가볍게 누르며 시계 방향으로 잠급니다.'
           ],
           subWind: [
-            '1단계: 용두 나사를 반시계 방향으로 완전히 풀어 1단 상태로 둡니다. 이때 용두를 시계 방향으로 돌리면 태엽이 감기고, 반시계 방향으로는 감기지 않습니다.',
-            '2단계: 처음 착용하거나 멈춘 시계는 최소 25바퀴 이상 감아야 충분히 감립니다. 그 뒤로는 착용 중 손목 움직임(양방향 회전 로터)으로 자동으로 감깁니다.',
-            '3단계: 태엽을 끝까지 감으면 파워리저브는 약 70시간입니다. 감은 뒤 용두를 0단까지 잠그면 300m 방수가 유지됩니다.'
+            '1단계: 용두 나사를 반시계 방향으로 완전히 풀어 1단 상태로 둡니다. 이때 용두를 시계 방향으로 돌리면 태엽이 감기고, 반시계 방향으로는 감기지 않습니다. 처음 착용하거나 멈춘 시계는 최소 25바퀴 이상 감아야 충분히 감립니다. 끝까지 감으면 파워리저브는 약 70시간이고, 감은 뒤 용두를 0단까지 잠그면 300m 방수가 유지됩니다.'
           ],
           subInitOrder: [
-            'A. 먼저 1단에서 수동으로 태엽을 감습니다(시계 방향, 최소 25바퀴).',
-            'B. 3단으로 뽑아 시침을 12시로 옮겨 날짜가 넘어가는 순간을 확인하고(그 순간이 자정), 그 기준으로 시각을 맞춥니다.',
-            'C. 2단으로 돌려 시계 방향으로 날짜를 맞추고, 용두를 0단까지 잠급니다.'
+            '1) 감기: 먼저 1단에서 수동으로 태엽을 감습니다(시계 방향, 최소 25바퀴).',
+            '2) 시각: 3단으로 뽑아 시침을 12시로 옮겨 날짜가 넘어가는 순간을 확인하고(그 순간이 자정), 그 기준으로 시각을 맞춥니다.',
+            '3) 날짜: 2단으로 돌려 시계 방향으로 날짜를 맞추고, 용두를 0단까지 잠급니다.'
           ],
           subLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고, 인덱스(삼각형·원형·사각형)와 바늘의 크로마라이트 도료가 푸른빛으로 빛납니다.',
-            '2단계: 시침(메르세데스)·분침·초침의 야광부와, 베젤 12시 삼각형 안의 야광 캡슐까지 함께 빛나 어두운 물속에서도 시간과 경과 시간을 읽을 수 있습니다.',
-            '3단계: 크로마라이트는 빛을 저장했다가 어두워지면 서서히 푸르게 빛나는 도료(알루미늄·스트론튬·디스프로슘·유로퓸)입니다. Rolex에 따르면 최대 8시간까지 균일하게 빛납니다.'
+            '1단계: 야광을 켜면 다이얼이 어두워지고, 인덱스(삼각형·원형·사각형)와 바늘의 크로마라이트 도료가 푸른빛으로 빛납니다. 시침(메르세데스)·분침·초침의 야광부와, 베젤 12시 삼각형 안의 야광 캡슐까지 함께 빛나 어두운 물속에서도 시간과 경과 시간을 읽을 수 있습니다.',
+            '2단계: 야광을 끄면 원래 다이얼로 돌아옵니다. 크로마라이트는 빛을 저장했다가 어두워지면 서서히 푸르게 빛나는 도료(알루미늄·스트론튬·디스프로슘·유로퓸)입니다. Rolex에 따르면 최대 8시간까지 균일하게 빛납니다.'
           ],
           subCrown0: [
-            '1단계: 용두는 트리플록(Triplock) 3중 방수 시스템의 스크류다운 방식입니다. 잠금을 풀 때는 반시계 방향으로 나사를 풉니다. 물속에서는 절대 풀지 마세요.',
-            '2단계: 조작이 끝나면 용두를 1단으로 돌려 넣고, 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다.',
-            '3단계: 300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 세척 전에도 용두가 잠겨 있는지 먼저 확인합니다.'
+            '1단계: 용두는 트리플록(Triplock) 3중 방수 시스템의 스크류다운 방식입니다. 잠금을 풀 때는 반시계 방향으로 나사를 풀어 1단으로 당깁니다. 물속에서는 절대 풀지 마세요.',
+            '2단계: 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다 — 300m(1,000ft) 방수가 유효한 상태입니다. 세척 전에도 용두가 잠겨 있는지 먼저 확인합니다.'
           ]
         }
       },
@@ -8038,13 +8017,13 @@
         noWind: 'Turning counter-clockwise does not wind the watch. At position 1 turn it clockwise.',
         noDateCCW: 'The date changes only when turned clockwise at position 2. Turning counter-clockwise has no effect.',
         turnUnit: ' turns',
-        demoWord: 'Demo', modeAuto: '3235 · AUTO',
+        demoWord: 'Demo', modeAuto: '3235 · AUTO', modeBadgeSet: 'CROWN · SET', modeBadgeDate: 'CROWN · DATE', modeBadgeWind: 'CROWN · WIND', livePill: 'LIVE',
         monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
         previewBadge: (n) => `Pro preview · ${n}s`,
         featN: {
           subElapsed: 'Elapsed-time measurement', subZero: 'Align bezel to 12',
           subTime: 'Position 3 · Time setting (hacking)', subDate: 'Position 2 · Date setting',
-          subWind: 'Position 1 · Manual winding', subInitOrder: 'Initial setting A → B → C',
+          subWind: 'Position 1 · Manual winding', subInitOrder: 'Initial setting 1) Wind → 2) Time → 3) Date',
           subLume: 'Chromalight lume', subCrown0: 'Triplock crown: unscrew & lock'
         },
         featX: {
@@ -8053,7 +8032,7 @@
           subTime: ['Position 3 · stop-seconds', 'Pull to position 3 to stop the seconds hand; use the midnight date change to tell a.m. from p.m.'],
           subDate: ['Position 2 · clockwise', 'Turn clockwise at position 2 to set the date (the other way has no effect; the watch keeps running)'],
           subWind: ['Position 1 · clockwise', 'Unscrew, then turn clockwise at position 1 to wind the mainspring (at least 25 turns)'],
-          subInitOrder: ['A wind → B time → C date', 'Before first wear: wind at position 1 → set the time using the midnight date change → set the date'],
+          subInitOrder: ['1) Wind → 2) Time → 3) Date', 'Before first wear: wind at position 1 → set the time using the midnight date change → set the date'],
           subLume: ['Chromalight', 'Indices, hour, minute and second hands and the bezel capsule glow blue'],
           subCrown0: ['CCW to unscrew · CW to screw down', 'After use return to position 1, press lightly toward the case and screw down clockwise']
         },
@@ -8078,45 +8057,41 @@
             'Step 3: Push the crown back to position 1, apply light pressure and screw it down clockwise.'
           ],
           subWind: [
-            'Step 1: Unscrew the crown completely so it is at position 1. Turning the crown clockwise winds the watch; turning the other direction has no effect.',
-            'Step 2: When wearing the watch for the first time or after it has stopped, wind it at least 25 turns for adequate partial winding. It is then wound automatically by wrist movement via the bidirectional Perpetual rotor.',
-            'Step 3: Fully wound, the power reserve is approximately 70 hours. After winding, screw the crown down to position 0 to keep 300 m water resistance.'
+            'Step 1: Unscrew the crown fully counter-clockwise to position 1. Turning the crown clockwise here winds the mainspring; counter-clockwise does not wind it. A new or stopped watch needs at least 25 turns. Fully wound, the power reserve is about 70 hours — screw the crown back to position 0 to keep 300 m water resistance.'
           ],
           subInitOrder: [
-            'A. Wind the watch manually at position 1 (clockwise, at least 25 turns).',
-            'B. Note the date change at midnight, then set the time at position 3.',
-            'C. Set the date clockwise at position 2, then screw the crown down to position 0.'
+            '1) Wind: at position 1, wind the mainspring by hand (clockwise, at least 25 turns).',
+            '2) Time: pull to position 3, advance the hour hand to 12 o’clock and find the moment the date changes (that is midnight), then set the time from there.',
+            '3) Date: push to position 2 and turn clockwise to set the date, then screw the crown back to position 0.'
           ],
           subLume: [
-            'Step 1: Turn on Lume — the dial dims and the Chromalight on the indices (triangles, circles, rectangles) and hands glows blue.',
-            'Step 2: The lume on the Mercedes hour hand, minute hand and seconds hand, and the luminous capsule in the bezel triangle at 12 o’clock glow too, so time and elapsed time stay readable in the dark.',
-            'Step 3: Chromalight (aluminium, strontium, dysprosium and europium) stores light and releases it slowly as a blue glow. Rolex states it lasts up to eight hours.'
+            'Step 1: Turn on Lume — the dial dims and the Chromalight paint on the indices (triangle · circle · rectangle) and hands glows blue. The luminous parts of the Mercedes hour hand, minute and second hands and the capsule in the 12 o’clock triangle also glow, so time and elapsed time stay readable in dark water.',
+            'Step 2: Turn off Lume to return to the normal dial. Chromalight stores light and glows blue in the dark (aluminium, strontium, dysprosium, europium). According to Rolex it glows evenly for up to 8 hours.'
           ],
           subCrown0: [
-            'Step 1: The winding crown is screw-down with the Triplock triple waterproofness system. Unscrew it counter-clockwise to unlock. Never unscrew the crown underwater.',
-            'Step 2: After use, return the crown to position 1, apply light pressure toward the case and screw it down clockwise until tight.',
-            'Step 3: 300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Check the crown is screwed down before cleaning too.'
+            'Step 1: The crown uses the Triplock triple water-resistance screw-down system. To unlock, turn it counter-clockwise and pull it out to position 1. Never unscrew it underwater.',
+            'Step 2: When finished, press the crown gently toward the case and screw it clockwise fully home — 300 m (1,000 ft) water resistance is now active. Check the crown is locked before cleaning too.'
           ]
         }
       },
       ja: {
         liveTitle: 'サブマリーナー リアルタイム作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
-        heroStatus: '300M · 70H',
+        heroStatus: '300M防水 · 70時間',
         crown0: 'リューズ 0段（ねじ込み）', crown1: 'リューズ 1段（手巻き）', crown2: 'リューズ 2段（日付）', crown3: 'リューズ 3段（時刻）',
         crownS0: '0段・ロック', crownS1: '1段・手巻き', crownS2: '2段・日付調整', crownS3: '3段・時刻調整',
         elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時三角マーク一致',
-        soundOn: 'サウンド ON', soundOff: 'サウンド OFF',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ',
         crown0Locked: 'リューズは0段（ねじ込み）です。反時計回りに緩めて1段でゼンマイを巻くか、2・3段に引いて日付・時刻を合わせます。',
         noWind: '反時計回りではゼンマイは巻かれません。1段で時計回りに回してください。',
         noDateCCW: '日付は2段で時計回りに回したときだけ変わります。反時計回りは効果がありません。',
         turnUnit: '回転',
-        demoWord: 'デモ', modeAuto: '3235 · AUTO',
+        demoWord: 'デモ', modeAuto: '3235 · オート', modeBadgeSet: 'リューズ・時刻', modeBadgeDate: 'リューズ・日付', modeBadgeWind: 'リューズ・手巻き', livePill: 'ライブ',
         monthFmt: (m, d) => `${m}月${d}日`,
         previewBadge: (n) => `Pro プレビュー · ${n}秒`,
         featN: {
           subElapsed: '経過時間の計測', subZero: 'ベゼル12時合わせ',
           subTime: '3段・時刻合わせ（秒針停止）', subDate: '2段・日付合わせ',
-          subWind: '1段・手巻き', subInitOrder: '初回設定 A→B→C',
+          subWind: '1段・手巻き', subInitOrder: '初回設定 1) 巻き上げ → 2) 時刻 → 3) 日付',
           subLume: 'クロマライト夜光', subCrown0: 'トライロック リューズの解除・ロック'
         },
         featX: {
@@ -8125,7 +8100,7 @@
           subTime: ['3段・秒針停止', '3段に引いて秒針を止め、日付が変わる瞬間を0時として午前・午後を合わせます'],
           subDate: ['2段・時計回り', '2段で時計回りに回して日付を合わせます（逆方向は無効・時計は動き続けます）'],
           subWind: ['1段・時計回り', 'ねじを緩め、1段で時計回りにゆっくり回してゼンマイを巻きます（最低25回）'],
-          subInitOrder: ['A 手巻き → B 時刻 → C 日付', '初めて装着する前に：1段で手巻き → 0時の日付変化を見ながら3段で時刻設定 → 2段で日付設定'],
+          subInitOrder: ['1) 巻き上げ → 2) 時刻 → 3) 日付', '初めて装着する前に：1段で手巻き → 0時の日付変化を見ながら3段で時刻設定 → 2段で日付設定'],
           subLume: ['クロマライト', 'インデックス・時分秒針・ベゼル12時のカプセルが青く光ります'],
           subCrown0: ['反時計で解除・時計回りでロック', '使った後は1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます']
         },
@@ -8150,31 +8125,27 @@
             'ステップ3：日付を合わせたらリューズを1段に戻し、軽く押しながら時計回りに締めます。'
           ],
           subWind: [
-            'ステップ1：リューズのねじを反時計回りに完全に緩め、1段の状態にします。このときリューズを時計回りに回すとゼンマイが巻かれ、反時計回りでは巻かれません。',
-            'ステップ2：初めて装着するときや止まった時計は、十分に巻くために最低25回以上巻きます。その後は装着中の腕の動き（両方向回転のローター）で自動的に巻かれます。',
-            'ステップ3：最後まで巻いたときのパワーリザーブは約70時間です。巻いたあとはリューズを0段まで締めると300m防水が保たれます。'
+            'ステップ1：リューズのねじを反時計回りに完全に緩めて1段の状態にします。ここで時計回りに回すとぜんまいが巻かれ、反時計回りでは巻かれません。初めて装着するときや止まった時計は最低25回転以上巻いてください。満巻きでパワーリザーブは約70時間、巻いた後はリューズを0段まで締めると300m防水が保たれます。'
           ],
           subInitOrder: [
-            'A. まず1段で手巻きします（時計回り・最低25回）。',
-            'B. 3段に引き、時針を12時に動かして日付が変わる瞬間（0時）を確認し、それを基準に時刻を合わせます。',
-            'C. 2段にして時計回りで日付を合わせ、リューズを0段まで締めます。'
+            '1) 巻き上げ：まず1段で手巻きでゼンマイを巻きます（時計回り、最低25回転）。',
+            '2) 時刻：3段に引いて時針を12時に進め、日付が変わる瞬間（午前0時）を確認し、それを基準に時刻を合わせます。',
+            '3) 日付：2段に戻して時計回りに日付を合わせ、リューズを0段まで締めます。'
           ],
           subLume: [
-            'ステップ1：夜光をオンにするとダイヤルが暗くなり、インデックス（三角形・円形・長方形）と針のクロマライトが青く光ります。',
-            'ステップ2：時針（メルセデス）・分針・秒針の夜光部と、ベゼル12時の三角形の中の夜光カプセルも一緒に光り、暗い水中でも時刻と経過時間が読めます。',
-            'ステップ3：クロマライトは光を蓄えて暗くなると徐々に青く光る塗料（アルミニウム・ストロンチウム・ジスプロシウム・ユウロピウム）です。ロレックスによると最長8時間、均一に光ります。'
+            'ステップ1：夜光をオンにするとダイヤルが暗くなり、インデックス（三角・丸・四角）と針のクロマライト塗料が青く光ります。メルセデス時針・分針・秒針の夜光部と、ベゼル12時の三角の中の夜光カプセルも一緒に光り、暗い水中でも時刻と経過時間が読めます。',
+            'ステップ2：夜光をオフにすると元のダイヤルに戻ります。クロマライトは光を蓄えて暗所で青く光る塗料（アルミニウム・ストロンチウム・ジスプロシウム・ユウロピウム）です。ロレックスによると最大8時間均一に光ります。'
           ],
           subCrown0: [
-            'ステップ1：リューズはトライロック（Triplock）3重防水システムのスクリューダウン式です。ロックを外すときは反時計回りにねじを緩めます。水中では絶対に緩めないでください。',
-            'ステップ2：操作が終わったらリューズを1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます。',
-            'ステップ3：300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。洗浄の前にもリューズが締まっているか確認します。'
+            'ステップ1：リューズはトライロック（Triplock）3重防水のねじ込み式です。ロックを外すときは反時計回りに回して1段に引きます。水中では絶対に緩めないでください。',
+            'ステップ2：操作後はケース側へ軽く押しながら時計回りに最後まで締めます — 300m（1,000ft）防水が有効になります。洗浄前にもリューズが締まっているか確認します。'
           ]
         }
       }
     };
 
     /* 4단 크라운 다이버 기능 카탈로그 — 공식 안내서(Submariner Date) 1:1 */
-    const SUB_FEATURES = {
+        const SUB_FEATURES = {
       sat: [
         { id: 'subElapsed', key: 'Bezel CCW', steps: [
           { crown: 0, bezel: 0, lume: false, dur: 1700 },
@@ -8198,28 +8169,22 @@
           { crown: 0, dateBy: 0, dur: 1800 }
         ] },
         { id: 'subWind', key: 'Crown 1', steps: [
-          { crown: 1, wind: true, dur: 2000 },
-          { crown: 1, wind: true, dur: 2200 },
           { crown: 1, wind: true, dur: 2400 }
         ] },
-        { id: 'subInitOrder', key: 'A → B → C', steps: [
+        { id: 'subInitOrder', key: '1) 감기 → 2) 시각 → 3) 날짜', steps: [
           { crown: 1, wind: true, dur: 1900 },
           { crown: 3, timeBy: 17, dur: 2200 },
           { crown: 2, dateBy: 1, dur: 2000 }
+        ] },
+        { id: 'subCrown0', key: 'Triplock', steps: [
+          { crown: 1, dur: 2000 },
+          { crown: 0, dur: 2200 }
         ] }
       ],
       measure: [
         { id: 'subLume', key: 'Chromalight', steps: [
           { lume: true, dur: 2200 },
-          { lume: true, dur: 2200 },
           { lume: false, dur: 1700 }
-        ] }
-      ],
-      status: [
-        { id: 'subCrown0', key: 'Triplock', steps: [
-          { crown: 0, dur: 2000 },
-          { crown: 0, dur: 2200 },
-          { crown: 0, dur: 2000 }
         ] }
       ]
     };
@@ -8358,7 +8323,7 @@
         const d = nowDate();
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 3 ? 'CROWN · SET' : (st.crownPos === 2 ? 'CROWN · DATE' : (st.crownPos === 1 ? 'CROWN · WIND' : T('modeAuto')));
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 3 ? T('modeBadgeSet') : (st.crownPos === 2 ? T('modeBadgeDate') : (st.crownPos === 1 ? T('modeBadgeWind') : T('modeAuto')));
         if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
         if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
@@ -8580,9 +8545,9 @@
         setHot(null);
         { const se = document.getElementById('subStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
+        demoStepPill.dataset.done = ''; setDemoPillText(T('livePill'));
         demoCaption.textContent = T('capIdle');
-        setLeftNote('LIVE', T('liveTitle'));
+        setLeftNote(T('livePill'), T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint();
       }
 
@@ -8597,8 +8562,8 @@
         } else {
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
-          setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
+          setLeftNote(T('livePill'), T('liveTitle'));
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : T('livePill'));
         }
         renderFeatGrid(); renderAdjust();
       }
@@ -8651,10 +8616,10 @@
       ko: {
         liveTitle: '문워치 실시간 작동 중',
         capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
-        heroStatus: 'SPEEDMASTER · 50H', demoWord: 'Demo', modeAuto: '3861 · MANUAL',
+        heroStatus: '스피드마스터 · 50시간', heroPrefix: '스피드마스터', hourShort: '시간', demoWord: '시연', modeAuto: '3861 · 수동', modeBadgeSet: '용두 · 시각', modeBadgeChrono: '크로노 · 작동', livePill: '실시간', manualPill: '수동',
         crown0: '용두 0단(위치1) · 수동 와인딩', crown1: '용두 1단(위치2) · 시각 설정',
         crownS0: '0단(위치1) · 수동 와인딩', crownS1: '1단(위치2) · 시각 설정',
-        soundOn: '소리 ON', soundOff: '소리 OFF', exTag: '예시',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', exTag: '예시',
         turnUnit: '바퀴', powerWord: '파워', crownWord: '용두', posUnit: '단',
         runWord: '작동 중', stopWord: '정지',
         windingMsg: '용두 0단에서는 시계 방향으로 돌려야 태엽이 감깁니다. 반시계 방향은 감기지 않습니다.',
@@ -8691,9 +8656,9 @@
             '2단계: 다시 누르면 그 자리에서 정지합니다 — 한 번 누를 때마다 시작과 정지가 번갈아 동작하고, 정지한 뒤에도 경과 시간은 그대로 표시됩니다.'
           ],
           moonReset: [
-            '1단계: 먼저 A(2시) 푸셔로 크로노그래프를 정지합니다. 작동 중에 리셋 푸셔를 누르면 무리에 무리가 가니 절대 누르지 마세요.',
-            '2단계: 정지 상태에서 B(4시) 리셋 푸셔를 누르면 중앙 초침·30분 카운터·12시간 카운터가 모두 0으로 돌아갑니다.',
-            '3단계: 리셋은 정지 상태에서만 동작합니다. 0으로 돌아가지 않으면 억지로 누르지 말고 오메가 서비스센터에서 점검을 받으세요.'
+            '1단계: A(2시) 푸셔를 누르면 크로노그래프가 시작됩니다. 중앙 초침·30분·12시간 카운터가 경과 시간을 재기 시작합니다.',
+            '2단계: A(2시) 푸셔를 다시 누르면 그 자리에서 정지합니다. 정지한 뒤에도 경과 시간은 그대로 표시됩니다.',
+            '3단계: 정지 상태에서 B(4시) 리셋 푸셔를 누르면 중앙 초침·30분 카운터·12시간 카운터가 모두 0으로 돌아갑니다. 작동 중에 리셋 푸셔를 누르면 무브먼트에 무리가 가니 절대 누르지 마세요(0으로 돌아가지 않으면 억지로 누르지 말고 오메가 서비스센터에서 점검).'
           ],
           moonCounters: [
             '1단계: 45초 — 중앙 초침이 45초를 가리키고, 3시 30분 카운터는 1분이 되지 않아 아직 0에 가깝습니다.',
@@ -8720,9 +8685,8 @@
             '3단계: 5시간 — 거의 멈춘 상태입니다. 멈추기 전에 용두 0단에서 시계 방향으로 다시 감아 주세요.'
           ],
           moonLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고 인덱스와 시·분침의 Super-LumiNova가 초록빛으로 빛납니다.',
-            '2단계: 시·분침의 야광부와 12시 방향의 막대·두 점 마커도 함께 발광합니다 — 크로노 초침과 서브다이얼 바늘은 야광이 없습니다.',
-            '3단계: 밝은 빛에 몇 분 충전하면 어두운 곳에서 빛나고 서서히 어두워집니다. Super-LumiNova는 방사성 물질이 없는 무해한 축광 도료입니다.'
+            '1단계: 야광을 켜면 다이얼이 어두워지고 인덱스와 시·분침의 Super-LumiNova가 초록빛으로 빛납니다. 시·분침의 야광부와 12시 방향의 막대·두 점 마커도 함께 발광합니다 — 크로노 초침과 서브다이얼 바늘은 야광이 없습니다.',
+            '2단계: 야광을 끄면 원래 다이얼로 돌아옵니다. 밝은 빛에 몇 분 충전하면 어두운 곳에서 빛나고 서서히 어두워집니다. Super-LumiNova는 방사성 물질이 없는 무해한 축광 도료입니다.'
           ],
           moonWater: [
             '1단계: 방수는 5 bar(50m)입니다. 용두가 0단에 완전히 눌려 있을 때만 방수가 보장됩니다.',
@@ -8738,7 +8702,7 @@
       },
       en: {
         liveTitle: 'Moonwatch running live', capIdle: 'Tap a feature card above to see each step explained here.',
-        heroStatus: 'SPEEDMASTER · 50H', demoWord: 'Demo', modeAuto: '3861 · MANUAL',
+        heroStatus: 'SPEEDMASTER · 50H', heroPrefix: 'SPEEDMASTER', hourShort: 'H', demoWord: 'Demo', modeAuto: '3861 · MANUAL', modeBadgeSet: 'CROWN · SET', modeBadgeChrono: 'CHRONO · RUN', livePill: 'LIVE', manualPill: 'MANUAL',
         crown0: 'Crown 0 (pos. 1) · manual winding', crown1: 'Crown 1 (pos. 2) · time setting',
         crownS0: '0 (pos. 1) · Manual winding', crownS1: '1 (pos. 2) · Time setting',
         soundOn: 'Sound ON', soundOff: 'Sound OFF', exTag: 'Example', turnUnit: 'turns', powerWord: 'Power', crownWord: 'Crown', posUnit: '',
@@ -8777,9 +8741,9 @@
             'Step 2: Press it again to stop the hand where it is — each press alternates start and stop, and the elapsed time stays displayed while stopped.'
           ],
           moonReset: [
-            'Step 1: First stop the chronograph with the A pusher (2 o’clock). Never press the reset pusher while it is running — that can damage the movement.',
-            'Step 2: With the chronograph stopped, press the reset pusher (B) at 4 o’clock: the central hand, 30-minute counter and 12-hour counter all return to zero.',
-            'Step 3: Reset works only while stopped. If the hands do not return to zero, do not force the pusher — have it checked at an OMEGA service centre.'
+            'Step 1: Press the A pusher (2 o’clock) to start the chronograph. The central seconds hand, 30-minute counter and 12-hour counter begin timing.',
+            'Step 2: Press the A pusher (2 o’clock) again to stop it on the spot. The elapsed time stays displayed while stopped.',
+            'Step 3: With the chronograph stopped, press the reset pusher (B) at 4 o’clock: the central hand, 30-minute counter and 12-hour counter all return to zero. Never press the reset pusher while it is running — that can damage the movement. If the hands do not return to zero, do not force the pusher; have it checked at an OMEGA service centre.'
           ],
           moonCounters: [
             'Step 1: 45 seconds — the central hand shows 45 s and the 30-minute counter at 3 o’clock is still close to zero, under one minute.',
@@ -8806,9 +8770,8 @@
             'Step 3: 5 hours — almost stopped. Wind it again clockwise at crown position 0 before it stops.'
           ],
           moonLume: [
-            'Step 1: Turn on lume: the dial darkens and the Super-LumiNova on the indices and hour and minute hands glows green.',
-            'Step 2: The luminous inserts of the hour and minute hands glow, as do the bar and two dots at 12 — the chronograph and subdial hands have no lume.',
-            'Step 3: Charge it in bright light for a few minutes and it glows in the dark, fading gradually. Super-LumiNova is a harmless, non-radioactive phosphorescent paint.'
+            'Step 1: Turn on lume: the dial darkens and the Super-LumiNova on the indices and hour and minute hands glows green. The luminous inserts of the hour and minute hands glow, as do the bar and two dots at 12 — the chronograph and subdial hands have no lume.',
+            'Step 2: Turn off lume to return to the normal dial. Charge it in bright light for a few minutes and it glows in the dark, fading gradually. Super-LumiNova is a harmless, non-radioactive phosphorescent paint.'
           ],
           moonWater: [
             'Step 1: Water resistance is 5 bar (50 m) — guaranteed only with the crown pushed fully home at position 0.',
@@ -8824,10 +8787,10 @@
       },
       ja: {
         liveTitle: 'ムーンウォッチ リアルタイム作動中', capIdle: '上の機能カードをタップすると、各手順の説明がここに表示されます。',
-        heroStatus: 'SPEEDMASTER · 50H', demoWord: 'Demo', modeAuto: '3861 · MANUAL',
+        heroStatus: 'スピードマスター · 50時間', heroPrefix: 'スピードマスター', hourShort: '時間', demoWord: 'デモ', modeAuto: '3861 · 手巻き', modeBadgeSet: 'リューズ・時刻', modeBadgeChrono: 'クロノ・作動', livePill: 'ライブ', manualPill: 'マニュアル',
         crown0: 'リューズ0段（位置1）・手巻き', crown1: 'リューズ1段（位置2）・時刻合わせ',
         crownS0: '0段（位置1）・手巻き', crownS1: '1段（位置2）・時刻合わせ',
-        soundOn: 'サウンド ON', soundOff: 'サウンド OFF', exTag: '例', turnUnit: '回転', powerWord: 'パワー', crownWord: 'リューズ', posUnit: '段',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', exTag: '例', turnUnit: '回転', powerWord: 'パワー', crownWord: 'リューズ', posUnit: '段',
         runWord: '作動中', stopWord: '停止',
         windingMsg: '0段ではリューズを時計回りに回すとぜんまいが巻けます。反時計回りでは巻けません。',
         chronoRunningWarn: 'クロノグラフが作動中です — 先にA（2時）プッシャーで停止してから、B（4時）プッシャーでリセットしてください。作動中はリセットプッシャーを絶対に押さないでください。',
@@ -8863,9 +8826,9 @@
             '2段階：もう一度押すとその位置で停止します — 押すたびに開始と停止が交互に切り替わり、停止後も経過時間は表示されたままです。'
           ],
           moonReset: [
-            '1段階：まずA（2時）プッシャーでクロノグラフを停止します。作動中にリセットプッシャーを押すとムーブメントを傷めるので絶対に押さないでください。',
-            '2段階：停止状態でB（4時）リセットプッシャーを押すと、中央針・30分カウンター・12時間カウンターがすべて0に戻ります。',
-            '3段階：リセットは停止中のみ動作します。0に戻らないときは無理に押さず、オメガサービスセンターで点検を受けてください。'
+            '1段階：A（2時）プッシャーを押すとクロノグラフが開始します。中央針・30分カウンター・12時間カウンターが経過時間を計り始めます。',
+            '2段階：A（2時）プッシャーをもう一度押すとその位置で停止します。停止後も経過時間は表示されたままです。',
+            '3段階：停止状態でB（4時）リセットプッシャーを押すと、中央針・30分カウンター・12時間カウンターがすべて0に戻ります。作動中にリセットプッシャーを押すとムーブメントを傷めるので絶対に押さないでください（0に戻らないときは無理に押さず、オメガサービスセンターで点検を受けてください）。'
           ],
           moonCounters: [
             '1段階：45秒 — 中央針は45秒を指し、3時の30分カウンターは1分未満なのでまだ0に近い位置です。',
@@ -8892,9 +8855,8 @@
             '3段階：5時間 — ほぼ止まりかけています。止まる前にリューズ0段で時計回りに巻き直してください。'
           ],
           moonLume: [
-            '1段階：夜光をオンにするとダイヤルが暗くなり、インデックスと時・分針のスーパールミノバが緑色に光ります。',
-            '2段階：時・分針の夜光部と、12時位置のバーと2つのドットマーカーも発光します — クロノ針とサブダイヤル針には夜光はありません。',
-            '3段階：明るい光に数分当てると暗所で光り、ゆっくり暗くなります。スーパールミノバは放射性物質を含まない無害な蓄光塗料です。'
+            '1段階：夜光をオンにするとダイヤルが暗くなり、インデックスと時・分針のスーパールミノバが緑色に光ります。時・分針の夜光部と、12時位置のバーと2つのドットマーカーも発光します — クロノ針とサブダイヤル針には夜光はありません。',
+            '2段階：夜光をオフにすると元のダイヤルに戻ります。明るい光に数分当てると暗所で光り、ゆっくり暗くなります。スーパールミノバは放射性物質を含まない無害な蓄光塗料です。'
           ],
           moonWater: [
             '1段階：防水は5 bar（50m）です。リューズが0段に完全に押し込まれているときだけ防水が保たれます。',
@@ -8909,15 +8871,15 @@
         }
       }
     };
-    const MOON_FEATURES = {
+        const MOON_FEATURES = {
       sat: [
         { id: 'moonChrono', key: 'A', steps: [
           { chrono: 'start', hot: 'A', dur: 3000 },
           { chrono: 'stop', hot: 'A', dur: 2400 }
         ] },
         { id: 'moonReset', key: 'B', steps: [
-          { chrono: 'start', dur: 1900 },
-          { chrono: 'stop', dur: 1300 },
+          { chrono: 'start', hot: 'A', dur: 1900 },
+          { chrono: 'stop', hot: 'A', dur: 1300 },
           { chrono: 'reset', hot: 'B', dur: 2000 }
         ] },
         { id: 'moonCounters', key: '30m · 12h', steps: [
@@ -8926,7 +8888,7 @@
           { chronoSet: 8100000, dur: 2400 }
         ] },
         { id: 'moonTachymeter', key: 'km/h', steps: [
-          { chronoSet: 30000, dur: 2600 },
+          { chronoSet: 30000, hot: 'A', dur: 2600 },
           { chronoSet: 60000, dur: 2600 }
         ] }
       ],
@@ -8950,20 +8912,7 @@
       measure: [
         { id: 'moonLume', key: 'LumiNova', steps: [
           { lume: true, dur: 2300 },
-          { lume: true, dur: 2400 },
           { lume: false, dur: 1700 }
-        ] }
-      ],
-      status: [
-        { id: 'moonWater', key: '50m', steps: [
-          { crown: 0, dur: 2100 },
-          { dur: 2200 },
-          { dur: 2200 }
-        ] },
-        { id: 'moonService', key: '5–8y', steps: [
-          { dur: 2100 },
-          { dur: 2200 },
-          { dur: 2200 }
         ] }
       ]
     };
@@ -9138,13 +9087,13 @@
         if (activeWatchId !== 'moon') return;
         const d = nowDate();
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 1 ? 'CROWN · SET' : (st.chronoRun ? 'CHRONO · RUN' : T('modeAuto'));
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 1 ? T('modeBadgeSet') : (st.chronoRun ? T('modeBadgeChrono') : T('modeAuto'));
         if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
         if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 0 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjChrono) els.adjChrono.textContent = `${chronoStateWord()} · ${fmtChrono(chronoMs())}`;
         if (els.adjPower) els.adjPower.innerHTML = `${Math.round(st.powerHours)}h / 50h <span class="ex-tag">${T('exTag')}</span>`; /* v55 (#24): 가상 잔량(예시) */
         if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
-        if (els.heroStatus) els.heroStatus.innerHTML = 'SPEEDMASTER · ' + Math.round(st.powerHours) + 'H <span class="ex-tag">' + T('exTag') + '</span>';
+        if (els.heroStatus) els.heroStatus.innerHTML = T('heroPrefix') + ' · ' + Math.round(st.powerHours) + T('hourShort') + ' <span class="ex-tag">' + T('exTag') + '</span>';
         if (manualMode) manualRender();
       }
 
@@ -9298,8 +9247,8 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         demoTitle.textContent = T('manualTitle');
         demoCaption.textContent = T('manualCap');
-        setLeftNote('MANUAL', T('manualTitle'));
-        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText('MANUAL'); }
+        setLeftNote(T('manualPill'), T('manualTitle'));
+        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText(T('manualPill')); }
         manualLog(T('manualLog'));
         manualRender();
         paint(); renderAdjust();
@@ -9411,9 +9360,9 @@
         setHot(null);
         const se = q('moonStage'); if (se) se.classList.remove('winding');
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
+        demoStepPill.dataset.done = ''; setDemoPillText(T('livePill'));
         demoCaption.textContent = T('capIdle');
-        setLeftNote('LIVE', T('liveTitle'));
+        setLeftNote(T('livePill'), T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint();
       }
 
@@ -9422,8 +9371,8 @@
         if (manualMode) {
           demoTitle.textContent = T('manualTitle');
           demoCaption.textContent = T('manualCap');
-          setLeftNote('MANUAL', T('manualTitle'));
-          if (demoStepPill) setDemoPillText('MANUAL');
+          setLeftNote(T('manualPill'), T('manualTitle'));
+          if (demoStepPill) setDemoPillText(T('manualPill'));
           manualRender();
           return;
         }
@@ -9436,8 +9385,8 @@
         } else {
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
-          setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
+          setLeftNote(T('livePill'), T('liveTitle'));
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : T('livePill'));
         }
         renderFeatGrid(); renderAdjust();
       }
@@ -9498,16 +9447,16 @@
     const RO_I18N = {
       ko: {
         liveTitle: '로열 오크 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
-        heroStatus: '50M · 70H',
+        heroStatus: '50M 방수 · 70시간', heroPrefix: '50M 방수', hourShort: '시간',
         crown0: '용두 0단 (나사 잠금)', crown1: '용두 1단 (수동 와인딩)', crown2: '용두 2단 (날짜)', crown3: '용두 3단 (시각 · 초침 정지)',
         crownS0: '0단 · 잠금', crownS1: '1단 · 수동 와인딩', crownS2: '2단 · 날짜 조정', crownS3: '3단 · 시각 조정',
-        soundOn: '소리 ON', soundOff: '소리 OFF', exTag: '예시',
-        crown0Locked: '용두가 0단(나사 잠금)입니다. 1단(B)에서 수동 와인딩, 3단(D)에서 시각, 2단(C)에서 날짜를 맞춥니다.',
-        noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 1단(B)에서 시계 방향으로 30회 돌려 감으세요.',
-        noDateCCW: '날짜는 2단(C)에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', exTag: '예시',
+        crown0Locked: '용두가 0단(나사 잠금)입니다. 1단에서 수동 와인딩, 3단에서 시각, 2단에서 날짜를 맞춥니다.',
+        noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 1단에서 시계 방향으로 30회 돌려 감으세요.',
+        noDateCCW: '날짜는 2단에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
         dateDanger: '밤 6시~새벽 1시(18:00~01:00)에는 날짜를 바꾸지 마세요. 기계에 무리가 갑니다 — 3단으로 자정을 지나게 돌린 뒤 2단에서 맞추세요.',
         turnUnit: '바퀴', powerLabel: '파워리저브',
-        demoWord: '시연', modeAuto: '4302 · AUTO', prText: '70h / 70h',
+        demoWord: '시연', modeAuto: '4302 · 오토', prText: '70h / 70h', modeBadgeSet: '용두 · 시각', modeBadgeDate: '용두 · 날짜', modeBadgeWind: '용두 · 감기', livePill: '실시간', manualPill: '수동',
         monthFmt: (m, d) => `${m}월 ${d}일`,
         manualTitle: '직접 조작 — 용두 0·1·2·3단', manualCap: '용두 단을 고르고 회전 버튼으로 와인딩·날짜·시각을 조작해 보세요. 3단에서는 초침이 멈춥니다.',
         manualLog: '직접 조작을 시작합니다 — 용두 0단(잠금).',
@@ -9518,11 +9467,11 @@
           roOrder: '공식 순서: 감기→시각→날짜→잠금', roLume: '야광 (발광 코팅)', roWater: '50m 방수 · 나사 잠금식 용두', roService: '오버홀 · 관리 주기'
         },
         featX: {
-          roWind: ['용두 1단(B) · 시계 방향 30회', '나사 잠금을 풀고 1단에서 시계 방향으로 30번 돌려 태엽을 감습니다 (반시계는 효과 없음)'],
-          roLock: ['0단(A) · 나사 잠금식 크라운', '조작 후 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠급니다 — 50m 방수의 기준'],
+          roWind: ['용두 1단 · 시계 방향 30회', '나사 잠금을 풀고 1단에서 시계 방향으로 30번 돌려 태엽을 감습니다 (반시계는 효과 없음)'],
+          roLock: ['0단 · 나사 잠금식 크라운', '조작 후 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠급니다 — 50m 방수의 기준'],
           roPower: ['Cal. 4302 · 70시간', '완충 시 70시간 파워리저브. 오래 멈춘 시계는 30회 감아 시동한 뒤 맞춥니다'],
-          roTime: ['3단(D) · 초침 정지', '3단까지 뽑으면 초침이 멈추고, 날짜가 점프하는 자정을 찾아 시계 방향으로 시각을 맞춥니다'],
-          roDate: ['2단(C) · 시계 방향', '2단에서 시계 방향으로 돌려 날짜를 맞춥니다 — 18:00~01:00에는 바꾸지 마세요'],
+          roTime: ['3단 · 초침 정지', '3단까지 뽑으면 초침이 멈추고, 날짜가 점프하는 자정을 찾아 시계 방향으로 시각을 맞춥니다'],
+          roDate: ['2단 · 시계 방향', '2단에서 시계 방향으로 돌려 날짜를 맞춥니다 — 18:00~01:00에는 바꾸지 마세요'],
           roMidnight: ['날짜 점프 = 자정', '시계 방향으로 돌리다 날짜가 바뀌는 순간이 오전 0시 — 오전·오후를 정확히 가릅니다'],
           roOrder: ['감기 → 시각 → 날짜 → 잠금', '오드마피게 공식 안내서의 설정 순서 그대로 따라 합니다'],
           roLume: ['그랑드 타피스리 · 발광 코팅', '화이트 골드 아워 마커와 로열 오크 시·분침이 어둠 속에서 빛납니다'],
@@ -9531,45 +9480,44 @@
         },
         caps: {
           roWind: [
-            '1단계: 나사 잠금식 용두를 반시계 방향으로 풀어 1단(B)으로 당깁니다. 이 상태에서 용두를 시계 방향으로 돌리면 태엽이 감깁니다.',
-            '2단계: 오드마피게 공식 안내서는 잠금을 푼 뒤(B) 시계 방향으로 30번 돌리라고 안내합니다. 반시계 방향으로는 감기지 않습니다.',
-            '3단계: 가득 감기면 파워리저브는 70시간(Cal. 4302)입니다. 착용 중에는 자동으로 감기며, 감은 뒤 용두를 0단(A)으로 눌러 시계 방향으로 나사를 잠급니다.'
+            '1단계: 나사 잠금식 용두를 반시계 방향으로 풀어 1단으로 당깁니다. 파워리저브 34시간 상태에서 시작해, 용두를 시계 방향으로 돌릴 때마다 태엽이 감기며 파워리저브가 실제로 올라갑니다.',
+            '2단계: 오드마피게 공식 안내서는 잠금을 푼 뒤 1단에서 시계 방향으로 30번 돌리라고 안내합니다. 반시계 방향으로는 감기지 않습니다.',
+            '3단계: 가득 감기면 파워리저브는 70시간(Cal. 4302)입니다. 착용 중에는 자동으로 감기며, 감은 뒤 용두를 0단으로 눌러 시계 방향으로 나사를 잠급니다.'
           ],
           roLock: [
             '1단계: 로열 오크의 용두는 나사 잠금식(screw-locked crown)입니다. 잠금을 풀 때는 반시계 방향으로 나사를 풉니다 — 물속이나 젖은 상태에서는 절대 풀지 마세요.',
-            '2단계: 모든 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다(0단 · A).',
-            '3단계: 50m(5 bar) 방수는 용두가 0단(A)으로 완전히 잠겼을 때만 보장됩니다. 세척·입수 전에도 항상 잠금 상태를 확인합니다.'
+            '2단계: 모든 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다(0단).',
+            '3단계: 50m(5 bar) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 세척·입수 전에도 항상 잠금 상태를 확인합니다.'
           ],
           roPower: [
-            '1단계: Cal. 4302는 셀프와인딩(자동) 무브먼트로 완충 시 파워리저브가 70시간입니다. 공식 안내서도 맞추기 전에 먼저 1단(B)에서 30회 감으라고 안내합니다.',
-            '2단계: 착용하지 않고 두면 70시간 뒤 멈춥니다. 다시 착용할 때는 시각·날짜를 맞추기 전에 먼저 30회 감아 시동합니다.',
-            '3단계: 감은 뒤에는 용두를 0단까지 잠가 방수와 방진을 유지합니다.'
+            '1단계: 완충 상태 — Cal. 4302의 파워리저브는 70시간입니다. 공식 안내서도 맞추기 전에 먼저 1단에서 30회 감으라고 안내합니다.',
+            '2단계: 35시간 — 남은 파워가 절반으로 줄었습니다. 착용하지 않고 두면 70시간 뒤 멈추므로, 다시 착용할 때는 시각·날짜를 맞추기 전에 먼저 30회 감아 시동합니다.',
+            '3단계: 7시간 — 거의 멈춘 상태입니다. 멈추기 전에 용두를 눌러 넣고, 시각·날짜를 맞춘 뒤 1단에서 30회 감아 다시 시동하세요. 감은 뒤에는 용두를 0단까지 잠가 방수와 방진을 유지합니다.'
           ],
           roTime: [
-            '1단계: 용두를 3단(D)까지 뽑습니다. 이 상태에서는 밸런스가 멈춰 센터 초침이 그 자리에서 정지합니다(스톱세컨즈).',
+            '1단계: 용두를 3단까지 뽑습니다. 이 상태에서는 밸런스가 멈춰 센터 초침이 그 자리에서 정지합니다(스톱세컨즈).',
             '2단계: 공식 안내서대로 용두를 시계 방향으로 돌려 날짜가 점프하는 순간을 찾습니다 — 그 순간이 자정(오전 0시)입니다. 계속 시계 방향으로 돌려 시각을 맞춥니다(이때 날짜는 변하지 않습니다).',
-            '3단계: 시각을 맞춘 뒤 용두를 2단(C)으로 밀어 날짜를 맞추거나, 0단(A)까지 눌러 시계 방향으로 나사를 잠급니다.'
+            '3단계: 시각을 맞춘 뒤 용두를 2단으로 밀어 날짜를 맞추거나, 0단까지 눌러 시계 방향으로 나사를 잠급니다.'
           ],
           roDate: [
-            '1단계: 용두를 2단(C · 첫 번째 홈)으로 밀어 넣습니다. 이 상태에서도 시계와 초침은 계속 작동합니다.',
+            '1단계: 용두를 2단(첫 번째 홈)으로 밀어 넣습니다. 이 상태에서도 시계와 초침은 계속 작동합니다.',
             '2단계: 용두를 시계 방향으로 돌려 오늘 날짜로 맞춥니다. 반시계 방향으로는 날짜가 바뀌지 않습니다. 밤 6시~새벽 1시(18:00~01:00)에는 기계 보호를 위해 날짜를 바꾸지 마세요 — 그 시간대라면 3단으로 자정을 지나게 돌린 뒤 2단에서 맞춥니다.',
-            '3단계: 날짜를 맞춘 뒤 용두를 0단(A)까지 눌러 시계 방향으로 나사를 끝까지 잠급니다.'
+            '3단계: 날짜를 맞춘 뒤 용두를 0단까지 눌러 시계 방향으로 나사를 끝까지 잠급니다.'
           ],
           roMidnight: [
-            '1단계: 공식 안내서는 시각을 맞출 때 "날짜가 바뀌는 순간 = 자정"을 먼저 찾으라고 안내합니다. 용두를 3단(D)으로 뽑고 시계 방향으로 천천히 돌립니다.',
+            '1단계: 공식 안내서는 시각을 맞출 때 "날짜가 바뀌는 순간 = 자정"을 먼저 찾으라고 안내합니다. 용두를 3단으로 뽑고 시계 방향으로 천천히 돌립니다.',
             '2단계: 날짜 창의 숫자가 다음 날로 점프하는 순간이 오전 0시(자정)입니다. 그 위치를 기준으로 시침·분침을 원하는 시각까지 시계 방향으로 돌립니다.',
-            '3단계: 자정을 확인한 뒤 2단(C)으로 밀어 넣고 시계 방향으로 날짜를 맞추면 금지 시간대(18:00~01:00)를 피해 안전하게 설정할 수 있습니다.'
+            '3단계: 자정을 확인한 뒤 2단으로 밀어 넣고 시계 방향으로 날짜를 맞추면 금지 시간대(18:00~01:00)를 피해 안전하게 설정할 수 있습니다.'
           ],
           roOrder: [
-            '1단계: (감기) 용두 나사를 풀어 1단(B)에서 시계 방향으로 30회 감습니다.',
-            '2단계: (시각) 3단(D)까지 뽑아 초침을 멈추고, 날짜가 점프하는 자정을 지나게 돌려 시계 방향으로 시각을 맞춥니다.',
-            '3단계: (날짜) 2단(C)으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다.',
-            '4단계: (잠금) 0단(A)으로 눌러 시계 방향으로 나사를 끝까지 잠급니다 — 오드마피게 공식 사용 안내서의 순서입니다.'
+            '1단계: (감기) 용두 나사를 풀어 1단에서 시계 방향으로 30회 감습니다.',
+            '2단계: (시각) 3단까지 뽑아 초침을 멈추고, 날짜가 점프하는 자정을 지나게 돌려 시계 방향으로 시각을 맞춥니다.',
+            '3단계: (날짜) 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다.',
+            '4단계: (잠금) 0단으로 눌러 시계 방향으로 나사를 끝까지 잠급니다 — 오드마피게 공식 사용 안내서의 순서입니다.'
           ],
           roLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고, 화이트 골드 아워 마커와 로열 오크 시·분침의 발광 코팅이 민트빛으로 빛납니다.',
-            '2단계: 다이얼은 "그랑드 타피스리" 블루 뉘, 뉘아주 50. 인덱스와 시·분침에 발광 코팅이 되어 어두운 곳에서 시간을 읽을 수 있습니다(초침·날짜에는 야광이 없습니다).',
-            '3단계: 야광은 밝은 빛을 먼저 저장해야 빛납니다. 시간이 지나면 점점 약해지므로, 오래 어두운 곳에 둘 때는 햇빛이나 조명에 잠시 두었다가 보세요.'
+            '1단계: 야광을 켜면 다이얼이 어두워지고, 화이트 골드 아워 마커와 로열 오크 시·분침의 발광 코팅이 민트빛으로 빛납니다. 다이얼은 "그랑드 타피스리" 블루 뉘, 뉘아주 50이며 초침·날짜에는 야광이 없습니다.',
+            '2단계: 야광을 끄면 원래 다이얼로 돌아옵니다. 야광은 밝은 빛을 먼저 저장해야 빛납니다. 시간이 지나면 점점 약해지므로, 오래 어두운 곳에 둘 때는 햇빛이나 조명에 잠시 두었다가 보세요.'
           ],
           roWater: [
             '1단계: 방수는 50m(5 bar)입니다. 15510ST는 스테인리스 스틸 41mm 케이스, 반사 방지 사파이어 크리스털과 케이스백, 나사 잠금식 크라운 구조입니다.',
@@ -9585,16 +9533,16 @@
       },
       en: {
         liveTitle: 'Royal Oak running live', capIdle: 'Tap a feature card above to see the step-by-step instructions here.',
-        heroStatus: '50M · 70H',
+        heroStatus: '50M · 70H', heroPrefix: '50M', hourShort: 'H',
         crown0: 'Crown 0 (Screw-locked)', crown1: 'Crown 1 (Manual winding)', crown2: 'Crown 2 (Date)', crown3: 'Crown 3 (Time · stop-seconds)',
         crownS0: '0 · Locked', crownS1: '1 · Manual winding', crownS2: '2 · Date setting', crownS3: '3 · Time setting',
         soundOn: 'Sound ON', soundOff: 'Sound OFF', exTag: 'Example',
-        crown0Locked: 'The crown is at position 0 (screw-locked). Use position 1 (B) to wind manually, position 3 (D) to set the time and position 2 (C) to set the date.',
-        noWind: 'The crown does not wind counter-clockwise. At position 1 (B) turn it clockwise 30 times.',
-        noDateCCW: 'The date changes only clockwise at position 2 (C). Turning counter-clockwise has no effect.',
+        crown0Locked: 'The crown is at position 0 (screw-locked). Use position 1 to wind manually, position 3 to set the time and position 2 to set the date.',
+        noWind: 'The crown does not wind counter-clockwise. At position 1 turn it clockwise 30 times.',
+        noDateCCW: 'The date changes only clockwise at position 2. Turning counter-clockwise has no effect.',
         dateDanger: 'Do not change the date between 6 p.m. and 1 a.m. (18:00–01:00). Turn past midnight at position 3 first, then set the date at position 2.',
         turnUnit: ' turns', powerLabel: 'Power reserve',
-        demoWord: 'Demo', modeAuto: '4302 · AUTO', prText: '70h / 70h',
+        demoWord: 'Demo', modeAuto: '4302 · AUTO', prText: '70h / 70h', modeBadgeSet: 'CROWN · SET', modeBadgeDate: 'CROWN · DATE', modeBadgeWind: 'CROWN · WIND', livePill: 'LIVE', manualPill: 'MANUAL',
         monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
         manualTitle: 'Manual control — crown 0·1·2·3', manualCap: 'Pick a crown position and turn with the CW/CCW buttons to wind, set the date or set the time. At position 3 the seconds hand stops.',
         manualLog: 'Manual control started — crown at position 0 (locked).',
@@ -9605,11 +9553,11 @@
           roOrder: 'Official order: wind → time → date → lock', roLume: 'Lume (luminescent coating)', roWater: '50m water resistance · screw-locked crown', roService: 'Overhaul · service interval'
         },
         featX: {
-          roWind: ['Crown 1 (B) · clockwise 30 turns', 'Unscrew the crown to position 1 and turn it clockwise 30 times to wind (counter-clockwise does nothing)'],
-          roLock: ['0 (A) · screw-locked crown', 'After setting, press the crown toward the case and screw it clockwise fully home — the basis of 50m water resistance'],
+          roWind: ['Crown 1 · clockwise 30 turns', 'Unscrew the crown to position 1 and turn it clockwise 30 times to wind (counter-clockwise does nothing)'],
+          roLock: ['0 · screw-locked crown', 'After setting, press the crown toward the case and screw it clockwise fully home — the basis of 50m water resistance'],
           roPower: ['Cal. 4302 · 70 hours', '70 h power reserve when fully wound. A stopped watch: wind 30 turns first, then set it'],
-          roTime: ['3 (D) · stop-seconds', 'Pull to position 3: the seconds hand stops. Find midnight (the date jumps), then turn clockwise to set the time'],
-          roDate: ['2 (C) · clockwise', 'At position 2 turn clockwise to set the date — never between 18:00 and 01:00'],
+          roTime: ['3 · stop-seconds', 'Pull to position 3: the seconds hand stops. Find midnight (the date jumps), then turn clockwise to set the time'],
+          roDate: ['2 · clockwise', 'At position 2 turn clockwise to set the date — never between 18:00 and 01:00'],
           roMidnight: ['Date jump = midnight', 'The moment the date changes while turning clockwise is 0:00 — this separates a.m. from p.m.'],
           roOrder: ['Wind → time → date → lock', 'The exact setting order from the Audemars Piguet user guide'],
           roLume: ['Grande Tapisserie · luminescent', 'White-gold hour markers and Royal Oak hour and minute hands glow in the dark'],
@@ -9618,45 +9566,44 @@
         },
         caps: {
           roWind: [
-            'Step 1: Unscrew the screw-locked crown counter-clockwise to position 1 (B). Turning it clockwise here winds the mainspring.',
-            'Step 2: The official Audemars Piguet guide says: once unscrewed at position B, turn the crown 30 times clockwise. Counter-clockwise does not wind.',
-            'Step 3: Fully wound, power reserve is 70 hours (Cal. 4302). On the wrist it winds automatically; after winding, press back to position 0 (A) and screw clockwise.'
+            'Step 1: Unscrew the screw-locked crown counter-clockwise to position 1. Starting from a 34-hour reserve, each clockwise turn winds the mainspring and raises the power reserve shown.',
+            'Step 2: The official Audemars Piguet guide says: once unscrewed to position 1, turn the crown 30 times clockwise. Counter-clockwise does not wind.',
+            'Step 3: Fully wound, power reserve is 70 hours (Cal. 4302). On the wrist it winds automatically; after winding, press back to position 0 and screw clockwise.'
           ],
           roLock: [
             'Step 1: The Royal Oak crown is a screw-locked crown. Unscrew it counter-clockwise to release — never while wet or underwater.',
-            'Step 2: After every setting, press the crown gently toward the case and screw it clockwise fully home (position 0 · A).',
+            'Step 2: After every setting, press the crown gently toward the case and screw it clockwise fully home (position 0).',
             'Step 3: 50 m (5 bar) water resistance is guaranteed only with the crown fully screwed down at position 0 — check it before cleaning or entering water.'
           ],
           roPower: [
-            'Step 1: Cal. 4302 is a selfwinding movement with a 70-hour power reserve. The official guide says to wind the watch first: at position B, turn 30 times.',
-            'Step 2: Left unworn it stops after 70 hours. Before wearing it again, wind 30 turns at position 1 before setting the time and date.',
-            'Step 3: After winding, lock the crown back to position 0 to keep water and dust resistance.'
+            'Step 1: Fully wound — the Cal. 4302 power reserve is 70 hours. The official guide also says to wind 30 times at position 1 before setting the watch.',
+            'Step 2: 35 hours — half the reserve is left. Left unworn it stops after 70 hours; before wearing it again, wind 30 turns at position 1 before setting the time and date.',
+            'Step 3: 7 hours — almost stopped. Before it stops, push the crown in, set the time and date, then wind 30 turns at position 1 to restart. After winding, lock the crown back to position 0 to keep water and dust resistance.'
           ],
           roTime: [
-            'Step 1: Pull the crown out to position 3 (D). The balance stops and the centre seconds hand halts in place (stop-seconds).',
+            'Step 1: Pull the crown out to position 3. The balance stops and the centre seconds hand halts in place (stop-seconds).',
             'Step 2: As in the official guide, turn the crown clockwise until the date jumps — that moment is midnight (0:00). Keep turning clockwise to set the time (the date does not change).',
-            'Step 3: Then push back to position 2 (C) to set the date, or press to position 0 (A) and screw clockwise to lock.'
+            'Step 3: Then push back to position 2 to set the date, or press to position 0 and screw clockwise to lock.'
           ],
           roDate: [
-            'Step 1: Push the crown in to position 2 (C, the first notch). The watch and seconds hand keep running.',
+            'Step 1: Push the crown in to position 2 (the first notch). The watch and seconds hand keep running.',
             'Step 2: Turn clockwise to today’s date. Counter-clockwise does not change the date. Never change the date between 6 p.m. and 1 a.m. (18:00–01:00) — if it is that time, turn past midnight at position 3 first, then set the date at position 2.',
-            'Step 3: After setting the date, press to position 0 (A) and screw clockwise fully home.'
+            'Step 3: After setting the date, press to position 0 and screw clockwise fully home.'
           ],
           roMidnight: [
-            'Step 1: The official guide tells you to find midnight first: pull to position 3 (D) and turn the crown slowly clockwise.',
+            'Step 1: The official guide tells you to find midnight first: pull to position 3 and turn the crown slowly clockwise.',
             'Step 2: The instant the date window jumps to the next day is 0:00 (midnight). From there, keep turning clockwise to the time you want.',
-            'Step 3: Once midnight is known, push to position 2 (C) and set the date clockwise — safely outside the 18:00–01:00 forbidden window.'
+            'Step 3: Once midnight is known, push to position 2 and set the date clockwise — safely outside the 18:00–01:00 forbidden window.'
           ],
           roOrder: [
-            'Step 1: (Wind) Unscrew the crown to position 1 (B) and turn clockwise 30 times.',
-            'Step 2: (Time) Pull to position 3 (D) so the seconds hand stops, pass midnight (date jump) and set the time clockwise.',
-            'Step 3: (Date) Push to position 2 (C) and turn clockwise to set the date.',
-            'Step 4: (Lock) Press to position 0 (A) and screw clockwise fully home — the order given in the official Audemars Piguet user guide.'
+            'Step 1: (Wind) Unscrew the crown to position 1 and turn clockwise 30 times.',
+            'Step 2: (Time) Pull to position 3 so the seconds hand stops, pass midnight (date jump) and set the time clockwise.',
+            'Step 3: (Date) Push to position 2 and turn clockwise to set the date.',
+            'Step 4: (Lock) Press to position 0 and screw clockwise fully home — the order given in the official Audemars Piguet user guide.'
           ],
           roLume: [
-            'Step 1: With lume on, the dial dims and the luminescent coating on the white-gold hour markers and Royal Oak hour and minute hands glows mint-green.',
-            'Step 2: The dial is “Grande Tapisserie” in Bleu Nuit, Nuage 50. Applied hour markers and the hour and minute hands carry luminescent coating (the seconds hand and date do not).',
-            'Step 3: Lume needs light first. After charging in daylight or lamp light it glows in the dark and fades over time.'
+            'Step 1: With lume on, the dial dims and the luminescent coating on the white-gold hour markers and Royal Oak hour and minute hands glows mint-green. The dial is “Grande Tapisserie” in Bleu Nuit, Nuage 50; the seconds hand and date have no lume.',
+            'Step 2: Turn off Lume to return to the normal dial. Lume needs light first — after charging in daylight or lamp light it glows in the dark and fades over time.'
           ],
           roWater: [
             'Step 1: Water resistance is 50 m (5 bar). The 15510ST has a 41 mm stainless steel case, glareproofed sapphire crystal and case back, and a screw-locked crown.',
@@ -9672,16 +9619,16 @@
       },
       ja: {
         liveTitle: 'ロイヤル オーク ライブ作動中', capIdle: '上の機能カードを押すと、手順の説明がここに表示されます。',
-        heroStatus: '50M · 70H',
+        heroStatus: '50M防水 · 70時間', heroPrefix: '50M防水', hourShort: '時間',
         crown0: 'リューズ 0段（ねじ込みロック）', crown1: 'リューズ 1段（手巻き）', crown2: 'リューズ 2段（日付）', crown3: 'リューズ 3段（時刻・秒針停止）',
         crownS0: '0段・ロック', crownS1: '1段・手巻き', crownS2: '2段・日付合わせ', crownS3: '3段・時刻合わせ',
-        soundOn: 'サウンド ON', soundOff: 'サウンド OFF', exTag: '例',
-        crown0Locked: 'リューズは0段（ねじ込みロック）です。1段（B）で手巻き、3段（D）で時刻、2段（C）で日付を合わせます。',
-        noWind: '反時計回りではゼンマイは巻けません。1段（B）で時計回りに30回回してください。',
-        noDateCCW: '日付は2段（C）で時計回りにだけ変わります。反時計回りは効果がありません。',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', exTag: '例',
+        crown0Locked: 'リューズは0段（ねじ込みロック）です。1段で手巻き、3段で時刻、2段で日付を合わせます。',
+        noWind: '反時計回りではゼンマイは巻けません。1段で時計回りに30回回してください。',
+        noDateCCW: '日付は2段で時計回りにだけ変わります。反時計回りは効果がありません。',
         dateDanger: '午後6時〜午前1時（18:00〜01:00）に日付を変えないでください。3段で午前0時を通過させてから、2段で合わせます。',
         turnUnit: '回', powerLabel: 'パワーリザーブ',
-        demoWord: 'デモ', modeAuto: '4302 · AUTO', prText: '70h / 70h',
+        demoWord: 'デモ', modeAuto: '4302 · オート', prText: '70h / 70h', modeBadgeSet: 'リューズ・時刻', modeBadgeDate: 'リューズ・日付', modeBadgeWind: 'リューズ・手巻き', livePill: 'ライブ', manualPill: 'マニュアル',
         monthFmt: (m, d) => `${m}月${d}日`,
         manualTitle: '直接操作 — リューズ 0・1・2・3段', manualCap: 'リューズの段を選び、回転ボタンで巻き上げ・日付・時刻を操作してみてください。3段では秒針が止まります。',
         manualLog: '直接操作を開始します — リューズ 0段（ロック）。',
@@ -9692,11 +9639,11 @@
           roOrder: '公式順序：巻き上げ→時刻→日付→ロック', roLume: '夜光（夜光塗装）', roWater: '50m防水・ねじ込み式リューズ', roService: 'オーバーホール・管理周期'
         },
         featX: {
-          roWind: ['リューズ1段（B）・時計回り30回', 'ねじ込みロックを緩めて1段にし、時計回りに30回回して巻き上げます（反時計回りは無効）'],
-          roLock: ['0段（A）・ねじ込み式リューズ', '操作後はリューズをケース側に押し込み、時計回りに最後まで締めます — 50m防水の基本'],
+          roWind: ['リューズ1段・時計回り30回', 'ねじ込みロックを緩めて1段にし、時計回りに30回回して巻き上げます（反時計回りは無効）'],
+          roLock: ['0段・ねじ込み式リューズ', '操作後はリューズをケース側に押し込み、時計回りに最後まで締めます — 50m防水の基本'],
           roPower: ['Cal. 4302・70時間', '満巻きで70時間。止まった時計はまず30回巻いてから合わせます'],
-          roTime: ['3段（D）・秒針停止', '3段まで引くと秒針が止まり、日付が送られる午前0時を探して時計回りに時刻を合わせます'],
-          roDate: ['2段（C）・時計回り', '2段で時計回りに回して日付を合わせます — 18:00〜01:00には変えないでください'],
+          roTime: ['3段・秒針停止', '3段まで引くと秒針が止まり、日付が送られる午前0時を探して時計回りに時刻を合わせます'],
+          roDate: ['2段・時計回り', '2段で時計回りに回して日付を合わせます — 18:00〜01:00には変えないでください'],
           roMidnight: ['日付送り＝午前0時', '時計回りに回して日付が変わる瞬間が午前0時 — 午前・午後を正確に分けられます'],
           roOrder: ['巻き上げ→時刻→日付→ロック', 'オーデマ ピゲ公式ガイドの順序そのままです'],
           roLume: ['グランドタピスリー・夜光塗装', 'ホワイトゴールドのアワーマーカーとロイヤル オーク針が暗闇で光ります'],
@@ -9705,45 +9652,44 @@
         },
         caps: {
           roWind: [
-            '1段階：ねじ込み式リューズを反時計回りに緩めて1段（B）にします。ここで時計回りに回すとゼンマイが巻かれます。',
-            '2段階：オーデマ ピゲ公式ガイドは、ロックを緩めた位置Bで時計回りに30回回すよう案内しています。反時計回りでは巻かれません。',
-            '3段階：満巻きのパワーリザーブは70時間（Cal. 4302）です。装着中は自動で巻かれ、巻いた後は0段（A）に押し込んで時計回りに締めます。'
+            '1段階：ねじ込み式リューズを反時計回りに緩めて1段にします。パワーリザーブ34時間の状態から始まり、時計回りに回すたびにゼンマイが巻かれてパワーリザーブが実際に上がります。',
+            '2段階：オーデマ ピゲ公式ガイドは、1段で時計回りに30回回すよう案内しています。反時計回りでは巻かれません。',
+            '3段階：満巻きのパワーリザーブは70時間（Cal. 4302）です。装着中は自動で巻かれ、巻いた後は0段に押し込んで時計回りに締めます。'
           ],
           roLock: [
             '1段階：ロイヤル オークのリューズはねじ込み式（screw-locked crown）です。ロック解除は反時計回り — 濡れた状態や水中では絶対に緩めないでください。',
-            '2段階：すべての操作が終わったら、リューズをケース側へ軽く押しながら時計回りに最後まで締めます（0段・A）。',
-            '3段階：50m（5 bar）防水はリューズが0段（A）まで完全に締まっているときだけ保証されます。洗浄・入水の前にも確認します。'
+            '2段階：すべての操作が終わったら、リューズをケース側へ軽く押しながら時計回りに最後まで締めます（0段）。',
+            '3段階：50m（5 bar）防水はリューズが0段まで完全に締まっているときだけ保証されます。洗浄・入水の前にも確認します。'
           ],
           roPower: [
-            '1段階：Cal. 4302 は自動巻き（セルフワインディング）で、満巻きのパワーリザーブは70時間です。公式ガイドも合わせる前にまず1段（B）で30回巻くよう案内しています。',
-            '2段階：装着せずに置くと70時間で止まります。再び着ける前には時刻・日付を合わせる前にまず30回巻いて始動させます。',
-            '3段階：巻いた後はリューズを0段まで締めて防水・防塵を保ちます。'
+            '1段階：満巻き — Cal. 4302 のパワーリザーブは70時間です。公式ガイドも合わせる前にまず1段で30回巻くよう案内しています。',
+            '2段階：35時間 — 残りパワーが半分になりました。装着せずに置くと70時間で止まるので、再び着ける前には時刻・日付を合わせる前にまず30回巻いて始動させます。',
+            '3段階：7時間 — ほぼ止まりかけています。止まる前にリューズを押し込み、時刻・日付を合わせてから1段で30回巻いて再始動します。巻いた後はリューズを0段まで締めて防水・防塵を保ちます。'
           ],
           roTime: [
-            '1段階：リューズを3段（D）まで引きます。テンプが止まり、センターセコンドがその場で停止します（ストップセコンド）。',
+            '1段階：リューズを3段まで引きます。テンプが止まり、センターセコンドがその場で停止します（ストップセコンド）。',
             '2段階：公式ガイドどおり、時計回りに回して日付が送られる瞬間を探します — その瞬間が午前0時です。そのまま時計回りに回して時刻を合わせます（日付は変わりません）。',
-            '3段階：時刻を合わせた後は2段（C）に押し戻して日付を合わせるか、0段（A）まで押し込んで時計回りに締めます。'
+            '3段階：時刻を合わせた後は2段に押し戻して日付を合わせるか、0段まで押し込んで時計回りに締めます。'
           ],
           roDate: [
-            '1段階：リューズを2段（C・最初の溝）に押し込みます。この状態でも時計と秒針は動き続けます。',
+            '1段階：リューズを2段（最初の溝）に押し込みます。この状態でも時計と秒針は動き続けます。',
             '2段階：時計回りに回して今日の日付に合わせます。反時計回りでは日付は変わりません。午後6時〜午前1時（18:00〜01:00）は機構保護のため日付を変えないでください — その時間帯なら3段で午前0時を通過させてから2段で合わせます。',
-            '3段階：日付を合わせたら0段（A）まで押し込み、時計回りに最後まで締めます。'
+            '3段階：日付を合わせたら0段まで押し込み、時計回りに最後まで締めます。'
           ],
           roMidnight: [
-            '1段階：公式ガイドは時刻合わせの前に「日付が変わる瞬間＝午前0時」を探すよう案内しています。リューズを3段（D）まで引き、時計回りにゆっくり回します。',
+            '1段階：公式ガイドは時刻合わせの前に「日付が変わる瞬間＝午前0時」を探すよう案内しています。リューズを3段まで引き、時計回りにゆっくり回します。',
             '2段階：日付窓の数字が翌日に送られる瞬間が午前0時です。そこを基準に、時計回りに希望の時刻まで回します。',
-            '3段階：午前0時を確認したら2段（C）に戻して時計回りに日付を合わせれば、禁止時間帯（18:00〜01:00）を避けて安全に設定できます。'
+            '3段階：午前0時を確認したら2段に戻して時計回りに日付を合わせれば、禁止時間帯（18:00〜01:00）を避けて安全に設定できます。'
           ],
           roOrder: [
-            '1段階：（巻き上げ）リューズを緩めて1段（B）にし、時計回りに30回巻きます。',
-            '2段階：（時刻）3段（D）まで引いて秒針を止め、日付が送られる午前0時を通過させて時計回りに時刻を合わせます。',
-            '3段階：（日付）2段（C）に押し戻し、時計回りに日付を合わせます。',
-            '4段階：（ロック）0段（A）に押し込んで時計回りに最後まで締めます — オーデマ ピゲ公式ユーザーガイドの順序です。'
+            '1段階：（巻き上げ）リューズを緩めて1段にし、時計回りに30回巻きます。',
+            '2段階：（時刻）3段まで引いて秒針を止め、日付が送られる午前0時を通過させて時計回りに時刻を合わせます。',
+            '3段階：（日付）2段に押し戻し、時計回りに日付を合わせます。',
+            '4段階：（ロック）0段に押し込んで時計回りに最後まで締めます — オーデマ ピゲ公式ユーザーガイドの順序です。'
           ],
           roLume: [
-            '1段階：夜光をオンにすると文字盤が暗くなり、ホワイトゴールドのアワーマーカーとロイヤル オーク時・分針の夜光塗装がミント色に光ります。',
-            '2段階：文字盤は「グランドタピスリー」ブルー ニュイ、ニュアージュ50。インデックスと時・分針に夜光塗装があり、暗所でも時刻を読めます（秒針・日付には夜光はありません）。',
-            '3段階：夜光は光を蓄えてから光ります。明るい場所（日光・照明）に置くと暗所で光り、時間とともに弱くなります。'
+            '1段階：夜光をオンにすると文字盤が暗くなり、ホワイトゴールドのアワーマーカーとロイヤル オーク時・分針の夜光塗装がミント色に光ります。文字盤は「グランドタピスリー」ブルー ニュイ、ニュアージュ50で、秒針・日付には夜光はありません。',
+            '2段階：夜光をオフにすると元の文字盤に戻ります。夜光は光を蓄えてから光り、時間とともに弱くなります。暗い場所に長く置くときは日光や照明にしばらく当ててからご覧ください。'
           ],
           roWater: [
             '1段階：防水は50m（5 bar）です。15510ST はステンレススティール 41mm ケース、反射防止サファイアクリスタルとケースバック、ねじ込み式リューズの構造です。',
@@ -9759,10 +9705,10 @@
       }
     };
 
-    const RO_FEATURES = {
+        const RO_FEATURES = {
       sat: [
         { id: 'roWind', key: 'Crown 1', steps: [
-          { crown: 1, lume: false, dur: 1800 },
+          { crown: 1, pr: 34, wind: true, lume: false, dur: 2400 },
           { crown: 1, wind: true, lume: false, dur: 2400 },
           { crown: 1, wind: true, lume: false, dur: 2400 }
         ] },
@@ -9772,12 +9718,10 @@
           { crown: 0, dur: 2000 }
         ] },
         { id: 'roPower', key: '70 h', steps: [
-          { crown: 1, wind: true, dur: 2000 },
-          { crown: 1, wind: true, dur: 2000 },
-          { crown: 0, dur: 2000 }
-        ] }
-      ],
-      set: [
+          { crown: 1, pr: 70, dur: 2200 },
+          { crown: 1, pr: 35, dur: 2300 },
+          { crown: 0, pr: 7, dur: 2300 }
+        ] },
         { id: 'roTime', key: 'Crown 3', steps: [
           { crown: 3, timeBy: 0, dur: 1700 },
           { crown: 3, timeBy: 17, dur: 2300 },
@@ -9793,30 +9737,17 @@
           { crown: 3, timeBy: 600, dur: 2800 },
           { crown: 2, dur: 1900 }
         ] },
-        { id: 'roOrder', key: 'A → D → C → A', steps: [
+        { id: 'roOrder', key: '1단 → 3단 → 2단 → 0단', steps: [
           { crown: 1, wind: true, dur: 1900 },
           { crown: 3, timeBy: 17, dur: 2200 },
           { crown: 2, dateBy: 1, dur: 2000 },
           { crown: 0, dur: 1900 }
         ] }
       ],
-      measure: [
+      set: [
         { id: 'roLume', key: 'Lume', steps: [
           { lume: true, dur: 2200 },
-          { lume: true, dur: 2200 },
           { lume: false, dur: 1700 }
-        ] }
-      ],
-      status: [
-        { id: 'roWater', key: '50 m', steps: [
-          { crown: 0, dur: 2000 },
-          { crown: 0, dur: 2200 },
-          { crown: 0, dur: 2000 }
-        ] },
-        { id: 'roService', key: 'Overhaul', steps: [
-          { dur: 2000 },
-          { dur: 2200 },
-          { dur: 2000 }
         ] }
       ]
     };
@@ -9937,13 +9868,13 @@
         const d = nowDate();
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 3 ? 'CROWN · SET' : (st.crownPos === 2 ? 'CROWN · DATE' : (st.crownPos === 1 ? 'CROWN · WIND' : T('modeAuto')));
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 3 ? T('modeBadgeSet') : (st.crownPos === 2 ? T('modeBadgeDate') : (st.crownPos === 1 ? T('modeBadgeWind') : T('modeAuto')));
         if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
         if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
         if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjPower) els.adjPower.innerHTML = `${Math.round(st.powerHours)}h / 70h <span class="ex-tag">${T('exTag')}</span>`; /* v55 (#24): 가상 잔량(예시) */
         if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
-        if (els.heroStatus) els.heroStatus.textContent = T('heroStatus');
+        if (els.heroStatus) els.heroStatus.innerHTML = T('heroPrefix') + ' · ' + Math.round(st.powerHours) + T('hourShort') + ' <span class="ex-tag">' + T('exTag') + '</span>';
       }
 
       function loop() {
@@ -10051,8 +9982,8 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         demoTitle.textContent = T('manualTitle');
         demoCaption.textContent = T('manualCap');
-        setLeftNote('MANUAL', T('manualTitle'));
-        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText('MANUAL'); }
+        setLeftNote(T('manualPill'), T('manualTitle'));
+        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText(T('manualPill')); }
         manualLog(T('manualLog'));
         manualRender();
         paint(); renderAdjust();
@@ -10113,6 +10044,8 @@
       }
       function applyStep(stp) {
         if (typeof stp.crown === 'number') setCrown(stp.crown, true);
+        if (typeof stp.pr === 'number') st.powerHours = stp.pr;
+        if (stp.wind) { st.windTurns += 1; st.powerHours = Math.min(70, st.powerHours + 12); }
         if (stp.dateBy) st.dateAdd += stp.dateBy;
         if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (typeof stp.lume === 'boolean') setLumeVisual(stp.lume);
@@ -10157,9 +10090,9 @@
         setHot(null);
         { const se = document.getElementById('roStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
+        demoStepPill.dataset.done = ''; setDemoPillText(T('livePill'));
         demoCaption.textContent = T('capIdle');
-        setLeftNote('LIVE', T('liveTitle'));
+        setLeftNote(T('livePill'), T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint(); manualRender();
       }
 
@@ -10174,8 +10107,8 @@
         } else {
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
-          setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
+          setLeftNote(T('livePill'), T('liveTitle'));
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : T('livePill'));
         }
         renderFeatGrid(); renderAdjust(); manualRender(); paint();
       }
@@ -10234,10 +10167,10 @@
     const CAR_I18N = {
       ko: {
         liveTitle: '까레라 실시간 작동 중', capIdle: '위 기능 카드를 누르면 단계별 조작 설명이 이곳에 표시됩니다.',
-        heroStatus: 'TH20-00 · 80H', demoWord: '시연', modeAuto: 'TH20-00 · AUTO',
+        heroStatus: 'TH20-00 · 80시간', heroPrefix: 'TH20-00', hourShort: '시간', demoWord: '시연', modeAuto: 'TH20-00 · 오토', modeBadgeSet: '용두 · 시각', modeBadgeDate: '용두 · 날짜', modeBadgeChrono: '크로노 · 작동', livePill: '실시간', manualPill: '수동',
         crown0: '용두 0단 (수동 와인딩)', crown1: '용두 1단 (날짜 퀵셋)', crown2: '용두 2단 (시각 · 스톱세컨즈)',
         crownS0: '0단 · 와인딩', crownS1: '1단 · 날짜', crownS2: '2단 · 시각',
-        soundOn: '소리 ON', soundOff: '소리 OFF', exTag: '예시', turnUnit: '바퀴', runWord: '작동 중', stopWord: '정지',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', exTag: '예시', turnUnit: '바퀴', runWord: '작동 중', stopWord: '정지',
         modeWord: ['와인딩', '날짜', '시각'],
         windingMsg: '0단에서는 용두를 시계 방향으로 돌려야 태엽이 감깁니다. 반시계 방향은 감기지 않습니다.',
         noDateCCW: '날짜는 1단에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
@@ -10278,9 +10211,9 @@
             '2단계: 다시 누르면 그 자리에서 정지합니다 — 한 번 누를 때마다 시작과 정지가 번갈아 동작하고, 정지한 뒤에도 경과 시간은 그대로 표시됩니다.'
           ],
           carReset: [
-            '1단계: 먼저 A(2시) 푸셔로 크로노그래프를 정지합니다. 작동 중에 리셋 푸셔를 누르면 무브먼트에 무리가 가니 절대 누르지 마세요.',
-            '2단계: 정지 상태에서 B(4시) 리셋 푸셔를 누르면 중앙 초침·30분 카운터·12시간 카운터가 모두 0으로 돌아갑니다.',
-            '3단계: 리셋은 정지 상태에서만 동작합니다. 0으로 돌아가지 않으면 억지로 누르지 말고 타그호이어 서비스센터에서 점검을 받으세요.'
+            '1단계: A(2시) 푸셔를 누르면 크로노그래프가 시작됩니다. 중앙 초침·30분·12시간 카운터가 경과 시간을 재기 시작합니다.',
+            '2단계: A(2시) 푸셔를 다시 누르면 그 자리에서 정지합니다. 정지한 뒤에도 경과 시간은 그대로 표시됩니다.',
+            '3단계: 정지 상태에서 B(4시) 리셋 푸셔를 누르면 중앙 초침·30분 카운터·12시간 카운터가 모두 0으로 돌아갑니다. 작동 중에 리셋 푸셔를 누르면 무브먼트에 무리가 가니 절대 누르지 마세요(0으로 돌아가지 않으면 억지로 누르지 말고 타그호이어 서비스센터에서 점검).'
           ],
           carCounters: [
             '1단계: 45초 — 중앙 초침이 45초를 가리키고, 3시 30분 카운터는 1분이 되지 않아 아직 0에 가깝습니다.',
@@ -10312,9 +10245,8 @@
             '3단계: 8시간 — 거의 멈춘 상태입니다. 오래 벗어 둘 때는 0단에서 시계 방향으로 충분히 감아 두세요.'
           ],
           carLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고 시·분침의 베이지 Super-LumiNova와 플랜지의 12개 도트가 초록빛으로 빛납니다.',
-            '2단계: 시·분침의 야광 인서트와 각 아워 인덱스 뒤 플랜지의 작은 도트 12개가 함께 발광합니다 — 인덱스 자체는 금속이라 야광이 없고, 크로노 초침·서브다이얼 바늘도 야광이 없습니다.',
-            '3단계: 밝은 빛에 몇 분 충전하면 어두운 곳에서 빛나고 서서히 어두워집니다. Super-LumiNova는 방사성 물질이 없는 무해한 축광 도료입니다.'
+            '1단계: 야광을 켜면 다이얼이 어두워지고 시·분침의 베이지 Super-LumiNova와 플랜지의 12개 도트가 초록빛으로 빛납니다. 각 아워 인덱스 뒤 플랜지의 작은 도트 12개가 함께 발광합니다 — 인덱스 자체는 금속이라 야광이 없고, 크로노 초침·서브다이얼 바늘도 야광이 없습니다.',
+            '2단계: 야광을 끄면 원래 다이얼로 돌아옵니다. 밝은 빛에 몇 분 충전하면 어두운 곳에서 빛나고 서서히 어두워집니다. Super-LumiNova는 방사성 물질이 없는 무해한 축광 도료입니다.'
           ],
           carWater: [
             '1단계: 방수는 10 bar(100m)입니다. 용두가 0단에 완전히 눌려 있을 때만 방수가 보장됩니다.',
@@ -10330,7 +10262,7 @@
       },
       en: {
         liveTitle: 'Carrera running live', capIdle: 'Tap a feature card above to see each step explained here.',
-        heroStatus: 'TH20-00 · 80H', demoWord: 'Demo', modeAuto: 'TH20-00 · AUTO',
+        heroStatus: 'TH20-00 · 80H', heroPrefix: 'TH20-00', hourShort: 'H', demoWord: 'Demo', modeAuto: 'TH20-00 · AUTO', modeBadgeSet: 'CROWN · SET', modeBadgeDate: 'CROWN · DATE', modeBadgeChrono: 'CHRONO · RUN', livePill: 'LIVE', manualPill: 'MANUAL',
         crown0: 'Crown position 0 (manual winding)', crown1: 'Crown position 1 (date quickset)', crown2: 'Crown position 2 (time · stop-seconds)',
         crownS0: '0 · Winding', crownS1: '1 · Date', crownS2: '2 · Time',
         soundOn: 'Sound ON', soundOff: 'Sound OFF', exTag: 'Example', turnUnit: 'turns', runWord: 'Running', stopWord: 'Stopped',
@@ -10374,9 +10306,9 @@
             'Step 2: Press it again to stop the hand where it is — each press alternates start and stop, and the elapsed time stays displayed while stopped.'
           ],
           carReset: [
-            'Step 1: First stop the chronograph with the A pusher (2 o’clock). Never press the reset pusher while it is running — that can damage the movement.',
-            'Step 2: With the chronograph stopped, press the reset pusher (B) at 4 o’clock: the central hand, 30-minute counter and 12-hour counter all return to zero.',
-            'Step 3: Reset works only while stopped. If the hands do not return to zero, do not force the pusher — have it checked at a TAG Heuer service centre.'
+            'Step 1: Press the A pusher (2 o’clock) to start the chronograph. The central seconds hand, 30-minute counter and 12-hour counter begin timing.',
+            'Step 2: Press the A pusher (2 o’clock) again to stop it on the spot. The elapsed time stays displayed while stopped.',
+            'Step 3: With the chronograph stopped, press the reset pusher (B) at 4 o’clock: the central hand, 30-minute counter and 12-hour counter all return to zero. Never press the reset pusher while it is running — that can damage the movement. If the hands do not return to zero, do not force the pusher; have it checked at a TAG Heuer service centre.'
           ],
           carCounters: [
             'Step 1: 45 seconds — the central hand shows 45 s and the 30-minute counter at 3 o’clock is still close to zero, under one minute.',
@@ -10408,9 +10340,8 @@
             'Step 3: 8 hours — almost stopped. If you will leave it off for a while, wind it fully clockwise at position 0 first.'
           ],
           carLume: [
-            'Step 1: Turn on lume: the dial darkens and the beige Super-LumiNova on the hour and minute hands and the 12 dots on the flange glows green.',
-            'Step 2: The luminous inserts of the hour and minute hands glow, as do the 12 small dots behind each index on the flange — the indexes themselves are metal with no lume, and neither the chronograph nor the subdial hands have lume.',
-            'Step 3: Charge it in bright light for a few minutes and it glows in the dark, fading gradually. Super-LumiNova is a harmless, non-radioactive phosphorescent paint.'
+            'Step 1: Turn on lume: the dial darkens and the beige Super-LumiNova on the hour and minute hands and the 12 dots on the flange glows green. The 12 small dots behind each index on the flange also glow — the indexes themselves are metal with no lume, and neither the chronograph nor the subdial hands have lume.',
+            'Step 2: Turn off lume to return to the normal dial. Charge it in bright light for a few minutes and it glows in the dark, fading gradually. Super-LumiNova is a harmless, non-radioactive phosphorescent paint.'
           ],
           carWater: [
             'Step 1: Water resistance is 10 bar (100 m) — guaranteed only with the crown pushed fully home at position 0.',
@@ -10426,10 +10357,10 @@
       },
       ja: {
         liveTitle: 'カレラ リアルタイム作動中', capIdle: '上の機能カードをタップすると、各手順の説明がここに表示されます。',
-        heroStatus: 'TH20-00 · 80H', demoWord: 'デモ', modeAuto: 'TH20-00 · AUTO',
+        heroStatus: 'TH20-00 · 80時間', heroPrefix: 'TH20-00', hourShort: '時間', demoWord: 'デモ', modeAuto: 'TH20-00 · オート', modeBadgeSet: 'リューズ・時刻', modeBadgeDate: 'リューズ・日付', modeBadgeChrono: 'クロノ・作動', livePill: 'ライブ', manualPill: 'マニュアル',
         crown0: 'リューズ0段（手巻き）', crown1: 'リューズ1段（日付クイック）', crown2: 'リューズ2段（時刻・ストップセコンド）',
         crownS0: '0段・巻き上げ', crownS1: '1段・日付', crownS2: '2段・時刻',
-        soundOn: 'サウンド ON', soundOff: 'サウンド OFF', exTag: '例', turnUnit: '回転', runWord: '作動中', stopWord: '停止',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', exTag: '例', turnUnit: '回転', runWord: '作動中', stopWord: '停止',
         modeWord: ['巻上げ', '日付', '時刻'],
         windingMsg: '0段ではリューズを時計回りに回すとぜんまいが巻けます。反時計回りでは巻けません。',
         noDateCCW: '日付は1段で時計回りに回したときだけ進みます。反時計回りは効果がありません。',
@@ -10470,9 +10401,9 @@
             '2段階：もう一度押すとその位置で停止します — 押すたびに開始と停止が交互に切り替わり、停止後も経過時間は表示されたままです。'
           ],
           carReset: [
-            '1段階：まずA（2時）プッシャーでクロノグラフを停止します。作動中にリセットプッシャーを押すとムーブメントを傷めるので絶対に押さないでください。',
-            '2段階：停止状態でB（4時）リセットプッシャーを押すと、中央針・30分カウンター・12時間カウンターがすべて0に戻ります。',
-            '3段階：リセットは停止中のみ動作します。0に戻らないときは無理に押さず、タグ・ホイヤー サービスセンターで点検を受けてください。'
+            '1段階：A（2時）プッシャーを押すとクロノグラフが開始します。中央針・30分カウンター・12時間カウンターが経過時間を計り始めます。',
+            '2段階：A（2時）プッシャーをもう一度押すとその位置で停止します。停止後も経過時間は表示されたままです。',
+            '3段階：停止状態でB（4時）リセットプッシャーを押すと、中央針・30分カウンター・12時間カウンターがすべて0に戻ります。作動中にリセットプッシャーを押すとムーブメントを傷めるので絶対に押さないでください（0に戻らないときは無理に押さず、タグ・ホイヤー サービスセンターで点検を受けてください）。'
           ],
           carCounters: [
             '1段階：45秒 — 中央針は45秒を指し、3時の30分カウンターは1分未満なのでまだ0に近い位置です。',
@@ -10504,9 +10435,8 @@
             '3段階：8時間 — ほぼ止まりかけています。しばらく外すときは0段で時計回りに十分巻いておきましょう。'
           ],
           carLume: [
-            '1段階：夜光をオンにするとダイヤルが暗くなり、時・分針のベージュのスーパールミノバとフランジの12個のドットが緑色に光ります。',
-            '2段階：時・分針の夜光部と、各インデックスの後ろ・フランジにある小さなドット12個が一緒に発光します — インデックス自体は金属で夜光はなく、クロノ針・サブダイヤル針にも夜光はありません。',
-            '3段階：明るい光に数分当てると暗所で光り、ゆっくり暗くなります。スーパールミノバは放射性物質を含まない無害な蓄光塗料です。'
+            '1段階：夜光をオンにするとダイヤルが暗くなり、時・分針のベージュのスーパールミノバとフランジの12個のドットが緑色に光ります。各インデックスの後ろ・フランジにある小さなドット12個も一緒に発光します — インデックス自体は金属で夜光はなく、クロノ針・サブダイヤル針にも夜光はありません。',
+            '2段階：夜光をオフにすると元のダイヤルに戻ります。明るい光に数分当てると暗所で光り、ゆっくり暗くなります。スーパールミノバは放射性物質を含まない無害な蓄光塗料です。'
           ],
           carWater: [
             '1段階：防水は10 bar（100m）です。リューズが0段に完全に押し込まれているときだけ防水が保たれます。',
@@ -10522,15 +10452,15 @@
       }
     };
 
-    const CAR_FEATURES = {
+        const CAR_FEATURES = {
       sat: [
         { id: 'carChrono', key: 'A', steps: [
           { chrono: 'start', hot: 'A', dur: 3000 },
           { chrono: 'stop', hot: 'A', dur: 2400 }
         ] },
         { id: 'carReset', key: 'B', steps: [
-          { chrono: 'start', dur: 1900 },
-          { chrono: 'stop', dur: 1300 },
+          { chrono: 'start', hot: 'A', dur: 1900 },
+          { chrono: 'stop', hot: 'A', dur: 1300 },
           { chrono: 'reset', hot: 'B', dur: 2000 }
         ] },
         { id: 'carCounters', key: '30m · 12h', steps: [
@@ -10539,7 +10469,7 @@
           { chronoSet: 8100000, dur: 2400 }
         ] },
         { id: 'carTachymeter', key: 'km/h', steps: [
-          { chronoSet: 30000, dur: 2600 },
+          { chronoSet: 30000, hot: 'A', dur: 2600 },
           { chronoSet: 60000, dur: 2600 }
         ] }
       ],
@@ -10568,20 +10498,7 @@
       measure: [
         { id: 'carLume', key: 'LumiNova', steps: [
           { lume: true, dur: 2400 },
-          { lume: true, dur: 2400 },
           { lume: false, dur: 1700 }
-        ] }
-      ],
-      status: [
-        { id: 'carWater', key: '100m', steps: [
-          { crown: 0, dur: 2000 },
-          { crown: 0, dur: 2200 },
-          { crown: 0, dur: 2000 }
-        ] },
-        { id: 'carService', key: 'Overhaul', steps: [
-          { dur: 2000 },
-          { dur: 2200 },
-          { dur: 2000 }
         ] }
       ]
     };
@@ -10772,14 +10689,14 @@
         const d = nowDate();
         const dd = new Date(d.getTime() + st.dateAdd * 86400000);
         if (els.digHM) els.digHM.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? 'CROWN · SET' : (st.crownPos === 1 ? 'CROWN · DATE' : (st.chronoRun ? 'CHRONO · RUN' : T('modeAuto')));
+        if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 2 ? T('modeBadgeSet') : (st.crownPos === 1 ? T('modeBadgeDate') : (st.chronoRun ? T('modeBadgeChrono') : T('modeAuto')));
         if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
         if (els.adjDate) els.adjDate.textContent = fmtDate(dd);
         if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 0 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         if (els.adjChrono) els.adjChrono.textContent = `${chronoStateWord()} · ${fmtChrono(chronoMs())}`;
         if (els.adjPower) els.adjPower.innerHTML = `${Math.round(st.powerHours)}h / 80h <span class="ex-tag">${T('exTag')}</span>`; /* v55 (#22): 가상 잔량(예시) */
         if (els.soundTx) els.soundTx.textContent = st.sound ? T('soundOn') : T('soundOff');
-        if (els.heroStatus) els.heroStatus.textContent = T('heroStatus');
+        if (els.heroStatus) els.heroStatus.innerHTML = T('heroPrefix') + ' · ' + Math.round(st.powerHours) + T('hourShort') + ' <span class="ex-tag">' + T('exTag') + '</span>';
         if (manualMode) manualRender();
       }
 
@@ -10943,8 +10860,8 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         demoTitle.textContent = T('manualTitle');
         demoCaption.textContent = T('manualCap');
-        setLeftNote('MANUAL', T('manualTitle'));
-        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText('MANUAL'); }
+        setLeftNote(T('manualPill'), T('manualTitle'));
+        if (demoStepPill) { demoStepPill.dataset.done = ''; setDemoPillText(T('manualPill')); }
         manualLog(T('manualLog'));
         manualRender();
         paint();
@@ -11057,9 +10974,9 @@
         setHot(null);
         { const se = q('carStage'); if (se) se.classList.remove('winding'); }
         demoTitle.textContent = T('liveTitle');
-        demoStepPill.dataset.done = ''; setDemoPillText('LIVE');
+        demoStepPill.dataset.done = ''; setDemoPillText(T('livePill'));
         demoCaption.textContent = T('capIdle');
-        setLeftNote('LIVE', T('liveTitle'));
+        setLeftNote(T('livePill'), T('liveTitle'));
         renderFeatGrid(); renderAdjust(); paint(); manualRender();
       }
 
@@ -11068,8 +10985,8 @@
         if (manualMode) {
           demoTitle.textContent = T('manualTitle');
           demoCaption.textContent = T('manualCap');
-          setLeftNote('MANUAL', T('manualTitle'));
-          if (demoStepPill) setDemoPillText('MANUAL');
+          setLeftNote(T('manualPill'), T('manualTitle'));
+          if (demoStepPill) setDemoPillText(T('manualPill'));
           manualRender();
           return;
         }
@@ -11082,8 +10999,8 @@
         } else {
           demoTitle.textContent = T('liveTitle');
           demoCaption.textContent = T('capIdle');
-          setLeftNote('LIVE', T('liveTitle'));
-          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : 'LIVE');
+          setLeftNote(T('livePill'), T('liveTitle'));
+          if (demoStepPill) setDemoPillText(demoStepPill.dataset.done === '1' ? t('doneWord') : T('livePill'));
         }
         renderFeatGrid(); renderAdjust(); paint(); manualRender();
       }
@@ -11470,6 +11387,7 @@
       document.body.classList.remove('tab-aux');
       document.body.classList.add('view-hero');
       activeWatchId = id;
+      activeCat = 'sat'; /* v59: 시계를 바꾸면 GUIDE 첫 탭부터 (탭 수가 다른 로얄 오크 등) */
       if ((id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera') || DEV_UNLOCK_ALL) { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 저장 안 함 · v37 DEV_UNLOCK_ALL이면 서브마리너도 착용 시계로 저장 */
       applyWatchUI();
     }
@@ -11496,14 +11414,24 @@
       const hm = document.getElementById('heroModel');
       if (hm) hm.textContent = w.hero || w.short;
       try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : (sub ? 'Watch Box — ROLEX SUBMARINER 126610LN' : (moon ? 'Watch Box — OMEGA SPEEDMASTER MOONWATCH' : (ro ? 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST' : (car ? 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210' : 'Watch Box — CITIZEN ATTESA F950')))); } catch (e) {}
-      const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume', 'spbCatSpec']
-        : (sub ? ['subCatBezel', 'subCatTime', 'subCatLume', 'subCatSpec']
-        : (moon ? ['moonCatChrono', 'moonCatSet', 'moonCatLume', 'moonCatSpec']
-        : (ro ? ['roCatCrown', 'roCatSet', 'roCatLume', 'roCatSpec']
-        : (car ? ['carCatChrono', 'carCatCrown', 'carCatLume', 'carCatSpec'] : ['catSat', 'catSet', 'catMeasure', 'catStatus']))));
+      const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume']
+        : (sub ? ['subCatBezel', 'subCatTime', 'subCatLume']
+        : (moon ? ['moonCatChrono', 'moonCatSet', 'moonCatLume']
+        : (ro ? ['roCatCrown', 'roCatLume']
+        : (car ? ['carCatChrono', 'carCatCrown', 'carCatLume'] : ['catSat', 'catSet', 'catMeasure', 'catStatus']))));
       document.querySelectorAll('.cat-chip').forEach((c, i) => {
-        const sp = c.querySelector('span'); if (sp && catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); }
+        const sp = c.querySelector('span');
+        if (i < catKeys.length) {
+          c.hidden = false; c.style.display = '';
+          if (sp) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); }
+        } else {
+          c.hidden = true; c.style.display = 'none';
+        }
       });
+      /* v59: 시계별 탭 수가 달라져도 없는 카테고리(status 등)가 남지 않게 첫 탭으로 보정 */
+      const availCats = spb ? ['sat', 'set', 'measure'] : (sub ? ['sat', 'set', 'measure'] : (moon ? ['sat', 'set', 'measure'] : (ro ? ['sat', 'set'] : (car ? ['sat', 'set', 'measure'] : ['sat', 'set', 'measure', 'status']))));
+      if (availCats.indexOf(activeCat) === -1) activeCat = 'sat';
+      document.querySelectorAll('.cat-chip').forEach((c, i) => c.classList.toggle('active', i < catKeys.length && c.dataset.cat === activeCat));
       const msHintEl = document.querySelector('.ms-hint');
       if (msHintEl) { const mk = car ? 'msHintCar' : (ro ? 'msHintRoyal' : (moon ? 'msHintMoon' : 'msHint')); msHintEl.dataset.i18n = mk; msHintEl.textContent = t(mk); }
       document.querySelectorAll('.sheet-tabs .st-btn').forEach(b => {
@@ -12301,7 +12229,7 @@
       const el = document.getElementById('listHdrSub'); if (!el) return;
       const key = tab === 'search' ? 'hdrSearchSub' : (tab === 'vault' ? 'hdrVaultSub' : 'hdrBrandsSub');
       let str = t(key);
-      if (tab === 'brands' || tab === 'search') str += ' · ' + CATALOG.length + ' MODELS';
+      if (tab === 'brands' || tab === 'search') str += ' · ' + t('modelsUnit').replace('{n}', CATALOG.length);
       el.textContent = str;
     }
 
