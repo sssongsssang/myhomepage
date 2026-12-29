@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=62">
+  <link rel="manifest" href="manifest.webmanifest?v=63">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -1076,23 +1076,29 @@
     }
 
     /* ── 토스트 ── */
+    /* v63: 6종 공통 — 긴 안내 문장도 화면 폭 안에서 자연스럽게 줄바꿈(가로 잘림 0). 한 줄이면 알약, 여러 줄이면 카드형 둥근 모서리 */
     #toast {
       position: fixed;
       left: 50%; bottom: 84px;
       transform: translate(-50%, 12px);
       z-index: 220;
-      max-width: 86%;
+      width: max-content;
+      max-width: min(calc(100vw - 28px), 362px);
       padding: 9px 14px;
-      border-radius: 999px;
+      border-radius: 18px;
       background: rgba(26, 30, 35, 0.96);
       border: 1px solid rgba(140, 149, 159, 0.5);
       color: #eef1f5;
       font-size: 11.5px; font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
-      white-space: nowrap;
     }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -5451,6 +5457,34 @@
       if (activeDemoId || demoSavedState || document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide')) resetToLive();
     }
 
+    /* ══════════════════════════════════════════════════════════════
+       v63: 6종 LIVE 시계 전체 자동 복원 — 공통 이탈 함수
+       · 시트 닫기 / 다른 시트로 이동 / 하단 탭 이동 / 설정 이동 / 다른 시계 전환 / 새로고침 때만 호출한다.
+         (시트 안에 머물러 조작하는 동안에는 절대 호출하지 않는다 — 조작값 유지)
+       · f950은 v60 leaveF950Interaction 그대로, 나머지 5종은 각 엔진의 resetLive / manualLeave로
+         용두 0단(잠금)·베젤 0°·시각/날짜 오프셋 0·크로노 정지·리셋·야광 OFF·시연/수동 모드 종료를 복원한다.
+       ══════════════════════════════════════════════════════════════ */
+    function liveWatchModule(id) {
+      if (id === 'seiko' && typeof SPB !== 'undefined' && SPB.ready) return SPB;
+      if (id === 'sub' && typeof SUB !== 'undefined' && SUB.ready) return SUB;
+      if (id === 'moon' && typeof MOON !== 'undefined' && MOON.ready) return MOON;
+      if (id === 'royal' && typeof RO !== 'undefined' && RO.ready) return RO;
+      if (id === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) return CAR;
+      return null;
+    }
+    function resetWatchToLive(watchId) {
+      const id = watchId || activeWatchId;
+      if (id === 'f950') { leaveF950Interaction(); return; }
+      const mod = liveWatchModule(id);
+      if (!mod) return;
+      /* 직접 조작(수동) 모드였으면 자동 모드로 되돌린다 — setInteractMode('auto')가 manualLeave()→resetLive()까지 수행 */
+      if (id === activeWatchId && interactMode === 'manual') { setInteractMode('auto'); return; }
+      /* 수동 모드 잔재(manualMode)까지 정리하고 각 엔진 기본값으로 복원 */
+      if (typeof mod.manualLeave === 'function') mod.manualLeave(); else mod.resetLive();
+    }
+    /* 6종 LIVE 공통 이탈·복원 진입점 — 모든 이탈 경로(closeSheet·switchTab·openSettings·openSheet·setActiveWatch)가 이 함수 하나만 부른다 */
+    function leaveActiveWatchInteraction() { resetWatchToLive(activeWatchId); }
+
     /* 다중 시계 컬렉션 (앞으로 추가할 시계 자리) */
     const WATCHES = [
       { id: 'f950', short: 'Attesa F950', brand: 'CITIZEN ATTESA', model: 'Cal. F950 · CC4000-59E', hero: 'ATTESA F950 · CC4000-59E', ready: true },
@@ -6490,7 +6524,7 @@
       document.body.classList.add('tab-switching');
       clearTimeout(window.__tabAnimT);
       window.__tabAnimT = setTimeout(() => document.body.classList.remove('tab-switching'), 40);
-      if (activeWatchId === 'f950') leaveF950Interaction(); /* v60: 다른 탭(브랜드·검색·보관함·쇼케이스) 이동 시 시연·조작 상태를 기기 기본값으로 자동 복원 */
+      leaveActiveWatchInteraction(); /* v63: 다른 탭(브랜드·검색·보관함·쇼케이스) 이동 시 6종 LIVE 전부 시연·조작 상태를 기기 기본값으로 자동 복원 */
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById('tab-' + id);
       pane.classList.add('active');
@@ -11236,7 +11270,7 @@
       applyUISize(v);
     }
     function openSettings() {
-      if (activeWatchId === 'f950') leaveF950Interaction(); /* v60: 설정으로 이동하면 조작·시연 상태 자동 복원 */
+      leaveActiveWatchInteraction(); /* v63: 설정으로 이동하면 6종 LIVE 전부 조작·시연 상태 자동 복원 */
       const m = document.getElementById('settingsModal');
       if (!m) return;
       document.querySelectorAll('#uiLangSeg [data-lang-opt]').forEach(b => b.classList.toggle('active', b.dataset.langOpt === lang));
@@ -11403,14 +11437,14 @@
       if (!sheet) return;
       /* 이미 같은 시트가 열려 있으면 다시 올리지 않고 상태만 갱신 */
       const alreadyOpen = !isClosing && document.body.classList.contains('view-' + name) && sheet.classList.contains('sheet-open');
-      /* v60: F950 조작 시트는 직접 조작 모드로 진입(용두·A·B가 실제 동작) · 다른 시트로 옮기면 조작·시연 상태를 기기 기본값으로 복원 */
-      if (activeWatchId === 'f950') {
-        if (name === 'adjust') {
-          if (activeDemoId || demoSavedState) resetToLive();
-          if (interactMode !== 'manual') setInteractMode('manual');
-        } else {
-          leaveF950Interaction();
-        }
+      /* v60: 조작 시트는 직접 조작 모드로 진입(용두·A·B가 실제 동작) — v63: 6종 공통 이탈로 통합 */
+      const prevSheet = currentSheetName();
+      /* v63: 시트를 옮길 때(조작↔가이드/관리) 6종 LIVE 전부 조작·시연 상태를 기기 기본값으로 자동 복원.
+         이미 같은 시트가 열려 있으면(조작 중 재호출) 건드리지 않는다 — 조작값 유지 */
+      if (!alreadyOpen && prevSheet && prevSheet !== name) leaveActiveWatchInteraction();
+      if (activeWatchId === 'f950' && name === 'adjust') {
+        if (activeDemoId || demoSavedState) resetToLive();
+        if (interactMode !== 'manual') setInteractMode('manual');
       }
       if (!alreadyOpen) {
         const token = ++sheetAnimToken;
@@ -11450,8 +11484,8 @@
     function finishSheetClose() {
       resetSheetMotion();
       isClosing = false;
-      /* v60: 시트를 닫으면 시연·조작을 정지하고 기기 현재 시간대 기본값으로 복원 */
-      if (activeWatchId === 'f950') leaveF950Interaction();
+      /* v63: 시트를 닫으면 6종 LIVE 전부 시연·조작을 정지하고 기기 현재 시간대 기본값으로 복원 */
+      leaveActiveWatchInteraction();
       const fromRect = closingWatchRect;
       const dur = closingWatchDur;
       closingWatchRect = null;
@@ -11536,8 +11570,8 @@
         clearInterval(subPreview.timer); subPreview = null;
         if (typeof showSubPreviewBadge === 'function') showSubPreviewBadge(null);
       }
-      /* v60: F950 시연·조작 중 다른 시계로 바꾸면 먼저 기기 기본 상태로 복원 */
-      if (activeWatchId === 'f950' && id !== 'f950') leaveF950Interaction();
+      /* v63: 시연·조작 중 다른 시계로 바꾸면 6종 LIVE 전부 먼저 기기 기본 상태로 복원 */
+      leaveActiveWatchInteraction();
       clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
       if (typeof SPB !== 'undefined') SPB.stopDemo();
       if (typeof SUB !== 'undefined') SUB.stopDemo();
@@ -12979,7 +13013,7 @@
       if (PTR_TABS.indexOf(tab) === -1) tab = 'brands';
       const st = { v: 1, t: Date.now(), tab: tab,
         watch: activeWatchId, qsBrand: qsBrand || null, lastHomeBrand: lastHomeBrand || null,
-        lume: !!lumeOn, scrollTop: 0 };
+        lume: false, scrollTop: 0 }; /* v63: 새로고침 후에는 6종 LIVE 모두 기본 상태(야광 OFF)로 시작 — 야광 잔재 복원 제거 */
       if (tab === 'brands') {
         const sc = document.getElementById('tab-brands');
         st.brandOpen = brandOpen || null; st.brandCat = brandCat || 'all'; st.brandHl = brandHl || null;
