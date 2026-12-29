@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=64">
+  <link rel="manifest" href="manifest.webmanifest?v=65">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -3527,6 +3527,45 @@
       font-size: 10.5px; font-weight: 600; color: #e9cfa4;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+
+    /* ══════════════════════════════════════════════════════════════
+       v65 (2026-12-29): 6종 공통 ADJUST(조작) 시트 — 위쪽 고정 / 맨 아래 안내 글자만 독립 스크롤 + 콤팩트 간격
+       · 고정 영역(#adjFixed, flex: 0 0 auto): 시각·칩·용두 배지 + 2×2 정보 그리드 + 직접 조작
+         + 용두 [0단][1단]… + 1줄 설명 + 모든 조작 버튼
+       · 독립 스크롤 영역(#adjScroll, flex: 1; min-height: 0; overflow-y: auto): 맨 아래 안내 문단(note)만
+       · 시트 내부 위아래 여백 · 줄간격 · 버튼 세로 높이만 압축 — 시계 영역/상단 알약(야광·스피커·배율)·버튼 기능 불변
+       ══════════════════════════════════════════════════════════════ */
+    #sheetAdjust { overflow: hidden; }
+    #sheetAdjust .sheet-handle { margin: 6px auto 2px; }
+    #sheetAdjust .sheet-body {
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 8px);
+    }
+    #sheetAdjust .adj-fixed { flex: 0 0 auto; flex-shrink: 0; min-height: 0; }
+    #sheetAdjust .adj-scroll {
+      flex: 1 1 0; min-height: 0; overflow-y: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 0 2px 2px;
+      scrollbar-width: thin; scrollbar-color: rgba(140, 149, 159, 0.4) transparent;
+    }
+    #sheetAdjust .adj-scroll::-webkit-scrollbar { width: 4px; }
+    #sheetAdjust .adj-scroll::-webkit-scrollbar-thumb { background: rgba(140, 149, 159, 0.38); border-radius: 4px; }
+    #sheetAdjust .adj-top { margin-bottom: 5px; gap: 7px; }
+    #sheetAdjust .adj-time { font-size: 29px; letter-spacing: -1px; }
+    #sheetAdjust .adj-grid { padding: 5px 0 6px; gap: 5px 12px; }
+    #sheetAdjust .adj-label { margin-bottom: 1px; line-height: 1.2; }
+    #sheetAdjust .adj-val { line-height: 1.25; }
+    #sheetAdjust .dc-title { margin: 4px 0 4px; line-height: 1.1; }
+    #sheetAdjust .dc-crown-row { margin: 0 0 2px; gap: 7px; }
+    #sheetAdjust .dc-crown-seg { height: 28px; padding: 2px; border-radius: 9px; }
+    #sheetAdjust .dc-crown-seg button { height: 22px; padding: 0 6px; border-radius: 7px; font-size: 11px; }
+    #sheetAdjust .dc-crown-desc { margin: 0 0 5px; height: 14px; line-height: 14px; font-size: 10.5px; }
+    #sheetAdjust .dc-row { gap: 6px; margin-top: 5px; }
+    #sheetAdjust .dc-btn { height: 34px; border-radius: 9px; font-size: 11px; }
+    #sheetAdjust .dc-btn.reset-live { height: 34px; }
+    #sheetAdjust .dc-btn .dc-key { width: 15px; height: 15px; font-size: 8px; }
+    #sheetAdjust .adj-note { margin: 3px 0 0; padding: 2px 2px 4px; font-size: 10.5px; line-height: 1.42; }
   </style>
 </head>
 <body class="view-list">
@@ -4015,203 +4054,203 @@
         </div>
       </div>
 
-      <!-- 2-A. Adjust 반화면 시트 -->
+      <!-- 2-A. Adjust 반화면 시트 (v65: 위쪽 고정 + 맨 아래 안내 글자만 독립 스크롤) -->
       <section class="sheet" id="sheetAdjust" aria-label="조작 시트" data-i18n-aria="ariaSheetAdjust">
         <div class="sheet-handle" id="handleAdjust" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
-        <div class="sheet-body">
-          <div class="adj-top">
-            <div class="adj-time" id="digHM">00:00</div>
-            <div class="hero-badge" id="modeBadge">MODE · TME</div>
-            <div class="crown-pill" id="crownStatePill">용두 0단 (기본)</div>
+        <div class="sheet-body adj-body">
+          <div class="adj-fixed" id="adjFixed">
+            <div class="adj-top">
+              <div class="adj-time" id="digHM">00:00</div>
+              <div class="hero-badge" id="modeBadge">MODE · TME</div>
+              <div class="crown-pill" id="crownStatePill">용두 0단 (기본)</div>
+            </div>
+            <div class="adj-grid f950-only">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="adjHome">홈 타임</div>
+                <div class="adj-val" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="adjLocal">로컬 (6시 다이얼)</div>
+                <div class="adj-val" id="localSummary">뉴욕 10:00</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="adjAlarm">알람 · DST</div>
+                <div class="adj-val"><span class="stat-pair"><span id="almSummary">OFF</span>·<span id="dstSummary">OFF</span></span></div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="adjBattery">배터리</div>
+                <div class="adj-val"><span class="batt">85% (Lv.4)</span><span class="ex-tag" data-i18n="exTag">예시</span></div>
+              </div>
+            </div>
+            <div class="adj-grid spb-only" id="spbAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjBezel">회전 베젤</div>
+                <div class="adj-val" id="spbAdjBezel">0분 · 12시 핍 정렬</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+                <div class="adj-val" id="spbAdjDate">12월 25일</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+                <div class="adj-val" id="spbAdjCrownV">0단 · 잠금</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjWater">방수</div>
+                <div class="adj-val"><span class="spb143-only" data-i18n="spbAdjWaterV">200m 다이버</span><span class="sub-only" data-i18n="subAdjWaterV">300m · 트리플록</span></div>
+              </div>
+            </div>
+            <div class="adj-grid moon-only" id="moonAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="moonAdjChrono">크로노그래프</div>
+                <div class="adj-val" id="moonAdjChrono">정지 · 00:00.0</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="moonAdjPower">파워리저브</div>
+                <div class="adj-val" id="moonAdjPower">50h / 50h</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="moonAdjCrownL">용두</div>
+                <div class="adj-val" id="moonAdjCrown">0단 · 수동 와인딩</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="moonAdjWRL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="moonAdjWaterV">5 bar (50m) · 헤잘라이트</span></div>
+              </div>
+            </div>
+            <div class="adj-grid ro-only" id="roAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+                <div class="adj-val" id="roAdjDate">12월 28일</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+                <div class="adj-val" id="roAdjCrownV">0단 · 잠금</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="roAdjPowerL">파워리저브</div>
+                <div class="adj-val" id="roAdjPower">70h / 70h</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="roSpecWRL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="roAdjWaterV">5 bar (50m) · 사파이어</span></div>
+              </div>
+            </div>
+            <div class="adj-grid car-only" id="carAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+                <div class="adj-val" id="carAdjDate">12월 28일</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+                <div class="adj-val" id="carAdjCrownV">0단 · 와인딩</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="roAdjPowerL">파워리저브</div>
+                <div class="adj-val" id="carAdjPower">80h / 80h</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="carSpecWRL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="carAdjWaterV">10 bar (100m) · 사파이어 글래스박스</span></div>
+              </div>
+            </div>
+            <div class="dc-title" data-i18n="dcTitle">직접 조작</div>
+            <div class="dc-crown-row f950-only" id="f950DcCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="f950DcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="mSetCrown(0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="mSetCrown(1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="mSetCrown(2)" data-i18n="crownSeg2">2단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc f950-only" id="f950DcCrownDesc">0단 · 기본 — A·B로 동작</div>
+            <div class="dc-row f950-only">
+              <button class="dc-btn" id="dcA"><span class="dc-key">A</span><span data-i18n="dcShortLong">짧게·길게</span></button>
+              <button class="dc-btn" id="dcB"><span class="dc-key">B</span><span data-i18n="dcShortLong">짧게·길게</span></button>
+            </div>
+            <div class="dc-row f950-only f950-reset-row">
+              <button class="dc-btn reset-live" id="f950ResetBtn" onclick="resetF950Defaults()" aria-label="현재 시각 복귀" data-i18n-aria="f950Reset" title="현재 시각 복귀" data-i18n-title="f950Reset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="f950Reset">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row spb-only" id="diverCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="diverCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="diverCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="diverCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="diverCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+                <button type="button" data-dcrown="3" onclick="diverCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc spb-only" id="diverCrownDesc">0단 · 잠금</div>
+            <div class="dc-row spb-only">
+              <button class="dc-btn" id="spbBezelBtn" onclick="diverCall('bezelBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="spbBezelTurn">베젤 1클릭</span></button>
+            </div>
+            <div class="dc-row spb-only spb-dc-row">
+              <button class="dc-btn" id="spbCrownCCW" onclick="diverCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+              <button class="dc-btn" id="spbCrownCW" onclick="diverCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+              <button class="dc-btn" id="spbResetBtn" onclick="diverCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row moon-only" id="moonDcCrownRow">
+              <span class="dc-crown-label" data-i18n="moonAdjCrownL">용두</span>
+              <div class="dc-crown-seg" id="moonDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="moonCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="moonCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc moon-only" id="moonDcCrownDesc">0단(위치1) · 수동 와인딩</div>
+            <div class="dc-row moon-only">
+              <button class="dc-btn" id="moonDcA" onclick="moonCall('pusherA')"><span class="dc-key">A</span><span data-i18n="moonDCA">시작/정지</span></button>
+              <button class="dc-btn" id="moonDcB" onclick="moonCall('pusherB')"><span class="dc-key">B</span><span data-i18n="moonDCB">리셋</span></button>
+            </div>
+            <div class="dc-row moon-only spb-dc-row">
+              <button class="dc-btn" id="moonCrownCCW" onclick="moonCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+              <button class="dc-btn" id="moonCrownCW" onclick="moonCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+              <button class="dc-btn" id="moonResetBtn" onclick="moonCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row ro-only" id="roDcCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="roDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="roCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="roCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="roCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+                <button type="button" data-dcrown="3" onclick="roCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc ro-only" id="roDcCrownDesc">0단 · 잠금</div>
+            <div class="dc-row ro-only">
+              <button class="dc-btn" id="roDcSound" onclick="roCall('toggleSound')"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="roSoundTx" data-i18n="spbSoundOn">소리 켜짐</span></button>
+            </div>
+            <div class="dc-row ro-only spb-dc-row">
+              <button class="dc-btn" id="roCrownCCW" onclick="roCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+              <button class="dc-btn" id="roCrownCW" onclick="roCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+              <button class="dc-btn" id="roResetBtn" onclick="roCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row car-only" id="carDcCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="carDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="carCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="carCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="carCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc car-only" id="carDcCrownDesc">0단 · 와인딩</div>
+            <div class="dc-row car-only">
+              <button class="dc-btn" id="carDcA" onclick="carCall('pusherA')"><span class="dc-key">A</span><span data-i18n="carDCA">시작/정지</span></button>
+              <button class="dc-btn" id="carDcB" onclick="carCall('pusherB')"><span class="dc-key">B</span><span data-i18n="carDCB">리셋</span></button>
+            </div>
+            <div class="dc-row car-only spb-dc-row">
+              <button class="dc-btn" id="carCrownCCW" onclick="carCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
+              <button class="dc-btn" id="carCrownCW" onclick="carCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
+              <button class="dc-btn" id="carResetBtn" onclick="carCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
+            </div>
           </div>
-          <div class="adj-grid f950-only">
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="adjHome">홈 타임</div>
-              <div class="adj-val" id="digZone">홈: 서울/도쿄 (UTC+9)</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="adjLocal">로컬 (6시 다이얼)</div>
-              <div class="adj-val" id="localSummary">뉴욕 10:00</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="adjAlarm">알람 · DST</div>
-              <div class="adj-val"><span class="stat-pair"><span id="almSummary">OFF</span>·<span id="dstSummary">OFF</span></span></div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="adjBattery">배터리</div>
-              <div class="adj-val"><span class="batt">85% (Lv.4)</span><span class="ex-tag" data-i18n="exTag">예시</span></div>
-            </div>
+          <div class="adj-scroll" id="adjScroll">
+            <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
+            <div class="adj-note spb-only spb143-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 위 0~2단 버튼으로 단수를 고르고(0단을 다시 누르면 잠금 ↔ 나사 풀림), 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
+            <div class="adj-note sub-only" data-i18n="subAdjNote">베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 위 0~3단 버튼으로 단수를 고르고, 1·2·3단에서 회전 버튼으로 조작합니다.</div>
+            <div class="adj-note moon-only" data-i18n="moonAdjNote">A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.</div>
+            <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
+            <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
           </div>
-          <div class="adj-grid spb-only" id="spbAdjGrid">
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjBezel">회전 베젤</div>
-              <div class="adj-val" id="spbAdjBezel">0분 · 12시 핍 정렬</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
-              <div class="adj-val" id="spbAdjDate">12월 25일</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
-              <div class="adj-val" id="spbAdjCrownV">0단 · 잠금</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjWater">방수</div>
-              <div class="adj-val"><span class="spb143-only" data-i18n="spbAdjWaterV">200m 다이버</span><span class="sub-only" data-i18n="subAdjWaterV">300m · 트리플록</span></div>
-            </div>
-          </div>
-          <div class="dc-title" data-i18n="dcTitle">직접 조작</div>
-          <div class="dc-crown-row spb-only" id="diverCrownRow">
-            <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
-            <div class="dc-crown-seg" id="diverCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
-              <button type="button" data-dcrown="0" class="active" onclick="diverCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
-              <button type="button" data-dcrown="1" onclick="diverCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
-              <button type="button" data-dcrown="2" onclick="diverCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
-              <button type="button" data-dcrown="3" onclick="diverCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
-            </div>
-          </div>
-          <div class="dc-crown-desc spb-only" id="diverCrownDesc">0단 · 잠금</div>
-          <div class="dc-crown-row f950-only" id="f950DcCrownRow">
-            <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
-            <div class="dc-crown-seg" id="f950DcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
-              <button type="button" data-dcrown="0" class="active" onclick="mSetCrown(0)" data-i18n="crownSeg0">0단</button>
-              <button type="button" data-dcrown="1" onclick="mSetCrown(1)" data-i18n="crownSeg1">1단</button>
-              <button type="button" data-dcrown="2" onclick="mSetCrown(2)" data-i18n="crownSeg2">2단</button>
-            </div>
-          </div>
-          <div class="dc-crown-desc f950-only" id="f950DcCrownDesc">0단 · 기본 — A·B로 동작</div>
-          <div class="dc-row f950-only">
-            <button class="dc-btn" id="dcA"><span class="dc-key">A</span><span data-i18n="dcShortLong">짧게·길게</span></button>
-            <button class="dc-btn" id="dcB"><span class="dc-key">B</span><span data-i18n="dcShortLong">짧게·길게</span></button>
-          </div>
-          <div class="dc-row f950-only f950-reset-row">
-            <button class="dc-btn reset-live" id="f950ResetBtn" onclick="resetF950Defaults()" aria-label="현재 시각 복귀" data-i18n-aria="f950Reset" title="현재 시각 복귀" data-i18n-title="f950Reset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="f950Reset">현재 시각 복귀</span></button>
-          </div>
-          <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 탭하면 0→1→2단, 길게 누르면 회전(직접 조작 모드)입니다. 시계 위 B·용두·A를 직접 눌러도 됩니다.</div>
-          <div class="dc-row spb-only" style="margin-top:10px;">
-            <button class="dc-btn" id="spbBezelBtn" onclick="diverCall('bezelBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="spbBezelTurn">베젤 1클릭</span></button>
-            <button class="dc-btn" id="spbSoundBtn" onclick="diverCall('toggleSound')"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="spbSoundTx" data-i18n="spbSoundOn">소리 ON</span></button>
-          </div>
-          <div class="dc-row spb-only spb-dc-row">
-            <button class="dc-btn" id="spbCrownCCW" onclick="diverCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
-            <button class="dc-btn" id="spbCrownCW" onclick="diverCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
-            <button class="dc-btn" id="spbResetBtn" onclick="diverCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
-          </div>
-          <div class="adj-note spb-only spb143-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 위 0~2단 버튼으로 단수를 고르고(0단을 다시 누르면 잠금 ↔ 나사 풀림), 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
-          <div class="adj-note sub-only" data-i18n="subAdjNote">베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 위 0~3단 버튼으로 단수를 고르고, 1·2·3단에서 회전 버튼으로 조작합니다.</div>
-
-          <div class="adj-grid moon-only" id="moonAdjGrid">
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="moonAdjChrono">크로노그래프</div>
-              <div class="adj-val" id="moonAdjChrono">정지 · 00:00.0</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="moonAdjPower">파워리저브</div>
-              <div class="adj-val" id="moonAdjPower">50h / 50h</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="moonAdjCrownL">용두</div>
-              <div class="adj-val" id="moonAdjCrown">0단 · 수동 와인딩</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="moonAdjWRL">방수 / 유리</div>
-              <div class="adj-val"><span data-i18n="moonAdjWaterV">5 bar (50m) · 헤잘라이트</span></div>
-            </div>
-          </div>
-          <div class="dc-crown-row moon-only" id="moonDcCrownRow" style="margin-top:10px;">
-            <span class="dc-crown-label" data-i18n="moonAdjCrownL">용두</span>
-            <div class="dc-crown-seg" id="moonDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
-              <button type="button" data-dcrown="0" class="active" onclick="moonCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
-              <button type="button" data-dcrown="1" onclick="moonCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
-            </div>
-          </div>
-          <div class="dc-crown-desc moon-only" id="moonDcCrownDesc">0단(위치1) · 수동 와인딩</div>
-          <div class="dc-row moon-only">
-            <button class="dc-btn" id="moonDcA" onclick="moonCall('pusherA')"><span class="dc-key">A</span><span data-i18n="moonDCA">시작/정지</span></button>
-            <button class="dc-btn" id="moonDcB" onclick="moonCall('pusherB')"><span class="dc-key">B</span><span data-i18n="moonDCB">리셋</span></button>
-          </div>
-          <div class="dc-row moon-only spb-dc-row">
-            <button class="dc-btn" id="moonCrownCCW" onclick="moonCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
-            <button class="dc-btn" id="moonCrownCW" onclick="moonCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
-            <button class="dc-btn" id="moonResetBtn" onclick="moonCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
-          </div>
-          <div class="adj-note moon-only" data-i18n="moonAdjNote">A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.</div>
-
-          <div class="adj-grid ro-only" id="roAdjGrid">
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
-              <div class="adj-val" id="roAdjDate">12월 28일</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
-              <div class="adj-val" id="roAdjCrownV">0단 · 잠금</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="roAdjPowerL">파워리저브</div>
-              <div class="adj-val" id="roAdjPower">70h / 70h</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="roSpecWRL">방수 / 유리</div>
-              <div class="adj-val"><span data-i18n="roAdjWaterV">5 bar (50m) · 사파이어</span></div>
-            </div>
-          </div>
-          <div class="dc-crown-row ro-only" id="roDcCrownRow" style="margin-top:10px;">
-            <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
-            <div class="dc-crown-seg" id="roDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
-              <button type="button" data-dcrown="0" class="active" onclick="roCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
-              <button type="button" data-dcrown="1" onclick="roCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
-              <button type="button" data-dcrown="2" onclick="roCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
-              <button type="button" data-dcrown="3" onclick="roCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
-            </div>
-          </div>
-          <div class="dc-crown-desc ro-only" id="roDcCrownDesc">0단 · 잠금</div>
-          <div class="dc-row ro-only">
-            <button class="dc-btn" id="roDcSound" onclick="roCall('toggleSound')"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="roSoundTx" data-i18n="spbSoundOn">소리 켜짐</span></button>
-          </div>
-          <div class="dc-row ro-only spb-dc-row">
-            <button class="dc-btn" id="roCrownCCW" onclick="roCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
-            <button class="dc-btn" id="roCrownCW" onclick="roCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
-            <button class="dc-btn" id="roResetBtn" onclick="roCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
-          </div>
-          <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
-
-          <div class="adj-grid car-only" id="carAdjGrid">
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
-              <div class="adj-val" id="carAdjDate">12월 28일</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
-              <div class="adj-val" id="carAdjCrownV">0단 · 와인딩</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="roAdjPowerL">파워리저브</div>
-              <div class="adj-val" id="carAdjPower">80h / 80h</div>
-            </div>
-            <div class="adj-cell">
-              <div class="adj-label" data-i18n="carSpecWRL">방수 / 유리</div>
-              <div class="adj-val"><span data-i18n="carAdjWaterV">10 bar (100m) · 사파이어 글래스박스</span></div>
-            </div>
-          </div>
-          <div class="dc-crown-row car-only" id="carDcCrownRow" style="margin-top:10px;">
-            <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
-            <div class="dc-crown-seg" id="carDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
-              <button type="button" data-dcrown="0" class="active" onclick="carCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
-              <button type="button" data-dcrown="1" onclick="carCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
-              <button type="button" data-dcrown="2" onclick="carCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
-            </div>
-          </div>
-          <div class="dc-crown-desc car-only" id="carDcCrownDesc">0단 · 와인딩</div>
-          <div class="dc-row car-only">
-            <button class="dc-btn" id="carDcA" onclick="carCall('pusherA')"><span class="dc-key">A</span><span data-i18n="carDCA">시작/정지</span></button>
-            <button class="dc-btn" id="carDcB" onclick="carCall('pusherB')"><span class="dc-key">B</span><span data-i18n="carDCB">리셋</span></button>
-          </div>
-          <div class="dc-row car-only spb-dc-row">
-            <button class="dc-btn" id="carCrownCCW" onclick="carCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
-            <button class="dc-btn" id="carCrownCW" onclick="carCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
-            <button class="dc-btn" id="carResetBtn" onclick="carCall('resetOffsets')"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbReset">현재 시각 복귀</span></button>
-          </div>
-          <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
         </div>
       </section>
 
