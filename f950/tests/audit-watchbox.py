@@ -1,0 +1,1277 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Watch Box 배포 전 자동 점검 (myhomepage/f950/tests/audit-watchbox.py · scripts/audit-watchbox.py 동일 사본)
+
+사용:
+    python3 myhomepage/f950/tests/audit-watchbox.py          # 저장소 안 사본 — 기본 경로 자동
+    python3 scripts/audit-watchbox.py [myhomepage/f950/index.html]   # 저장소 밖 사본
+    python3 scripts/audit-watchbox.py <다른 index.html 경로>  # 릴리즈 전 비교용
+  (의존성 없음: 파이썬 표준 라이브러리만 사용. 실패가 하나라도 있으면 exit 1)
+
+점검 항목 (Watch Box v59 재발 방지 + v60~v63 문구·자동 복원 검사 8종):
+  1. 6종 ko 사전에 'Demo' 영문 잔존 0건
+  2. 6종 ja 사전에 'Demo' 영문 잔존 0건
+  3. 5종 기계식 시계의 CARE 중복 4번째 탭 0건 (SPB/SUB/MOON/CAR=3탭, RO=2탭, F950=4탭 유지)
+  4. ro/sub에 혼동되는 (A)·(B)·(C)·(D) 용두 단수 기호 잔존 0건
+  5. moonReset·carReset·moonTachymeter·carTachymeter 단계 설명 ↔ hot 점등 1:1 일치
+  6. v56 라벨 알약 크기(22px × 11px) 및 v58 무테 형광(border 0, box-shadow none) CSS 규칙 보존
+  7. TME·모드 복귀 단계 문구(ko/en/ja)에 용두 1단 누락 0건 · 역순(0단→TME / 0단→2단) 문구 0건 (v62)
+  8. v63: 6종 LIVE 시계 전체가 공통 이탈·복원 함수(leaveActiveWatchInteraction →
+     resetWatchToLive → 각 엔진 resetLive/manualLeave)에 연결돼 있고, 이탈 경로
+     (finishSheetClose·switchTab·openSettings·openSheet·setActiveWatch)가
+     activeWatchId === 'f950' 같은 단일 시계 조건에 묶여 있지 않은지 검사
+  9~11. v64 회귀 방지: 용두 상시 골드 · ADJUST 용두 한 줄 세그 · 6종 공통 소리(wb_sound) · 슬림 스피커/설정 스위치 ·
+      서울 시간대 · 야광 자동 OFF · hot/sec 보정 · 캡션/로그 유지 · 캐시 v65
+  12. v65: ADJUST(조작) 시트 6종 공통 — 위쪽 고정(#adjFixed: 시각·정보 그리드·용두·1줄 설명·모든 버튼) +
+      맨 아래 안내 문단만 독립 스크롤(#adjScroll) + 콤팩트 CSS + SPB143/Submariner 중복 소리 버튼 제거 검사
+  13. v66: GPT 선택 18건 재발 방지(핫스팟 1회·ALM 확인 전용·자정 달력·SET 잠금/윤년·RO 날짜 로그·SW 설치 안전·A+B 제한 등)
+  14. v67: GUIDE 카드 순서 정렬 — SPB143/Submariner `set` · Royal Oak `sat` 배열이
+      0단 잠금 → 1단 감기 → 2단 날짜 → 3단 시각 → 잔량/자정 → 전체 순서인지 검사 (+ 캐시 v68)
+  15. v68: 재검증 5건 — #18 다이버 2종 베젤 사각 사진 입력 OFF + 실물 알파 실측 SVG 원형 링만 회전 입력 /
+      #08 날짜 경고 모달(중단 초점·배경 inert·Tab트랩·Esc=중단·초점 복원·문맥 변경 취소) /
+      #15 기계식 3종 현재 시각 복귀 후 연습 잔량 18·28·30h 복귀 /
+      v65jp 320px 일본어 ADJUST 복귀 버튼 수용(min-width:0·패딩·짧은 일본어·전체 aria-label) /
+      #22 ADJUST_RULES 실행 직결 + 검사 파일 저장소 사본(tests/audit-watchbox.py) + 캐시 v68
+  ▶ 하나라도 실패하면 non-zero exit (1)
+
+의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+# 저장소 안 사본(myhomepage/f950/tests/audit-watchbox.py)은 ../index.html, 저장소 밖 사본(scripts/)은 ../myhomepage/f950/index.html
+_CANDIDATES = [Path(__file__).resolve().parent.parent / 'index.html', ROOT / 'myhomepage' / 'f950' / 'index.html']
+DEFAULT_HTML = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[-1])
+
+I18N_BLOCKS = [
+    ('F950', 'const I18N = {'),
+    ('SPB143', 'const SPB_I18N = {'),
+    ('Submariner', 'const SUB_I18N = {'),
+    ('Moonwatch', 'const MOON_I18N = {'),
+    ('RoyalOak', 'const RO_I18N = {'),
+    ('Carrera', 'const CAR_I18N = {'),
+]
+
+FEATURE_BLOCKS = [
+    ('F950', 'const FEATURES = {', ['sat', 'set', 'measure', 'status']),
+    ('SPB143', 'const SPB_FEATURES = {', ['sat', 'set', 'measure']),
+    ('Submariner', 'const SUB_FEATURES = {', ['sat', 'set', 'measure']),
+    ('Moonwatch', 'const MOON_FEATURES = {', ['sat', 'set', 'measure']),
+    ('RoyalOak', 'const RO_FEATURES = {', ['sat', 'set']),
+    ('Carrera', 'const CAR_FEATURES = {', ['sat', 'set', 'measure']),
+]
+
+
+# ────────────────────────────────────────────── JS 오브젝트 추출 유틸
+def match_object(src, open_idx):
+    """src[open_idx] == '{' 에서 시작해 짝이 맞는 '}' 다음 위치 반환.
+    문자열 리터럴·템플릿 리터럴·주석을 건너뛴다."""
+    depth = 0
+    i = open_idx
+    quote = None
+    esc = False
+    while i < len(src):
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < len(src) else ''
+        if quote:
+            if esc:
+                esc = False
+            elif ch == '\\':
+                esc = True
+            elif ch == quote:
+                quote = None
+        else:
+            if ch == '/' and nxt == '/':
+                j = src.find('\n', i)
+                i = len(src) if j < 0 else j
+                continue
+            if ch == '/' and nxt == '*':
+                j = src.find('*/', i + 2)
+                i = len(src) if j < 0 else j + 2
+                continue
+            if ch in ("'", '"', '`'):
+                quote = ch
+            elif ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+        i += 1
+    raise ValueError('unbalanced braces from index %d' % open_idx)
+
+
+def extract_obj(src, header):
+    idx = src.find(header)
+    if idx < 0:
+        raise ValueError('missing block header: ' + header)
+    open_idx = src.index('{', idx + len(header) - 1)
+    end = match_object(src, open_idx)
+    return src[open_idx:end]
+
+
+def lang_body(obj_text, lang):
+    """I18N 오브젝트 텍스트에서 ko/en/ja 하위 오브젝트 본문(중괄호 제외) 반환."""
+    marks = {l: '\n      %s: {' % l for l in ('ko', 'en', 'ja')}
+    pos = {}
+    for l in ('ko', 'en', 'ja'):
+        p = obj_text.find(marks[l])
+        if p < 0:
+            raise ValueError('missing lang %s' % l)
+        pos[l] = p
+    order = ['ko', 'en', 'ja']
+    out = {}
+    for n, l in enumerate(order):
+        start = obj_text.index('{', pos[l])
+        end = match_object(obj_text, start)
+        out[l] = obj_text[start + 1:end - 1]
+    return out
+
+
+def find_array(text, key):
+    """text 안에서 'key: [' 형태의 배열(대괄호 포함) 텍스트 반환."""
+    m = re.search(r'(?<![A-Za-z0-9_])' + re.escape(key) + r':\s*\[', text)
+    if not m:
+        return None
+    open_idx = text.index('[', m.start())
+    depth = 0
+    i = open_idx
+    quote = None
+    esc = False
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if esc:
+                esc = False
+            elif ch == '\\':
+                esc = True
+            elif ch == quote:
+                quote = None
+        else:
+            if ch in ("'", '"', '`'):
+                quote = ch
+            elif ch == '[':
+                depth += 1
+            elif ch == ']':
+                depth -= 1
+                if depth == 0:
+                    return text[open_idx:i + 1]
+        i += 1
+    return None
+
+
+def split_objects(arr_text):
+    """[ { ... }, { ... } ] 배열 텍스트에서 최상위 { ... } 오브젝트 문자열 목록 반환."""
+    out = []
+    i = 0
+    while i < len(arr_text):
+        if arr_text[i] == '{':
+            end = match_object(arr_text, i)
+            out.append(arr_text[i:end])
+            i = end
+        else:
+            i += 1
+    return out
+
+
+def parse_string_array(arr_text):
+    vals = []
+    for m in re.finditer(r"'((?:\\.|[^'\\])*)'", arr_text):
+        v = m.group(1)
+        v = v.replace("\\'", "'").replace('\\"', '"').replace('\\\\', '\\')
+        vals.append(v)
+    return vals
+
+
+def feature_steps(feature_block, fid):
+    m = re.search(r"id:\s*'" + re.escape(fid) + r"'", feature_block)
+    if not m:
+        return None
+    arr = find_array(feature_block[m.start():], 'steps')
+    if arr is None:
+        return None
+    return split_objects(arr)
+
+
+def caption_array(lang_text, fid):
+    cm = lang_text.find('caps: {')
+    if cm < 0:
+        return None
+    caps = lang_text[cm:]
+    arr = find_array(caps, fid)
+    if arr is None:
+        return None
+    return parse_string_array(arr)
+
+
+# ────────────────────────────────────────────── 점검 실행
+class Audit:
+    def __init__(self, path=DEFAULT_HTML):
+        self.results = []
+        self.path = path
+
+    def add(self, ok, title, detail=''):
+        self.results.append((bool(ok), title, detail))
+
+    def report(self):
+        passed = sum(1 for ok, _, _ in self.results if ok)
+        total = len(self.results)
+        print('=' * 66)
+        print(' Watch Box 배포 전 자동 점검 — %s' % self.path)
+        print('=' * 66)
+        for ok, title, detail in self.results:
+            print(('[PASS] ' if ok else '[FAIL] ') + title)
+            if detail and not ok:
+                print('       → ' + detail)
+        print('-' * 66)
+        print('RESULT: %d/%d PASS — %s' % (passed, total, 'PASS' if passed == total else 'FAIL'))
+        return passed == total
+
+
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_HTML
+    src = path.read_text(encoding='utf-8')
+    a = Audit(path)
+
+    # ── 1·2) 6종 ko/ja 사전 'Demo' 잔존 0건
+    ko_demo = []
+    ja_demo = []
+    dicts = {}
+    for name, header in I18N_BLOCKS:
+        obj = extract_obj(src, header)
+        langs = lang_body(obj, 'ko')
+        dicts[name] = langs
+        for lang, bucket in (('ko', ko_demo), ('ja', ja_demo)):
+            hits = re.findall(r"['\"]Demo['\"]", langs[lang])
+            if hits:
+                bucket.append('%s %s: %d건' % (name, lang, len(hits)))
+    a.add(not ko_demo, "1. 6종 ko 사전 'Demo' 잔존 0건", '; '.join(ko_demo))
+    a.add(not ja_demo, "2. 6종 ja 사전 'Demo' 잔존 0건", '; '.join(ja_demo))
+
+    # ── 3) 5종 기계식 CARE 중복 4번째 탭 0건 + 탭/카드 구성
+    problems = []
+    feat_blocks = {}
+    for name, header, expected in FEATURE_BLOCKS:
+        fb = extract_obj(src, header)
+        feat_blocks[name] = fb
+        cat_ms = list(re.finditer(r'(?m)^      (\w+):\s*\[', fb))
+        cats = [m.group(1) for m in cat_ms]
+        if cats != expected:
+            problems.append('%s 탭=%s (기대 %s)' % (name, cats, expected))
+        # 카테고리별 카드 id (다음 카테고리 시작 전까지로 범위 제한)
+        cat_ids = {}
+        for ci, m in enumerate(cat_ms):
+            cat = m.group(1)
+            seg_end = cat_ms[ci + 1].start() if ci + 1 < len(cat_ms) else len(fb)
+            seg = fb[m.end():seg_end]
+            cat_ids[cat] = re.findall(r"id:\s*'([\w]+)'", seg)
+        if name == 'F950':
+            n = sum(len(v) for v in cat_ids.values())
+            if n != 21:
+                problems.append('F950 카드=%d장 (기대 21장 — v64 M11 야광 카드 추가)' % n)
+        else:
+            # CARE 중복 카드(방수·오버홀)가 기능 탭에 다시 들어오지 않았는지
+            forbidden = {'moonWater', 'moonService', 'roWater', 'roService', 'carWater', 'carService'}
+            for cat, ids in cat_ids.items():
+                bad = sorted(set(ids) & forbidden)
+                if bad:
+                    problems.append('%s.%s 에 CARE 중복 카드 %s' % (name, cat, bad))
+            # 각 카드 1회씩만
+            all_ids = [i for ids in cat_ids.values() for i in ids]
+            if len(all_ids) != len(set(all_ids)):
+                problems.append('%s 중복 카드 id 있음' % name)
+        if name == 'SPB143':
+            if 'spbCrown0' not in cat_ids.get('set', []):
+                problems.append('SPB143 spbCrown0 가 set(용두·날짜·시각) 탭에 없음')
+            if cat_ids.get('set', []).count('spbWind') != 1:
+                problems.append('SPB143 spbWind 없음')
+        if name == 'Submariner':
+            if 'subCrown0' not in cat_ids.get('set', []):
+                problems.append('Submariner subCrown0 가 set(용두·날짜·시각) 탭에 없음')
+        if name == 'RoyalOak':
+            for rid in ('roWind', 'roLock', 'roPower', 'roTime', 'roDate', 'roMidnight', 'roOrder'):
+                if rid not in cat_ids.get('sat', []):
+                    problems.append('RoyalOak %s 가 통합 탭에 없음' % rid)
+            if len(cat_ids.get('sat', [])) != 7:
+                problems.append('RoyalOak 통합 탭 카드 수=%d (기대 7)' % len(cat_ids.get('sat', [])))
+        if name in ('Moonwatch', 'Carrera'):
+            if 'status' in cat_ids or len(cat_ids) != 3:
+                problems.append('%s 탭 구성 %s' % (name, list(cat_ids.keys())))
+    # CARE(관리 가이드)에 방수·오버홀·용두 잠금 정보가 그대로 남아 있는지 확인 (#05)
+    g_ko = lang_body(extract_obj(src, 'const I18N = {'), 'ko')['ko']
+    for ck in ('spbWarnTitle', 'spbChk2T', 'subWarnTitle', 'subChk1T', 'moonWarnTitle', 'moonChk1T', 'moonChk4T',
+               'roWarnTitle', 'roChk1T', 'roChk4T', 'carWarnTitle', 'carChk1T', 'carChk4T'):
+        if not re.search(r'(?<![A-Za-z0-9_])' + ck + r':', g_ko):
+            problems.append('CARE 보존 확인 실패: %s 없음' % ck)
+    if 'const CARE_DEFS = [' not in src or 'class="warn-box moon-only"' not in src or 'class="warn-box ro-only"' not in src or 'class="warn-box car-only"' not in src:
+        problems.append('CARE 경고 박스/CARE_DEFS 구조 없음')
+    a.add(not problems, '3. 5종 기계식 CARE 중복 4번째 탭 0건 · RO 2탭/나머지 3탭/F950 4탭 유지 · CARE 정보 100% 보존', '; '.join(problems))
+
+    # ── 4) ro/sub (A)(B)(C)(D) 용두 단수 기호 잔존 0건
+    sym_hits = []
+    ro_body = '\n'.join(dicts['RoyalOak'].values())
+    sub_body = '\n'.join(dicts['Submariner'].values())
+    global_body = '\n'.join(lang_body(extract_obj(src, 'const I18N = {'), 'ko').values())
+    pat_syms = re.compile(r'\([A-D]\)|（[A-D]）|\([A-D][,・]|（[A-D][・,)）]|단\([A-D]\)|段（[A-D]）|position [A-D]|位置[A-D]')
+    # 전역 I18N 중 RO 관련 키만 (ro* 로 시작하는 키 라인에서 검사)
+    for scope_name, text in (('RoyalOak', ro_body), ('Submariner', sub_body)):
+        n = len(pat_syms.findall(text))
+        if n:
+            sym_hits.append('%s %d건' % (scope_name, n))
+    ro_global_lines = '\n'.join(l for l in global_body.split('\n') if re.search(r'\bro[A-Z]', l))
+    n = len(pat_syms.findall(ro_global_lines))
+    if n:
+        sym_hits.append('전역 RO 키 %d건' % n)
+    # 정적 HTML 기본값(roAdjNote/roWarnBody)
+    for pat in (r'data-i18n="roAdjNote">[^<]*', r'data-i18n="roWarnBody">[^<]*'):
+        for m in re.finditer(pat, src):
+            if pat_syms.search(m.group(0)):
+                sym_hits.append('정적 HTML ' + pat.split('=')[1][:20])
+    a.add(not sym_hits, '4. ro/sub (A)·(B)·(C)·(D) 용두 단수 기호 잔존 0건', '; '.join(sym_hits))
+
+    # ── 5) moonReset·carReset·moonTachymeter·carTachymeter 단계 설명 ↔ hot 1:1
+    step_problems = []
+    hot_tok = lambda s: re.findall(r'(?<![A-Za-z0-9])[A-D](?![A-Za-z0-9])', s)
+    reset_specs = {
+        'moonReset': ('Moonwatch', ['A', 'A', 'B']),
+        'carReset': ('Carrera', ['A', 'A', 'B']),
+        'moonTachymeter': ('Moonwatch', ['A', None]),
+        'carTachymeter': ('Carrera', ['A', None]),
+    }
+    start_kw = re.compile(r'시작|start|Start|開始|开始')
+    stop_kw = re.compile(r'정지|stop|Stop|停止')
+    reset_kw = re.compile(r'리셋|reset|Reset|リセット')
+    for fid, (watch, expect_hot) in reset_specs.items():
+        steps = feature_steps(feat_blocks[watch], fid)
+        if not steps:
+            step_problems.append('%s: 단계 데이터 없음' % fid)
+            continue
+        if len(steps) != len(expect_hot):
+            step_problems.append('%s: 단계 수 %d (기대 %d)' % (fid, len(steps), len(expect_hot)))
+        hots = []
+        for st in steps:
+            m = re.search(r"hot:\s*'([A-D])'", st)
+            hots.append(m.group(1) if m else None)
+        if hots != expect_hot:
+            step_problems.append('%s: hot=%s (기대 %s)' % (fid, hots, expect_hot))
+        for lang in ('ko', 'en', 'ja'):
+            caps = caption_array(dicts[watch][lang], fid)
+            if not caps:
+                step_problems.append('%s %s: 캡션 없음' % (fid, lang))
+                continue
+            if len(caps) != len(steps):
+                step_problems.append('%s %s: 캡션 %d개 ≠ 단계 %d개' % (fid, lang, len(caps), len(steps)))
+                continue
+            for i, cap in enumerate(caps):
+                exp = expect_hot[i] if i < len(expect_hot) else None
+                if exp:
+                    if exp not in hot_tok(cap):
+                        step_problems.append('%s %s %d단계: 캡션에 %s 없음' % (fid, lang, i + 1, exp))
+                    # 캡션이 말하는 버튼이 hot과 다르면 실패 (예: hot A인데 캡션은 B만)
+                    letters = set(hot_tok(cap)) & set('ABCD')
+                    if letters and exp not in letters:
+                        step_problems.append('%s %s %d단계: hot %s ↔ 캡션 %s 불일치' % (fid, lang, i + 1, exp, sorted(letters)))
+            if fid.endswith('Reset'):
+                # 1단계=시작(hot A), 2단계=정지(hot A), 3단계=리셋(hot B)
+                if not start_kw.search(caps[0]):
+                    step_problems.append('%s %s 1단계: 시작 설명 없음' % (fid, lang))
+                if stop_kw.search(caps[0]):
+                    step_problems.append('%s %s 1단계: 정지 설명이 섞임' % (fid, lang))
+                if not stop_kw.search(caps[1]) or start_kw.search(caps[1]):
+                    step_problems.append('%s %s 2단계: 정지 설명 불일치' % (fid, lang))
+                if not reset_kw.search(caps[2]):
+                    step_problems.append('%s %s 3단계: 리셋 설명 없음' % (fid, lang))
+            else:
+                if not start_kw.search(caps[0]):
+                    step_problems.append('%s %s 1단계: 시작 설명 없음' % (fid, lang))
+        if fid == 'moonReset':
+            ko_caps = ' '.join(caption_array(dicts[watch]['ko'], fid) or [])
+            if '무리에 무리가' in ko_caps or '무리에 무리' in ko_caps:
+                step_problems.append('moonReset ko: 오타 "무리에 무리가" 잔존')
+    a.add(not step_problems, '5. moonReset·carReset·moonTachymeter·carTachymeter 단계 설명 ↔ hot 점등 1:1 일치', '; '.join(step_problems))
+
+    # ── 6) v56 알약 22px×11px · v58 무테 형광(border 0, box-shadow none) CSS 보존
+    css_problems = []
+    # v56: .hw-tag 공통 블록
+    m = re.search(r'\.hw-tag,\s*\n\s*\.hw-tag\.gold, \.hw-tag\.silver, \.hw-tag\.wide, \.hw-tag\.crown-label \{(.*?)\}', src, re.S)
+    if not m:
+        css_problems.append('v56 .hw-tag 공통 블록 없음')
+    else:
+        blk = m.group(1)
+        if 'height: 22px !important;' not in blk:
+            css_problems.append('v56 .hw-tag height 22px 규칙 없음')
+        if 'font-size: 11px !important;' not in blk:
+            css_problems.append('v56 .hw-tag font-size 11px 규칙 없음')
+    if '.hw-tag.tag-single { width: 22px !important; padding: 0 !important; }' not in src:
+        css_problems.append('v56 .hw-tag.tag-single 22px 규칙 없음')
+    # v58: 평소 대기 .hw-btn 무테 형광
+    m2 = re.search(r'body\.view-adjust \.hw-btn, body\.view-guide \.hw-btn,\s*\n\s*body\.view-adjust \.hw-btn\.crown, body\.view-guide \.hw-btn\.crown \{(.*?)\}', src, re.S)
+    if not m2:
+        css_problems.append('v58 평소 .hw-btn 블록 없음')
+    else:
+        blk2 = m2.group(1)
+        if 'border: 0 !important;' not in blk2:
+            css_problems.append('v58 border: 0 규칙 없음')
+        if 'box-shadow: none !important;' not in blk2:
+            css_problems.append('v58 box-shadow: none 규칙 없음')
+        if 'background: none !important;' not in blk2:
+            css_problems.append('v58 background: none 규칙 없음')
+    m3 = re.search(r'body\.view-adjust \.hw-btn::after, body\.view-guide \.hw-btn::after \{(.*?)\}', src, re.S)
+    if not m3:
+        css_problems.append('v58 ::after 방사형 형광 블록 없음')
+    else:
+        blk3 = m3.group(1)
+        if 'radial-gradient(circle,' not in blk3:
+            css_problems.append('v58 ::after radial-gradient 없음')
+        if 'rgba(226, 232, 240, 0) 64%' not in blk3:
+            css_problems.append('v58 ::after 64% 투명 종료 없음')
+        if 'border: 0 !important;' not in blk3:
+            css_problems.append('v58 ::after border 0 없음')
+    # 활성 .lit 골드 유지
+    if 'border: 1.5px solid rgba(250, 228, 186, 0.98) !important;' not in src:
+        css_problems.append('v58 활성 .lit 골드 테두리 규칙 없음')
+    # 회귀 금지 플래그
+    if 'const DEV_UNLOCK_ALL = true;' not in src:
+        css_problems.append('DEV_UNLOCK_ALL = true 없음')
+    # sw.js 캐시 격리
+    sw = (path.parent / 'sw.js')
+    if sw.exists():
+        sw_txt = sw.read_text(encoding='utf-8')
+        if "k.startsWith('attesa-f950-')" not in sw_txt:
+            css_problems.append('v53 sw.js attesa-f950- 캐시 격리 규칙 없음')
+    a.add(not css_problems, '6. v56 알약 22px×11px · v58 무테 형광(border 0/box-shadow none) · DEV_UNLOCK_ALL · sw 캐시 격리 보존', '; '.join(css_problems))
+
+    # ── 7) TME·모드 복귀 문구 용두 1단 누락 / 역순 문구 검사 (v62)
+    order_problems = []
+
+    def _unescape_js(s):
+        return s.replace("\\'", "'").replace('\\"', '"').replace('\\\\', '\\')
+
+    def _parse_caps_json(src_text):
+        key = 'const CAPS = '
+        p = src_text.find(key)
+        if p < 0:
+            return {}
+        b = src_text.index('{', p + len(key))
+        return json.loads(src_text[b:match_object(src_text, b)])
+
+    def _is_auto_cap(c):
+        return bool(re.match(r'^[^:：]{0,16}(?:\(자동\)|\(auto\)|（自動）)', c))
+
+    # F950: ko = FEATURES steps[].cap, en/ja = CAPS JSON
+    f950_caps = {}
+    caps_json = _parse_caps_json(src)
+    f950_fb = feat_blocks['F950']
+    for fm in re.finditer(r"id:\s*'(\w+)'", f950_fb):
+        fid = fm.group(1)
+        stps = feature_steps(f950_fb, fid) or []
+        kos = []
+        for st in stps:
+            cm = re.search(r"cap:\s*'((?:\\.|[^'\\])*)'", st)
+            kos.append(_unescape_js(cm.group(1)) if cm else '')
+        f950_caps[fid] = {
+            'ko': kos,
+            'en': caps_json.get('en', {}).get(fid, []),
+            'ja': caps_json.get('ja', {}).get(fid, []),
+        }
+    # SPB143: SPB_I18N caps (ko/en/ja)
+    spb_caps = {}
+    spb_fb = feat_blocks['SPB143']
+    for fm in re.finditer(r"id:\s*'(\w+)'", spb_fb):
+        fid = fm.group(1)
+        spb_caps[fid] = {l: caption_array(dicts['SPB143'][l], fid) or [] for l in ('ko', 'en', 'ja')}
+
+    tme_kw = {
+        'ko': re.compile(r'되돌|돌아|복귀|전환|바꾸|모드를?\s*TME로\s*돌리|TME로\s*돌리'),
+        'en': re.compile(r'\b(?:return(?:s|ing)?|back to|switch|change the mode|set the mode|go back)\b', re.I),
+        'ja': re.compile(r'戻|切り替え|変え'),
+    }
+    crown1_ok = {
+        'ko': re.compile(r'1단(?!계)'),
+        'en': re.compile(r'(?:position|pos\.?)\s*1\b', re.I),
+        'ja': re.compile(r'1段'),
+    }
+    rev_pats = {
+        'ko': [
+            re.compile(r'0단[^.\n]{0,50}?(?<![A-Za-z-])TME(?![A-Za-z])'),
+            re.compile(r'0단[^\n]{0,140}?(?:이어서|그런\s*다음|그다음|다음에)[^\n]{0,40}?[12]단'),
+        ],
+        'en': [
+            re.compile(r'position\s*0[^.?!#\n]{0,50}?(?<![A-Za-z-])TME(?![A-Za-z])', re.I),
+            re.compile(r'position\s*0[^.?!\n]*[.?!]\s*(?:then|next|after that)[^.\n]{0,40}?position\s*[12]\b', re.I),
+        ],
+        'ja': [
+            re.compile(r'0段[^。\n]{0,50}?(?<![A-Za-z-])TME(?![A-Za-z])'),
+            re.compile(r'0段[^。\n]*。[^。\n]{0,20}?(?:続いて|次に|その後)[^。\n]{0,40}?[12]段'),
+        ],
+    }
+
+    tme_mode = re.compile(r'(?<![A-Za-z-])TME(?![A-Za-z])')
+
+    def _check_caption(scope, fid, lang, idx, cap):
+        if not cap or _is_auto_cap(cap):
+            return
+        # 규칙 A: TME/모드 복귀 문구에는 용두 1단 언급 필수 (F950) — RX-TME 각도 표기는 제외
+        if scope == 'F950' and tme_mode.search(cap) and tme_kw[lang].search(cap):
+            if not crown1_ok[lang].search(cap):
+                order_problems.append('%s %s %s %d단계: TME/모드 복귀 문구에 용두 1단 누락' % (scope, fid, lang, idx + 1))
+        # 규칙 B: 0단 → TME / 0단 → 이어서 1·2단 역순 문구
+        for rp in rev_pats[lang]:
+            if rp.search(cap):
+                order_problems.append('%s %s %s %d단계: 역순 문구' % (scope, fid, lang, idx + 1))
+                break
+
+    for fid, langs in f950_caps.items():
+        for lang in ('ko', 'en', 'ja'):
+            for idx, cap in enumerate(langs[lang]):
+                _check_caption('F950', fid, lang, idx, cap)
+    for fid, langs in spb_caps.items():
+        for lang in ('ko', 'en', 'ja'):
+            for idx, cap in enumerate(langs[lang]):
+                _check_caption('SPB143', fid, lang, idx, cap)
+
+    a.add(not order_problems,
+          '7. TME·모드 복귀 단계 문구(ko/en/ja)에 용두 1단 누락 0건 · 역순(0단→TME / 0단→2단) 문구 0건',
+          '; '.join(order_problems))
+
+    # ── 8) v63: 6종 LIVE 전체 공통 이탈·복원 배선 검사 (자동 점검 8번째 게이트) ──
+    reset_problems = []
+
+    def _fn_span(src_text, name):
+        """'function name(...) { ... }' 본문의 (시작, 끝) 인덱스. 없으면 None."""
+        m = re.search(r'function\s+' + re.escape(name) + r'\s*\(', src_text)
+        if not m:
+            return None
+        b = src_text.index('{', m.end() - 1)
+        return (b, match_object(src_text, b))
+
+    def _fn_body(src_text, name):
+        sp = _fn_span(src_text, name)
+        return src_text[sp[0]:sp[1]] if sp else None
+
+    # 8-1) 공통 이탈·복원 함수 3종 존재
+    common_body = _fn_body(src, 'leaveActiveWatchInteraction')
+    reset_body = _fn_body(src, 'resetWatchToLive')
+    mod_body = _fn_body(src, 'liveWatchModule')
+    if not common_body:
+        reset_problems.append('공통 이탈 함수 leaveActiveWatchInteraction 없음')
+    if not reset_body:
+        reset_problems.append('시계별 복원 함수 resetWatchToLive 없음')
+    if not mod_body:
+        reset_problems.append('시계 모듈 조회 함수 liveWatchModule 없음')
+    if common_body and 'resetWatchToLive(activeWatchId)' not in common_body:
+        reset_problems.append('leaveActiveWatchInteraction 이 resetWatchToLive(activeWatchId)를 부르지 않음')
+
+    # 8-2) 공통 함수가 6종 LIVE 전부를 분기 (f950 + 5종 엔진 매핑)
+    if reset_body:
+        if "'f950'" not in reset_body:
+            reset_problems.append("resetWatchToLive 에 f950 분기 없음")
+        if 'liveWatchModule(' not in reset_body:
+            reset_problems.append('resetWatchToLive 가 liveWatchModule 로 5종 엔진을 찾지 않음')
+        # 5종 엔진은 liveWatchModule 에서 id → 엔진(SPB/SUB/MOON/RO/CAR)으로 이어져야 한다
+        if mod_body:
+            for wid, eng in (('seiko', 'SPB'), ('sub', 'SUB'), ('moon', 'MOON'), ('royal', 'RO'), ('carrera', 'CAR')):
+                if not re.search(r"id\s*===\s*'" + wid + r"'[^;\n]*\b" + eng + r'\b', mod_body):
+                    reset_problems.append('liveWatchModule 에 %s → %s 매핑 없음' % (wid, eng))
+        # 자동/수동 모드와 무관하게 각 엔진 resetLive/manualLeave 로 복원하는지
+        if 'resetLive' not in reset_body and 'manualLeave' not in reset_body:
+            reset_problems.append('resetWatchToLive 가 엔진 resetLive/manualLeave 를 부르지 않음')
+        if "interactMode === 'manual'" not in reset_body or "setInteractMode('auto')" not in reset_body:
+            reset_problems.append("resetWatchToLive 가 수동 모드 종료(setInteractMode('auto'))를 처리하지 않음")
+        # f950 v60 동작 유지
+        f950_body = _fn_body(src, 'leaveF950Interaction') or ''
+        if "if (activeWatchId !== 'f950') return;" not in f950_body: 
+            reset_problems.append('leaveF950Interaction 의 f950 전용 가드가 사라짐')
+        if "setInteractMode('auto')" not in f950_body or 'resetToLive()' not in f950_body:
+            reset_problems.append('leaveF950Interaction 의 v60 복원 동작(setInteractMode auto / resetToLive) 누락')
+        if 'leaveF950Interaction()' not in reset_body:
+            reset_problems.append('resetWatchToLive 가 f950 이탈을 leaveF950Interaction 에 연결하지 않음')
+
+    # 8-3) 이탈 경로 전수 검사 — 공통 함수를 부르고, 단일 시계(f950) 조건에 묶이지 않았는지
+    exit_specs = [
+        ('finishSheetClose', '시트 닫기'),
+        ('switchTab', '하단 탭 이동'),
+        ('openSettings', '설정 이동'),
+        ('openSheet', '다른 시트로 이동'),
+        ('setActiveWatch', '다른 시계 전환'),
+    ]
+    for fname, label in exit_specs:
+        body = _fn_body(src, fname)
+        if body is None:
+            reset_problems.append('%s(%s) 함수를 찾을 수 없음' % (fname, label))
+            continue
+        calls = list(re.finditer(r'leaveActiveWatchInteraction\s*\(', body))
+        if not calls:
+            reset_problems.append('%s(%s) 에 leaveActiveWatchInteraction 호출 없음' % (fname, label))
+            continue
+        for c in calls:
+            ls = body.rfind('\n', 0, c.start()) + 1
+            le = body.find('\n', c.end())
+            if le < 0:
+                le = len(body)
+            line = body[ls:le]
+            if re.search(r"activeWatchId\s*[!=]==?\s*'f950'", line):
+                reset_problems.append("%s: 공통 호출이 activeWatchId === 'f950' 조건줄에 묶임" % fname)
+        if re.search(r"if\s*\(\s*activeWatchId\s*===\s*'f950'[^)]*\)\s*(?:\{\s*)?leaveActiveWatchInteraction\s*\(", body):
+            reset_problems.append("%s: if (activeWatchId === 'f950') 로 감싼 공통 호출" % fname)
+        if re.search(r"activeWatchId\s*===\s*'f950'[^;\n]{0,40}leaveF950Interaction\s*\(", body):
+            reset_problems.append("%s: f950 전용 이탈 호출(leaveF950Interaction)이 남아 있음" % fname)
+
+    # 8-4) leaveF950Interaction 호출은 resetWatchToLive 안 한 곳만 남아야 한다(이탈 경로 직접 호출 금지)
+    f950_span = _fn_span(src, 'leaveF950Interaction')
+    direct = []
+    for m in re.finditer(r'leaveF950Interaction\s*\(', src):
+        # 정의(function leaveF950Interaction() 자체 제외)
+        pre = src[max(0, m.start() - 12):m.start()]
+        if re.search(r'function\s+$', pre):
+            continue
+        inside = bool(reset_body) and bool(re.search(re.escape(reset_body), src)) and (src.index(reset_body) <= m.start() < src.index(reset_body) + len(reset_body))
+        if not inside:
+            direct.append('%d행' % (src.count('\n', 0, m.start()) + 1))
+    if direct:
+        reset_problems.append('이탈 경로가 f950 전용 함수를 직접 호출: ' + ', '.join(direct))
+
+    # 8-5) 5종 엔진 resetLive 가 기본값(용두 0단·베젤 0·오프셋 0·크로노 리셋·야광 OFF)을 실제로 복원하는지
+    module_specs = [
+        ('SPB', 'const SPB = (function () {',
+         ['st.bezelClicks = 0', 'st.crownPos = 0', 'st.dateAdd = 0', 'st.timeAddMin = 0', 'st.windTurns = 0',
+          'st.hackBaseMs = null', 'setLumeVisual(false)', 'demoId = null'], ['resetLive']),
+        ('SUB', 'const SUB = (function () {',
+         ['st.bezelClicks = 0', 'st.crownPos = 0', 'st.dateAdd = 0', 'st.timeAddMin = 0', 'st.windTurns = 0',
+          'st.hackBaseMs = null', 'setLumeVisual(false)', 'demoId = null'], ['resetLive']),
+        ('MOON', 'const MOON = (function () {',
+         ['st.crownPos = 0', 'st.timeAddMin = 0', 'st.chronoRun = false', 'st.chronoAccum = 0', 'st.chronoStart = 0',
+          'st.hackBaseMs = null', 'st.powerHours = 50', 'setLumeVisual(false)', 'demoId = null'], ['resetLive', 'manualLeave']),
+        ('RO', 'const RO = (function () {',
+         ['st.crownPos = 0', 'st.dateAdd = 0', 'st.timeAddMin = 0', 'st.hackBaseMs = null', 'st.powerHours = 70',
+          'setLumeVisual(false)', 'demoId = null'], ['resetLive', 'manualLeave']),
+        ('CAR', 'const CAR = (function () {',
+         ['st.crownPos = 0', 'st.dateAdd = 0', 'st.timeAddMin = 0', 'st.chronoRun = false', 'st.chronoAccum = 0',
+          'st.chronoStart = 0', 'st.hackBaseMs = null', 'st.powerHours = 80', 'setLumeVisual(false)', 'demoId = null'], ['resetLive', 'manualLeave']),
+    ]
+    for name, header, expect_fields, exports in module_specs:
+        mi = src.find(header)
+        if mi < 0:
+            reset_problems.append('%s 모듈 블록 없음' % name)
+            continue
+        mo = src.index('{', mi + len(header) - 2)
+        mend = match_object(src, mo)
+        mtext = src[mi:mend]
+        rl = _fn_body(mtext, 'resetLive')
+        if not rl:
+            reset_problems.append('%s.resetLive 없음' % name)
+        else:
+            for fld in expect_fields:
+                if fld not in rl:
+                    reset_problems.append('%s.resetLive 에 %s 복원 없음' % (name, fld))
+        ret_idx = mtext.rfind('return {')
+        ret_txt = mtext[ret_idx:] if ret_idx >= 0 else ''
+        for ex in exports:
+            if not re.search(r'(?<![A-Za-z0-9_])' + ex + r'(?![A-Za-z0-9_])', ret_txt):
+                reset_problems.append('%s 가 %s 를 내보내지 않음' % (name, ex))
+
+    # 8-6) 새로고침 시 조작 잔재 차단 — localStorage 는 watchId 만 저장(v60 유지)
+    if 'JSON.stringify({ watchId: activeWatchId })' not in src:
+        reset_problems.append('saveState 가 {watchId} 만 저장하지 않음(조작 잔재 저장 위험)')
+
+    a.add(not reset_problems,
+          '8. v63: 6종 LIVE 전체 공통 이탈·복원 배선(이탈 경로 단일 시계 조건 0건 · 각 엔진 resetLive 기본값 복원 · reload 잔재 0건)',
+          '; '.join(reset_problems))
+
+    # ── 9) v64 S1·S2·M1·M4·M5·M6: 용두 파생 상시 골드 · ADJUST 용두 세그 통일 · SPB/RO 가이드 상태
+    v64a = []
+    if 'if (activeWatchId === \'f950\' && interactMode === \'manual\' && mCrown > 0) on.C = true;' not in src:
+        v64a.append('S1: hwApply F950 mCrown 파생 on.C 없음')
+    if 'hwApply()' not in (_fn_body(src, 'setCrownVisual') or ''):
+        v64a.append('S1: setCrownVisual 이 hwApply 를 부르지 않음')
+    hold = src.count("String(which).toLowerCase() === 'crown' && st.crownPos > 0")
+    if hold != 5:
+        v64a.append('S2: flashHot 용두 상시 유지 가드 5종 아님(%d)' % hold)
+    hold2 = src.count('if (next > 0) { clearTimeout(hotTimer); setHot(')
+    if hold2 != 5:
+        v64a.append('S2: setCrown 상시 유지 분기 5종 아님(%d)' % hold2)
+    for hid in ('f950DcCrownSeg', 'moonDcCrownSeg', 'roDcCrownSeg', 'carDcCrownSeg', 'diverCrownSeg'):
+        if ('id="%s"' % hid) not in src:
+            v64a.append('M1: %s 없음' % hid)
+    for hid in ('dcCrown', 'moonDcCrown', 'roDcCrown', 'carDcCrown'):
+        if ('id="%s"' % hid) in src:
+            v64a.append('M1: 구 용두 버튼 id="%s" 잔존' % hid)
+    if 'id="diverCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria"' not in src:
+        v64a.append('L1: diverCrownSeg data-i18n-aria 누락')
+    for lang_name in ('ko', 'en', 'ja'):
+        if not re.search(r'crownSegAria\s*:', lang_body(extract_obj(src, 'const I18N = {'), lang_name)[lang_name]):
+            v64a.append('L1: I18N %s crownSegAria 없음' % lang_name)
+    spb_block = extract_obj(src, 'const SPB_FEATURES = {')
+    for need in ('locked: false, dateBy: 0', 'locked: true, dateBy: 0', 'locked: true, timeBy: 0', 'locked: false, wind: true'):
+        if need not in spb_block:
+            v64a.append('M4: SPB_FEATURES %s 없음' % need)
+    ro_block = extract_obj(src, 'const RO_FEATURES = {')
+    if 'pr: 34, lume: false' not in ro_block or 'pr: 34, wind: true' in ro_block:
+        v64a.append('M5: roWind 1단계 34h·wind 제거 안 됨')
+    fab_body = _fn_body(src, 'setLumeVisual')
+    if fab_body is None or 'lumeFab' not in fab_body:
+        v64a.append('M6: setLumeVisual lumeFab 토글 없음')
+    a.add(not v64a, '9. v64 S1·S2·M1·M4·M5·M6: 용두 상시 골드(파생 on.C + 5종 유지) · ADJUST 6종 용두 한 줄 세그 · SPB 잠금 상태 · RO 34h · 야광 fab', '; '.join(v64a))
+
+    # ── 10) v64 M2: 6종 공통 단일 소리(wb_sound) · 야광 옆 슬림 스피커 · 설정 스위치 · F950 효과음
+    v64b = []
+    for need, label in (('let soundOn = true;', '전역 soundOn'), ("localStorage.getItem('wb_sound')", 'wb_sound 읽기'), ("localStorage.setItem('wb_sound'", 'wb_sound 저장'), ('function toggleSoundUI()', 'toggleSoundUI'), ('function applySoundUI()', 'applySoundUI'), ('function f950Click(kind)', 'F950 효과음 엔진')):
+        if need not in src:
+            v64b.append('M2: %s 없음' % label)
+    if src.count('if (!soundOn) return;') != 6:
+        v64b.append('M2: 5종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
+    if src.count('function setSound(v)') != 5:
+        v64b.append('M2: 엔진 setSound 5종 아님(%d)' % src.count('function setSound(v)'))
+    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 5:
+        v64b.append('M2: 엔진 toggleSound 위임 5종 아님')
+    if 'id="soundBtn"' not in src or 'sp-on' not in src or 'sp-off' not in src or 'id="setSoundSw"' not in src:
+        v64b.append('M2: 스피커 알약/설정 스위치 마크업 없음')
+    if '.sound-pill' not in src or '.sw-toggle' not in src:
+        v64b.append('M2: .sound-pill/.sw-toggle CSS 없음')
+    if 'applySoundUI()' not in (_fn_body(src, 'applyLang') or ''):
+        v64b.append('M2: applyLang 에 applySoundUI 호출 없음')
+    if src.count("f950Click('click')") < 4 or "f950Click('alarm')" not in src:
+        v64b.append('M2: F950 클릭/알람 톤 훅 부족')
+    in_block = extract_obj(src, 'const I18N = {')
+    for lang_name in ('ko', 'en', 'ja'):
+        lb = lang_body(in_block, lang_name)[lang_name]
+        for k in ('setSound', 'spbSoundOff', 'dstBadge'):
+            if not re.search(k + r'\s*:', lb):
+                v64b.append('M2/L6: I18N %s %s 없음' % (lang_name, k))
+    a.add(not v64b, '10. v64 M2: 6종 공통 단일 소리(wb_sound · 전역 soundOn · 엔진 setSound) + 야광 옆 1번 슬림 스피커 + 설정 스위치 + F950 효과음', '; '.join(v64b))
+
+    # ── 11) v64 S3·S4·S6·M9·M10·M11·L2~L7 + 캐시 v64
+    v64c = []
+    af = _fn_body(src, 'applyF950DeviceDefaultTime') or ''
+    if 'deviceHomeCityIdx' not in af or 'c.off === d.homeOffset' in af:
+        v64c.append('S3: applyF950DeviceDefaultTime 기기 도시명 매칭 아님')
+    if 'mCityIdx = Math.max(0, CITIES.findIndex(c => c.key === \'TYO\'));' in src:
+        v64c.append('S3: mCityIdx TYO 하드코딩 잔존')
+    mi_all = re.search(r'const MI = \{(.*?)\n    \};', src, re.S)
+    if not mi_all or 'TYO' in mi_all.group(1):
+        v64c.append('S3/L8: MI 에 TYO 잔존')
+    rt = _fn_body(src, 'resetToLive') or ''
+    lf = _fn_body(src, 'leaveF950Interaction') or ''
+    if 'if (lumeOn) toggleLume();' not in rt:
+        v64c.append('S4: resetToLive 야광 OFF 없음')
+    if 'if (lumeOn) toggleLume();' not in lf:
+        v64c.append('S4: leaveF950Interaction 야광 OFF 없음')
+    spb_i18n = extract_obj(src, 'const SPB_I18N = {')
+    if spb_i18n.count('noWind:') != 3:
+        v64c.append('S6: SPB_I18N noWind 3언어 아님(%d)' % spb_i18n.count('noWind:'))
+    feats = feat_blocks['F950']
+    if "hw: 'ABC', crown: 2, mode: 'DST 로컬'" not in feats:
+        v64c.append('M9: DST 3단계 hw ABC 아님')
+    if "hw: 'BC', crown: 2, mode: 'LON (UTC+0)'" not in feats:
+        v64c.append('M9: 39도시 2단계 hw BC 아님')
+    if "id: 'world'" in feats:
+        wseg = feats[feats.index("id: 'world'"):feats.index("id: 'setmode'")]
+        if 'sec: NOW_SEC_ANGLE' not in wseg:
+            v64c.append('M10: 39도시 3단계 sec NOW_SEC_ANGLE 아님')
+    sseg = feats[feats.index("id: 'setmode'"):feats.index("id: 'dst'")]
+    if 'mode: \'SET 2단\', s3: ANG.MODE_SET, sec: 180' not in sseg:
+        v64c.append('M10: 수동 시각 2단계 sec 180 아님')
+    if "id: 'lume'" not in feats or "name: '야광'" not in feats:
+        v64c.append('M11: F950 야광 카드 없음')
+    caps_obj = json.loads(src[src.index('{', src.index('const CAPS = ')):match_object(src, src.index('{', src.index('const CAPS = ')))])
+    for lg in ('en', 'ja'):
+        if 'lume' not in caps_obj.get(lg, {}) or len(caps_obj[lg]['lume']) != 2:
+            v64c.append('M11: CAPS %s lume 2단계 없음' % lg)
+    if 'mCapRebuild' not in src or 'if (mCapRebuild) mCapRebuild();' not in (_fn_body(src, 'applyLang') or ''):
+        v64c.append('L2: mCapRebuild 캡션 유지 없음')
+    if 'function renderMLog()' not in src or 'function renderManualLog()' not in src or 'x.build()' not in src:
+        v64c.append('L3: 로그 thunk/language 재렌더 없음')
+    if "setLeftNote(mt('manualPill'), title);" not in src or "setDemoPillText(mt('manualPill'));" not in src:
+        v64c.append('L4: F950 manualPill 다국어 아님')
+    g_i18n = extract_obj(src, 'const I18N = {')
+    _gl = lang_body(g_i18n, 'ko')
+    gko, gen, gja = _gl['ko'], _gl['en'], _gl['ja']
+    if "spbReset:'현재 시각 복귀'" not in gko or "spbReset:'Reset to Now'" not in gen or "spbReset:'現在時刻に戻す'" not in gja:
+        v64c.append('L5: spbReset 6종 통일 문구 아님')
+    if "f950Reset:'Reset to Now'" not in gen:
+        v64c.append('L5: f950Reset en Reset to Now 아님')
+    if "dstBadge:'서머타임 +1h'" not in gko or "dstBadge:'DST +1h'" not in gen or "dstBadge:'夏時間 +1h'" not in gja:
+        v64c.append('L6: dstBadge 3언어 아님')
+    if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
+        v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
+    sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
+    if "attesa-f950-v68" not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
+        v64c.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
+        v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
+    a.add(not v64c, '11. v64 S3·S4·S6·M9·M10·M11·L2~L7 + 캐시 v65: 서울 TZ TYO 0 · 야광 자동 OFF · noWind 3언어 · hot/sec 보정 · 야광 카드 · 캡션/로그 유지 · 문구 통일', '; '.join(v64c))
+
+    # ── 12) v65: ADJUST(조작) 시트 6종 공통 — 위쪽 고정(#adjFixed) + 맨 아래 안내 글자만 독립 스크롤(#adjScroll)
+    v65 = []
+
+    def _div_inner(html_text, el_id):
+        """id="el_id" 를 가진 <div> 의 본문(중괄호 없는 중첩 <div> 균형 파서)."""
+        m = re.search(r'<div\b[^>]*\bid="' + re.escape(el_id) + r'"[^>]*>', html_text)
+        if not m:
+            return None
+        start = m.end()
+        depth = 1
+        pos = start
+        for tm in re.finditer(r'<div\b|</div\s*>', html_text[start:]):
+            if tm.group(0).startswith('</'):
+                depth -= 1
+                if depth == 0:
+                    return html_text[start:start + tm.start()]
+            else:
+                depth += 1
+        return None
+
+    adj_m = re.search(r'<section class="sheet" id="sheetAdjust".*?</section>', src, re.S)
+    if not adj_m:
+        v65.append('#sheetAdjust 섹션 없음')
+    else:
+        adj_html = adj_m.group(0)
+        fixed_inner = _div_inner(adj_html, 'adjFixed')
+        scroll_inner = _div_inner(adj_html, 'adjScroll')
+        if fixed_inner is None:
+            v65.append('#adjFixed(고정 영역) 없음')
+        if scroll_inner is None:
+            v65.append('#adjScroll(독립 스크롤 영역) 없음')
+        if fixed_inner is not None and scroll_inner is not None:
+            # 고정 영역: 시각·칩·용두 배지 + 2×2 정보 그리드 + 직접 조작 + 용두 세그·1줄 설명 + 모든 버튼, note 는 없음
+            for need, label in (
+                ('id="digHM"', '시각(22:27)'), ('id="modeBadge"', '모드 칩'), ('id="crownStatePill"', '용두 배지'),
+                ('class="adj-grid f950-only"', 'F950 2×2 그리드'), ('id="spbAdjGrid"', 'SPB/Sub 그리드'),
+                ('id="moonAdjGrid"', 'Moon 그리드'), ('id="roAdjGrid"', 'RO 그리드'), ('id="carAdjGrid"', 'Carrera 그리드'),
+                ('class="dc-title"', '직접 조작 타이틀'),
+                ('id="f950DcCrownSeg"', 'F950 용두 세그'), ('id="diverCrownSeg"', 'SPB/Sub 용두 세그'),
+                ('id="moonDcCrownSeg"', 'Moon 용두 세그'), ('id="roDcCrownSeg"', 'RO 용두 세그'), ('id="carDcCrownSeg"', 'Carrera 용두 세그'),
+                ('id="f950DcCrownDesc"', 'F950 1줄 설명'), ('id="diverCrownDesc"', 'SPB/Sub 1줄 설명'),
+                ('id="moonDcCrownDesc"', 'Moon 1줄 설명'), ('id="roDcCrownDesc"', 'RO 1줄 설명'), ('id="carDcCrownDesc"', 'Carrera 1줄 설명'),
+                ('id="dcA"', 'F950 A 버튼'), ('id="dcB"', 'F950 B 버튼'), ('id="f950ResetBtn"', 'F950 현재 시각 복귀'),
+                ('id="spbBezelBtn"', '베젤 1클릭'), ('id="spbCrownCCW"', 'SPB 용두 반시계'),
+                ('id="moonDcA"', 'Moon A 버튼'), ('id="roCrownCCW"', 'RO 용두 반시계'), ('id="carDcA"', 'Carrera A 버튼'),
+            ):
+                if need not in fixed_inner:
+                    v65.append('#adjFixed 에 %s(%s) 없음' % (label, need))
+            if 'adj-note' in fixed_inner:
+                v65.append('#adjFixed 에 안내 문단(adj-note)이 남아 있음')
+            n_btn_fixed = fixed_inner.count('class="dc-btn')
+            n_btn_all = adj_html.count('class="dc-btn')
+            if n_btn_fixed == 0 or n_btn_fixed != n_btn_all:
+                v65.append('조작 버튼(dc-btn)이 전부 #adjFixed 에 있지 않음(%d/%d)' % (n_btn_fixed, n_btn_all))
+            # 독립 스크롤 영역: 안내 문단 6종만, 버튼 없음
+            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote'):
+                if ('data-i18n="%s"' % note) not in scroll_inner:
+                    v65.append('#adjScroll 에 %s 없음' % note)
+            n_note_scroll = scroll_inner.count('class="adj-note')
+            n_note_all = adj_html.count('class="adj-note')
+            if n_note_scroll != 6 or n_note_scroll != n_note_all:
+                v65.append('안내 문단(adj-note) 6종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
+            if '<button' in scroll_inner:
+                v65.append('#adjScroll 에 버튼이 들어 있음')
+            # HTML 순서: #adjFixed 다음 #adjScroll
+            if adj_html.find('id="adjFixed"') > adj_html.find('id="adjScroll"'):
+                v65.append('#adjFixed 가 #adjScroll 보다 뒤에 있음')
+            # 시트 핸들 → sheet-body → 고정/스크롤
+            if 'class="sheet-handle" id="handleAdjust"' not in adj_html:
+                v65.append('핸들(#handleAdjust) 없음')
+            if 'class="sheet-body adj-body"' not in adj_html:
+                v65.append('sheet-body adj-body 없음')
+
+    # CSS: 고정/스크롤 분리 + 콤팩트 간격 (시트 전체 스크롤 아님)
+    m_body = re.search(r'#sheetAdjust \.sheet-body \{(.*?)\}', src, re.S)
+    if not m_body:
+        v65.append('CSS #sheetAdjust .sheet-body 없음')
+    else:
+        b = m_body.group(1)
+        if 'display: flex; flex-direction: column;' not in b or 'overflow: hidden;' not in b:
+            v65.append('#sheetAdjust .sheet-body 가 flex column + overflow hidden 이 아님')
+    if not re.search(r'#sheetAdjust \.adj-fixed \{[^}]*flex: 0 0 auto', src, re.S):
+        v65.append('CSS #sheetAdjust .adj-fixed flex: 0 0 auto 없음')
+    m_sc = re.search(r'#sheetAdjust \.adj-scroll \{(.*?)\}', src, re.S)
+    if not m_sc:
+        v65.append('CSS #sheetAdjust .adj-scroll 없음')
+    else:
+        b = m_sc.group(1)
+        for need in ('flex: 1 1 0;', 'min-height: 0;', 'overflow-y: auto;'):
+            if need not in b:
+                v65.append('#sheetAdjust .adj-scroll 에 "%s" 없음' % need)
+    for need, label in (
+        ('#sheetAdjust .adj-time { font-size: 29px;', '시각 29px 콤팩트'),
+        ('#sheetAdjust .adj-grid { padding: 5px 0 6px;', '그리드 세로 패딩 압축'),
+        ('#sheetAdjust .dc-title { margin: 4px 0 4px;', '직접 조작 타이틀 여백 압축'),
+        ('#sheetAdjust .dc-crown-seg { height: 28px;', '용두 세그 28px'),
+        ('#sheetAdjust .dc-btn { height: 34px;', '버튼 세로 높이 34px'),
+        ('#sheetAdjust .adj-note { margin: 3px 0 0; padding: 2px 2px 4px; font-size: 10.5px; line-height: 1.42;', '안내 문단 줄간격 1.42'),
+    ):
+        if need not in src:
+            v65.append('v65 콤팩트 CSS 누락: %s' % label)
+    # SPB143·Submariner 중복 소리 버튼 제거 (상단 1번 슬림 스피커 #soundBtn 이 담당)
+    if 'id="spbSoundBtn"' in src or 'id="spbSoundTx"' in src:
+        v65.append('SPB/Sub 중복 소리 버튼(#spbSoundBtn/#spbSoundTx) 잔존')
+    if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
+        v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
+    # v68 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
+    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
+        v65.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    a.add(not v65,
+          '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
+          '; '.join(v65))
+
+    # ── 13) v66: GPT 선택 18건 — 핵심 버그 재발 방지 게이트 ──
+    v66 = []
+    _body = globals()['_fn_body'] if '_fn_body' in globals() else None
+    def _fn(name):
+        sp = _fn_span(src, name)
+        return src[sp[0]:sp[1]] if sp else ''
+
+    # #01 기계식 5종 ADJUST 핫스팟 1회 동작 (startDemo 금지) — v68 #22: 규칙표(demoOnlyInGuide → hotspotInAdjust) 분기
+    if src.count("if (!adjustDemoAllowed('seiko')) { runAdjustHotspot(") != 2 or src.count("if (!adjustDemoAllowed('sub')) { runAdjustHotspot(") != 2:
+        v66.append('#01 SPB/Sub hotBezel/hotCrown ADJUST 1회 동작 가드 2종 아님')
+    if src.count('if (manualMode || !adjustDemoAllowed(') < 3:
+        v66.append('#01 Moon/RO/Car 핫스팟 ADJUST 가드 3종 아님')
+    if "startFromHot(long ? 'roTime' : 'roDate');" not in src or "if (manualMode || !adjustDemoAllowed('royal')) { runAdjustHotspot('crown', long); return; }" not in src:
+        v66.append('#01 RO hotCrown 가드 없음')
+
+    # #02 F950 ALM 0단 A 확인 전용 / 2단 A만 토글
+    _mp = _fn('mPress')
+    _mc2 = _fn('mCrown2Press')
+    if 'alarmOn = !alarmOn;' in _mp:
+        v66.append('#02 mPress(0단 A)가 아직 알람을 토글함')
+    if 'almCheck' not in _mp or '10000' not in _mp or "prevReadout.kind === 'almCheck'" not in _mp:
+        v66.append('#02 ALM 0단 A 확인 전용(10초·재입력 종료) 없음')
+    if 'alarmOn = !alarmOn;' not in _mc2:
+        v66.append('#02 2단 A 알람 토글 없음')
+
+    # #03 mEffectiveCalendar 자정 경계
+    _mcal = _fn('mEffectiveCalendar')
+    if 'withMin.getFullYear() + mSetState.year' not in _mcal or 'Math.min(withMin.getDate(), dim)' not in _mcal:
+        v66.append('#03 mEffectiveCalendar 보정 시각(withMin) 기준 아님')
+
+    # #04 F950 SET 잠금 · 윤년 경과 ×6°
+    _mr = _fn('mRotate')
+    if 'const F950_LEAP_STEP_DEG = F950_ADJUST_RULES.leapStepDeg;' not in src or 'leapStepDeg: 6' not in src or 'f950SetMonthSecAngle' not in src:
+        v66.append('#04 윤년 경과 6° 상수/함수 없음')
+    if 'mSetActive = true' in _mr or 'if (!mSetActive)' not in _mr:
+        v66.append('#04 SET 회전 잠금(A 길게 전) 없음')
+    if _mc2.count('if (!mSetActive)') < 1:
+        v66.append('#04 SET 2단 A 짧게 잠금 없음')
+
+    # #05 RO 날짜 로그
+    _ro_mr = _fn('manualRot')
+    if 'st.dateAdd - 1' in src:
+        v66.append('#05 RO dateAdd - 1 버그 잔존')
+    if 'const ts = nowDate().getTime() + st.dateAdd * 86400000;' not in src or 'fmtDate(new Date(ts))' not in src:
+        v66.append('#05 RO 날짜 로그 숫자 시각 클로저 저장 아님')
+
+    # #06 sw.js 설치 안전화
+    if 'const REQUIRED_SHELL = [' not in sw_txt or 'install-rejected' not in sw_txt or 'cache: \'reload\'' not in sw_txt:
+        v66.append('#06 sw.js 필수 셸 검증 없음')
+    _inst = sw_txt[sw_txt.find("self.addEventListener('install'"):sw_txt.find("self.addEventListener('activate'")]
+    if 'if (!shellOk)' not in _inst or 'caches.delete(CACHE_NAME)' not in _inst or 'self.skipWaiting()' not in _inst:
+        v66.append('#06 install 실패 시 캐시 정리·거부·skipWaiting 조건부 없음')
+    if _inst.find('if (!shellOk)') > _inst.find('self.skipWaiting()'):
+        v66.append('#06 skipWaiting 이 필수 셸 검증보다 먼저 호출됨')
+
+    # #07 F950 A+B 모드 제한
+    if 'F950_ADJUST_RULES.swapModes.indexOf(mMode) === -1' not in _mp or 'abModeLockTitle' not in _mp or 'abAllResetTitle' not in _mp:
+        v66.append('#07 A+B TME·LLI 제한/차단 안내 없음')
+    if "swapModes: ['TME', 'LLI']" not in src:
+        v66.append('#07 ADJUST_RULES swapModes 없음')
+
+    # #08 RO/Car 날짜 금지 시간 사전 경고 + 중단/계속
+    _ro_cb = _fn('crownBy')
+    if 'wbConfirm' not in src or 'function wbConfirmClose' not in src:
+        v66.append('#08 wbConfirm 모달 헬퍼 없음')
+    if src.count('wbConfirm(t(') < 2 or 'dateHourInDanger' not in src:
+        v66.append('#08 RO/Car 사전 경고(중단/계속) 없음')
+    for _lang in ('ko', 'en', 'ja'):
+        if 'dateDangerTitle' not in lang_body(extract_obj(src, 'const I18N = {'), _lang)[_lang]:
+            v66.append('#08 dateDangerTitle %s 없음' % _lang)
+
+    # #10 F950 클릭음 중복
+    if "f950Click('click')" in _mc2:
+        v66.append('#10 mCrown2Press 에 중복 클릭음 잔존')
+    if "f950Click('click')" not in _mp:
+        v66.append('#10 mPress 클릭음 없음')
+
+    # #11 초기화 시연 2단계 알람음
+    if "sound: 'alarm'" not in src or "st.sound === 'alarm'" not in src:
+        v66.append('#11 allreset 2단계 확인음 연결 없음')
+
+    # #12 서울/TYO 통합 검색
+    if 'CITY_SEARCH_ALIASES' not in src or "SEL: ['SEL'" in src or "'SEL', 'TYO'" not in src:
+        v66.append('#12 도시 검색 별칭(SEL/TYO/서울/도쿄) 없음')
+    _mcc = _fn('mCityCode')
+    if "return 'SEL'" in _mcc or 'return c.code;' not in _mcc:
+        v66.append('#12 mCityCode 가 실물 베젤 코드(TYO)를 반환하지 않음')
+    if 'const aliases = (CITY_SEARCH_ALIASES[c.code] || []).join' not in src:
+        v66.append('#12 renderCityList 별칭 검색 없음')
+
+    # #13 키보드 Enter/Space
+    _bh = _fn('bindHotspot')
+    if 'e.detail !== 0' not in _bh or "addEventListener('click'" not in _bh:
+        v66.append('#13 bindHotspot 키보드 click 처리 없음')
+
+    # #15 기계식 3종 시작 잔량
+    if src.count('function practiceStart()') != 3 or 'pm.practiceStart()' not in src:
+        v66.append('#15 practiceStart 3종/ADJUST 진입 호출 없음')
+    if 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
+        v66.append('#15 시작 잔량(18/28/30h) 없음')
+
+    # #16 초기화·저장 범위 1줄 안내
+    if 'data-i18n="adjPersistNote"' not in src or 'data-i18n="carePersistNote"' not in src:
+        v66.append('#16 저장 범위 1줄 안내 마크업 없음')
+    for _lang in ('ko', 'en', 'ja'):
+        _lb = lang_body(extract_obj(src, 'const I18N = {'), _lang)[_lang]
+        if 'adjPersistNote' not in _lb or 'carePersistNote' not in _lb:
+            v66.append('#16 %s 안내 키 없음' % _lang)
+
+    # #18 확대 드래그 touch-action
+    if '.watch-zoom-wrap.zoomed { will-change: transform; touch-action: none; }' not in src:
+        v66.append('#18 .zoomed touch-action: none 없음')
+    if '.watch-zoom-wrap.zoomed .watch-hotspots { pointer-events: none;' not in src:
+        v66.append('#18 F950 입력막 통과 규칙 없음')
+    if "closest('.hw-btn, #spbBezelG, #subBezelG')" not in src:
+        v66.append('#18 팬 시작 제외 대상(버튼·베젤만) 아님')
+
+    # #19 SPB 스펙 방수 / 야광
+    if 'data-i18n="spbSpecWRL"' not in src or 'data-i18n="specWRL">방수 / 야광' in src:
+        v66.append('#19 SPB 스펙 행 전용 키 아님')
+    for _lang, _val in (('ko', "spbSpecWRL:'방수 / 야광'"), ('en', "spbSpecWRL:'Water resistance / Lume'"), ('ja', "spbSpecWRL:'防水・夜光'")):
+        if _val not in src:
+            v66.append('#19 spbSpecWRL %s 없음' % _lang)
+
+    # #20 RO 중복 소리 버튼 제거
+    if 'id="roDcSound"' in src or 'id="roSoundTx"' in src or 'roSoundTx' in src:
+        v66.append('#20 RO 중복 소리 버튼(#roDcSound/#roSoundTx) 잔존')
+    if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
+        v66.append('#20 상단 스피커/설정 스위치 없음')
+
+    # #21 도감 146종 준비 상태/출처
+    if 'function catPending(m)' not in src or 'catPending(m) ?' not in src or 'catSourceCatalog' not in src:
+        v66.append('#21 도감 준비 상태/출처 구분 없음')
+    if "' · ' + t('catPending')" not in src or "t('catSourceCatalog')" not in src:
+        v66.append('#21 자료 준비 중 배지/출처 행 없음')
+    for _lang in ('ko', 'en', 'ja'):
+        _lb = lang_body(extract_obj(src, 'const I18N = {'), _lang)[_lang]
+        for _k in ('catPending', 'catSourceLabel', 'catSourceLive', 'catSourceCatalog'):
+            if _k not in _lb:
+                v66.append('#21 %s %s 없음' % (_lang, _k))
+
+    # #22 6종 ADJUST 공통 규칙표/디스패처
+    for _k in ('f950:', 'seiko:', 'sub:', 'moon:', 'royal:', 'carrera:'):
+        if _k not in src[src.find('const ADJUST_RULES = {'):src.find('const F950_ADJUST_RULES')]:
+            v66.append('#22 ADJUST_RULES %s 없음' % _k)
+    if 'function isAdjustSheetOpen()' not in src or 'function dateHourInDanger(' not in src:
+        v66.append('#22 공통 디스패처/규칙 헬퍼 없음')
+
+    # 보류 3건 미변경 확인 (#09 8.8px · #14 배율 터치 영역 · #17 자물쇠)
+    if '#sheetGuide' not in src or '8.8px' not in src:
+        v66.append('#09 보류: 가이드 8.8px 설명 규칙이 사라짐')
+    if '.qs-lock' not in src or 'function isLockBadged(m)' not in src:
+        v66.append('#17 보류: 도감 자물쇠 표식이 바뀜')
+    if '.zoom-pill button' not in src:
+        v66.append('#14 보류: 배율 버튼 구조가 바뀜')
+
+    # 캐시 v68 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v66.append('캐시 v68/manifest/DEV_UNLOCK_ALL 확인 실패')
+
+    a.add(not v66,
+          '13. v66: GPT 선택 18건 재발 방지 — #01 핫스팟 1회 · #02 ALM 확인 전용 · #03 자정 달력 · #04 SET 잠금/윤년 · #05 RO 날짜 로그 · #06 SW 설치 안전 · #07 A+B 제한 · #08 날짜 경고 · #10 클릭음 · #11 초기화음 · #12 도시 검색 · #13 키보드 · #15 잔량 · #16 저장 안내 · #18 확대 드래그 · #19 스펙 · #20 RO 소리 · #21 도감 준비 · #22 규칙표',
+          '; '.join(v66))
+
+    # ── 14) v67: 3종 GUIDE 카드 순서 정렬 — 0단 잠금 → 1단 감기 → 2단 날짜 → 3단 시각 → 잔량/자정 → 전체 순서 ──
+    v67 = []
+    _order_specs = [
+        ('SPB143', 'const SPB_FEATURES = {', 'set', ['spbCrown0', 'spbWind', 'spbDate', 'spbTime'],
+         {'spbCrown0': 0, 'spbWind': 1, 'spbDate': 2, 'spbTime': 3}),
+        ('Submariner', 'const SUB_FEATURES = {', 'set', ['subCrown0', 'subWind', 'subDate', 'subTime', 'subInitOrder'],
+         {'subCrown0': 0, 'subWind': 1, 'subDate': 2, 'subTime': 3, 'subInitOrder': 4}),
+        ('RoyalOak', 'const RO_FEATURES = {', 'sat', ['roLock', 'roWind', 'roDate', 'roTime', 'roPower', 'roMidnight', 'roOrder'],
+         {'roLock': 0, 'roWind': 1, 'roDate': 2, 'roTime': 3, 'roPower': 4, 'roMidnight': 4, 'roOrder': 5}),
+    ]
+    for _name, _hdr, _key, _expect, _rank in _order_specs:
+        try:
+            _blk = extract_obj(src, _hdr)
+            _arr = find_array(_blk, _key)
+            _objs = split_objects(_arr) if _arr else []
+        except Exception as _e:
+            v67.append('%s %s 추출 실패: %s' % (_name, _key, _e))
+            continue
+        _ids = []
+        for _o in _objs:
+            _m = re.search(r"id:\s*'([^']+)'", _o)
+            _ids.append(_m.group(1) if _m else None)
+        if _ids != _expect:
+            v67.append('%s.%s 순서 %s ≠ 기대 %s' % (_name, _key, _ids, _expect))
+        if len(_ids) != len(set(_ids)):
+            v67.append('%s.%s 중복 id 있음' % (_name, _key))
+        _ranks = [_rank.get(i, -1) for i in _ids]
+        if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
+            v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
+    # v67 캐시 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
+        v67.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    if 'const DEV_UNLOCK_ALL = true;' not in src:
+        v67.append('DEV_UNLOCK_ALL = true 아님')
+    a.add(not v67,
+          '14. v67: 3종 GUIDE 카드 순서 정렬 — SPB143/Submariner(set) 0단 잠금→1단 감기→2단 날짜→3단 시각(→전체 순서) · Royal Oak(sat) 0단 잠금→1단 감기→2단 날짜→3단 시각→잔량/자정→전체 순서',
+          '; '.join(v67))
+
+    # ── 15) v68: 재검증 5건 — #18 베젤 링 · #08 경고 모달 키보드/배경 잠금 · #15 연습 잔량 복귀 · v65jp 320px 일본어 버튼 · #22 규칙표 실행 직결 ──
+    v68 = []
+
+    # #18 다이버 2종: 투명 사각 베젤 사진 입력 OFF, 실물 베젤 알파 실측 둘레의 SVG 원형 링만 회전 입력
+    if '#spbBezelG { pointer-events: none; touch-action: none; }' not in src or '#subBezelG { pointer-events: none; touch-action: none; }' not in src:
+        v68.append('#18 베젤 그룹 pointer-events: none 아님')
+    if '#spbBezelG image { pointer-events: none; }' not in src or '#subBezelG image { pointer-events: none; }' not in src:
+        v68.append('#18 베젤 사각 이미지 pointer-events: none 아님')
+    if '#spbBezelRing { pointer-events: stroke;' not in src or '#subBezelRing { pointer-events: stroke;' not in src:
+        v68.append('#18 베젤 링 pointer-events: stroke 아님')
+    # 실물 베젤 이미지 알파 실측: SPB143 r 315~409 → r=362·stroke-width=94 / Submariner r 255~334 → r=294.5·stroke-width=79
+    _ring_specs = [
+        ('spbBezelRing', 'spbBezelG', '530', '690', '362', '94', 315.0, 409.0),
+        ('subBezelRing', 'subBezelG', '530', '690', '294.5', '79', 255.0, 334.0),
+    ]
+    for _rid, _gid, _cx, _cy, _r, _sw, _rin, _rout in _ring_specs:
+        _m = re.search(r'<circle id="' + _rid + r'"[^>]*>', src)
+        if not _m:
+            v68.append('#18 %s 원형 링 없음' % _rid)
+            continue
+        _tag = _m.group(0)
+        for _attr, _val in (('cx', _cx), ('cy', _cy), ('r', _r), ('stroke-width', _sw)):
+            if ('%s="%s"' % (_attr, _val)) not in _tag:
+                v68.append('#18 %s %s="%s" 아님' % (_rid, _attr, _val))
+        if 'pointer-events="stroke"' not in _tag or 'fill="none"' not in _tag:
+            v68.append('#18 %s 투명 링(fill=none + pointer-events=stroke) 아님' % _rid)
+        _rr = float(_r); _ww = float(_sw)
+        if abs((_rr - _ww / 2) - _rin) > 0.6 or abs((_rr + _ww / 2) - _rout) > 0.6:
+            v68.append('#18 %s 링 반지름(%.1f~%.1f)이 실물 베젤 실측(%.0f~%.0f)과 불일치' % (_rid, _rr - _ww / 2, _rr + _ww / 2, _rin, _rout))
+        if ('<g id="%s" transform="rotate(0 %s %s)">' % (_gid, _cx, _cy)) not in src:
+            v68.append('#18 %s rotate 중심(%s,%s) 불일치' % (_gid, _cx, _cy))
+    if '.watch-zoom-wrap.zoomed #spbBezelRing, .watch-zoom-wrap.zoomed #subBezelRing { touch-action: none; }' not in src:
+        v68.append('#18 확대 중 베젤 링 touch-action: none 없음')
+    if "closest('.hw-btn, #spbBezelG, #subBezelG')" not in src:
+        v68.append('#18 확대 팬 제외 대상에 베젤 그룹(링 조상) 없음')
+
+    # #08 날짜 경고 모달: 열림 시 중단 초점 · 배경 inert · Tab/Shift+Tab 트랩 · Esc=중단 · 닫힘 초점 복원 · 문맥 변경 취소
+    _wbc = _fn('wbConfirm')
+    _wbk = _fn('wbConfirmKeydown')
+    _wbx = _fn('wbConfirmClose')
+    _wbl = _fn('wbConfirmSetBackgroundLock')
+    _wbg = _fn('wbConfirmBackground')
+    _wbp = _fn('wbConfirmCancelPending')
+    if 'wbConfirmSetBackgroundLock(true)' not in _wbc or 'wbConfirmKeydown' not in _wbc or 'cc.focus' not in _wbc:
+        v68.append('#08 열림 시 배경 잠금/키다운/중단 초점 없음')
+    if 'document.activeElement' not in _wbc or 'trigger' not in _wbc:
+        v68.append('#08 호출 버튼(trigger) 기억 없음')
+    if 'el.inert = true' not in _wbl or 'el.inert = false' not in _wbl or "el.id !== 'wbConfirm'" not in _wbg:
+        v68.append('#08 배경 inert 잠금/해제 함수 없음')
+    if "e.key === 'Escape'" not in _wbk or "e.key === 'Tab'" not in _wbk or 'wbConfirmClose(false)' not in _wbk:
+        v68.append('#08 Esc=중단/Tab 트랩 없음')
+    if 'shiftKey' not in _wbk or 'last.focus()' not in _wbk or 'first.focus()' not in _wbk:
+        v68.append('#08 Shift+Tab 순환 없음')
+    if 'wbConfirmSetBackgroundLock(false)' not in _wbx or 'document.removeEventListener' not in _wbx or 'st.trigger.focus' not in _wbx:
+        v68.append('#08 닫힘 시 잠금 해제/키다운 제거/호출 버튼 초점 복원 없음')
+    if 'wbConfirmState.trigger = null' not in _wbp or 'wbConfirmClose(false)' not in _wbp:
+        v68.append('#08 문맥 변경 취소(wbConfirmCancelPending) 없음')
+    for _ctx_fn in ('setActiveWatch', 'setInteractMode', 'resetWatchToLive'):
+        if 'wbConfirmCancelPending()' not in _fn(_ctx_fn):
+            v68.append('#08 %s 에 시계·모드 변경 시 대기 취소 없음' % _ctx_fn)
+    if len(re.findall(r'function setCrown\(pos, silent\) \{[^}]*wbConfirmCancelPending\(\)', src)) != 2:
+        v68.append('#08 RO/Carrera setCrown 단수 변경 시 대기 취소 2종 아님')
+
+    # #15 기계식 3종 현재 시각 복귀(resetOffsets) → 최초 진입과 같은 연습 잔량 18/28/30h (실시간 resetLive 는 50/70/80h 유지)
+    _ro_bodies = []
+    for _m in re.finditer(r'function resetOffsets\(\)\s*\{', src):
+        _b = src.index('{', _m.end() - 1)
+        _ro_bodies.append(src[_b:match_object(src, _b)])
+    _rl_bodies = []
+    for _m in re.finditer(r'function resetLive\(\)\s*\{', src):
+        _b = src.index('{', _m.end() - 1)
+        _rl_bodies.append(src[_b:match_object(src, _b)])
+    if len(_ro_bodies) != 5:
+        v68.append('#15 resetOffsets 5종 아님(%d)' % len(_ro_bodies))
+    else:
+        for _idx, _eng, _pval, _full in ((2, 'Moonwatch', '18', '50'), (3, 'Royal Oak', '28', '70'), (4, 'Carrera', '30', '80')):
+            _b = _ro_bodies[_idx]
+            if ('st.powerHours = ' + _pval + ';') not in _b:
+                v68.append('#15 %s resetOffsets 잔량 %sh 복귀 아님' % (_eng, _pval))
+            if ('st.powerHours = ' + _full + ';') in _b:
+                v68.append('#15 %s resetOffsets 가 아직 완충 %sh' % (_eng, _full))
+    if len(_rl_bodies) != 5:
+        v68.append('#15 resetLive 5종 아님(%d)' % len(_rl_bodies))
+    else:
+        for _idx, _eng, _full in ((2, 'Moonwatch', '50'), (3, 'Royal Oak', '70'), (4, 'Carrera', '80')):
+            if ('st.powerHours = ' + _full + ';') not in _rl_bodies[_idx]:
+                v68.append('#15 %s resetLive 실시간 기본 잔량 %sh 유지 아님' % (_eng, _full))
+    if src.count('function practiceStart()') != 3 or 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
+        v68.append('#15 practiceStart 3종(18/28/30h) 없음')
+
+    # v65jp 320px 일본어 ADJUST 복귀 버튼: min-width:0 + 패딩 축소 + 두 줄 허용 + 짧은 일본어 표시(전체 문구는 aria-label 유지)
+    _dcbtn_rule = re.search(r'#sheetAdjust \.dc-btn \{[^}]*\}', src)
+    if not _dcbtn_rule or 'min-width: 0' not in _dcbtn_rule.group(0) or 'padding: 0 5px' not in _dcbtn_rule.group(0) or 'white-space: normal' not in _dcbtn_rule.group(0) or 'word-break: keep-all' not in _dcbtn_rule.group(0):
+        v68.append('v65jp #sheetAdjust .dc-btn min-width:0/패딩/두 줄 허용 없음')
+    if '#sheetAdjust .dc-btn > svg { flex: 0 0 auto; }' not in src or '#sheetAdjust .dc-btn > span { min-width: 0; }' not in src:
+        v68.append('v65jp .dc-btn 아이콘 고정/글자 min-width:0 없음')
+    _i18n_root = extract_obj(src, 'const I18N = {')
+    _ko_g = lang_body(_i18n_root, 'ko')['ko']; _en_g = lang_body(_i18n_root, 'en')['en']; _ja_g = lang_body(_i18n_root, 'ja')['ja']
+    if "spbResetShort:'時刻復帰'" not in _ja_g or "spbCrownCCWShort:'反時計回り'" not in _ja_g or "spbCrownCWShort:'時計回り'" not in _ja_g:
+        v68.append('v65jp 일본어 짧은 표시 문구(時刻復帰/反時計回り/時計回り) 없음')
+    if "spbResetShort:'현재 시각 복귀'" not in _ko_g or "spbResetShort:'Reset to Now'" not in _en_g:
+        v68.append('v65jp ko/en 짧은 표시 키(spbResetShort) 없음')
+    if "spbReset:'現在時刻に戻す'" not in _ja_g or "spbCrownCCW:'リューズ反時計回り'" not in _ja_g or "spbCrownCW:'リューズ時計回り'" not in _ja_g:
+        v68.append('v65jp 일본어 전체 문구(aria-label 원문) 유실')
+    if src.count('data-i18n-aria="spbReset"') != 4 or src.count('data-i18n="spbResetShort"') != 4:
+        v68.append('v65jp 복귀 버튼 4종 aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbCrownCCW"') != 4 or src.count('data-i18n="spbCrownCCWShort"') != 4 or src.count('data-i18n-aria="spbCrownCW"') != 4 or src.count('data-i18n="spbCrownCWShort"') != 4:
+        v68.append('v65jp 용두 회전 버튼 8종 aria-label 전체 문구/짧은 표시 스팬 아님')
+
+    # #22 ADJUST_RULES 실행 직결 — 선언뿐인 필드 0, 모든 필드를 실제 분기가 읽는다
+    if "hotspotInAdjust: '" in src:
+        v68.append('#22 hotspotInAdjust 가 아직 설명 문자열')
+    if src.count('hotspotInAdjust: (') != 6:
+        v68.append('#22 hotspotInAdjust 실행 함수 6종 아님')
+    _after_rules = src[src.find('const F950_ADJUST_RULES'):]
+    for _fn_name in ('adjustRuleFor(', 'adjustDemoAllowed(', 'runAdjustHotspot('):
+        if _fn_name not in _after_rules:
+            v68.append('#22 규칙표 실행 헬퍼 %s 없음' % _fn_name)
+    if _after_rules.count('runAdjustHotspot(') < 10 or _after_rules.count('adjustDemoAllowed(') < 10:
+        v68.append('#22 핫스팟 분기가 규칙표 헬퍼를 읽지 않음(run=%d demo=%d)' % (_after_rules.count('runAdjustHotspot('), _after_rules.count('adjustDemoAllowed(')))
+    for _field in ('hotspotInAdjust', 'demoOnlyInGuide', 'swapModes', 'almToggleCrown', 'setEntryLongA', 'leapStepDeg', 'dateDanger'):
+        if re.search(r'(?<![A-Za-z0-9_])' + _field + r'(?![A-Za-z0-9_])', _after_rules) is None:
+            v68.append('#22 규칙표 필드 %s 가 실행 코드에서 참조되지 않음' % _field)
+    if 'F950_ADJUST_RULES.almToggleCrown' not in _fn('mCrown2Press') or 'F950_ADJUST_RULES.setEntryLongA' not in _fn('mCrown2Press'):
+        v68.append('#22 almToggleCrown/setEntryLongA 가 mCrown2Press 분기에서 읽히지 않음')
+    if 'const F950_LEAP_STEP_DEG = F950_ADJUST_RULES.leapStepDeg;' not in src:
+        v68.append('#22 leapStepDeg 가 F950_LEAP_STEP_DEG 로 연결되지 않음')
+
+    # #22 검사 파일 저장소 포함: myhomepage/f950/tests/audit-watchbox.py + 실행법 + scripts 사본과 동일
+    _tests_copy = DEFAULT_HTML.resolve().parent / 'tests' / 'audit-watchbox.py'
+    if not _tests_copy.exists():
+        v68.append('#22 저장소 안 검사 파일 myhomepage/f950/tests/audit-watchbox.py 없음')
+    else:
+        _tt = _tests_copy.read_text(encoding='utf-8')
+        if '15. v68' not in _tt or 'python3 myhomepage/f950/tests/audit-watchbox.py' not in _tt:
+            v68.append('#22 저장소 안 검사 파일이 최신 v68 게이트/실행법 아님')
+    _scripts_copy = ROOT / 'scripts' / 'audit-watchbox.py'
+    if _scripts_copy.exists() and _tests_copy.exists() and _scripts_copy.read_bytes() != _tests_copy.read_bytes():
+        v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
+
+    # 캐시 v68 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v68.append('캐시 v68/manifest v68/DEV_UNLOCK_ALL 확인 실패')
+
+    a.add(not v68,
+          '15. v68: #18 베젤 사각 입력 OFF+실물 실측 SVG 링 / #08 경고 모달 초점·배경 inert·Tab 트랩·Esc=중단·초점 복원·문맥 변경 취소 / #15 복귀 후 연습 잔량 18·28·30h / v65jp 320px 일본어 버튼 수용+aria 전체 문구 / #22 ADJUST_RULES 실행 직결+tests/audit-watchbox.py 저장소 포함',
+          '; '.join(v68))
+
+    # ── 결과 요약 + non-zero exit
+    ok = a.report()
+    print('▶ 하나라도 실패하면 non-zero exit → 이번 실행 exit code=%d' % (0 if ok else 1))
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
