@@ -34,7 +34,14 @@
       #22 ADJUST_RULES 실행 직결 + 검사 파일 저장소 사본(tests/audit-watchbox.py) + 캐시 v68
   16. v69: 6종 소리 기준 100% 통일 — 6종 모두 직접 조작 + 자동 시연 단계 전환(applyStep)에서
       오디오 호출(clickFeedback / f950Click('click'))이 존재하고, F950 알람 톤 단계(BEEP!/sound==='alarm')는
-      중복 클릭 없이 f950Click('alarm') 1회만 · soundOn===false면 0회(가드) · 캐시 v69
+      중복 클릭 없이 f950Click('alarm') 1회만 · soundOn===false면 0회(가드) · 캐시 v70
+  17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종(SPB·SUB·RO·CAR) 공통 헬퍼 dateChangeGuard → wbConfirm 모달(중단/계속)
+      (Submariner 무경고 변경 버그 수정 · dateDanger 문구 키 통일 · dateAdvice 제거) / #3 msHintCar 'A·B 푸셔 · 용두' /
+      #4 F950 ADJUST 용두 반시계·시계 버튼(mRotate ±1) + adjNote / #5 Carrera·Moonwatch 카운터 3단계 원형 링(.dial-ring)
+      차례로 점등 + 쉬운 말 캡션 3언어 / #6 320px .crown-pill 넘침 0 + 568px 이하 #adjScroll 확보(hero 불변) /
+      #7 .feat-desc 2줄(-webkit-line-clamp:2) / #8 F950 직접 조작 A·B·용두 700ms 잔광(flashHardware) /
+      #9 용두 단수 1줄 설명·배지 용어 통일(수동 감기·날짜 조정·시각 조정) / #10 Submariner subInitOrder 1단계: 2단계: 3단계: /
+      #11 F950 상태·점검 카드 정렬(rxres·autorx → 위성·시간, rollover → 시계·설정) · 캐시 v70
   ▶ 하나라도 실패하면 non-zero exit (1)
 
 의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
@@ -801,8 +808,8 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v69" not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
-        v64c.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
+    if "attesa-f950-v70" not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
+        v64c.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
     a.add(not v64c, '11. v64 S3·S4·S6·M9·M10·M11·L2~L7 + 캐시 v65: 서울 TZ TYO 0 · 야광 자동 OFF · noWind 3언어 · hot/sec 보정 · 야광 카드 · 캡션/로그 유지 · 문구 통일', '; '.join(v64c))
@@ -913,9 +920,9 @@ def main():
         v65.append('SPB/Sub 중복 소리 버튼(#spbSoundBtn/#spbSoundTx) 잔존')
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
-    # v69 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
-        v65.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
+    # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
+        v65.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
           '; '.join(v65))
@@ -926,6 +933,9 @@ def main():
     def _fn(name):
         sp = _fn_span(src, name)
         return src[sp[0]:sp[1]] if sp else ''
+    def _eng_body(reg, name):
+        sp = _fn_span(reg, name)
+        return reg[sp[0]:sp[1]] if sp else ''
 
     # #01 기계식 5종 ADJUST 핫스팟 1회 동작 (startDemo 금지) — v68 #22: 규칙표(demoOnlyInGuide → hotspotInAdjust) 분기
     if src.count("if (!adjustDemoAllowed('seiko')) { runAdjustHotspot(") != 2 or src.count("if (!adjustDemoAllowed('sub')) { runAdjustHotspot(") != 2:
@@ -985,8 +995,9 @@ def main():
     _ro_cb = _fn('crownBy')
     if 'wbConfirm' not in src or 'function wbConfirmClose' not in src:
         v66.append('#08 wbConfirm 모달 헬퍼 없음')
-    if src.count('wbConfirm(t(') < 2 or 'dateHourInDanger' not in src:
-        v66.append('#08 RO/Car 사전 경고(중단/계속) 없음')
+    # v70: 4종 날짜 경고가 공통 헬퍼 dateChangeGuard 하나로 통일(규칙표 dateDanger → wbConfirm) — 직접 호출 2곳이 아니라 헬퍼+wbConfirm 호출을 검사
+    if 'function dateChangeGuard(' not in src or 'wbConfirm(t(' not in src or 'dateHourInDanger' not in src:
+        v66.append('#08 날짜 금지 시간대 사전 경고(중단/계속) 없음')
     for _lang in ('ko', 'en', 'ja'):
         if 'dateDangerTitle' not in lang_body(extract_obj(src, 'const I18N = {'), _lang)[_lang]:
             v66.append('#08 dateDangerTitle %s 없음' % _lang)
@@ -1076,9 +1087,9 @@ def main():
     if '.zoom-pill button' not in src:
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
-    # 캐시 v69 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v66.append('캐시 v69/manifest/DEV_UNLOCK_ALL 확인 실패')
+    # 캐시 v70 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v66.append('캐시 v70/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
           '13. v66: GPT 선택 18건 재발 방지 — #01 핫스팟 1회 · #02 ALM 확인 전용 · #03 자정 달력 · #04 SET 잠금/윤년 · #05 RO 날짜 로그 · #06 SW 설치 안전 · #07 A+B 제한 · #08 날짜 경고 · #10 클릭음 · #11 초기화음 · #12 도시 검색 · #13 키보드 · #15 잔량 · #16 저장 안내 · #18 확대 드래그 · #19 스펙 · #20 RO 소리 · #21 도감 준비 · #22 규칙표',
@@ -1114,8 +1125,8 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
-        v67.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src:
+        v67.append('캐시 v70: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
     a.add(not v67,
@@ -1226,10 +1237,11 @@ def main():
         v68.append('v65jp ko/en 짧은 표시 키(spbResetShort) 없음')
     if "spbReset:'現在時刻に戻す'" not in _ja_g or "spbCrownCCW:'リューズ反時計回り'" not in _ja_g or "spbCrownCW:'リューズ時計回り'" not in _ja_g:
         v68.append('v65jp 일본어 전체 문구(aria-label 원문) 유실')
+    # v70: F950 ADJUST 에도 같은 복귀(현재 시각 복귀)·용두 회전 버튼이 추가돼 4종 → 5종 (F950 복귀는 f950Reset, 회전은 spbCrownCCW/CW 키 재사용)
     if src.count('data-i18n-aria="spbReset"') != 4 or src.count('data-i18n="spbResetShort"') != 4:
         v68.append('v65jp 복귀 버튼 4종 aria-label 전체 문구/짧은 표시 스팬 아님')
-    if src.count('data-i18n-aria="spbCrownCCW"') != 4 or src.count('data-i18n="spbCrownCCWShort"') != 4 or src.count('data-i18n-aria="spbCrownCW"') != 4 or src.count('data-i18n="spbCrownCWShort"') != 4:
-        v68.append('v65jp 용두 회전 버튼 8종 aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbCrownCCW"') != 5 or src.count('data-i18n="spbCrownCCWShort"') != 5 or src.count('data-i18n-aria="spbCrownCW"') != 5 or src.count('data-i18n="spbCrownCWShort"') != 5:
+        v68.append('v65jp 용두 회전 버튼 5종(기계식 4 + F950) aria-label 전체 문구/짧은 표시 스팬 아님')
 
     # #22 ADJUST_RULES 실행 직결 — 선언뿐인 필드 0, 모든 필드를 실제 분기가 읽는다
     if "hotspotInAdjust: '" in src:
@@ -1256,15 +1268,15 @@ def main():
         v68.append('#22 저장소 안 검사 파일 myhomepage/f950/tests/audit-watchbox.py 없음')
     else:
         _tt = _tests_copy.read_text(encoding='utf-8')
-        if '16. v69' not in _tt or 'python3 myhomepage/f950/tests/audit-watchbox.py' not in _tt:
-            v68.append('#22 저장소 안 검사 파일이 최신 v69 게이트/실행법 아님')
+        if '17. v70' not in _tt or 'python3 myhomepage/f950/tests/audit-watchbox.py' not in _tt:
+            v68.append('#22 저장소 안 검사 파일이 최신 v70 게이트/실행법 아님')
     _scripts_copy = ROOT / 'scripts' / 'audit-watchbox.py'
     if _scripts_copy.exists() and _tests_copy.exists() and _scripts_copy.read_bytes() != _tests_copy.read_bytes():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
-    # 캐시 v69 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v68.append('캐시 v69/manifest v69/DEV_UNLOCK_ALL 확인 실패')
+    # 캐시 v70 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v68.append('캐시 v70/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
           '15. v68: #18 베젤 사각 입력 OFF+실물 실측 SVG 링 / #08 경고 모달 초점·배경 inert·Tab 트랩·Esc=중단·초점 복원·문맥 변경 취소 / #15 복귀 후 연습 잔량 18·28·30h / v65jp 320px 일본어 버튼 수용+aria 전체 문구 / #22 ADJUST_RULES 실행 직결+tests/audit-watchbox.py 저장소 포함',
@@ -1359,13 +1371,254 @@ def main():
     if _rf.count("f950Click('alarm')") < 2:
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
-    # 16-5) 캐시 v69 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v69.append('캐시 v69/manifest v69/DEV_UNLOCK_ALL 확인 실패')
+    # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v69.append('캐시 v70/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
-          '16. v69: 6종 소리 기준 통일 — 6종 직접 조작+자동 시연 단계 전환 오디오 호출(clickFeedback/f950Click click) · F950 알람 단계는 alarm 1회만 · soundOn 가드 · 캐시 v69',
+          '16. v69: 6종 소리 기준 통일 — 6종 직접 조작+자동 시연 단계 전환 오디오 호출(clickFeedback/f950Click click) · F950 알람 단계는 alarm 1회만 · soundOn 가드 · 캐시 v70',
           '; '.join(v69))
+
+    # ── 17) v70: 11건 통일·마무리 ──
+    v70 = []
+    _g_obj = extract_obj(src, 'const I18N = {')
+    _gl = {_l: lang_body(_g_obj, _l)[_l] for _l in ('ko', 'en', 'ja')}
+
+    # 17-1) #1·#2 날짜 금지 시간대 4종 공통 헬퍼(dateChangeGuard) → wbConfirm(계속 변경 / 중단) 모달
+    if 'function dateChangeGuard(watchId, hour, body, applyDate, onCancel)' not in src:
+        v70.append('#1·#2 dateChangeGuard 공통 헬퍼 없음')
+    _dcg = _fn('dateChangeGuard')
+    if 'ADJUST_RULES[watchId]' not in _dcg or 'dateHourInDanger(hour, rule.dateDanger)' not in _dcg:
+        v70.append('#1·#2 dateChangeGuard 가 규칙표(ADJUST_RULES[watchId].dateDanger)를 읽지 않음')
+    if "wbConfirm(t('dateDangerTitle'), body, applyDate" not in _dcg or "toast(t('dateWarnCancelled'))" not in _dcg:
+        v70.append('#1·#2 dateChangeGuard 가 wbConfirm(제목·중단 토스트)를 호출하지 않음')
+    for _wid, _eng, _need in (('seiko', 'SPB', 'SPB143'), ('sub', 'SUB', 'Submariner'), ('royal', 'RO', 'Royal Oak'), ('carrera', 'CAR', 'Carrera')):
+        _cb = _eng_body(_regions.get(_eng, ''), 'crownBy')
+        if not _cb:
+            v70.append('#1·#2 %s crownBy 없음' % _need)
+            continue
+        if ("dateChangeGuard('" + _wid + "', nowDate().getHours(), T('dateDanger')") not in _cb:
+            v70.append('#1·#2 %s crownBy 가 dateChangeGuard(%s) 를 쓰지 않음' % (_need, _wid))
+        if 'wbConfirm(t(' in _cb:
+            v70.append('#1·#2 %s crownBy 에 직접 wbConfirm 잔존' % _need)
+        if "toast(T('dateDanger'))" in _cb:
+            v70.append('#1·#2 %s crownBy 에 토스트 차단 잔존' % _need)
+    _sub_cb = _eng_body(_regions.get('SUB', ''), 'crownBy')
+    if not re.search(r"dateChangeGuard\('sub'[^\n]*\n\s*st\.dateAdd \+= 1;", _sub_cb):
+        v70.append('#1·#2 Submariner 2단 날짜+1 경로가 dateChangeGuard 뒤에 있지 않음(무경고 변경 잔존)')
+    for _name, _hdr in (('SPB143', 'const SPB_I18N = {'), ('Submariner', 'const SUB_I18N = {'), ('RoyalOak', 'const RO_I18N = {'), ('Carrera', 'const CAR_I18N = {')):
+        _obj = extract_obj(src, _hdr)
+        for _lang in ('ko', 'en', 'ja'):
+            _lb = lang_body(_obj, _lang)[_lang]
+            if not re.search(r'(?<![A-Za-z0-9_])dateDanger\s*:', _lb):
+                v70.append('#1·#2 %s %s dateDanger 문구 없음' % (_name, _lang))
+            if re.search(r'(?<![A-Za-z0-9_])dateAdvice\s*:', _lb):
+                v70.append('#1·#2 %s %s dateAdvice 잔존' % (_name, _lang))
+    for _k, _rng in (('seiko', '[21, 1]'), ('sub', '[21, 1]'), ('royal', '[18, 1]'), ('carrera', '[21, 3]')):
+        if not re.search(r'(?<![A-Za-z0-9_])' + _k + r':\s*\{[^\n]*dateDanger: ' + re.escape(_rng), src):
+            v70.append('#1·#2 ADJUST_RULES.%s dateDanger %s 아님' % (_k, _rng))
+
+    # 17-2) #3 Carrera msHintCar
+    for _l, _exp in (('ko', "msHintCar:'A·B 푸셔 · 용두'"), ('en', "msHintCar:'A·B pushers · crown'"), ('ja', "msHintCar:'A・B プッシャー・リューズ'")):
+        if _exp not in _gl[_l]:
+            v70.append('#3 msHintCar %s 문구 아님' % _l)
+    if re.search(r"msHintCar:'[^']*(짧게|short|短押し)", src):
+        v70.append('#3 msHintCar 에 짧게/길게 문구 잔존')
+
+    # 17-3) #4 F950 ADJUST 용두 반시계/시계 버튼 + adjNote
+    _adj_m = re.search(r'<section class="sheet" id="sheetAdjust".*?</section>', src, re.S)
+    _adj_html = _adj_m.group(0) if _adj_m else ''
+    _fix_in = None
+    if _adj_html:
+        _fm = re.search(r'<div\b[^>]*\bid="adjFixed"[^>]*>', _adj_html)
+        if _fm:
+            _d = 1; _st = _fm.end(); _fix_in = None
+            for _tm in re.finditer(r'<div\b|</div\s*>', _adj_html[_st:]):
+                if _tm.group(0).startswith('</'):
+                    _d -= 1
+                    if _d == 0:
+                        _fix_in = _adj_html[_st:_st + _tm.start()]; break
+                else:
+                    _d += 1
+    if not _fix_in:
+        v70.append('#4 #adjFixed 없음')
+    else:
+        if 'id="f950CrownCCW" onclick="mRotate(-1)"' not in _fix_in or 'id="f950CrownCW" onclick="mRotate(1)"' not in _fix_in:
+            v70.append('#4 F950 용두 반시계(mRotate -1)/시계(mRotate 1) 버튼 없음')
+        if _fix_in.find('id="f950CrownCCW"') < 0 or 'data-i18n-aria="spbCrownCCW"' not in _fix_in[_fix_in.find('id="f950CrownCCW"'):_fix_in.find('id="f950CrownCCW"') + 260]:
+            v70.append('#4 f950CrownCCW aria-label 전체 문구 없음')
+        if _fix_in.find('id="f950CrownCW"') < 0 or 'data-i18n-aria="spbCrownCW"' not in _fix_in[_fix_in.find('id="f950CrownCW"'):_fix_in.find('id="f950CrownCW"') + 260] or 'data-i18n="spbCrownCWShort"' not in _fix_in[_fix_in.find('id="f950CrownCW"'):_fix_in.find('id="f950CrownCW"') + 420]:
+            v70.append('#4 f950CrownCW aria/짧은 표시 스팬 없음')
+        if 'id="f950ResetBtn"' not in _fix_in:
+            v70.append('#4 f950ResetBtn 이 #adjFixed 밖으로 나감')
+    if 'f950-reset-row' in src:
+        v70.append('#4 f950-reset-row 잔존(용두 회전 버튼과 한 줄 통합 아님)')
+    for _l, _need in (('ko', '용두 반시계·시계 버튼'), ('en', 'crown CCW · CW buttons'), ('ja', 'リューズ反時計回り・時計回りのボタン')):
+        if _need not in _gl[_l]:
+            v70.append('#4 adjNote %s 실제 동작 안내 아님' % _l)
+    if '길게 누르면 회전(직접 조작 모드)' in src:
+        v70.append('#4 adjNote 옛 문구(길게 누르면 회전 직접 조작 모드) 잔존')
+
+    # 17-4) #4·#8 F950 flashHardware(700ms 잔광) — lightHardware 가 대기 중 잔광 취소 · mPress/mRotate 연결
+    _fh = _fn('flashHardware')
+    if not _fh or 'function flashHardware(which, ms)' not in src:
+        v70.append('#8 flashHardware 없음')
+    elif 'hwFlashTimer' not in _fh or 'lightHardware(null)' not in _fh or 'ms || 700' not in _fh:
+        v70.append('#8 flashHardware 700ms 지연 해제 아님')
+    if 'clearTimeout(hwFlashTimer)' not in _fn('lightHardware'):
+        v70.append('#8 lightHardware 가 대기 중 잔광을 취소하지 않음')
+    if "flashHardware(btn === 'AB' ? 'AB' : btn)" not in _fn('mPress'):
+        v70.append('#8 mPress A·B 700ms 잔광 호출 누락')
+    if "flashHardware('C')" not in _fn('mRotate'):
+        v70.append('#4 mRotate 용두 회전 0.7초 잔광 호출 누락')
+
+    # 17-5) #5 Carrera·Moonwatch 카운터 3단계 원형 링(.dial-ring) 점등 + 쉬운 말 캡션
+    _ring_ids = [('moonRing30', '645.23', '690'), ('moonRing12', '529.39', '801.82'), ('moonRingSec9', '414.77', '690'),
+                 ('carRing30', '677.7', '689.7'), ('carRing12', '384.3', '689.7'), ('carRingSec6', '531.2', '836.8')]
+    for _id, _cx, _cy in _ring_ids:
+        if not re.search(r'<circle id="' + _id + r'" class="dial-ring" cx="' + re.escape(_cx) + r'" cy="' + re.escape(_cy) + r'"', src):
+            v70.append('#5 카운터 링 %s(dial-ring cx=%s cy=%s) 없음' % (_id, _cx, _cy))
+    for _css in ('.dial-ring {', '.dial-ring.on {', '@keyframes dialRingPulse'):
+        if _css not in src:
+            v70.append('#5 CSS %s 없음' % _css)
+    _mc_steps = feature_steps(feat_blocks['Moonwatch'], 'moonCounters') or []
+    _cc_steps = feature_steps(feat_blocks['Carrera'], 'carCounters') or []
+    _mc_rings = [(re.search(r"ring:\s*'([^']+)'", _s).group(1) if re.search(r"ring:\s*'([^']+)'", _s) else None) for _s in _mc_steps]
+    _cc_rings = [(re.search(r"ring:\s*'([^']+)'", _s).group(1) if re.search(r"ring:\s*'([^']+)'", _s) else None) for _s in _cc_steps]
+    if _mc_rings != ['c30', 'c12', 'sec']:
+        v70.append('#5 moonCounters 단계별 ring c30→c12→sec 아님(%s)' % _mc_rings)
+    if _cc_rings != ['c30', 'c12', 'sec6']:
+        v70.append('#5 carCounters 단계별 ring c30→c12→sec6 아님(%s)' % _cc_rings)
+    if not all(('chronoSet: 450000' in _s or 'chronoSet: 16200000' in _s or 'chronoSet: 0,' in _s) for _s in _mc_steps + _cc_steps):
+        v70.append('#5 카운터 단계 chronoSet 바늘 값(450000/16200000/0) 아님')
+    _ring_caps = {
+        'Moonwatch': ('moonCounters', {'ko': [('3시', '스톱워치의 분'), ('6시', '스톱워치의 시간'), ('9시', '평소 도는 현재 초')],
+                                       'en': [('3 o’clock', 'stopwatch minutes'), ('6 o’clock', 'stopwatch hours'), ('9 o’clock', 'regular running seconds')],
+                                       'ja': [('3時', 'ストップウォッチの「分」'), ('6時', 'ストップウォッチの「時」'), ('9時', '普段も動く現在の秒')]}),
+        'Carrera': ('carCounters', {'ko': [('3시', '스톱워치의 분'), ('9시', '스톱워치의 시간'), ('6시', '평소 도는 현재 초')],
+                                    'en': [('3 o’clock', 'stopwatch minutes'), ('9 o’clock', 'stopwatch hours'), ('6 o’clock', 'regular running seconds')],
+                                    'ja': [('3時', 'ストップウォッチの「分」'), ('9時', 'ストップウォッチの「時」'), ('6時', '普段も動く現在の秒')]}),
+    }
+    for _wname, (_fid, _langs) in _ring_caps.items():
+        for _lang, _pairs in _langs.items():
+            _caps = caption_array(dicts[_wname][_lang], _fid) or []
+            if len(_caps) != 3:
+                v70.append('#5 %s %s 캡션 3개 아님(%d)' % (_wname, _lang, len(_caps)))
+                continue
+            for _i, (_pos, _phr) in enumerate(_pairs):
+                if _phr not in _caps[_i]:
+                    v70.append('#5 %s %s %d단계 쉬운 말(%s) 없음' % (_wname, _lang, _i + 1, _phr))
+                if _pos not in _caps[_i]:
+                    v70.append('#5 %s %s %d단계 %s 표시 없음' % (_wname, _lang, _i + 1, _pos))
+            if '12°' not in _caps[0] or '30°' not in _caps[1]:
+                v70.append('#5 %s %s 보조 괄호 각도(12°/30°) 없음' % (_wname, _lang))
+    for _reg_name in ('MOON', 'CAR'):
+        _rg = _regions.get(_reg_name, '')
+        if 'function setCounterRing(which)' not in _rg:
+            v70.append('#5 %s setCounterRing 없음' % _reg_name)
+        _ap = _eng_body(_rg, 'applyStep')
+        if 'setCounterRing(stp.ring || null)' not in _ap:
+            v70.append('#5 %s applyStep 단계별 링 점등 호출 누락' % _reg_name)
+        _sd = _eng_body(_rg, 'stopDemo')
+        if 'setCounterRing(null)' not in _sd:
+            v70.append('#5 %s stopDemo 링 해제 누락' % _reg_name)
+
+    # 17-6) #10 Submariner subInitOrder 1단계: 2단계: 3단계: 통일 (3언어)
+    _so_expect = {
+        'ko': ['1단계: 감기', '2단계: 시각', '3단계: 날짜'],
+        'en': ['Step 1: Wind', 'Step 2: Time', 'Step 3: Date'],
+        'ja': ['ステップ1：巻き上げ', 'ステップ2：時刻', 'ステップ3：日付'],
+    }
+    for _lang, _pre in _so_expect.items():
+        _caps = caption_array(dicts['Submariner'][_lang], 'subInitOrder') or []
+        if len(_caps) != 3:
+            v70.append('#10 subInitOrder %s 캡션 3개 아님(%d)' % (_lang, len(_caps)))
+            continue
+        for _i in range(3):
+            if not _caps[_i].startswith(_pre[_i]):
+                v70.append('#10 subInitOrder %s %d단계 표기(%s) 아님: %s' % (_lang, _i + 1, _pre[_i], _caps[_i][:24]))
+    _sub_i18n_txt = '\n'.join(lang_body(extract_obj(src, 'const SUB_I18N = {'), _l)[_l] for _l in ('ko', 'en', 'ja'))
+    _sub_feat_txt = feat_blocks['Submariner']
+    if re.search(r"[123]\)\s*(감기|Wind|巻き上げ|날짜|Date|日付)", _sub_i18n_txt + '\n' + _sub_feat_txt):
+        v70.append('#10 subInitOrder 옛 1) 2) 3) 표기 잔존')
+    _sub_feat = feat_blocks['Submariner']
+    if "id: 'subInitOrder', key: '1단계 → 2단계 → 3단계'" not in _sub_feat:
+        v70.append('#10 SUB_FEATURES subInitOrder 키 1단계 → 2단계 → 3단계 아님')
+
+    # 17-7) #9 용두 단수 1줄 설명·배지 용어 통일 (수동 감기 / 날짜 조정 / 시각 조정)
+    _crown_req = [
+        ('SPB143', 'SPB_I18N', 'ko', 'crown0', '용두 0단 · 잠금'), ('SPB143', 'SPB_I18N', 'ko', 'crownS1', '1단 · 날짜 조정'), ('SPB143', 'SPB_I18N', 'ko', 'crownS2', '2단 · 시각 조정'),
+        ('SPB143', 'SPB_I18N', 'ko', 'crownS0Wind', '0단 · 수동 감기'), ('SPB143', 'SPB_I18N', 'en', 'crownS1', '1 · Date setting'), ('SPB143', 'SPB_I18N', 'en', 'crownS2', '2 · Time setting'),
+        ('SPB143', 'SPB_I18N', 'ja', 'crownS1', '1段・日付調整'), ('SPB143', 'SPB_I18N', 'ja', 'crownS2', '2段・時刻調整'), ('SPB143', 'SPB_I18N', 'ja', 'crownS0Wind', '0段・手巻き'),
+        ('Submariner', 'SUB_I18N', 'ko', 'crown0', '용두 0단 · 잠금'), ('Submariner', 'SUB_I18N', 'ko', 'crown1', '용두 1단 · 수동 감기'), ('Submariner', 'SUB_I18N', 'ko', 'crown2', '용두 2단 · 날짜 조정'), ('Submariner', 'SUB_I18N', 'ko', 'crown3', '용두 3단 · 시각 조정'),
+        ('Submariner', 'SUB_I18N', 'ko', 'crownS1', '1단 · 수동 감기'), ('Submariner', 'SUB_I18N', 'ko', 'crownS3', '3단 · 시각 조정'), ('Submariner', 'SUB_I18N', 'en', 'crown1', 'Crown 1 · Manual winding'), ('Submariner', 'SUB_I18N', 'ja', 'crown1', 'リューズ1段・手巻き'),
+        ('Moonwatch', 'MOON_I18N', 'ko', 'crown0', '용두 0단 · 수동 감기'), ('Moonwatch', 'MOON_I18N', 'ko', 'crown1', '용두 1단 · 시각 조정'), ('Moonwatch', 'MOON_I18N', 'ko', 'crownS0', '0단 · 수동 감기'), ('Moonwatch', 'MOON_I18N', 'ko', 'crownS1', '1단 · 시각 조정'),
+        ('Moonwatch', 'MOON_I18N', 'en', 'crown0', 'Crown 0 · Manual winding'), ('Moonwatch', 'MOON_I18N', 'ja', 'crownS0', '0段・手巻き'),
+        ('RoyalOak', 'RO_I18N', 'ko', 'crown1', '용두 1단 · 수동 감기'), ('RoyalOak', 'RO_I18N', 'ko', 'crown3', '용두 3단 · 시각 조정'), ('RoyalOak', 'RO_I18N', 'ko', 'crownS1', '1단 · 수동 감기'), ('RoyalOak', 'RO_I18N', 'ko', 'crownS2', '2단 · 날짜 조정'), ('RoyalOak', 'RO_I18N', 'ko', 'crownS3', '3단 · 시각 조정'),
+        ('RoyalOak', 'RO_I18N', 'en', 'crown3', 'Crown 3 · Time setting'), ('RoyalOak', 'RO_I18N', 'ja', 'crown1', 'リューズ1段・手巻き'), ('RoyalOak', 'RO_I18N', 'ja', 'crown3', 'リューズ3段・時刻調整'),
+        ('Carrera', 'CAR_I18N', 'ko', 'crown0', '용두 0단 · 수동 감기'), ('Carrera', 'CAR_I18N', 'ko', 'crownS0', '0단 · 수동 감기'), ('Carrera', 'CAR_I18N', 'ko', 'crownS1', '1단 · 날짜 조정'), ('Carrera', 'CAR_I18N', 'ko', 'crownS2', '2단 · 시각 조정'),
+        ('Carrera', 'CAR_I18N', 'en', 'crownS0', '0 · Manual winding'), ('Carrera', 'CAR_I18N', 'en', 'crownS2', '2 · Time setting'), ('Carrera', 'CAR_I18N', 'ja', 'crownS0', '0段・手巻き'), ('Carrera', 'CAR_I18N', 'ja', 'crownS2', '2段・時刻調整'),
+    ]
+    _crown_dicts = {n: {l: lang_body(extract_obj(src, h), l)[l] for l in ('ko', 'en', 'ja')} for n, h in (('SPB143', 'const SPB_I18N = {'), ('Submariner', 'const SUB_I18N = {'), ('Moonwatch', 'const MOON_I18N = {'), ('RoyalOak', 'const RO_I18N = {'), ('Carrera', 'const CAR_I18N = {'))}
+    def _crown_val(watch, lang, key):
+        _m = re.search(r'(?<![A-Za-z0-9_])' + re.escape(key) + r"\s*:\s*'([^']*)'", _crown_dicts[watch][lang])
+        return _m.group(1) if _m else None
+    for _w, _d, _l, _k, _exp in _crown_req:
+        _v = _crown_val(_w, _l, _k)
+        if _v != _exp:
+            v70.append('#9 %s %s %s = %r (기대 %r)' % (_w, _l, _k, _v, _exp))
+    _bad_terms = {'ko': ('와인딩', '(위치'), 'en': ('pos. 1', 'pos. 2', 'Crown position'), 'ja': ('（位置', '巻き上げ', '時刻合わせ')}
+    for _w in ('SPB143', 'Submariner', 'Moonwatch', 'RoyalOak', 'Carrera'):
+        for _l in ('ko', 'en', 'ja'):
+            for _m in re.finditer(r"(?<![A-Za-z0-9_])(crown(?:S\d(?:Wind)?|Desc\w*|\d|0Unlocked))\s*:\s*'([^']*)'", _crown_dicts[_w][_l]):
+                for _bad in _bad_terms[_l]:
+                    if _bad in _m.group(2):
+                        v70.append('#9 %s %s %s 에 옛 용어(%s): %s' % (_w, _l, _m.group(1), _bad, _m.group(2)))
+    if _crown_val('SPB143', 'ko', 'crownS1') and 'crown1: \'용두 1단 · 날짜 조정\'' not in _crown_dicts['SPB143']['ko']:
+        v70.append('#9 SPB143 pill crown1 통일 문구 아님')
+
+    # 17-8) #6·#7 CSS — 320px crown-pill · 568px 이하 adjScroll · feat-desc 2줄
+    if '.crown-pill { flex: 0 1 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }' not in src:
+        v70.append('#6 .crown-pill max-width/ellipsis 규칙 없음')
+    if '@media (max-width: 350px)' not in src or '.crown-pill { min-width: 0; font-size: 9px; padding: 5px 6px; letter-spacing: -0.2px; }' not in src:
+        v70.append('#6 320px crown-pill 축소/최대폭 규칙 없음')
+    _sm = re.search(r'@media \(orientation: portrait\) and \(max-height: 600px\) \{(.*?)\n    \}', src, re.S)
+    if not _sm:
+        v70.append('#6 짧은 화면(≤600h) #adjFixed 최적화 블록 없음')
+    else:
+        _sb = _sm.group(1)
+        if '#sheetAdjust .adj-grid { padding: 3px 0 4px;' not in _sb or '#sheetAdjust .dc-row { margin-top: 3px; }' not in _sb:
+            v70.append('#6 짧은 화면 #adjFixed 여백 최적화 내용 없음')
+        if 'hero-section' in _sb:
+            v70.append('#6 짧은 화면 블록이 hero-section(시계 영역)을 건드림')
+    if '-webkit-line-clamp: 2' not in src or 'word-break: keep-all; overflow-wrap: anywhere;' not in src:
+        v70.append('#7 .feat-desc 2줄 허용 규칙 없음')
+
+    # 17-9) #11 F950 상태·점검 카드 정렬 — rxres·autorx → 위성·시간, rollover → 시계·설정, 나머지 논리 순
+    _f950f = feat_blocks['F950']
+    _f950_cat_ms = list(re.finditer(r'(?m)^      (\w+):\s*\[', _f950f))
+    _f950_cats = {}
+    for _ci, _m in enumerate(_f950_cat_ms):
+        _seg_end = _f950_cat_ms[_ci + 1].start() if _ci + 1 < len(_f950_cat_ms) else len(_f950f)
+        _f950_cats[_m.group(1)] = re.findall(r"id:\s*'([\w]+)'", _f950f[_m.end():_seg_end])
+    if _f950_cats.get('sat') != ['gps', 'rxtime', 'leap', 'autorx', 'rxres', 'swap']:
+        v70.append('#11 F950 sat 순서 %s' % _f950_cats.get('sat'))
+    if _f950_cats.get('set') != ['world', 'setmode', 'dst', 'utc', 'rollover']:
+        v70.append('#11 F950 set 순서 %s' % _f950_cats.get('set'))
+    if _f950_cats.get('status') != ['battery', 'chgwarn', 'powersave', 'lli', 'refpos', 'allreset']:
+        v70.append('#11 F950 status 순서 %s' % _f950_cats.get('status'))
+    if _f950_cats.get('measure') != ['chrono', 'alarm', 'almtest', 'lume']:
+        v70.append('#11 F950 measure 순서 %s' % _f950_cats.get('measure'))
+    if sum(len(v) for v in _f950_cats.values()) != 21:
+        v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
+
+    # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v70' not in sw_txt or 'manifest.webmanifest?v=70' not in sw_txt or 'manifest.webmanifest?v=70' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v70.append('캐시 v70/manifest v70/DEV_UNLOCK_ALL 확인 실패')
+
+    a.add(not v70,
+          '17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종 공통 wbConfirm 모달(Sub 수정) · #3 msHintCar · #4 F950 용두 회전 버튼+adjNote · #5 카운터 링 3단계+쉬운 캡션 · #6 crown-pill 넘침 0+짧은 화면 adjScroll · #7 feat-desc 2줄 · #8 F950 A·B 700ms 잔광 · #9 용두 용어 통일 · #10 subInitOrder 1단계: · #11 F950 카드 정렬 · 캐시 v70',
+          '; '.join(v70))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()

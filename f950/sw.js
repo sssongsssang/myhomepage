@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v69';
+const CACHE_NAME = 'attesa-f950-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -69,7 +69,7 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=69'
+  './manifest.webmanifest?v=70'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
