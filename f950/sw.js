@@ -1,4 +1,4 @@
-const CACHE_NAME = 'attesa-f950-v65';
+const CACHE_NAME = 'attesa-f950-v66';
 const ASSETS = [
   './',
   './index.html',
@@ -69,16 +69,39 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=65'
+  './manifest.webmanifest?v=66'
 ];
 
+/* v66 #06: 설치/업데이트 안전화
+   · 필수 셸 문서('./', './index.html')가 모두 2xx로 저장된 경우에만 skipWaiting() 허용
+   · 하나라도 실패(예: 503)하면 새 캐시를 지우고 install을 거부 → 이전 정상 캐시·구버전 SW 유지
+   · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
+const REQUIRED_SHELL = ['./', './index.html'];
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME)
-      /* v53: 개별 캐싱(Promise.allSettled) — 에셋 1개가 누락·실패해도 나머지는 모두 캐시에 들어간다 */
-      .then((cache) => Promise.allSettled(ASSETS.map((u) => cache.add(u))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const shellResults = await Promise.allSettled(
+      REQUIRED_SHELL.map((u) => cache.add(new Request(u, { cache: 'reload' })))
+    );
+    let shellOk = shellResults.every((r) => r.status === 'fulfilled');
+    if (shellOk) {
+      for (const u of REQUIRED_SHELL) {
+        try {
+          const res = await cache.match(u);
+          if (!res || !res.ok || res.status < 200 || res.status >= 300) { shellOk = false; break; }
+        } catch (err) { shellOk = false; break; }
+      }
+    }
+    if (!shellOk) {
+      /* 필수 문서 실패 → 이번에 연 캐시만 정리하고 install 거부(구버전 캐시·활성 SW 보존) */
+      try { await caches.delete(CACHE_NAME); } catch (err) {}
+      throw new Error('install-rejected: required shell document failed');
+    }
+    /* 선택 에셋은 개별 캐싱(allSettled) — 일부 누락·실패해도 설치 진행 */
+    const optional = ASSETS.filter((u) => REQUIRED_SHELL.indexOf(u) === -1);
+    await Promise.allSettled(optional.map((u) => cache.add(u)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {

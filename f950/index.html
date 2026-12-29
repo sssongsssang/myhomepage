@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=65">
+  <link rel="manifest" href="manifest.webmanifest?v=66">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
@@ -246,7 +246,13 @@
       transform-origin: center center;
       z-index: 1;
     }
-    .watch-zoom-wrap.zoomed { will-change: transform; }
+    /* v66 #18: 확대(.zoomed) 중에는 브라우저 스크롤 제스처를 막아 드래그가 pointercancel로 끊기지 않게 한다.
+       F950의 투명 입력막(.watch-hotspots)은 확대 중 통과(pointer-events:none)시키고 실제 버튼(.hw-btn)만 계속 탭 가능 */
+    .watch-zoom-wrap.zoomed { will-change: transform; touch-action: none; }
+    .watch-zoom-wrap.zoomed .watch-hotspots { pointer-events: none; touch-action: none; }
+    .watch-zoom-wrap.zoomed .watch-hotspots .hw-btn { pointer-events: auto; touch-action: none; }
+    .watch-zoom-wrap.zoomed .spb-hotspots { touch-action: none; }
+    .watch-zoom-wrap.zoomed .spb-hotspots .hw-btn, .watch-zoom-wrap.zoomed #spbBezelG, .watch-zoom-wrap.zoomed #subBezelG { touch-action: none; }
     .watch-stage {
       position: absolute;
       inset: 0;
@@ -3530,6 +3536,7 @@
 
     /* ══════════════════════════════════════════════════════════════
        v65 (2026-12-29): 6종 공통 ADJUST(조작) 시트 — 위쪽 고정 / 맨 아래 안내 글자만 독립 스크롤 + 콤팩트 간격
+       v66 (2026-12-29): GPT 선택 18건 일괄 — ADJUST 핫스팟 1회 동작 · ALM 확인 전용 · 자정 달력 · SET 잠금/윤년 · RO 날짜 로그 · SW 설치 안전 · A+B 모드 제한 · 날짜 경고 · 소리 · 검색 · 키보드 · 잔량 · 안내 · 확대 · 스펙 · RO 중복 소리 · 도감 준비 상태
        · 고정 영역(#adjFixed, flex: 0 0 auto): 시각·칩·용두 배지 + 2×2 정보 그리드 + 직접 조작
          + 용두 [0단][1단]… + 1줄 설명 + 모든 조작 버튼
        · 독립 스크롤 영역(#adjScroll, flex: 1; min-height: 0; overflow-y: auto): 맨 아래 안내 문단(note)만
@@ -3566,6 +3573,29 @@
     #sheetAdjust .dc-btn.reset-live { height: 34px; }
     #sheetAdjust .dc-btn .dc-key { width: 15px; height: 15px; font-size: 8px; }
     #sheetAdjust .adj-note { margin: 3px 0 0; padding: 2px 2px 4px; font-size: 10.5px; line-height: 1.42; }
+    /* v66 #16: 연습값 초기화·저장 범위 1줄 안내 (ADJUST 안내 문단 아래 / CARE 상단) */
+    .adj-persist, .care-persist {
+      margin: 4px 2px 0; padding: 5px 8px; border-radius: 8px;
+      border: 1px solid rgba(148, 160, 176, 0.24); background: rgba(255, 255, 255, 0.035);
+      font-size: 10px; line-height: 1.4; color: #9aa4b2; letter-spacing: -0.1px;
+    }
+    .care-persist { margin: 2px 0 8px; font-size: 10.5px; }
+    /* v66 #21: 도감 자료 준비 중 배지 */
+    .bm-badge.pending { color: #c3cbd8; border-color: rgba(148, 160, 176, 0.42); background: rgba(148, 160, 176, 0.1); font-weight: 700; }
+    .cs-tag.pending { color: #c3cbd8; border-color: rgba(148, 160, 176, 0.42); background: rgba(148, 160, 176, 0.1); }
+    /* v66 #08: 날짜 변경 금지 시간대 경고 — 중단/계속 선택 모달 */
+    .modal-backdrop.wb-confirm { z-index: 260; align-items: center; justify-content: center; padding: 20px; }
+    .wb-confirm-card {
+      width: 100%; max-width: 320px; border-radius: 18px; padding: 18px 16px 14px;
+      background: linear-gradient(180deg, #20252d 0%, #171b21 100%);
+      border: 1px solid rgba(233, 207, 164, 0.34);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      color: #eef0f4;
+    }
+    .wb-confirm-title { font-size: 14px; font-weight: 800; color: #f2dcb2; margin-bottom: 7px; }
+    .wb-confirm-body { font-size: 12px; line-height: 1.55; color: #c7cdd8; word-break: keep-all; }
+    .wb-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .wb-confirm-actions .modal-btn { height: 40px; border-radius: 11px; }
   </style>
 </head>
 <body class="view-list">
@@ -4054,7 +4084,7 @@
         </div>
       </div>
 
-      <!-- 2-A. Adjust 반화면 시트 (v65: 위쪽 고정 + 맨 아래 안내 글자만 독립 스크롤) -->
+      <!-- 2-A. Adjust 반화면 시트 (v65: 위쪽 고정 + 맨 아래 안내 글자만 독립 스크롤 · v66: 1줄 저장 범위 안내 추가) -->
       <section class="sheet" id="sheetAdjust" aria-label="조작 시트" data-i18n-aria="ariaSheetAdjust">
         <div class="sheet-handle" id="handleAdjust" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body adj-body">
@@ -4216,9 +4246,6 @@
               </div>
             </div>
             <div class="dc-crown-desc ro-only" id="roDcCrownDesc">0단 · 잠금</div>
-            <div class="dc-row ro-only">
-              <button class="dc-btn" id="roDcSound" onclick="roCall('toggleSound')"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span id="roSoundTx" data-i18n="spbSoundOn">소리 켜짐</span></button>
-            </div>
             <div class="dc-row ro-only spb-dc-row">
               <button class="dc-btn" id="roCrownCCW" onclick="roCall('crownBy',-1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCW">용두 반시계</span></button>
               <button class="dc-btn" id="roCrownCW" onclick="roCall('crownBy',1)"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCW">용두 시계</span></button>
@@ -4250,6 +4277,7 @@
             <div class="adj-note moon-only" data-i18n="moonAdjNote">A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.</div>
             <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
             <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
+            <div class="adj-persist" data-i18n="adjPersistNote">창을 닫거나 새로고침하면 연습값은 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.</div>
           </div>
         </div>
       </section>
@@ -4421,6 +4449,7 @@
       <section class="sheet" id="sheetCare" aria-label="관리 시트" data-i18n-aria="ariaSheetCare">
         <div class="sheet-handle" id="handleCare" title="위아래로 끌어 높이 조절" data-i18n-title="handleTitle"></div>
         <div class="sheet-body care-sheet-body">
+        <div class="care-persist" data-i18n="carePersistNote">연습값(날짜·시각·용두·잔량)은 창을 닫거나 새로고침하면 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.</div>
         <div class="warn-box spb-only spb143-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="spbWarnTitle">용두를 0단까지 꼭 잠그세요</span></strong><br>
           <span data-i18n="spbWarnBody">200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 온천·사우나의 유황과 뜨거운 김은 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 베젤 홈의 소금·모래를 털어내세요.</span>
@@ -4710,7 +4739,7 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="spbSpecMoveV">Cal. 6R35 오토매틱 (70시간 파워리저브)</td></tr>
             <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="spbSpecAccV">일오차 +25 ~ -15초</td></tr>
             <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="spbSpecMatV">스테인리스 40.5mm / 사파이어</td></tr>
-            <tr><td data-i18n="specWRL">방수 / 야광</td><td data-i18n="spbSpecWRV">200m 다이버 / LumiBrite</td></tr>
+            <tr><td data-i18n="spbSpecWRL">방수 / 야광</td><td data-i18n="spbSpecWRV">200m 다이버 / LumiBrite</td></tr>
             <tr><td data-i18n="spbSpecVibL">진동수 · 보석</td><td data-i18n="spbSpecVibV">21,600회/시 (6진동/초) · 24석</td></tr>
             <tr><td data-i18n="spbSpecEtcL">기타</td><td data-i18n="spbSpecEtcV">스크류다운 용두 · 케이스백 · 180g · 러그 20mm</td></tr>
           </table>
@@ -4966,6 +4995,18 @@
 
   <div id="toast" role="status"></div>
 
+  <!-- v66 #08: 날짜 변경 금지 시간대 사전 경고 — 중단/계속 선택 -->
+  <div class="modal-backdrop wb-confirm" id="wbConfirm" role="dialog" aria-modal="true" onclick="if(event.target===this)wbConfirmClose(false)">
+    <div class="wb-confirm-card">
+      <div class="wb-confirm-title" id="wbConfirmTitle"></div>
+      <div class="wb-confirm-body" id="wbConfirmBody"></div>
+      <div class="wb-confirm-actions">
+        <button type="button" class="modal-btn" id="wbConfirmCancel" onclick="wbConfirmClose(false)"></button>
+        <button type="button" class="modal-btn primary" id="wbConfirmOk" onclick="wbConfirmClose(true)"></button>
+      </div>
+    </div>
+  </div>
+
   <script>
 
     /* ══ Step 1.5 i18n: 한국어 / English / 日本語 ══ */
@@ -5003,7 +5044,7 @@
         careChkTitle:'관리 체크리스트', careChkHint:'자동 저장', exTag:'예시', demoPill:'시연', swUpdateReady:'새 버전 준비됨 — 돌아가면 적용돼요', swUpdateNow:'지금 적용',
         chk1T:'이달의 햇빛 일광욕 완충 (월 2회)', chk1D:'창가 직사광선 5~6시간', chk2T:'GPS 위성 시간·위치 정합', chk2D:'GPS 위성 수신으로 현지 시간·위치 자동 정합', chk3T:'티타늄 밴드 미온수 세척', chk3D:'땀/먼지 헹구고 마른 천 건조',
         careLastDone:'최근 완료', careNextDue:'다음 권장', careOverdue:'(지났어요)', careCycleWord:'주기', careDayUnit:'일', careYearUnit:'년', careNoRecord:'기록 없음 (체크하면 오늘 날짜가 찍힙니다)',
-        specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g',
+        specTitle:'CC4000-59E (Cal. F950) 스펙', specMoveL:'무브먼트', specMoveV:'Cal. F950 (비수신 시 월 ±5초)', specRunL:'구동 시간', specRunV:'완충 1.5년 (절전 모드 5년)', specMatL:'소재 / 유리', specMatV:'수퍼 티타늄 DLC / 사파이어', specWRL:'방수 / 무게', specWRV:'10기압 (100m) / 약 100g', spbSpecWRL:'방수 / 야광', adjPersistNote:'창을 닫거나 새로고침하면 연습값은 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.', carePersistNote:'연습값(날짜·시각·용두·잔량)은 창을 닫거나 새로고침하면 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.', dateWarnContinue:'계속 변경', dateWarnCancel:'중단', dateWarnCancelled:'변경을 중단했습니다.', dateDangerTitle:'날짜 변경 금지 시간대',
         localPills:['뉴욕 UTC-5','런던 UTC+0','파리 UTC+1','방콕 UTC+7','로스앤젤레스 UTC-8','하와이 UTC-10'],
         mCrownLabel:'용두', mCrownRot:'용두 회전 · 모드', crownSeg0:'0단', crownSeg1:'1단', crownSeg2:'2단', crownSeg3:'3단', mRotateCCW:'용두 반시계 회전', mRotateCW:'용두 시계 회전',
         mAShort:'A 짧게', mBShort:'B 짧게', mALong:'A 길게', mBLong:'B 길게', mAB:'A + B 동시 (홈·로컬 교체)', mCurLabel:'현재', mLogTitle:'조작 기록', mLogEmpty:'아직 조작이 없습니다. 용두를 뽑고 A·B를 눌러 보세요.', spbAdjBezel:'회전 베젤', spbAdjDate:'날짜', spbAdjCrown:'용두', spbAdjWater:'방수', spbAdjWaterV:'200m 다이버', spbBezelTurn:'베젤 1클릭', spbCrownPull:'용두 뽑기', spbCrownCCW:'용두 반시계', spbCrownCW:'용두 시계', spbReset:'현재 시각 복귀', spbSoundOn:'소리 켜짐', spbSoundOff:'소리 꺼짐', setSound:'소리', crownSegAria:'용두 단수', dstBadge:'서머타임 +1h', spbAdjNote:'베젤은 반시계 방향으로만 도는 단방향 120클릭입니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍(마크)을 분침에 맞추면 분침이 가리키는 베젤 눈금이 경과 시간입니다. 용두는 위 0~2단 버튼으로 단수를 고르고(0단을 다시 누르면 잠금 ↔ 나사 풀림), 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다. 0단 수동 감기·잠금은 시계 방향, 날짜 조정은 반시계이며, 날짜는 밤 9시~새벽 1시(21:00~01:00)에 바꾸지 마세요.', spbCatBezel:'베젤·측정', spbCatTime:'용두·날짜·시각', spbCatLume:'야광', spbCatSpec:'스펙·관리', ariaHotMoonA:'A 푸셔 (2시): 크로노그래프 시작·정지', ariaHotMoonB:'B 푸셔 (4시): 크로노그래프 리셋 (정지 상태에서만)', ariaHotMoonCrown:'용두 (3시): 0단 수동 와인딩 · 1단 시각 설정', moonCatChrono:'크로노그래프', moonCatSet:'용두·설정', moonCatLume:'야광', moonCatSpec:'스펙·관리', moonAdjChrono:'크로노그래프', moonAdjPower:'파워리저브', moonAdjCrownL:'용두', moonAdjCrown:'0단(위치1) · 수동 와인딩', moonAdjWaterV:'5 bar (50m) · 헤잘라이트', moonAdjWRL:'방수 / 유리', moonDCA:'시작/정지', moonDCB:'리셋', moonDCCrown:'용두 0/1단(위치1/2)', moonAdjNote:'A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.', moonWarnTitle:'푸셔·용두는 물속에서 조작 금지 (5 bar · 50m)', moonWarnBody:'방수 5 bar(50m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 용두와 크로노그래프 푸셔는 물속에서 절대 조작하지 마세요. 바닷물에 닿은 뒤에는 민물로 헹구고, 금속 브레이슬릿은 비눗물과 부드러운 칫솔로 닦은 뒤 마른 천으로 닦으세요. 온천·사우나의 뜨거운 김, 유황, 화학용품은 피하고, 1년에 한 번 오메가 공식 서비스센터에서 방수 점검을 받으세요.', moonChk1T:'방수 점검 (연 1회 공식 서비스센터)', moonChk1D:'용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검', moonChk2T:'바닷물 헹굼 (민물)', moonChk2D:'바닷물·수영 후 민물로 헹구고 마른 천으로 닦기', moonChk3T:'브레이슬릿 세척 (비눗물 · 칫솔)', moonChk3D:'비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조', moonChk4T:'정기 서비스 (오버홀 5~8년)', moonChk4D:'공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 스펙', moonSpecMoveV:'Cal. 3861 수동 와인딩 · 코-액시얼 마스터 크로노미터', moonSpecPRL:'파워리저브', moonSpecPRV:'최대 50시간', moonSpecAccV:'METAS 마스터 크로노미터 0/+5초/일 · 항자성 15,000가우스', moonSpecMatV:'스틸 42mm · 두께 13.54mm · 헤잘라이트 크리스털 · 134g', moonSpecWRV:'5 bar (50m) · 크로노그래프 · 스몰 세컨즈 · 타키미터', moonSpecBraceL:'브레이슬릿', moonSpecBraceV:'스틸 5열 아치형 링크 · 편안한 조절식 폴딩 클래스프 · 러그 20mm', moonMctlCrown:'용두', moonBtn0:'0단', moonBtn1:'1단', moonCrownRot:'용두 회전', moonMA:'A · 시작/정지', moonMB:'B · 리셋', msHintMoon:'A·B 푸셔 · 용두', moonSpecWRL:'방수 · 기능', tabCareShort:'내 시계 관리', spbWarnTitle:'용두를 0단까지 꼭 잠그세요', spbWarnBody:'200m 다이버 방수는 용두가 잠겨 있을 때만 유지됩니다. 용두 잠금은 반시계로 풀고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 천천히 잠급니다(힘으로 밀지 마세요). 젖은 상태·물속에서는 용두를 조작하지 마세요. 온천·사우나의 유황과 뜨거운 김, 비누는 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 그릇에 받은 민물에 담갔다가 베젤 홈의 소금·모래를 털고 마른 천으로 닦으세요(흐르는 수돗물을 세게 대지 말 것). 스마트폰·스피커 등 자석 제품과는 5cm 이상 거리를 두세요.', spbChk1T:'베젤 회전 세척 (민물 헹굼)', spbChk1D:'소금·모래·먼지 제거 후 베젤을 돌려 물기 제거', spbChk2T:'패킹·방수 점검 (용두 잠금 확인)', spbChk2D:'용두 나사·개스킷 상태 확인, 필요 시 오버홀', spbChk3T:'브레이슬릿 미온수 세척', spbChk3D:'땀·소금기 헹구고 마른 천으로 건조', spbChk4T:'오버홀 점검 (2~3년 주기)', spbChk4D:'분해 청소·급유·조정, 개스킷과 방수 성능 확인', spbSpecTitle:'SPB143 (6R35) 스펙', spbSpecMoveV:'Cal. 6R35 오토매틱(수동 감기 겸용) · 약 70시간', spbSpecAccL:'정확도', spbSpecAccV:'일오차 +25 ~ −15초 (5~35°C, 착용 시)', spbSpecMatV:'스테인리스 40.5×13.2mm / 커브드 사파이어(내면 무반사)', spbSpecWRV:'200m 다이버(공기 잠수용) / LumiBrite 인덱스·바늘·베젤', spbSpecVibL:'진동수 · 보석', spbSpecVibV:'21,600회/시 (6진동/초) · 24석', spbSpecEtcL:'기타', spbSpecEtcV:'스크류다운 용두 · 스크류 케이스백 · 180g · 러그 20mm', subAdjWaterV:'300m · 트리플록', subAdjNote:'베젤은 반시계 방향으로만 도는 단방향 60분 눈금입니다(1클릭 = 3°). 12시 삼각형의 야광 캡슐을 분침에 맞추면 분침이 지나간 만큼이 경과 시간입니다. 용두는 위 0~3단 버튼으로 단수를 고르고, 1·2·3단에서 회전 버튼으로 조작합니다.', subCatBezel:'베젤·측정', subCatTime:'용두·날짜·시각', subCatLume:'야광', subCatSpec:'용두·관리', subWarnTitle:'용두를 0단까지 꼭 잠그세요', subWarnBody:'300m(1,000ft) 방수는 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 반드시 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다.', subChk1T:'용두 잠금 확인 (트리플록)', subChk1D:'세척·입수 전에 용두가 0단으로 잠겨 있는지 확인', subChk2T:'바닷물 헹굼 (민물)', subChk2D:'바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거', subChk3T:'비눗물·부드러운 브러시 세척', subChk3D:'케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기', subChk4T:'자가 점검 (권장 6개월)', subChk4D:'방수·용두 잠금·브레이슬릿 세척 상태 스스로 확인 (권장 6개월)', subChk5T:'제조사 정기 오버홀 (약 10년)', subChk5D:'롤렉스 FAQ 안내: 모델·사용량에 따라 약 10년 — 공식 리테일러·서비스센터 점검', subSpecTitle:'Submariner Date (126610LN) 스펙', subSpecMoveV:'Cal. 3235 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간', subSpecAccV:'슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)', subSpecMatV:'오이스터스틸 41mm / 사파이어 + 사이클롭스 렌즈', subSpecWRL:'방수 / 야광', subSpecWRV:'300m(1,000ft) / 크로마라이트 (푸른빛)', subSpecBezelL:'베젤 · 용두', subSpecBezelV:'세라크롬 60분 단방향 베젤(백금 코팅 눈금) · 트리플록 스크류다운 용두', subSpecBraceL:'브레이슬릿', subSpecBraceV:'오이스터 3피스 솔리드 링크 · 오이스터록 안전 클래스프 + 글라이드록(약 2mm 단위, 최대 약 20mm)', ariaHotCrownSub:'용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정', toastSeikoActive:'지금 착용 중인 세이코 SPB143입니다', setEyebrow:'WATCH BOX', setTitle:'화면 설정', setIconSize:'버튼·글씨 크기', sizeSm:'작게', sizeMd:'보통', sizeLg:'크게', setLang:'언어',
@@ -5016,7 +5057,7 @@
         hdrBrandsSub:'브랜드 컬렉션', hdrSearchSub:'검색', hdrVaultSub:'보관함 · 찜 · 최근 · 통계',
         bhomeTitle:'브랜드', bhomeCount:'{b} 브랜드 · {m} 모델', bhomeLead:'대표 브랜드를 한눈에. 브랜드를 누르면 라인별 전체 모델이 펼쳐지고, 실동작 모델은 바로 쇼케이스로 열립니다.',
         catAll:'전체', catDiver:'다이버', catGmt:'GMT·여행', catChrono:'크로노그래프', catDress:'드레스·클래식', catGps:'GPS·솔라', catSport:'스포츠', catPilot:'파일럿·아비에이션',
-        modelsUnit:'{n} 모델', moreBtn:'더 보기', lessBtn:'접기', liveTag:'실동작', liveFree:'무료', catalogTag:'정보',
+        modelsUnit:'{n} 모델', moreBtn:'더 보기', lessBtn:'접기', liveTag:'실동작', liveFree:'무료', catalogTag:'정보', catPending:'자료 준비 중', catSourceLabel:'출처', catSourceLive:'앱 내 실동작 쇼케이스(실물 사진·공식 매뉴얼 기준)', catSourceCatalog:'공개된 제조사 레퍼런스·칼리버 사양 요약(사진·현지어 이름은 준비 중)',
         favAdd:'찜하기', favAdded:'찜함', vaultFavTitle:'찜한 시계', vaultRecentTitle:'최근 본 시계', vaultFavEmpty:'아직 찜한 시계가 없습니다. 쇼케이스나 도감에서 ☆를 눌러 보관하세요.', vaultRecentEmpty:'최근 본 시계가 없습니다.', vaultCount:'찜 {f} · 최근 {r}',
         statsModels:'도감 모델', statsLive:'실동작', statsFav:'찜',
         toastFavAdd:'찜한 시계에 담았습니다', toastFavDel:'찜에서 뺐습니다', statView:'열람', statsEmpty:'아직 기록이 없습니다. 쇼케이스에서 시계를 열어 보세요.',
@@ -5056,7 +5097,7 @@
         careChkTitle:'Care checklist', careChkHint:'Auto-saved', exTag:'Example', demoPill:'DEMO', swUpdateReady:'New version ready — applies when you return', swUpdateNow:'Apply now',
         chk1T:'Monthly sunlight charge (twice a month)', chk1D:'5–6 hours of direct sunlight by a window', chk2T:'GPS satellite time & position sync', chk2D:'Auto-sync local time and position from the GPS satellite signal', chk3T:'Warm-water rinse of titanium band', chk3D:'Rinse off sweat and dust, dry with a soft cloth',
         careLastDone:'Last done', careNextDue:'Next due', careOverdue:'(overdue)', careCycleWord:'cycle', careDayUnit:'d', careYearUnit:'yr', careNoRecord:'No record (checking stamps today’s date)',
-        specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g',
+        specTitle:'CC4000-59E (Cal. F950) specs', specMoveL:'Movement', specMoveV:'Cal. F950 (±5 s/month without sync)', specRunL:'Power reserve', specRunV:'1.5 years on full charge (5 years in power save)', specMatL:'Material / Glass', specMatV:'Super Titanium DLC / Sapphire', specWRL:'Water resistance / Weight', specWRV:'10 bar (100 m) / approx. 100 g', spbSpecWRL:'Water resistance / Lume', adjPersistNote:'Practice values reset when you close this sheet or reload. Only care checks, sound and other settings are saved.', carePersistNote:'Practice values (date, time, crown, power) reset when the sheet closes or the app reloads. Only care checks, sound and settings are saved.', dateWarnContinue:'Change anyway', dateWarnCancel:'Cancel', dateWarnCancelled:'Date change cancelled.', dateDangerTitle:'Date-change danger window',
         localPills:['New York UTC-5','London UTC+0','Paris UTC+1','Bangkok UTC+7','Los Angeles UTC-8','Hawaii UTC-10'],
         mCrownLabel:'Crown', mCrownRot:'Crown turn · Mode', crownSeg0:'Pos 0', crownSeg1:'Pos 1', crownSeg2:'Pos 2', crownSeg3:'Pos 3', mRotateCCW:'Turn crown counter-clockwise', mRotateCW:'Turn crown clockwise',
         mAShort:'A short', mBShort:'B short', mALong:'A long', mBLong:'B long', mAB:'A + B together (swap home/local)', mCurLabel:'Now', mLogTitle:'Action log', mLogEmpty:'No actions yet. Pull the crown and press A·B.', spbAdjBezel:'Rotating bezel', spbAdjDate:'Date', spbAdjCrown:'Crown', spbAdjWater:'Water resistance', spbAdjWaterV:'200 m diver', spbBezelTurn:'Bezel 1 click', spbCrownPull:'Pull crown', spbCrownCCW:'Crown CCW', spbCrownCW:'Crown CW', spbReset:'Reset to Now', spbSoundOn:'Sound ON', spbSoundOff:'Sound OFF', setSound:'Sound', crownSegAria:'Crown position', dstBadge:'DST +1h', spbAdjNote:'The bezel is unidirectional, 120 clicks counter-clockwise only (1 click = 3°, 1 minute = 2 clicks). Align the 12 o’clock luminous pip (mark) with the minute hand — the bezel graduation the minute hand points to is the elapsed time. Pick a position with the 0–2 buttons above (tap 0 again to unscrew ↔ lock), then use the turn buttons at 1 and 2 to set the date and time. Wind and lock clockwise at position 0; set the date counter-clockwise. Do not change the date between 9:00 p.m. and 1:00 a.m.', spbCatBezel:'Bezel · Timing', spbCatTime:'Crown · Date · Time', spbCatLume:'Lume', spbCatSpec:'Specs · Care', ariaHotMoonA:'A pusher (2 o’clock): start · stop the chronograph', ariaHotMoonB:'B pusher (4 o’clock): reset the chronograph (only when stopped)', ariaHotMoonCrown:'Crown (3 o’clock): position 0 manual winding · position 1 time setting', moonCatChrono:'Chronograph', moonCatSet:'Crown · Setting', moonCatLume:'Lume', moonCatSpec:'Specs · Care', moonAdjChrono:'Chronograph', moonAdjPower:'Power reserve', moonAdjCrownL:'Crown', moonAdjCrown:'0 (pos. 1) · Manual winding', moonAdjWaterV:'5 bar (50m) · Hesalite', moonAdjWRL:'Water resistance / Crystal', moonDCA:'Start/Stop', moonDCB:'Reset', moonDCCrown:'Crown 0/1 (pos. 1/2)', moonAdjNote:'The A pusher (2 o’clock) starts and stops the chronograph each time it is pressed. The B pusher (4 o’clock) resets it to zero only while stopped (never press it while running). At position 0 (pos. 1) turn the crown forward to wind manually; pull to position 1 (pos. 2) to set the time — the small seconds hand stops.', moonWarnTitle:'Never use the pushers or crown in water (5 bar · 50m)', moonWarnBody:'5 bar (50 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown or chronograph pushers under water. Rinse in fresh water after the sea; clean the metal bracelet with soapy water and a soft toothbrush, then dry with a soft cloth. Avoid hot steam, sulfur and chemicals, and have water resistance tested once a year by an authorised OMEGA service centre.', moonChk1T:'Water-resistance check (yearly, OMEGA service centre)', moonChk1D:'Check the crown is at position 0 · inspect gaskets for ageing and shock', moonChk2T:'Fresh-water rinse (after the sea)', moonChk2D:'Rinse in fresh water after sea water or swimming and wipe with a soft cloth', moonChk3T:'Bracelet cleaning (soapy water · toothbrush)', moonChk3D:'Clean case and bracelet with soapy water and a soft toothbrush, then dry with a soft cloth', moonChk4T:'Regular service (overhaul every 5–8 years)', moonChk4D:'At an authorised OMEGA service centre — every 5 to 8 years depending on use', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) specs', moonSpecMoveV:'Cal. 3861 manual-winding · Co-Axial Master Chronometer', moonSpecPRL:'Power reserve', moonSpecPRV:'Up to 50 hours', moonSpecAccV:'METAS Master Chronometer 0/+5 s per day · 15,000 gauss anti-magnetic', moonSpecMatV:'Steel 42 mm · 13.54 mm thick · Hesalite crystal · 134 g', moonSpecWRV:'5 bar (50m) · Chronograph · Small seconds · Tachymeter', moonSpecBraceL:'Bracelet', moonSpecBraceV:'Steel five-arched-link bracelet · folding clasp with comfort setting · 20 mm lugs', moonMctlCrown:'Crown', moonBtn0:'Pos 0', moonBtn1:'Pos 1', moonCrownRot:'Rotate crown', moonMA:'A · Start/Stop', moonMB:'B · Reset', msHintMoon:'A·B pushers · crown', moonSpecWRL:'Water resistance · Functions', tabCareShort:'My Watch', spbWarnTitle:'Always screw the crown fully to position 0', spbWarnBody:'200 m diver’s water resistance holds only while the crown is locked. Unlock counter-clockwise; to lock, press gently toward the case and turn clockwise slowly (never push hard). Do not operate the crown while wet or underwater. Hot spring sulfur, sauna steam and soap degrade the gaskets — take the watch off before bathing. After sea water or swimming, soak in fresh water in a bowl, clear salt and sand from the bezel, and wipe dry with a soft cloth (avoid a hard stream from the tap). Keep at least 5 cm away from magnets such as phones and speakers.', spbChk1T:'Rinse the rotating bezel (fresh water)', spbChk1D:'Remove salt, sand and dust, then turn the bezel to clear water', spbChk2T:'Gasket & water-resistance check', spbChk2D:'Check the crown thread and gaskets; service when needed', spbChk3T:'Warm-water rinse of the bracelet', spbChk3D:'Rinse off sweat and salt, dry with a soft cloth', spbChk4T:'Overhaul service (every 2–3 years)', spbChk4D:'Disassembly cleaning, lubrication, adjustment, gasket and water-resistance check', spbSpecTitle:'SPB143 (6R35) specs', spbSpecMoveV:'Cal. 6R35 automatic with manual winding · approx. 70 h', spbSpecAccL:'Accuracy', spbSpecAccV:'+25 to −15 s/day (at 5–35°C, on wrist)', spbSpecMatV:'Hard-coated stainless steel 40.5×13.2 mm / curved sapphire (inner AR)', spbSpecWRV:'200 m diver’s (air diving) / LumiBrite on indices, hands & bezel', spbSpecVibL:'Vibrations · Jewels', spbSpecVibV:'21,600 vph (6 beats/s) · 24 jewels', spbSpecEtcL:'Other', spbSpecEtcV:'Screw-down crown · screw case back · 180 g · 20 mm lugs', subAdjWaterV:'300 m · Triplock', subAdjNote:'The bezel is unidirectional with a 60-minute scale, turning counter-clockwise only (1 click = 3°). Align the luminous capsule in the 12 o’clock triangle with the minute hand — the graduations the minute hand passes are the elapsed time. Pick a position with the 0–3 buttons above; use the turn buttons at positions 1, 2 and 3.', subCatBezel:'Bezel · Timing', subCatTime:'Crown · Date · Time', subCatLume:'Lume', subCatSpec:'Crown · Care', subWarnTitle:'Always screw the crown fully to position 0', subWarnBody:'300 m (1,000 ft) water resistance is guaranteed only with the crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning.', subChk1T:'Crown lock check (Triplock)', subChk1D:'Before cleaning or entering water, check the crown is screwed down to position 0', subChk2T:'Rinse after sea water (fresh water)', subChk2D:'After sea water, rinse with fresh water to remove salt and sand', subChk3T:'Soapy water & soft brush cleaning', subChk3D:'Clean case and bracelet occasionally with soapy water and a soft brush; wipe with a microfibre cloth', subChk4T:'Self-check (every 6 months recommended)', subChk4D:'Check water resistance, crown seal and bracelet condition yourself (6-month recommendation)', subChk5T:'Manufacturer overhaul (about 10 years)', subChk5D:'Rolex FAQ: about every 10 years depending on model and use — Official Rolex Retailer / Service Centre', subSpecTitle:'Submariner Date (126610LN) specs', subSpecMoveV:'Cal. 3235 automatic (bidirectional Perpetual rotor) · approx. 70 h', subSpecAccV:'Superlative Chronometer −2/+2 s/day (after casing)', subSpecMatV:'Oystersteel 41 mm / sapphire with Cyclops lens', subSpecWRL:'Water resistance · Lume', subSpecWRV:'300 m (1,000 ft) / Chromalight (blue glow)', subSpecBezelL:'Bezel · Crown', subSpecBezelV:'Unidirectional 60-minute Cerachrom bezel (platinum-coated graduations) · screw-down Triplock crown', subSpecBraceL:'Bracelet', subSpecBraceV:'Oyster three-piece solid links · Oysterlock safety clasp + Rolex Glidelock (approx. 2 mm steps, up to approx. 20 mm)', ariaHotCrownSub:'Crown (3 o’clock): short = position 2 date setting, long = position 3 time setting', toastSeikoActive:'SPB143 is the watch on your wrist now', setEyebrow:'WATCH BOX', setTitle:'Display settings', setIconSize:'Buttons & text', sizeSm:'Small', sizeMd:'Medium', sizeLg:'Large', setLang:'Language',
@@ -5069,7 +5110,7 @@
         hdrBrandsSub:'BRAND COLLECTION', hdrSearchSub:'SEARCH', hdrVaultSub:'VAULT · FAVORITES · RECENT · STATS',
         bhomeTitle:'Brands', bhomeCount:'{b} brands · {m} models', bhomeLead:'Every major brand at a glance. Tap a brand to unfold all its models by line — live watches open straight in the showcase.',
         catAll:'All', catDiver:'Diver', catGmt:'GMT · Travel', catChrono:'Chronograph', catDress:'Dress · Classic', catGps:'GPS · Solar', catSport:'Sport', catPilot:'Pilot · Aviation',
-        modelsUnit:'{n} models', moreBtn:'Show more', lessBtn:'Show less', liveTag:'LIVE', liveFree:'FREE', catalogTag:'INFO',
+        modelsUnit:'{n} models', moreBtn:'Show more', lessBtn:'Show less', liveTag:'LIVE', liveFree:'FREE', catalogTag:'INFO', catPending:'Info pending', catSourceLabel:'Source', catSourceLive:'In-app live showcase (model photos · official manual)', catSourceCatalog:'Public maker reference and caliber summary (photos and localized names pending)',
         favAdd:'Save', favAdded:'Saved', vaultFavTitle:'Favorites', vaultRecentTitle:'Recently viewed', vaultFavEmpty:'No favorites yet. Tap ☆ on a showcase or a catalog sheet to keep it here.', vaultRecentEmpty:'Nothing viewed yet.', vaultCount:'{f} saved · {r} recent',
         statsModels:'Models', statsLive:'Live', statsFav:'Saved',
         toastFavAdd:'Saved to favorites', toastFavDel:'Removed from favorites', statView:'Viewed', statsEmpty:'No history yet. Open a watch from the showcase.',
@@ -5109,7 +5150,7 @@
         careChkTitle:'メンテナンスチェックリスト', careChkHint:'自動保存', exTag:'例', demoPill:'デモ', swUpdateReady:'新バージョン準備完了 — 戻ると適用されます', swUpdateNow:'今すぐ適用',
         chk1T:'毎月の日光充電（月2回）', chk1D:'窓辺で直射日光5〜6時間', chk2T:'GPS衛星の時刻・位置整合', chk2D:'GPS衛星受信で現地の時刻・位置を自動整合', chk3T:'チタンバンドのぬるま湯洗浄', chk3D:'汗・汚れを洗い流し、乾いた布で拭く',
         careLastDone:'前回完了', careNextDue:'次回目安', careOverdue:'(期限切れ)', careCycleWord:'周期', careDayUnit:'日', careYearUnit:'年', careNoRecord:'記録なし（チェックすると今日の日付が入ります）',
-        specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g',
+        specTitle:'CC4000-59E (Cal. F950) 仕様', specMoveL:'ムーブメント', specMoveV:'Cal. F950（未受信時 月差±5秒）', specRunL:'駆動時間', specRunV:'満充電で1.5年（パワーセーブ時5年）', specMatL:'素材・ガラス', specMatV:'スーパーチタン DLC / サファイア', specWRL:'防水・重量', specWRV:'10気圧 (100m) / 約100g', spbSpecWRL:'防水・夜光', adjPersistNote:'シートを閉じるか再読み込みすると練習値は初期化され、お手入れチェック・音設定などだけが保存されます。', carePersistNote:'練習値（日付・時刻・リューズ・残量）はシートを閉じるか再読み込みすると初期化され、お手入れチェック・音設定などだけが保存されます。', dateWarnContinue:'このまま変更', dateWarnCancel:'中止', dateWarnCancelled:'日付の変更を中止しました。', dateDangerTitle:'日付変更禁止時間帯',
         localPills:['ニューヨーク UTC-5','ロンドン UTC+0','パリ UTC+1','バンコク UTC+7','ロサンゼルス UTC-8','ハワイ UTC-10'],
         mCrownLabel:'リューズ', mCrownRot:'リューズ回転・モード', crownSeg0:'0段', crownSeg1:'1段', crownSeg2:'2段', crownSeg3:'3段', mRotateCCW:'リューズを反時計回りに回す', mRotateCW:'リューズを時計回りに回す',
         mAShort:'A 短押し', mBShort:'B 短押し', mALong:'A 長押し', mBLong:'B 長押し', mAB:'A＋B同時（ホーム・ローカル入替）', mCurLabel:'現在', mLogTitle:'操作ログ', mLogEmpty:'まだ操作はありません。リューズを引いてA・Bを押してみてください。', spbAdjBezel:'回転ベゼル', spbAdjDate:'日付', spbAdjCrown:'リューズ', spbAdjWater:'防水', spbAdjWaterV:'200m ダイバー', spbBezelTurn:'ベゼル1クリック', spbCrownPull:'リューズを引く', spbCrownCCW:'リューズ反時計回り', spbCrownCW:'リューズ時計回り', spbReset:'現在時刻に戻す', spbSoundOn:'サウンド オン', spbSoundOff:'サウンド オフ', setSound:'サウンド', crownSegAria:'リューズの段', dstBadge:'夏時間 +1h', spbAdjNote:'ベゼルは反時計回りにのみ回る一方向120クリックです（1クリック＝3°、1分＝2クリック）。12時の夜光ピップ（マーク）を分針に合わせると、分針が指すベゼルの目盛りが経過時間です。リューズは上の0〜2段ボタンで段を選び（0段をもう一度押すとロック ↔ ねじ解除）、1・2段で回転ボタンを使って日付・時刻を調整します。0段の手巻き・ロックは時計回り、日付調整は反時計回りで、日付は午後9時〜午前1時（21:00〜01:00）に変えないでください。', spbCatBezel:'ベゼル・計測', spbCatTime:'リューズ・日付・時刻', spbCatLume:'夜光', spbCatSpec:'仕様・管理', ariaHotMoonA:'A プッシャー（2時）：クロノグラフ開始・停止', ariaHotMoonB:'B プッシャー（4時）：クロノグラフ リセット（停止中のみ）', ariaHotMoonCrown:'リューズ（3時）：0段 手巻き · 1段 時刻合わせ', moonCatChrono:'クロノグラフ', moonCatSet:'リューズ・設定', moonCatLume:'夜光', moonCatSpec:'仕様・管理', moonAdjChrono:'クロノグラフ', moonAdjPower:'パワーリザーブ', moonAdjCrownL:'リューズ', moonAdjCrown:'0段（位置1）・手巻き', moonAdjWaterV:'5 bar (50m)・ヘサライト', moonAdjWRL:'防水・風防', moonDCA:'開始/停止', moonDCB:'リセット', moonDCCrown:'リューズ 0/1段（位置1/2）', moonAdjNote:'A プッシャー（2時）は押すたびにクロノグラフを開始・停止します。B プッシャー（4時）は停止中のみゼロにリセットします（作動中は押さないでください）。リューズは0段（位置1）で時計回りに手巻き、1段（位置2）に引くとスモールセコンドが止まり時刻を合わせられます。', moonWarnTitle:'プッシャー・リューズは水中で操作しない（5 bar・50m）', moonWarnBody:'5 bar（50m）防水はリューズが0段まで完全に押し込まれているときだけ保証されます。水中ではリューズとクロノグラフ プッシャーを絶対に操作しないでください。海水に触れた後は真水ですすぎ、金属ブレスレットは石けん水と柔らかい歯ブラシで洗って乾いた布で拭きます。熱い蒸気・硫黄・化学薬品を避け、年1回はオメガ正規サービスセンターで防水点検を受けてください。', moonChk1T:'防水点検（年1回・正規サービスセンター）', moonChk1D:'リューズが0段に収まっているか確認・パッキンの劣化や衝撃を点検', moonChk2T:'真水ですすぐ（海水の後）', moonChk2D:'海水・水泳の後は真水ですすぎ、乾いた布で拭く', moonChk3T:'ブレスレット洗浄（石けん水・歯ブラシ）', moonChk3D:'石けん水と柔らかい歯ブラシでケース・ブレスレットを洗い、乾いた布で乾燥', moonChk4T:'定期サービス（オーバーホール5〜8年）', moonChk4D:'オメガ正規サービスセンターで定期点検 — 使用環境により5〜8年ごと', moonSpecTitle:'Speedmaster Moonwatch Professional (3861) 仕様', moonSpecMoveV:'Cal. 3861 手巻き · コーアクシャル マスタークロノメーター', moonSpecPRL:'パワーリザーブ', moonSpecPRV:'最大50時間', moonSpecAccV:'METAS マスタークロノメーター 0/+5秒/日 · 耐磁性 15,000ガウス', moonSpecMatV:'スチール 42mm · 厚さ13.54mm · ヘサライトクリスタル · 134g', moonSpecWRV:'5 bar (50m) · クロノグラフ · スモールセコンド · タキメーター', moonSpecBraceL:'ブレスレット', moonSpecBraceV:'スチール 5列アーチ型リンク · コンフォート調整式フォールディングクラスプ · ラグ幅20mm', moonMctlCrown:'リューズ', moonBtn0:'0段', moonBtn1:'1段', moonCrownRot:'リューズ回転', moonMA:'A・開始/停止', moonMB:'B・リセット', msHintMoon:'A・B プッシャー・リューズ', moonSpecWRL:'防水・機能', tabCareShort:'マイウォッチ', spbWarnTitle:'リューズは必ず0段まで締めてください', spbWarnBody:'200mダイバー防水はリューズが締まっているときだけ保たれます。ロック解除は反時計回り、ロックはケース側へ軽く押しながら時計回りにゆっくり締めます（力で押し込まないでください）。濡れた状態や水中ではリューズを操作しないでください。温泉・サウナの硫黄や熱い蒸気、石けんはパッキンを劣化させるため、入浴前には必ず外してください。海水や水泳の後は器に受けた真水に浸し、ベゼルの溝の塩・砂を落として乾いた布で拭いてください（水道水を強く当てないでください）。スマートフォンやスピーカーなど磁気製品からは5cm以上離してください。', spbChk1T:'回転ベゼルの洗浄（真水ですすぐ）', spbChk1D:'塩・砂・汚れを落とし、ベゼルを回して水分を切る', spbChk2T:'パッキン・防水点検', spbChk2D:'リューズねじ・ガスケットを確認し、必要ならオーバーホール', spbChk3T:'ブレスレットのぬるま湯洗浄', spbChk3D:'汗・塩分を洗い流し、乾いた布で拭く', spbChk4T:'オーバーホール点検（2〜3年ごと）', spbChk4D:'分解洗浄・給油・調整、ガスケットと防水性能の確認', spbSpecTitle:'SPB143 (6R35) 仕様', spbSpecMoveV:'Cal. 6R35 自動巻き（手巻き併用）・約70時間', spbSpecAccL:'精度', spbSpecAccV:'日差 +25〜−15秒（5〜35℃、装着時）', spbSpecMatV:'ステンレス 40.5×13.2mm / 曲面サファイア（内面無反射）', spbSpecWRV:'200m ダイバー（空気潜水用）/ ルミブライト インデックス・針・ベゼル', spbSpecVibL:'振動数・石数', spbSpecVibV:'21,600回/時（6振動/秒）・24石', spbSpecEtcL:'その他', spbSpecEtcV:'スクリューダウンリューズ・スクリューケースバック・180g・ラグ幅20mm', subAdjWaterV:'300m・トライロック', subAdjNote:'ベゼルは反時計回りにのみ回る一方向・60分目盛りです（1クリック＝3°）。12時の三角形の中の夜光カプセルを分針に合わせると、分針が進んだ分が経過時間です。リューズは上の0〜3段ボタンで段を選び、1・2・3段で回転ボタンを使って操作します。', subCatBezel:'ベゼル・計測', subCatTime:'リューズ・日付・時刻', subCatLume:'夜光', subCatSpec:'リューズ・管理', subWarnTitle:'リューズは必ず0段まで締めてください', subWarnBody:'300m（1,000ft）防水はリューズが0段に完全に締まっているときだけ保証されます。濡れているときや水中ではリューズを緩めないでください。海水に触れた後は必ず真水ですすいで塩・砂を洗い流し、洗浄の前にもリューズが締まっているか確認します。', subChk1T:'リューズのロック確認（トライロック）', subChk1D:'洗浄・入水の前にリューズが0段まで締まっているか確認', subChk2T:'海水後のすすぐ（真水）', subChk2D:'海水に触れた後は真水ですすいで塩・砂を落とす', subChk3T:'石けん水・やわらかいブラシで洗浄', subChk3D:'ケース・ブレスレットを石けん水とやわらかいブラシで時々洗い、マイクロファイバー布で拭く', subChk4T:'自己点検（6か月ごと推奨）', subChk4D:'防水・リューズの締まり・ブレスレットの状態を自分で確認（6か月ごと推奨）', subChk5T:'メーカー定期オーバーホール（約10年）', subChk5D:'ロレックスのFAQ案内：モデル・使用状況により約10年 — 正規販売店・サービスセンター点検', subSpecTitle:'サブマリーナー デイト（126610LN）仕様', subSpecMoveV:'Cal. 3235 自動巻き（両方向回転パーペチュアルローター）・約70時間', subSpecAccV:'スーパーレイティブ クロノメーター −2/+2秒/日（ケーシング後）', subSpecMatV:'オイスタースチール 41mm / サファイア＋サイクロップレンズ', subSpecWRL:'防水・夜光', subSpecWRV:'300m（1,000ft）/ クロマライト（青い夜光）', subSpecBezelL:'ベゼル・リューズ', subSpecBezelV:'セラクロム 60分一方向ベゼル（プラチナコーティング目盛り）・トライロック スクリューダウン リューズ', subSpecBraceL:'ブレスレット', subSpecBraceV:'オイスター 3分割ソリッドリンク・オイスターロック セーフティクラスプ＋ロレックス グライドロック（約2mm刻み・最大約20mm）', ariaHotCrownSub:'リューズ（3時）：短押し＝2段 日付合わせ、長押し＝3段 時刻合わせ', toastSeikoActive:'現在着用中のセイコー SPB143です', setEyebrow:'WATCH BOX', setTitle:'画面設定', setIconSize:'ボタン・文字サイズ', sizeSm:'小さめ', sizeMd:'普通', sizeLg:'大きめ', setLang:'言語',
@@ -5122,7 +5163,7 @@
         hdrBrandsSub:'ブランド コレクション', hdrSearchSub:'検索', hdrVaultSub:'保管庫 · お気に入り · 最近 · 統計',
         bhomeTitle:'ブランド', bhomeCount:'{b} ブランド · {m} モデル', bhomeLead:'主要ブランドを一覧で。ブランドを押すとライン別の全モデルが開き、実動作モデルはそのままショーケースで開きます。',
         catAll:'すべて', catDiver:'ダイバー', catGmt:'GMT・トラベル', catChrono:'クロノグラフ', catDress:'ドレス・クラシック', catGps:'GPS・ソーラー', catSport:'スポーツ', catPilot:'パイロット・アビエーション',
-        modelsUnit:'{n} モデル', moreBtn:'もっと見る', lessBtn:'閉じる', liveTag:'実動作', liveFree:'無料', catalogTag:'詳細',
+        modelsUnit:'{n} モデル', moreBtn:'もっと見る', lessBtn:'閉じる', liveTag:'実動作', liveFree:'無料', catalogTag:'詳細', catPending:'資料準備中', catSourceLabel:'出典', catSourceLive:'アプリ内の実動作ショーケース（実物写真・公式マニュアル準拠）', catSourceCatalog:'公開されたメーカー型番・キャリバー仕様の要約（写真・現地語名は準備中）',
         favAdd:'お気に入り', favAdded:'追加済み', vaultFavTitle:'お気に入り', vaultRecentTitle:'最近見た時計', vaultFavEmpty:'お気に入りはまだありません。ショーケースや図鑑の☆を押して保存してください。', vaultRecentEmpty:'最近見た時計はありません。', vaultCount:'お気に入り {f} · 最近 {r}',
         statsModels:'図鑑モデル', statsLive:'実動作', statsFav:'お気に入り',
         toastFavAdd:'お気に入りに追加しました', toastFavDel:'お気に入りから削除しました', statView:'閲覧', statsEmpty:'まだ記録がありません。ショーケースから時計を開いてみてください。',
@@ -5208,6 +5249,9 @@
         setTargets: ['시·분', '날짜', '연·월', '요일'],
         chrCrown2Title: '용두 2단', chrCrown2Cap: 'CHR 모드의 용두 2단은 기준 위치 점검 상태입니다.',
         abLockTitle: 'A+B 동시', abLockCap: 'TME(또는 LLI)·용두 0단에서만 홈·로컬을 바꿀 수 있습니다.',
+        abModeLockTitle: 'A+B 동시 · 홈·로컬 교체 불가', abModeLockCap: (m) => `${m} 모드에서는 홈·로컬을 바꿀 수 없습니다. TME(또는 LLI)·용두 0단에서만 교체됩니다.`, abModeLockLog: (m) => `A+B 차단 → ${m} 모드에서는 교체 불가`,
+        abAllResetTitle: 'A+B 동시 · 전체 초기화', abAllResetCap: 'CHR·용두 2단에서 A+B를 4초 길게 누르는 전체 공장초기화는 가이드의 「전체 공장초기화」 시연에서 확인할 수 있습니다 — 이 연습 화면에서는 실제 초기화를 실행하지 않습니다.',
+        setEntryLockTitle: 'SET 보정 잠금', setEntryLockCap: '아직 보정 전입니다. 용두 2단에서 A를 길게 눌러 보정 모드에 들어간 뒤 A 짧게로 대상(시·분→날짜→연·월→요일)을 고르고 용두를 돌리세요.', setEntryLockLog: 'A 길게 전 → SET 보정 잠금 (변경 없음)',
         swapTitle: '홈·로컬 교체', swapCap: (h, l) => `메인 시각과 6시 듀얼타임을 맞바꿨습니다 — 홈 ${h}, 로컬 ${l}.`, logSwap: 'A+B 동시 → 홈·로컬 교체',
         crown1PressTitle: '용두 1단', crown1PressCap: '이 상태에서는 A·B가 동작하지 않습니다. 용두를 돌려 모드를 고르세요.',
         chrPullTitle: 'CHR 정지 · 리셋', chrPullCap: '측정 중에 용두를 뽑으면 즉시 정지하고 누적값이 0으로 돌아갑니다.', chrPullLog: '용두 뽑기 → CHR 정지·리셋',
@@ -5216,6 +5260,8 @@
         chrRunTitle: 'CHR', chrRunCap: '돌아가는 중에는 리셋되지 않습니다. B로 먼저 정지하세요.',
         chrResetLog: 'CHR 리셋', chrResetTitle: 'CHR 리셋', chrResetCap: '모든 크로노 바늘이 0.00으로 돌아갔습니다.',
         almTitle: (on) => `알람 ${on ? 'ON' : 'OFF'}`, almLog: (on) => `알람 ${on ? 'ON' : 'OFF'}`, almCap: (on) => `초침이 ${on ? 'ON 234°(39초)' : 'OFF 216°(36초)'}를 가리킵니다.`,
+        almCheckTitle: (on) => `알람 확인 · ${on ? 'ON' : 'OFF'}`, almCheckCap: (on) => `알람은 ${on ? 'ON' : 'OFF'} 그대로입니다. 초침이 ${on ? 'ON 234°(39초)' : 'OFF 216°(36초)'}를 10초간 가리킵니다. 다시 A를 누르면 즉시 끝납니다.`, almCheckLog: (on) => `A 짧게 → 알람 상태 확인 ${on ? 'ON' : 'OFF'} (변경 없음)`,
+        almCheckEndTitle: (on) => `알람 확인 종료 · ${on ? 'ON' : 'OFF'}`, almCheckEndCap: (on) => `확인 표시를 끝냈습니다. 알람은 ${on ? 'ON' : 'OFF'} 그대로입니다.`,
         almTimeTitle: '알람 시각', almTimeCap: (hhmm) => `${hhmm} · 6시 다이얼 24시간계. 용두 2단에서 시각을 바꿉니다.`,
         setModeTitle: 'SET 모드', setModeCap: '용두 2단에서 A를 눌러 보정 대상(시·분→날짜→연·월→요일)을 골라 보세요.',
         lliTitle: 'LLI · 빛 발전량 Lv.5', lliCap: '초침이 Lv.5(150° = 5시 방향)를 가리킵니다. Lv.0=12시, Lv.6=180°(6시)까지 30° 간격.', lliLog: 'B 짧게 → LLI Lv.5',
@@ -5258,6 +5304,9 @@
         setTargets: ['hour·min', 'date', 'year·month', 'weekday'],
         chrCrown2Title: 'Crown 2', chrCrown2Cap: 'In CHR mode, crown position 2 is the home-position check state.',
         abLockTitle: 'A+B together', abLockCap: 'Home and local can be swapped only in TME (or LLI) with the crown at 0.',
+        abModeLockTitle: 'A+B · swap not allowed', abModeLockCap: (m) => `Home and local cannot be swapped in ${m} mode. Swap works only in TME (or LLI) with the crown at 0.`, abModeLockLog: (m) => `A+B blocked → swap not allowed in ${m} mode`,
+        abAllResetTitle: 'A+B · All reset', abAllResetCap: 'Holding A+B for 4 seconds in CHR with the crown at 2 (All Reset) is shown in the Guide “All Reset” demo — it is not executed in this practice screen.',
+        setEntryLockTitle: 'SET adjust locked', setEntryLockCap: 'Not in adjustment yet. With the crown at 2, hold A to enter adjustment, then press A briefly to pick the target (hour·min → date → year·month → weekday) and turn the crown.', setEntryLockLog: 'Before A long → SET adjust locked (no change)',
         swapTitle: 'Home / Local swap', swapCap: (h, l) => `Swapped the main time and the 6 o’clock dual time — home ${h}, local ${l}.`, logSwap: 'A+B together → home/local swap',
         crown1PressTitle: 'Crown 1', crown1PressCap: 'A and B do not work in this state. Turn the crown to choose a mode.',
         chrPullTitle: 'CHR stop · reset', chrPullCap: 'Pulling the crown during a measurement stops it immediately and resets the elapsed time to 0.', chrPullLog: 'Crown pulled → CHR stop·reset',
@@ -5266,6 +5315,8 @@
         chrRunTitle: 'CHR', chrRunCap: 'It cannot be reset while running. Stop it with B first.',
         chrResetLog: 'CHR reset', chrResetTitle: 'CHR Reset', chrResetCap: 'All chrono hands returned to 0.00.',
         almTitle: (on) => `Alarm ${on ? 'ON' : 'OFF'}`, almLog: (on) => `Alarm ${on ? 'ON' : 'OFF'}`, almCap: (on) => `The second hand points to ${on ? 'ON 234° (39 s)' : 'OFF 216° (36 s)'}.`,
+        almCheckTitle: (on) => `Alarm check · ${on ? 'ON' : 'OFF'}`, almCheckCap: (on) => `The alarm stays ${on ? 'ON' : 'OFF'}. The second hand shows ${on ? 'ON 234° (39 s)' : 'OFF 216° (36 s)'} for 10 seconds. Press A again to end it now.`, almCheckLog: (on) => `A short → alarm state check ${on ? 'ON' : 'OFF'} (unchanged)`,
+        almCheckEndTitle: (on) => `Alarm check ended · ${on ? 'ON' : 'OFF'}`, almCheckEndCap: (on) => `Check display ended. The alarm is still ${on ? 'ON' : 'OFF'}.`,
         almTimeTitle: 'Alarm time', almTimeCap: (hhmm) => `${hhmm} · 6 o’clock dial, 24-hour. Change the time with crown 2.`,
         setModeTitle: 'SET mode', setModeCap: 'With the crown at 2, press A to pick the adjustment target (hour·min → date → year·month → weekday).',
         lliTitle: 'LLI · Light generation Lv.5', lliCap: 'The second hand points to Lv.5 (150° = 5 o’clock). Lv.0 = 12 o’clock to Lv.6 = 180° (6 o’clock) in 30° steps.', lliLog: 'B short → LLI Lv.5',
@@ -5308,6 +5359,9 @@
         setTargets: ['時・分', '日付', '年・月', '曜日'],
         chrCrown2Title: 'リューズ2段', chrCrown2Cap: 'CHRモードのリューズ2段は基準位置点検の状態です。',
         abLockTitle: 'A＋B同時', abLockCap: 'TME（またはLLI）・リューズ0段でのみホーム・ローカルを入れ替えられます。',
+        abModeLockTitle: 'A＋B同時・入替不可', abModeLockCap: (m) => `${m} モードではホーム・ローカルを入れ替えられません。TME（またはLLI）・リューズ0段でのみ入れ替わります。`, abModeLockLog: (m) => `A＋B ブロック → ${m} モードでは入替不可`,
+        abAllResetTitle: 'A＋B同時・オールリセット', abAllResetCap: 'CHR・リューズ2段でA＋Bを4秒長押しする全工場初期化は、ガイドの「全工場初期化」デモで確認できます — この練習画面では実行しません。',
+        setEntryLockTitle: 'SET 補正ロック', setEntryLockCap: 'まだ補正前です。リューズ2段でAを長押しして補正モードに入ってから、A短押しで対象（時・分→日付→年・月→曜日）を選び、リューズで合わせてください。', setEntryLockLog: 'A長押し前 → SET 補正ロック（変更なし）',
         swapTitle: 'ホーム・ローカル入替', swapCap: (h, l) => `メイン時刻と6時のデュアルタイムを入れ替えました — ホーム ${h}、ローカル ${l}。`, logSwap: 'A＋B同時 → ホーム・ローカル入替',
         crown1PressTitle: 'リューズ1段', crown1PressCap: 'この状態ではA・Bは動作しません。リューズを回してモードを選んでください。',
         chrPullTitle: 'CHR 停止・リセット', chrPullCap: '計測中にリューズを引くと即座に停止し、積算値が0に戻ります。', chrPullLog: 'リューズを引く → CHR 停止・リセット',
@@ -5316,6 +5370,8 @@
         chrRunTitle: 'CHR', chrRunCap: '動作中はリセットできません。先にBで停止してください。',
         chrResetLog: 'CHR リセット', chrResetTitle: 'CHR リセット', chrResetCap: 'すべてのクロノ針が0.00に戻りました。',
         almTitle: (on) => `アラーム ${on ? 'ON' : 'OFF'}`, almLog: (on) => `アラーム ${on ? 'ON' : 'OFF'}`, almCap: (on) => `秒針が ${on ? 'ON 234°(39秒)' : 'OFF 216°(36秒)'} を指します。`,
+        almCheckTitle: (on) => `アラーム確認 · ${on ? 'ON' : 'OFF'}`, almCheckCap: (on) => `アラームは ${on ? 'ON' : 'OFF'} のままです。秒針が ${on ? 'ON 234°(39秒)' : 'OFF 216°(36秒)'} を10秒間指します。もう一度Aを押すとすぐに終了します。`, almCheckLog: (on) => `A短押し → アラーム状態確認 ${on ? 'ON' : 'OFF'}（変更なし）`,
+        almCheckEndTitle: (on) => `アラーム確認終了 · ${on ? 'ON' : 'OFF'}`, almCheckEndCap: (on) => `確認表示を終了しました。アラームは ${on ? 'ON' : 'OFF'} のままです。`,
         almTimeTitle: 'アラーム時刻', almTimeCap: (hhmm) => `${hhmm}・6時ダイヤル24時間制。リューズ2段で時刻を変えます。`,
         setModeTitle: 'SET モード', setModeCap: 'リューズ2段でAを押し、補正対象（時・分→日付→年・月→曜日）を選んでください。',
         lliTitle: 'LLI・発電量 Lv.5', lliCap: '秒針がLv.5（150°＝5時方向）を指します。Lv.0＝12時、Lv.6＝180°（6時）まで30°間隔。', lliLog: 'B 短押し → LLI Lv.5',
@@ -5385,9 +5441,7 @@
       if (sb) { sb.classList.toggle('on', soundOn); sb.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); }
       const sw = document.getElementById('setSoundSw');
       if (sw) { sw.classList.toggle('on', soundOn); sw.setAttribute('aria-checked', soundOn ? 'true' : 'false'); }
-      const l = I18N[lang] || I18N.ko;
-      const onTx = l.spbSoundOn || I18N.ko.spbSoundOn, offTx = l.spbSoundOff || I18N.ko.spbSoundOff;
-      ['spbSoundTx', 'roSoundTx'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = soundOn ? onTx : offTx; });
+      /* v66 #20: SPB/Sub(v65)에 이어 Royal Oak 중복 소리 버튼(#roDcSound)도 제거 — 상단 1번 슬림 스피커·설정 스위치로 단일 통일 */
     }
     function setSoundOn(v, silent) {
       soundOn = !!v;
@@ -5603,24 +5657,26 @@
       if (i < 0) i = CITIES.findIndex(c => c.off === dd.homeOffset);
       return i >= 0 ? i : Math.max(0, CITIES.findIndex(c => c.key === 'TYO'));
     }
+    /* v66 #12: 도시명은 '서울' 유지 + 실물 베젤 코드 TYO 병기 — 검색은 SEL/TYO/서울/도쿄 모두 같은 행 */
     function mCityName(c) {
       if (!c) return '';
-      if (c.name === '도쿄(서울)') { if (homeName === '서울') return '서울'; if (homeName === '도쿄') return '도쿄'; }
+      if (c.name === '도쿄(서울)') return homeName === '도쿄' ? '도쿄' : '서울';
       return c.name;
     }
     function mCityCode(c) {
       if (!c) return '';
-      if (c.name === '도쿄(서울)') { if (homeName === '서울') return 'SEL'; if (homeName === '도쿄') return 'TYO'; }
-      return c.code;
+      return c.code; /* v66 #12: 실물 베젤 코드(TYO) 그대로 — 임의의 SEL 표기 제거 */
     }
-    /* 현재 홈 타임 표시 정보 — 코드/이름/베젤 초/각도 (서울 기기면 SEL·서울·21초·126°) */
+    /* 현재 홈 타임 표시 정보 — 코드/이름/베젤 초/각도 (서울 기기면 베젤 코드 TYO·서울·21초·126°) */
     function homeZoneInfo() {
       const c = CITIES.find(x => x.off === homeOffset) || CITIES[0];
       const nm = homeName || mCityName(c);
-      let code = c.code;
-      if (c.name === '도쿄(서울)') { if (nm === '서울') code = 'SEL'; else if (nm === '도쿄') code = 'TYO'; }
-      return { code: code, name: nm, sec: c.sec, ang: c.sec * 6, off: homeOffset };
+      return { code: c.code, name: nm, sec: c.sec, ang: c.sec * 6, off: homeOffset };
     }
+    /* v66 #12: 도시 검색 별칭 — 서울/도쿄 공용 행(TYO)은 SEL·TYO·서울·도쿄 어느 입력으로도 검색 */
+    const CITY_SEARCH_ALIASES = {
+      TYO: ['SEL', 'TYO', '서울', '도쿄', 'seoul', 'tokyo', 'ソウル', '東京']
+    };
     /* 안내 문구의 홈 도시 토큰 치환 ({HC}=코드 · {HN}=표시명 · {HS}=초 · {HA}=각도 · {HOFF}=UTC 오프셋) */
     function fillHomeTokens(str) {
       if (typeof str !== 'string' || str.indexOf('{H') < 0) return str;
@@ -5660,6 +5716,29 @@
       if (lumeOn) toggleLume(); /* v64 S4: 시트 닫기·탭 이동·시계 전환·설정 이동 시 야광도 자동 OFF */
       if (interactMode === 'manual') { setInteractMode('auto'); return; } /* auto 전환 → resetToLive()가 기기 기본값으로 복원 */
       if (activeDemoId || demoSavedState || document.body.classList.contains('view-adjust') || document.body.classList.contains('view-guide')) resetToLive();
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       v66 #22: 6종 ADJUST(조작) 공통 규칙표 — 중복 로직의 단일 기준
+       · hotspotInAdjust: 조작 화면에서 사진 위 핫스팟을 눌렀을 때 실행할 1회 동작(시연 금지)
+       · demoOnlyInGuide: 자동 시연(startDemo)은 GUIDE(가이드)에서만
+       · dateDanger: 날짜 변경 금지 시간대 [시작시, 종료시) — 회전 전 경고 + 중단/계속 선택
+       · swapModes: F950 A+B 홈·로컬 교체 허용 모드(0단 고정)
+       · almToggleCrown: F950 알람 ON/OFF는 이 용두 단수에서만(0단 A는 확인 전용)
+       ══════════════════════════════════════════════════════════════ */
+    const ADJUST_RULES = {
+      f950:    { hotspotInAdjust: 'mSetCrown/mRotate/mManualShort', demoOnlyInGuide: true, swapModes: ['TME', 'LLI'], almToggleCrown: 2, setEntryLongA: true, leapStepDeg: 6 },
+      seiko:   { hotspotInAdjust: 'bezelBy(1)/crownNext()/crownBy(-1)', demoOnlyInGuide: true, dateDanger: [21, 1] },
+      sub:     { hotspotInAdjust: 'bezelBy(1)/crownNext()/crownBy(-1)', demoOnlyInGuide: true, dateDanger: [21, 1] },
+      moon:    { hotspotInAdjust: 'manualTap(A/B)/manualSetCrown(toggle)', demoOnlyInGuide: true },
+      royal:   { hotspotInAdjust: 'manualSetCrown(next)/manualRot(1)', demoOnlyInGuide: true, dateDanger: [18, 1] },
+      carrera: { hotspotInAdjust: 'manualTap(A/B)/manualSetCrown(next)', demoOnlyInGuide: true, dateDanger: [21, 3] }
+    };
+    const F950_ADJUST_RULES = ADJUST_RULES.f950;
+    function isAdjustSheetOpen() { return document.body.classList.contains('view-adjust'); }
+    function dateHourInDanger(hour, range) {
+      if (!range) return false;
+      return range[0] < range[1] ? (hour >= range[0] && hour < range[1]) : (hour >= range[0] || hour < range[1]);
     }
 
     /* ══════════════════════════════════════════════════════════════
@@ -6233,7 +6312,7 @@
           steps: [
             { hw: 'ABC', crown: 2, mode: 'ALL RESET', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
               cap: '1단계: CHR 모드에서 용두를 2단 뺀 상태에서 A·B 버튼을 동시에 4초 이상 누른 뒤 뗍니다.' },
-            { hw: null, crown: 2, mode: 'RESET 완료', mh: 0, mm: 0, sec: 30, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
+            { hw: null, crown: 2, mode: 'RESET 완료', sound: 'alarm', mh: 0, mm: 0, sec: 30, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 2200,
               cap: '2단계: 떼면 알람음과 함께 기준 위치로 이동·초기화됩니다 — 달력: 윤년 1월(초침 5초=30°), 세계시: LON, 수신 결과: NO, DST: OFF, 알람: OFF·0:00.' },
             { hw: null, crown: 0, mode: 'REF POS 보정', mh: 0, mm: 0, sec: 0, s9: 0, s6h: 0, s6m: 0, s3: ANG.MODE_CHR, dur: 1900,
               cap: '3단계: 초기화 후에는 기준 위치 보정 모드가 됩니다. A버튼으로 대상을 골라 용두로 기준 위치를 보정하고, 이어서 세계시(월드타임)를 다시 설정합니다.' }
@@ -6340,7 +6419,7 @@
       setCrownVisual(st.crown || 0);
       modeBadge.textContent = 'MODE · ' + fillHomeTokens(tMode(st.mode || 'TME'));
       if (typeof st.lume === 'boolean') { if (lumeOn !== st.lume) toggleLume(); } /* v64 M11: F950 야광 카드 */
-      if (st.mode === 'BEEP!') f950Click('alarm'); /* v64 M2: 알람 모니터 톤(삐-삐-) */
+      if (st.mode === 'BEEP!' || st.sound === 'alarm') f950Click('alarm'); /* v64 M2: 알람 모니터 톤(삐-삐-) · v66 #11: 초기화 시연 2단계 확인음 */
 
       if (st.mode && (st.mode.includes('SYNC') || st.mode.includes('RX-'))) hdrDot.classList.add('syncing');
       else hdrDot.classList.remove('syncing');
@@ -6595,6 +6674,14 @@
       el.addEventListener('pointercancel', cancel);
       el.addEventListener('pointerleave', cancel);
       el.addEventListener('contextmenu', (e) => e.preventDefault());
+      /* v66 #13: 키보드 Enter/Space의 기본 button click(detail===0)을 짧은 입력으로 — 포인터 입력과 중복 실행 금지 */
+      el.addEventListener('click', (e) => {
+        if (e.detail !== 0) return; /* 마우스·터치 클릭은 pointerdown/up 경로가 이미 처리 */
+        e.preventDefault();
+        el.classList.add('lit');
+        setTimeout(() => el.classList.remove('lit'), 140);
+        onShort();
+      });
     }
     function hotspotA(long) {
       if (interactMode === 'manual') { if (long) mManualFireLong('A'); else mManualShort('A'); return; }
@@ -6697,7 +6784,8 @@
       const start = (e) => {
         if (watchZoom <= 1) return;
         if (typeof e.button === 'number' && e.button !== 0) return;
-        if (e.target && e.target.closest && (e.target.closest('.watch-hotspots') || e.target.closest('.spb-hotspots') || e.target.closest('#spbBezelG'))) return;
+        /* v66 #18: 투명 입력막(.watch-hotspots) 전체를 막지 않고 실제 버튼(.hw-btn)과 베젤 링만 제외 → 확대 중 다이얼 어디서나 드래그 팬 */
+        if (e.target && e.target.closest && e.target.closest('.hw-btn, #spbBezelG, #subBezelG')) return;
         dragging = true;
         sx = e.clientX; sy = e.clientY;
         ox = panX; oy = panY;
@@ -6707,6 +6795,7 @@
       };
       const move = (e) => {
         if (!dragging) return;
+        if (e.cancelable) e.preventDefault(); /* v66 #18: 확대 드래그 중 스크롤·제스처 취소(pointercancel) 방지 */
         const maxPanX = ZOOM_MAX_PAN_X * (watchZoom - 1);
         const maxPanY = ZOOM_MAX_PAN_Y * (watchZoom - 1);
         panX = Math.max(-maxPanX, Math.min(maxPanX, ox + (e.clientX - sx)));
@@ -6798,7 +6887,7 @@
     function setLocalCity(key) {
       const c = CITIES.find(x => x.key === key);
       if (!c) return;
-      localName = c.name;
+      localName = (c.name === '도쿄(서울)') ? mCityName(c) : c.name; /* v66 #12: 공용 행은 대표 표시명(서울)으로 */
       localOffset = c.off;
       localCityKey = c.key;
       saveState();
@@ -6806,7 +6895,12 @@
       updateLiveClocks();
       if (interactMode === 'manual') mStateLine();
     }
-    function cityDisplayName(c) { return lang === 'ko' ? c.name : tCityName(c.name); }
+    function cityDisplayName(c) {
+      if (!c) return '';
+      const raw = (typeof c === 'string') ? c : c.name;
+      const nm = (raw === '도쿄(서울)') ? mCityName({ name: raw }) : raw;
+      return lang === 'ko' ? nm : tCityName(nm);
+    }
     function renderCityList(filter) {
       const box = document.getElementById('cityList');
       if (!box) return;
@@ -6814,9 +6908,11 @@
       const act = activeCityKey();
       const rows = CITIES.filter(c => {
         if (!q) return true;
+        const aliases = (CITY_SEARCH_ALIASES[c.code] || []).join(' ').toLowerCase();
         return c.code.toLowerCase().includes(q)
           || c.name.toLowerCase().includes(q)
           || cityDisplayName(c).toLowerCase().includes(q)
+          || aliases.indexOf(q) !== -1
           || fmtOff(c.off).toLowerCase().includes(q)
           || String(c.off).includes(q);
       });
@@ -6986,19 +7082,30 @@
     const M_WD_NAMES = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'] };
     function resetF950SetState() { mSetState = { hourMin: 0, year: 0, month: 0, day: 0, weekday: 0 }; mSetActive = false; mSetTarget = 0; mSetMinOffset = 0; }
     /* v54 (#06): 대상별(연/월/일/요일/시·분) 상태를 분리한 실제 달력 계산 — 윤년·2월 말·연말 넘김은 Date가 처리 */
+    /* v66 #03: 분 보정(hourMin)을 먼저 적용한 시각(withMin)에서 연·월·일·요일을 함께 계산 — 자정/연말/윤년 경계 넘김 */
     function mEffectiveCalendar() {
       const now = new Date();
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       const base = new Date(utc + (homeOffset + (dstOn ? 1 : 0)) * 3600000);
       const withMin = new Date(base.getTime() + mSetState.hourMin * 60000);
-      const y = base.getFullYear() + mSetState.year;
-      const m0 = base.getMonth() + mSetState.month;
+      const y = withMin.getFullYear() + mSetState.year;
+      const m0 = withMin.getMonth() + mSetState.month;
       const dim = new Date(y, m0 + 1, 0).getDate();
-      const dt = new Date(y, m0, Math.min(base.getDate(), dim), withMin.getHours(), withMin.getMinutes(), withMin.getSeconds());
+      const dt = new Date(y, m0, Math.min(withMin.getDate(), dim), withMin.getHours(), withMin.getMinutes(), withMin.getSeconds());
       dt.setDate(dt.getDate() + mSetState.day);
       const wd = (((dt.getDay() + mSetState.weekday) % 7) + 7) % 7;
       return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate(), hh: dt.getHours(), mm: dt.getMinutes(), ss: dt.getSeconds(), wd };
     }
+    /* v66 #04: 연·월 보정 초침 위치 = 월 위치(1~12시, 30° 간격) + 윤년 후 경과 연수 × 6° (2026-12→12°, 2027-01→48°) */
+    const F950_LEAP_STEP_DEG = 6;
+    function f950LeapBaseYear(y) {
+      let ly = y;
+      const isLeap = (n) => (n % 4 === 0 && n % 100 !== 0) || (n % 400 === 0);
+      while (ly > 1 && !isLeap(ly)) ly -= 1;
+      return ly;
+    }
+    function f950LeapDeg(y) { return (y - f950LeapBaseYear(y)) * F950_LEAP_STEP_DEG; }
+    function f950SetMonthSecAngle(y, m) { return ((m % 12) * 30) + f950LeapDeg(y); }
     function mSetAdjustInfo(target) {
       const c = mEffectiveCalendar();
       const wdName = (M_WD_NAMES[lang] || M_WD_NAMES.ko)[c.wd];
@@ -7069,7 +7176,7 @@
     }
     function applyCityToLocal(c) {
       localOffset = c.off;
-      localName = c.name;
+      localName = (c.name === '도쿄(서울)') ? mCityName(c) : c.name; /* v66 #12 */
       localCityKey = c.key;
       saveState();
       syncLocalUI();
@@ -7093,6 +7200,8 @@
         updateLiveClocks();
         return;
       }
+      /* v66 #04: SET 모드에서 용두 2단을 새로 뽑으면 A 길게 진입 전까지 보정 잠금 */
+      if (mMode === 'SET' && (n !== 2 || prev !== 2)) { mSetActive = false; mSetTarget = 0; }
       if (prev === 2 && n === 0) {
         if (mMode === 'TME' || mMode === 'LLI' || mMode === 'UTC') {
           if (mTarget === 'home') applyCityToHome(mCity());
@@ -7142,8 +7251,14 @@
         mLog(() => mt('alarmTimeTitle') + ' ' + hm);
         mCap(() => mCaption(mt('alarmTimeTitle'), mt('alarmTimeCap', hm)));
       } else if (mMode === 'SET') {
+        /* v66 #04: A 길게로 보정 모드에 들어가기 전에는 회전해도 값이 바뀌지 않는다 */
+        if (!mSetActive) {
+          mCap(() => mCaption(mt('setEntryLockTitle'), mt('setEntryLockCap')));
+          mLog(() => mt('setEntryLockLog'));
+          updateLiveClocks();
+          return;
+        }
         /* v54 (#06): 대상별 상태를 따로 움직인다 — 날짜는 분침이 아니라 실제 날짜가 바뀐다 */
-        mSetActive = true;
         if (mSetTarget === 0) mSetState.hourMin += dir;
         else if (mSetTarget === 1) mSetState.day += dir;
         else if (mSetTarget === 2) mSetState.month += dir;
@@ -7268,10 +7383,21 @@
     }
     /* 버튼 — 용두 0단 */
     function mPress(btn, isLong) {
-      f950Click('click'); /* v64 M2: A·B 버튼 클릭음 */
+      f950Click('click'); /* v64 M2: A·B 버튼 클릭음 — 용두 2단(mCrown2Press)과 합쳐 단일 입력당 1회 */
+      const prevReadout = mReadout;
       mReadout = null;
       if (btn === 'AB') {
-        if (mCrown !== 0) { mCap(() => mCaption(mt('abLockTitle'), mt('abLockCap'))); return; }
+        /* v66 #07: 홈·로컬 교체는 TME·LLI 0단에서만. CHR 2단 A+B(전체 초기화)는 시연 전용 안내 */
+        if (mCrown !== 0) {
+          if (mCrown === 2 && mMode === 'CHR') { mCap(() => mCaption(mt('abAllResetTitle'), mt('abAllResetCap'))); }
+          else { mCap(() => mCaption(mt('abLockTitle'), mt('abLockCap'))); }
+          mStateLine(); updateLiveClocks(); return;
+        }
+        if (F950_ADJUST_RULES.swapModes.indexOf(mMode) === -1) {
+          mCap(() => mCaption(mt('abModeLockTitle'), mt('abModeLockCap', mMode)));
+          mLog(() => mt('abModeLockLog', mMode));
+          mStateLine(); updateLiveClocks(); return;
+        }
         const tO = homeOffset; homeOffset = localOffset; localOffset = tO;
         const tN = homeName; homeName = localName; localName = tN;
         const tD = dstOn; dstOn = localDstOn; localDstOn = tD;
@@ -7309,12 +7435,18 @@
       }
       if (mMode === 'ALM') {
         if (btn === 'A') {
-          alarmOn = !alarmOn;
-          saveState();
-          mLog(() => mt('almLog', alarmOn));
-          mCap(() => mCaption(mt('almTitle', alarmOn), mt('almCap', alarmOn)));
+          /* v66 #02: 0단 A 짧게는 알람 상태를 바꾸지 않는 확인 전용(10초 표시 · 재입력 시 종료). ON/OFF는 2단 A에서만 */
+          if (prevReadout && prevReadout.kind === 'almCheck' && Date.now() < prevReadout.until) {
+            mReadout = null;
+            mCap(() => mCaption(mt('almCheckEndTitle', alarmOn), mt('almCheckEndCap', alarmOn)));
+            updateLiveClocks();
+            return;
+          }
+          mShowReadout(alarmOn ? ANG.ALM_ON : ANG.ALM_OFF, homeDayAngle(), 10000, mt('almCheckTitle', alarmOn), mt('almCheckCap', alarmOn), () => mCaption(mt('almCheckTitle', alarmOn), mt('almCheckCap', alarmOn)));
+          if (mReadout) mReadout.kind = 'almCheck';
+          mLog(() => mt('almCheckLog', alarmOn));
           mStateLine();
-        } else if (isLong) {
+        } else if (isLong) { 
           f950Click('alarm'); /* v64 M2: 알람 모니터 톤 삐-삐- */
           mCap(() => mCaption(t('alarmMonTitle'), t('alarmMonCap')));
         } else {
@@ -7384,7 +7516,7 @@
 
     /* 버튼 — 용두 2단 */
     function mCrown2Press(btn, isLong) {
-      f950Click('click'); /* v64 M2: A·B 버튼 클릭음 */
+      /* v66 #10: 클릭음은 mPress 한 곳에서만 — 여기서 또 울리면 한 입력에 2번 예약된다 */
       if (mMode === 'ALM') {
         if (btn === 'A') {
           alarmOn = !alarmOn;
@@ -7413,14 +7545,16 @@
       }
       if (mMode === 'SET') {
         if (btn === 'A') {
-          const names = mt('setTargets');
           if (isLong) {
-            /* v54 (#06): A 길게 = 보정 진입 (첫 대상 시·분) */
+            /* v54 (#06): A 길게 = 보정 진입 (첫 대상 시·분) — v66 #04: 이때만 잠금 해제 */
             mSetActive = true; mSetTarget = 0;
             mCap(() => mCaption(mt('setAdjustTitle'), mt('setAdjustCap', mt('setTargets')[0], mSetAdjustInfo(0))));
             mLog(() => mt('setTargetLog', mt('setTargets')[0]));
+          } else if (!mSetActive) {
+            /* v66 #04: A 길게 진입 전에는 A 짧게로 대상이 바뀌지 않는다 */
+            mCap(() => mCaption(mt('setEntryLockTitle'), mt('setEntryLockCap')));
+            mLog(() => mt('setEntryLockLog'));
           } else {
-            mSetActive = true;
             mSetTarget = (mSetTarget + 1) % 4;
             mCap(() => mCaption(mt('setTargetTitle', mt('setTargets')[mSetTarget]), mt('setTargetCap', mt('setTargets')[mSetTarget]) + ' · ' + mSetAdjustInfo(mSetTarget)));
             mLog(() => mt('setTargetLog', mt('setTargets')[mSetTarget]));
@@ -7498,8 +7632,8 @@
           s6h = (mAlarmMin / 60) * 15;
           s6m = (mAlarmMin % 60) * 6;
         } else if (mMode === 'SET') {
-          /* v54 (#06): 연·월 대상은 초침이 월(1~12시 방향), 요일은 9시 바늘이 요일 */
-          secAng = mSetTarget === 2 ? ((eff.m % 12) * 30) : 180;
+          /* v54 (#06): 연·월 대상은 초침이 월(1~12시 방향) + 윤년 경과 보정(v66 #04), 요일은 9시 바늘이 요일 */
+          secAng = mSetTarget === 2 ? f950SetMonthSecAngle(eff.y, eff.m) : 180;
           s9 = WEEKDAY_ANGLES[eff.wd];
         } else {
           secAng = 180;
@@ -7946,8 +8080,17 @@
         }
         startDemo(id);
       }
-      function hotBezel(long) { if (!st.active) return; startFromHot(long ? 'spbZero' : 'spbElapsed'); }
-      function hotCrown(long) { if (!st.active) return; startFromHot(long ? 'spbTime' : 'spbDate'); }
+      /* v66 #01: ADJUST(조작) 화면에서는 사진 위 버튼도 하단 버튼과 같은 1회 동작만 — 자동 시연(startDemo) 금지 */
+      function hotBezel(long) {
+        if (!st.active) return;
+        if (isAdjustSheetOpen()) { bezelBy(1); return; }
+        startFromHot(long ? 'spbZero' : 'spbElapsed');
+      }
+      function hotCrown(long) {
+        if (!st.active) return;
+        if (isAdjustSheetOpen()) { if (long) crownBy(-1); else crownNext(); return; }
+        startFromHot(long ? 'spbTime' : 'spbDate');
+      }
       function initHotspotBind() {
         const hb = q('spbHotBezel'), hc = q('spbHotCrown');
         if (!hb || !hc || hb.dataset.bound === '1') return;
@@ -8676,8 +8819,17 @@
         }
         startDemo(id);
       }
-      function hotBezel(long) { if (!st.active) return; startFromHot(long ? 'subZero' : 'subElapsed'); }
-      function hotCrown(long) { if (!st.active) return; startFromHot(long ? 'subTime' : 'subDate'); }
+      /* v66 #01: ADJUST(조작) 화면에서는 사진 위 버튼도 하단 버튼과 같은 1회 동작만 — 자동 시연(startDemo) 금지 */
+      function hotBezel(long) {
+        if (!st.active) return;
+        if (isAdjustSheetOpen()) { bezelBy(1); return; }
+        startFromHot(long ? 'subZero' : 'subElapsed');
+      }
+      function hotCrown(long) {
+        if (!st.active) return;
+        if (isAdjustSheetOpen()) { if (long) crownBy(-1); else crownNext(); return; }
+        startFromHot(long ? 'subTime' : 'subDate');
+      }
       function initHotspotBind() {
         const hb = q('subHotBezel'), hc = q('subHotCrown');
         if (!hb || !hc || hb.dataset.bound === '1') return;
@@ -9422,9 +9574,11 @@
       }
       function hotAction(which, long) {
         if (!st.active) return;
-        if (manualMode) {
+        /* v66 #01: ADJUST 화면(또는 가이드 직접 조작)에서는 사진 위 버튼도 1회 동작만 — 자동 시연 금지 */
+        if (manualMode || isAdjustSheetOpen()) {
           if (which === 'A') { manualTap('A'); return; }
           if (which === 'B') { manualTap('B'); return; }
+          if (long && isAdjustSheetOpen()) { manualRot(-1); return; }
           manualSetCrown(st.crownPos === 0 ? 1 : 0); return;
         }
         if (which === 'A') startFromHot(long ? 'moonReset' : 'moonChrono');
@@ -9848,10 +10002,13 @@
         if (demoId && !demoPaused && demoIdx >= 0) schedule();
       }
 
+      /* v66 #15: ADJUST(조작) 진입 시 일부 감긴 잔량으로 시작 — 감기 연습에서 잔량 변화를 바로 체감 */
+      function practiceStart() { if (!st.active) return; st.powerHours = 18; st.windTurns = 0; paint(); renderAdjust(); }
+
       return {
         ready: true,
         activate, deactivate, onSecond, onLang, pause, resume,
-        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive, initManualBtnBind,
+        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive, initManualBtnBind, practiceStart,
         pusherA, pusherB, setCrown, crownPick, crownNext, crownBy, resetOffsets, toggleSound, setSound, syncLume,
         findFeat, capOf, tFeatN, tFeatX, setHot, flashHot, catOf, hotAction,
         manualEnter, manualLeave, manualSetCrown, manualRot, manualTap, manualRender,
@@ -10218,7 +10375,7 @@
           date: q('roDate'),
           adjDate: q('roAdjDate'), adjCrown: q('roAdjCrownV'), adjPower: q('roAdjPower'),
           digHM: q('digHM'), modeBadge: q('modeBadge'), crownPill: q('crownStatePill'),
-          soundTx: q('roSoundTx'), heroStatus: q('heroStatusText'),
+          heroStatus: q('heroStatusText'),
           hotCrown: q('roHotCrown'), glowCrown: q('roGlowCrown')
         };
       }
@@ -10247,7 +10404,15 @@
         }
         startDemo(id);
       }
-      function hotCrown(long) { if (!st.active) return; startFromHot(long ? 'roTime' : 'roDate'); }
+      function hotCrown(long) {
+        if (!st.active) return;
+        /* v66 #01: ADJUST 화면(또는 가이드 직접 조작)에서는 사진 위 용두도 1회 동작만 — 자동 시연 금지 */
+        if (manualMode || isAdjustSheetOpen()) {
+          if (long) { manualRot(1); return; }
+          manualSetCrown((st.crownPos + 1) % 4); return;
+        }
+        startFromHot(long ? 'roTime' : 'roDate');
+      }
       function initHotspotBind() {
         const hc = q('roHotCrown');
         if (!hc || hc.dataset.bound === '1') return;
@@ -10302,7 +10467,6 @@
         if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && st.windTurns ? ` · ${st.windTurns}${T('turnUnit')}` : '');
         { const rd = q('roDcCrownDesc'); if (rd) rd.textContent = T('crownS' + st.crownPos); const rs = q('roDcCrownSeg'); if (rs) rs.querySelectorAll('button').forEach(b => b.classList.toggle('active', Number(b.dataset.dcrown) === st.crownPos)); } /* v64 M1 */
         if (els.adjPower) els.adjPower.innerHTML = `${Math.round(st.powerHours)}h / 70h <span class="ex-tag">${T('exTag')}</span>`; /* v55 (#24): 가상 잔량(예시) */
-        if (els.soundTx) els.soundTx.textContent = soundOn ? T('soundOn') : T('soundOff');
         if (els.heroStatus) els.heroStatus.innerHTML = T('heroPrefix') + ' · ' + Math.round(st.powerHours) + T('hourShort') + ' <span class="ex-tag">' + T('exTag') + '</span>';
       }
 
@@ -10333,22 +10497,36 @@
       function crownNext() { if (!st.active) return; setCrown(st.crownPos + 1); }
       function crownPick(pos) { if (!st.active) return; const n = ((pos % 4) + 4) % 4; if (n === st.crownPos) return; setCrown(n); manualRender(); } /* v64 M1 */
       function crownBy(dir) {
-        if (!st.active) return;
-        if (st.crownPos === 0) { toast(T('crown0Locked')); return; }
+        if (!st.active) return false;
+        if (st.crownPos === 0) { toast(T('crown0Locked')); return false; }
         if (st.crownPos === 1) {
           if (dir > 0) { st.windTurns += 1; st.powerHours = Math.min(70, st.powerHours + 1.5); /* v55 (#24): 감을수록 가상 잔량 상승 */ } else { toast(T('noWind')); }
         } else if (st.crownPos === 2) {
           if (dir > 0) {
-            st.dateAdd += 1;
-            const dh = nowDate().getHours();
-            if (dh >= 18 || dh < 1) toast(T('dateDanger'));
-          } else { toast(T('noDateCCW')); }
+            /* v66 #08: 날짜 변경 금지 시간대(18:00~01:00)에는 바꾸기 전에 먼저 경고하고 중단/계속 선택 */
+            const applyDate = () => {
+              st.dateAdd += 1;
+              if (manualMode) { const ts = nowDate().getTime() + st.dateAdd * 86400000; manualLog(() => T('crown2') + ' · ' + fmtDate(new Date(ts))); } /* v66 #05: 숫자 시각을 클로저로 저장 → 언어 전환 시 현재 언어로 재포맷 */
+              clickFeedback(); flashHot('crown'); paint(); renderAdjust(); manualRender();
+            };
+            if (dateHourInDanger(nowDate().getHours(), ADJUST_RULES.royal.dateDanger)) {
+              flashHot('crown');
+              wbConfirm(t('dateDangerTitle'), T('dateDanger'), applyDate, () => { toast(t('dateWarnCancelled')); paint(); renderAdjust(); manualRender(); });
+              return false;
+            }
+            applyDate();
+            return true;
+          }
+          toast(T('noDateCCW'));
+          clickFeedback(); flashHot('crown'); paint(); renderAdjust(); manualRender();
+          return false;
         } else {
           if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;
         }
         clickFeedback();
         flashHot('crown');
         paint(); renderAdjust(); manualRender();
+        return true;
       }
       function resetOffsets() {
         st.dateAdd = 0; st.timeAddMin = 0; st.crownPos = 0; st.windTurns = 0; st.hackBaseMs = null;
@@ -10397,9 +10575,10 @@
       function manualRot(dir) {
         if (!st.active) return;
         const before = st.crownPos;
+        /* v66 #05: 날짜 조작은 crownBy(applyDate)가 날짜창과 같은 st.dateAdd 기준 숫자 시각으로 기록한다 (1 빼기 버그 제거) */
+        if (before === 2 && dir > 0) { crownBy(dir); return; }
         crownBy(dir);
         if (before === 1 && dir > 0) { const wN = st.windTurns; manualLog(() => T('crown1') + ' · ' + wN + T('turnUnit')); }
-        else if (before === 2 && dir > 0) { const dTxt = fmtDate(new Date(nowDate().getTime() + (st.dateAdd - 1) * 86400000)); manualLog(() => T('crown2') + ' · ' + dTxt); }
         else if (before === 3) { const d = nowDate(); const tTxt = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; manualLog(() => T('crown3') + ' · ' + tTxt); }
       }
       function manualEnter() {
@@ -10578,10 +10757,13 @@
         if (demoId && !demoPaused && demoIdx >= 0) schedule();
       }
 
+      /* v66 #15: ADJUST(조작) 진입 시 일부 감긴 잔량(28h / 70h)으로 시작 — 감기 연습에서 잔량 변화를 바로 체감 */
+      function practiceStart() { if (!st.active) return; st.powerHours = 28; st.windTurns = 0; paint(); renderAdjust(); }
+
       return {
         ready: true,
         activate, deactivate, onSecond, onLang, onLangIf, pause, resume,
-        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive,
+        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive, practiceStart,
         crownNext, crownBy, setCrown, crownPick, resetOffsets, toggleSound, setSound, syncLume,
         findFeat, capOf, tFeatN, tFeatX, setHot, flashHot, catOf, hotCrown,
         manualEnter, manualLeave, manualSetCrown, manualRot, manualRender,
@@ -11026,9 +11208,11 @@
       }
       function hotAction(which, long) {
         if (!st.active) return;
-        if (manualMode) {
+        /* v66 #01: ADJUST 화면(또는 가이드 직접 조작)에서는 사진 위 버튼도 1회 동작만 — 자동 시연 금지 */
+        if (manualMode || isAdjustSheetOpen()) {
           if (which === 'A') { manualTap('A'); return; }
           if (which === 'B') { manualTap('B'); return; }
+          if (long && isAdjustSheetOpen()) { manualRot(1); return; }
           manualSetCrown((st.crownPos + 1) % 3); return;
         }
         if (which === 'A') startFromHot(long ? 'carReset' : 'carChrono');
@@ -11218,11 +11402,19 @@
           }
         } else if (st.crownPos === 1) {
           if (dir > 0) {
-            st.dateAdd += 1;
-            const dh = nowDate().getHours();
-            if (dh >= 21 || dh < 3) toast(T('dateAdvice'));
-            if (manualMode) { const dA = st.dateAdd; manualLog(() => L().logDate(dA)); }
-            clickFeedback(); flashHot('Crown');
+            /* v66 #08: 날짜 변경 금지 시간대(21:00~03:00)에는 바꾸기 전에 먼저 경고하고 중단/계속 선택 */
+            const applyDate = () => {
+              st.dateAdd += 1;
+              if (manualMode) { const dA = st.dateAdd; manualLog(() => L().logDate(dA)); }
+              clickFeedback(); flashHot('Crown'); paint(); renderAdjust();
+            };
+            if (dateHourInDanger(nowDate().getHours(), ADJUST_RULES.carrera.dateDanger)) {
+              flashHot('Crown');
+              wbConfirm(t('dateDangerTitle'), T('dateAdvice'), applyDate, () => { toast(t('dateWarnCancelled')); paint(); renderAdjust(); });
+              return false;
+            }
+            applyDate();
+            return true;
           } else {
             toast(T('noDateCCW'));
             clickFeedback();
@@ -11298,6 +11490,7 @@
         manualMode = true; mLogLines = [];
         const el = q('carMLog'); if (el) el.innerHTML = '';
         resetOffsets();
+        st.powerHours = 30; /* v66 #15: 직접 조작(감기 연습)은 30h / 80h 일부 감긴 상태에서 시작 */
         setLumeVisual(false);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         demoTitle.textContent = T('manualTitle');
@@ -11477,10 +11670,13 @@
         if (demoId && !demoPaused && demoIdx >= 0) schedule();
       }
 
+      /* v66 #15: ADJUST(조작) 진입 시 일부 감긴 잔량(30h / 80h)으로 시작 — 감기 연습에서 잔량 변화를 바로 체감 */
+      function practiceStart() { if (!st.active) return; st.powerHours = 30; st.windTurns = 0; paint(); renderAdjust(); }
+
       return {
         ready: true,
         activate, deactivate, onSecond, onLang, pause, resume,
-        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive, initManualBtnBind,
+        renderFeatGrid, renderAdjust, startDemo, togglePlayPause, stepDemo, stopDemo, setSpeed, resetLive, initManualBtnBind, practiceStart,
         pusherA, pusherB, setCrown, crownPick, crownNext, crownBy, resetOffsets, toggleSound, setSound, syncLume,
         findFeat, capOf, tFeatN, tFeatX, setHot, flashHot, catOf, hotAction,
         manualEnter, manualLeave, manualSetCrown, manualRot, manualTap, manualRender,
@@ -11582,6 +11778,28 @@
       t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+    }
+    /* v66 #08: 날짜 변경 금지 시간대 사전 경고 — 회전 전에 먼저 묻고 중단/계속을 고른다 */
+    let wbConfirmState = null;
+    function wbConfirm(title, body, onOk, onCancel) {
+      const m = document.getElementById('wbConfirm');
+      if (!m) { if (onCancel) onCancel(); return; }
+      if (wbConfirmState && wbConfirmState.onCancel) { try { wbConfirmState.onCancel(); } catch (e) {} }
+      wbConfirmState = { onOk: onOk || null, onCancel: onCancel || null };
+      const tt = document.getElementById('wbConfirmTitle'), bd = document.getElementById('wbConfirmBody');
+      const ok = document.getElementById('wbConfirmOk'), cc = document.getElementById('wbConfirmCancel');
+      if (tt) tt.textContent = title || '';
+      if (bd) bd.textContent = body || '';
+      if (ok) ok.textContent = t('dateWarnContinue');
+      if (cc) cc.textContent = t('dateWarnCancel');
+      m.classList.add('open');
+    }
+    function wbConfirmClose(ok) {
+      const m = document.getElementById('wbConfirm');
+      if (m) m.classList.remove('open');
+      const st = wbConfirmState; wbConfirmState = null;
+      if (!st) return;
+      if (ok) { if (st.onOk) st.onOk(); } else if (st.onCancel) st.onCancel();
     }
 
     const VIEW_CLASSES = ['view-hero', 'view-adjust', 'view-guide', 'view-care', 'view-list'];
@@ -11701,6 +11919,11 @@
       if (activeWatchId === 'f950' && name === 'adjust') {
         if (activeDemoId || demoSavedState) resetToLive();
         if (interactMode !== 'manual') setInteractMode('manual');
+      }
+      /* v66 #15: 기계식 3종(문워치·로열 오크·까레라)은 조작 화면을 열 때 일부 감긴 잔량으로 시작 */
+      if (!alreadyOpen && name === 'adjust') {
+        const pm = liveWatchModule(activeWatchId);
+        if (pm && typeof pm.practiceStart === 'function') pm.practiceStart();
       }
       if (!alreadyOpen) {
         const token = ++sheetAnimToken;
@@ -12359,13 +12582,15 @@
       if (v === undefined) { v = catNormStr(catHay(m)); CAT_NORM_HAY.set(m, v); }
       return v;
     }
+    /* v66 #21: 실동작 6종은 사진·현지어 이름까지 준비됨 / 나머지 도감 항목은 썸네일·한/일 이름이 비어 있어 '자료 준비 중'을 정직하게 표시 */
+    function catPending(m) { return !m.live && (!m.thumb || !m.ko || !m.ja); }
     function catBadgeHtml(m) {
       if (m.live) {
         /* v39: 목록 배지 글자도 모델 등급(m.free) 기준 — 자물쇠 배지와 모순되지 않게 (DEV_UNLOCK_ALL은 실제 접근만 제어) */
         const free = !!m.free;
         return '<span class="bm-badge live' + (free ? ' free' : '') + '">' + (free ? t('liveFree') : 'PRO') + '</span>';
       }
-      return '<span class="bm-badge">' + t('catalogTag') + '</span>';
+      return '<span class="bm-badge' + (catPending(m) ? ' pending' : '') + '">' + t('catalogTag') + (catPending(m) ? ' · ' + t('catPending') : '') + '</span>';
     }
     /* ── v39: 자물쇠 배지(표시 전용) ──
        무료 실동작(F950·SPB143, free:true) = 배지 없음 / Pro 실동작(sub, free:false) + 아직 실동작 전 정보 모델 = 배지 표시.
@@ -12836,12 +13061,13 @@
         : '<span class="cs-visual mono" style="color:' + b.accent + '"><b>' + b.mono + '</b></span>';
       let tags = '<span class="cs-tag">' + catCatText(m.cat) + '</span><span class="cs-tag">' + m.line + '</span>';
       if (live) tags += '<span class="cs-tag green">' + t('liveTag') + '</span>' + (free ? '<span class="cs-tag gold">' + t('colFree') + '</span>' : '<span class="cs-tag">PRO</span>');
-      else tags += '<span class="cs-tag">' + t('catalogTag') + '</span>';
+      else tags += '<span class="cs-tag">' + t('catalogTag') + '</span>' + (catPending(m) ? '<span class="cs-tag pending">' + t('catPending') + '</span>' : '');
       const rows = [
         [t('specBrandL'), b.name], [t('specRefL'), m.ref], [t('specCalL'), m.cal || '—'],
         [t('specLineL'), m.line], [t('specCatL'), catCatText(m.cat)], [t('specWrOnly'), m.wr || '—']
       ];
       if (m.case) rows.push([t('specCaseL'), m.case]);
+      rows.push([t('catSourceLabel'), live ? t('catSourceLive') : t('catSourceCatalog')]); /* v66 #21: 출처 구분 — 실동작 쇼케이스 vs 공개 사양 요약 */
       box.innerHTML = '<div class="cs-top">' + vis + '<div style="min-width:0"><div class="cs-brand">' + b.name + '</div><div class="cs-name">' + catName(m) + '</div><div class="cs-line">' + b.lines + '</div></div></div>'
         + '<div class="cs-tags">' + tags + '</div>'
         + '<table class="cs-spec">' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>'
