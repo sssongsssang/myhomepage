@@ -32,6 +32,9 @@
       #15 기계식 3종 현재 시각 복귀 후 연습 잔량 18·28·30h 복귀 /
       v65jp 320px 일본어 ADJUST 복귀 버튼 수용(min-width:0·패딩·짧은 일본어·전체 aria-label) /
       #22 ADJUST_RULES 실행 직결 + 검사 파일 저장소 사본(tests/audit-watchbox.py) + 캐시 v68
+  16. v69: 6종 소리 기준 100% 통일 — 6종 모두 직접 조작 + 자동 시연 단계 전환(applyStep)에서
+      오디오 호출(clickFeedback / f950Click('click'))이 존재하고, F950 알람 톤 단계(BEEP!/sound==='alarm')는
+      중복 클릭 없이 f950Click('alarm') 1회만 · soundOn===false면 0회(가드) · 캐시 v69
   ▶ 하나라도 실패하면 non-zero exit (1)
 
 의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
@@ -798,8 +801,8 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v68" not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
-        v64c.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    if "attesa-f950-v69" not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
+        v64c.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
     a.add(not v64c, '11. v64 S3·S4·S6·M9·M10·M11·L2~L7 + 캐시 v65: 서울 TZ TYO 0 · 야광 자동 OFF · noWind 3언어 · hot/sec 보정 · 야광 카드 · 캡션/로그 유지 · 문구 통일', '; '.join(v64c))
@@ -910,9 +913,9 @@ def main():
         v65.append('SPB/Sub 중복 소리 버튼(#spbSoundBtn/#spbSoundTx) 잔존')
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
-    # v68 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
-        v65.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    # v69 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
+    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
+        v65.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
           '; '.join(v65))
@@ -1073,9 +1076,9 @@ def main():
     if '.zoom-pill button' not in src:
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
-    # 캐시 v68 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v66.append('캐시 v68/manifest/DEV_UNLOCK_ALL 확인 실패')
+    # 캐시 v69 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v66.append('캐시 v69/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
           '13. v66: GPT 선택 18건 재발 방지 — #01 핫스팟 1회 · #02 ALM 확인 전용 · #03 자정 달력 · #04 SET 잠금/윤년 · #05 RO 날짜 로그 · #06 SW 설치 안전 · #07 A+B 제한 · #08 날짜 경고 · #10 클릭음 · #11 초기화음 · #12 도시 검색 · #13 키보드 · #15 잔량 · #16 저장 안내 · #18 확대 드래그 · #19 스펙 · #20 RO 소리 · #21 도감 준비 · #22 규칙표',
@@ -1111,8 +1114,8 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src:
-        v67.append('캐시 v68: sw.js/index.html manifest?v=68 아님')
+    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src:
+        v67.append('캐시 v69: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
     a.add(not v67,
@@ -1253,19 +1256,116 @@ def main():
         v68.append('#22 저장소 안 검사 파일 myhomepage/f950/tests/audit-watchbox.py 없음')
     else:
         _tt = _tests_copy.read_text(encoding='utf-8')
-        if '15. v68' not in _tt or 'python3 myhomepage/f950/tests/audit-watchbox.py' not in _tt:
-            v68.append('#22 저장소 안 검사 파일이 최신 v68 게이트/실행법 아님')
+        if '16. v69' not in _tt or 'python3 myhomepage/f950/tests/audit-watchbox.py' not in _tt:
+            v68.append('#22 저장소 안 검사 파일이 최신 v69 게이트/실행법 아님')
     _scripts_copy = ROOT / 'scripts' / 'audit-watchbox.py'
     if _scripts_copy.exists() and _tests_copy.exists() and _scripts_copy.read_bytes() != _tests_copy.read_bytes():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
-    # 캐시 v68 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v68' not in sw_txt or 'manifest.webmanifest?v=68' not in sw_txt or 'manifest.webmanifest?v=68' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
-        v68.append('캐시 v68/manifest v68/DEV_UNLOCK_ALL 확인 실패')
+    # 캐시 v69 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v68.append('캐시 v69/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
           '15. v68: #18 베젤 사각 입력 OFF+실물 실측 SVG 링 / #08 경고 모달 초점·배경 inert·Tab 트랩·Esc=중단·초점 복원·문맥 변경 취소 / #15 복귀 후 연습 잔량 18·28·30h / v65jp 320px 일본어 버튼 수용+aria 전체 문구 / #22 ADJUST_RULES 실행 직결+tests/audit-watchbox.py 저장소 포함',
           '; '.join(v68))
+
+    # ── 16) v69: 6종 소리 기준 100% 통일 — 직접 조작 + 자동 시연 단계 전환 오디오 호출 ──
+    v69 = []
+
+    # 16-1) 엔진 영역 분리: SPB/SUB/MOON/RO/CAR = 각 (function () { ... }) IIFE 본문, F950 = 파일 시작 ~ SPB 엔진 시작
+    _eng_heads = [('SPB', 'const SPB = (function () {'), ('SUB', 'const SUB = (function () {'),
+                  ('MOON', 'const MOON = (function () {'), ('RO', 'const RO = (function () {'),
+                  ('CAR', 'const CAR = (function () {')]
+    _eng_spans = {}
+    for _en, _mk in _eng_heads:
+        _pos = src.find(_mk)
+        if _pos < 0:
+            v69.append('%s 엔진 시작(%s) 없음' % (_en, _mk))
+            continue
+        _ob = src.index('{', _pos)
+        _eng_spans[_en] = (_pos, match_object(src, _ob))
+    _regions = {}
+    if _eng_spans:
+        _regions['F950'] = src[:min(sp[0] for sp in _eng_spans.values())]
+        for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR'):
+            if _en in _eng_spans:
+                _regions[_en] = src[_eng_spans[_en][0]:_eng_spans[_en][1]]
+
+    # 16-2) 기계식 5종: applyStep(자동 시연 단계 전환) + 직접 조작(applyStep 밖) 양쪽에 clickFeedback() 호출,
+    #      clickFeedback 본문에 soundOn 가드 + OscillatorNode.start 존재
+    for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR'):
+        _r = _regions.get(_en, '')
+        if not _r:
+            continue
+        _am = re.search(r'function\s+applyStep\s*\(', _r)
+        if not _am:
+            v69.append('%s applyStep 없음' % _en)
+            continue
+        _ab0 = _r.index('{', _am.end() - 1)
+        _ab = _r[_ab0:match_object(_r, _ab0)]
+        if 'clickFeedback();' not in _ab:
+            v69.append('%s applyStep 자동 시연 단계 전환 clickFeedback() 호출 누락' % _en)
+        if 'clickFeedback();' not in _r.replace(_ab, '', 1):
+            v69.append('%s 직접 조작 clickFeedback() 호출 누락' % _en)
+        _cm = re.search(r'function\s+clickFeedback\s*\(', _r)
+        if not _cm:
+            v69.append('%s clickFeedback 없음' % _en)
+            continue
+        _cb0 = _r.index('{', _cm.end() - 1)
+        _cb = _r[_cb0:match_object(_r, _cb0)]
+        if 'if (!soundOn) return;' not in _cb or 'createOscillator' not in _cb or '.start(' not in _cb:
+            v69.append('%s clickFeedback soundOn 가드/Oscillator.start 누락' % _en)
+
+    # 16-3) F950: applyStep 자동 시연 단계 전환 —
+    #      알람 톤 단계(if BEEP!/sound alarm)는 f950Click('alarm') 1회만(중복 클릭 0),
+    #      일반 조작 단계(else if: hw·용두 단수 변화·조작 액션·크로노)는 f950Click('click') 1회.
+    _rf = _regions.get('F950', '')
+    _am = re.search(r'function\s+applyStep\s*\(', _rf)
+    if not _am:
+        v69.append('F950 applyStep 없음')
+    else:
+        _ab0 = _rf.index('{', _am.end() - 1)
+        _abf = _rf[_ab0:match_object(_rf, _ab0)]
+        if _abf.count("f950Click('alarm')") != 1:
+            v69.append("F950 applyStep f950Click('alarm') 이 정확히 1회가 아님(%d)" % _abf.count("f950Click('alarm')"))
+        if _abf.count("f950Click('click')") != 1:
+            v69.append("F950 applyStep 자동 시연 단계 전환 f950Click('click') 이 정확히 1회가 아님(%d)" % _abf.count("f950Click('click')"))
+        _pair = re.search(r"if\s*\(\s*st\.mode === 'BEEP!'\s*\|\|\s*st\.sound === 'alarm'\s*\)\s*f950Click\('alarm'\)\s*;\s*(?:/\*.*?\*/\s*)?else\s+if\s*\((.+?)\)\s*f950Click\('click'\)\s*;", _abf, re.S)
+        if not _pair:
+            v69.append("F950 applyStep 알람 단계(if alarm) / 일반 단계(else if click) 배타 분기 아님")
+        else:
+            _cond = _pair.group(1)
+            if 'st.hw' not in _cond:
+                v69.append('F950 applyStep 클릭 조건에 버튼 hw 없음')
+            if 'st.crown' not in _cond or '_prevCrown' not in _cond:
+                v69.append('F950 applyStep 클릭 조건에 용두 단수 변화(crown/_prevCrown) 없음')
+            if 'st.action' not in _cond or 'chronoRun' not in _cond:
+                v69.append('F950 applyStep 클릭 조건에 조작 액션(action/chrono) 없음')
+
+    # 16-4) F950: 직접 조작(용두 단수 mSetCrown·용두 회전 mRotate·버튼 mPress) f950Click('click'),
+    #      f950Click 본문에 soundOn 가드 + 알람 톤(kind==='alarm')/클릭 톤 존재
+    for _fn_name in ('mSetCrown', 'mRotate', 'mPress'):
+        _sp = _fn_span(_rf, _fn_name)
+        if not _sp:
+            v69.append('F950 %s 없음' % _fn_name)
+        elif "f950Click('click')" not in _rf[_sp[0]:_sp[1]]:
+            v69.append('F950 %s 직접 조작 f950Click(click) 호출 누락' % _fn_name)
+    _fb = _fn_body(_rf, 'f950Click') or ''
+    if not _fb or 'if (!soundOn) return;' not in _fb:
+        v69.append('F950 f950Click soundOn 가드 없음')
+    if "kind === 'alarm'" not in _fb or 'wbTone(' not in _fb:
+        v69.append('F950 f950Click 알람 톤 분기/오디오 톤 없음')
+    if _rf.count("f950Click('alarm')") < 2:
+        v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
+
+    # 16-5) 캐시 v69 · DEV_UNLOCK_ALL
+    if 'attesa-f950-v69' not in sw_txt or 'manifest.webmanifest?v=69' not in sw_txt or 'manifest.webmanifest?v=69' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+        v69.append('캐시 v69/manifest v69/DEV_UNLOCK_ALL 확인 실패')
+
+    a.add(not v69,
+          '16. v69: 6종 소리 기준 통일 — 6종 직접 조작+자동 시연 단계 전환 오디오 호출(clickFeedback/f950Click click) · F950 알람 단계는 alarm 1회만 · soundOn 가드 · 캐시 v69',
+          '; '.join(v69))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()
