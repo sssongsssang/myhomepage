@@ -1,7 +1,17 @@
-const CACHE_NAME = 'attesa-f950-v71';
+const CACHE_NAME = 'attesa-f950-v72';
 const ASSETS = [
   './',
   './index.html',
+  './css/watchbox.css?v=72',
+  './js/core.js?v=72',
+  './js/catalog.js?v=72',
+  './js/watches/f950.js?v=72',
+  './js/watches/spb143.js?v=72',
+  './js/watches/submariner.js?v=72',
+  './js/watches/moonwatch.js?v=72',
+  './js/watches/royaloak.js?v=72',
+  './js/watches/carrera.js?v=72',
+  './js/app.js?v=72',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -69,23 +79,37 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=71'
+  './manifest.webmanifest?v=72'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
    · 필수 셸 문서('./', './index.html')가 모두 2xx로 저장된 경우에만 skipWaiting() 허용
    · 하나라도 실패(예: 503)하면 새 캐시를 지우고 install을 거부 → 이전 정상 캐시·구버전 SW 유지
+   · v72: 구조 분리된 CSS·JS 모듈도 필수 셸과 같이 검증한다(하나라도 실패하면 install 거부)
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
+const REQUIRED_MODULES = [
+  './css/watchbox.css?v=72',
+  './js/core.js?v=72',
+  './js/catalog.js?v=72',
+  './js/watches/f950.js?v=72',
+  './js/watches/spb143.js?v=72',
+  './js/watches/submariner.js?v=72',
+  './js/watches/moonwatch.js?v=72',
+  './js/watches/royaloak.js?v=72',
+  './js/watches/carrera.js?v=72',
+  './js/app.js?v=72'
+];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const required = REQUIRED_SHELL.concat(REQUIRED_MODULES);
     const shellResults = await Promise.allSettled(
-      REQUIRED_SHELL.map((u) => cache.add(new Request(u, { cache: 'reload' })))
+      required.map((u) => cache.add(new Request(u, { cache: 'reload' })))
     );
     let shellOk = shellResults.every((r) => r.status === 'fulfilled');
     if (shellOk) {
-      for (const u of REQUIRED_SHELL) {
+      for (const u of required) {
         try {
           const res = await cache.match(u);
           if (!res || !res.ok || res.status < 200 || res.status >= 300) { shellOk = false; break; }
@@ -98,7 +122,7 @@ self.addEventListener('install', (e) => {
       throw new Error('install-rejected: required shell document failed');
     }
     /* 선택 에셋은 개별 캐싱(allSettled) — 일부 누락·실패해도 설치 진행 */
-    const optional = ASSETS.filter((u) => REQUIRED_SHELL.indexOf(u) === -1);
+    const optional = ASSETS.filter((u) => required.indexOf(u) === -1);
     await Promise.allSettled(optional.map((u) => cache.add(u)));
     await self.skipWaiting();
   })());
