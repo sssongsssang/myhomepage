@@ -1,20 +1,23 @@
-const CACHE_NAME = 'attesa-f950-v75';
+const CACHE_NAME = 'attesa-f950-v76';
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=75',
-  './js/core.js?v=75',
-  './js/catalog.js?v=75',
-  './js/watches/f950.js?v=75',
-  './js/watches/spb143.js?v=75',
-  './js/watches/submariner.js?v=75',
-  './js/watches/moonwatch.js?v=75',
-  './js/watches/royaloak.js?v=75',
-  './js/watches/carrera.js?v=75',
-  './js/watches/dw5600.js?v=75',
-  './js/watches/gmtpepsi.js?v=75',
-  './js/watches/snowflake.js?v=75',
-  './js/app.js?v=75',
+  './css/watchbox.css?v=76',
+  './js/core.js?v=76',
+  './js/catalog.js?v=76',
+  './js/watches/f950.js?v=76',
+  './js/watches/spb143.js?v=76',
+  './js/watches/submariner.js?v=76',
+  './js/watches/moonwatch.js?v=76',
+  './js/watches/royaloak.js?v=76',
+  './js/watches/carrera.js?v=76',
+  './js/watches/dw5600.js?v=76',
+  './js/watches/gmtpepsi.js?v=76',
+  './js/watches/snowflake.js?v=76',
+  './js/watches/nautilus.js?v=76',
+  './js/watches/tankmust.js?v=76',
+  './js/watches/markxx.js?v=76',
+  './js/app.js?v=76',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -103,9 +106,32 @@ const ASSETS = [
   './snow-hand-minute.webp',
   './snow-hand-second.webp',
   './snow-pr-hand.webp',
+  './nautilus-body.webp',
+  './nautilus-hub.webp',
+  './nautilus-hand-hour.webp',
+  './nautilus-hand-minute.webp',
+  './nautilus-hand-second.webp',
+  './nautilus-lume-dial.webp',
+  './nautilus-lume-hand-hour.webp',
+  './nautilus-lume-hand-minute.webp',
+  './tank-body.webp',
+  './tank-hub.webp',
+  './tank-hand-hour.webp',
+  './tank-hand-minute.webp',
+  './markxx-body.webp',
+  './markxx-hub.webp',
+  './markxx-hand-hour.webp',
+  './markxx-hand-minute.webp',
+  './markxx-hand-second.webp',
+  './markxx-lume-dial.webp',
+  './markxx-lume-hand-hour.webp',
+  './markxx-lume-hand-minute.webp',
   './thumbs/pepsi.webp',
   './thumbs/snowflake.webp',
-  './manifest.webmanifest?v=75'
+  './thumbs/nautilus.webp',
+  './thumbs/tank.webp',
+  './thumbs/markxx.webp',
+  './manifest.webmanifest?v=76'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -115,21 +141,24 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=75',
-  './js/core.js?v=75',
-  './js/catalog.js?v=75',
-  './js/watches/f950.js?v=75',
-  './js/watches/spb143.js?v=75',
-  './js/watches/submariner.js?v=75',
-  './js/watches/moonwatch.js?v=75',
-  './js/watches/royaloak.js?v=75',
-  './js/watches/carrera.js?v=75',
-  './js/watches/dw5600.js?v=75',
-  './js/watches/gmtpepsi.js?v=75',
-  './js/watches/snowflake.js?v=75',
-  './js/app.js?v=75'
+  './css/watchbox.css?v=76',
+  './js/core.js?v=76',
+  './js/catalog.js?v=76',
+  './js/watches/f950.js?v=76',
+  './js/watches/spb143.js?v=76',
+  './js/watches/submariner.js?v=76',
+  './js/watches/moonwatch.js?v=76',
+  './js/watches/royaloak.js?v=76',
+  './js/watches/carrera.js?v=76',
+  './js/watches/dw5600.js?v=76',
+  './js/watches/gmtpepsi.js?v=76',
+  './js/watches/snowflake.js?v=76',
+  './js/watches/nautilus.js?v=76',
+  './js/watches/tankmust.js?v=76',
+  './js/watches/markxx.js?v=76',
+  './js/app.js?v=76'
 ];
-/* v74 INFRA 1: 실동작 시계 본체 이미지를 필수 프리캐시로 승격 — v75: 9종(펩시·스노우플레이크 포함) */
+/* v74 INFRA 1: 실동작 시계 본체 이미지를 필수 프리캐시로 승격 — v76: 12종(노틸러스·탱크 머스트·마크 XX 포함, 1차 라인업 완성) */
 const REQUIRED_IMAGES = [
   './hero-watch.webp',
   './spb143-body.webp',
@@ -139,7 +168,10 @@ const REQUIRED_IMAGES = [
   './car-body.webp',
   './dw5600-body.webp',
   './pepsi-body.webp',
-  './snow-body.webp'
+  './snow-body.webp',
+  './nautilus-body.webp',
+  './tank-body.webp',
+  './markxx-body.webp'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {

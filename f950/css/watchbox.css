@@ -3727,3 +3727,149 @@
     body.watch-snow #snowStage.glide .snow-sec-g .snow-photo { filter: drop-shadow(0 0 2px rgba(70, 140, 255, 0.95)) drop-shadow(0 0 6px rgba(70, 140, 255, 0.65)); }
     /* 눈송이: 야광 없음(드레스 다이얼) — lume 상태에서도 감광·발광을 하지 않는다 */
     body.watch-snow .hero-section.lume #snowStage > img.snow-base { filter: none; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v76 — 신규 3종(노틸러스 nautilus · 탱크 머스트 tankmust · 마크 XX markxx)
+              + 12종 공통: 지시선/후광/선택 방지
+       ══════════════════════════════════════════════════════════════════════ */
+    body:not(.watch-nautilus) .nautilus-only { display: none !important; }
+    body:not(.watch-tankmust) .tank-only { display: none !important; }
+    body:not(.watch-markxx) .markxx-only { display: none !important; }
+    .nautilus-stage, .tank-stage, .mark-stage { display: none; }
+    body.watch-nautilus .nautilus-stage { display: block; }
+    body.watch-tankmust .tank-stage { display: block; }
+    body.watch-markxx .mark-stage { display: block; }
+    body.watch-nautilus .watch-hotspots, body.watch-tankmust .watch-hotspots, body.watch-markxx .watch-hotspots { display: none !important; }
+    body.watch-nautilus .mode-switch, body.watch-tankmust .mode-switch, body.watch-markxx .mode-switch { display: none !important; }
+
+    /* ── 노틸러스 ── */
+    #nautStage > img, #tankStage > img, #markStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #nautStage > img.naut-lume-dial, #markStage > img.mark-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .naut-svg, .tank-svg, .mark-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .naut-svg .naut-photo, .tank-svg .tank-photo, .mark-svg .mark-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .naut-svg .naut-lume-el, .mark-svg .mark-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #nautDate, #markDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }
+    body.watch-nautilus .hero-section.lume #nautStage > img.naut-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-nautilus .hero-section.lume .naut-svg .naut-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-nautilus .hero-section.lume #nautStage > img.naut-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #8dffb0) drop-shadow(0 0 9px #4ee08a) !important;
+    }
+    body.watch-nautilus .hero-section.lume .naut-svg .naut-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #9dffbc) drop-shadow(0 0 7px #4ee08a);
+    }
+    .naut-wind-glow {
+      position: absolute; left: 92.0%; top: 46.5%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-nautilus #nautStage.winding .naut-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    body.watch-nautilus #nautStage.beat .naut-sec-g .naut-photo { filter: drop-shadow(0 0 2px rgba(240, 208, 150, 0.95)) drop-shadow(0 0 6px rgba(232, 186, 116, 0.6)); }
+
+    /* ── 탱크 머스트 (초침·날짜·야광 없음) ── */
+    body.watch-tankmust .hero-section.lume #tankStage > img.tank-base { filter: none; }
+    .tank-wind-glow {
+      position: absolute; left: 81.1%; top: 46.5%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-tankmust #tankStage.winding .tank-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+
+    /* ── 마크 XX ── */
+    body.watch-markxx .hero-section.lume #markStage > img.mark-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-markxx .hero-section.lume .mark-svg .mark-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-markxx .hero-section.lume #markStage > img.mark-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #8dffb0) drop-shadow(0 0 9px #4ee08a) !important;
+    }
+    body.watch-markxx .hero-section.lume .mark-svg .mark-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #9dffbc) drop-shadow(0 0 7px #4ee08a);
+    }
+    .mark-wind-glow {
+      position: absolute; left: 93.9%; top: 46.8%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-markxx #markStage.winding .mark-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    body.watch-markxx #markStage.beat .mark-sec-g .mark-photo { filter: drop-shadow(0 0 2px rgba(240, 208, 150, 0.95)) drop-shadow(0 0 6px rgba(232, 186, 116, 0.6)); }
+
+    /* ── v76 지시선: 모든 시계 공통 — 핫스팟 원 → 라벨 배지 (동적 배치 layoutHwLeaders) ── */
+    line.hw-leader { stroke-linecap: round; transition: opacity 0.18s ease; }
+    body.view-hero .hw-leader-group { display: none !important; }
+
+    /* ── v76(사용자 피드백): 활성 표시의 딱딱한 원형 테두리선 제거 — 은은한 후광(발광)만 남긴다 ──
+       터치 판정 영역(26/28px)과 눌림 시 밝기 변화·후광 애니메이션은 그대로 유지한다. */
+    body.view-adjust .hw-btn, body.view-guide .hw-btn,
+    body.view-adjust .hw-btn.crown, body.view-guide .hw-btn.crown,
+    body.view-adjust .hw-btn.lit, body.view-guide .hw-btn.lit,
+    body.view-adjust .hw-btn:active, body.view-guide .hw-btn:active,
+    body.view-adjust .hw-btn.crown.lit, body.view-guide .hw-btn.crown.lit,
+    body.view-adjust .hw-btn.crown:active, body.view-guide .hw-btn.crown:active {
+      border-color: transparent !important;
+      border-width: 1.5px !important;
+    }
+    .hw-btn, .hw-btn.crown, .hw-btn.lit, .hw-btn:active, .hw-btn.crown.lit, .hw-btn.crown:active { border-color: transparent !important; }
+    /* SVG 글로우 원: stroke(원형 선) 제거 · 부드러운 후광만 */
+    circle.hw-glow {
+      stroke: none !important;
+      stroke-width: 0 !important;
+      fill: rgba(233, 207, 164, 0.16) !important;
+      filter: drop-shadow(0 0 6px rgba(240, 208, 150, 0.78)) drop-shadow(0 0 16px rgba(232, 186, 116, 0.42));
+    }
+    circle.hw-glow.on {
+      stroke: none !important;
+      fill: rgba(246, 220, 168, 0.30) !important;
+      animation: ringPulseSoft 0.9s infinite alternate;
+    }
+    @keyframes ringPulseSoft { from { opacity: 0.72; transform: scale(0.96); } to { opacity: 1; transform: scale(1.06); } }
+    circle.hw-glow[id$="Crown"] {
+      fill: rgba(226, 233, 240, 0.16) !important;
+      filter: drop-shadow(0 0 6px rgba(222, 232, 242, 0.72)) drop-shadow(0 0 16px rgba(200, 214, 230, 0.40));
+    }
+    circle.hw-glow[id$="Crown"].on { fill: rgba(238, 244, 250, 0.30) !important; }
+
+    /* ── v76(사용자 피드백): 길게 누를 때 텍스트 선택(파란 드래그)·컨텍스트 메뉴 방지 — 입력 필드만 예외 ── */
+    * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    input, textarea, select, [contenteditable="true"], [data-selectable], [data-selectable] * {
+      -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important;
+    }
+
+    /* ── v76(확정 디자인): DW-5600 양쪽 버튼 표시 — 원형 테두리·바깥 라벨·지시선 제거,
+       베젤 바로 바깥 좌우 대칭 위치에 '후광 + 알파벳(흰색)'만 직접 배치 ── */
+    body.watch-dw .dw-hotspots .hw-btn, body.watch-dw.view-adjust .dw-hotspots .hw-btn, body.watch-dw.view-guide .dw-hotspots .hw-btn {
+      width: 34px; height: 34px;
+      border: 0 !important;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(228, 234, 242, 0.26) 0%, rgba(220, 228, 238, 0.12) 46%, rgba(220, 228, 238, 0) 72%) !important;
+      box-shadow: 0 0 12px 2px rgba(214, 224, 236, 0.22) !important;
+      color: #ffffff !important;
+      font-size: 13px; font-weight: 800; letter-spacing: 0;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.65);
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    }
+    body.watch-dw .dw-hotspots .hw-btn::before, body.watch-dw .dw-hotspots .hw-btn::after,
+    body.watch-dw.view-adjust .dw-hotspots .hw-btn::before, body.watch-dw.view-guide .dw-hotspots .hw-btn::before,
+    body.watch-dw.view-adjust .dw-hotspots .hw-btn::after, body.watch-dw.view-guide .dw-hotspots .hw-btn::after { content: none !important; display: none !important; }
+    body.watch-dw .dw-hotspots .hw-btn.lit, body.watch-dw .dw-hotspots .hw-btn:active,
+    body.watch-dw.view-adjust .dw-hotspots .hw-btn.lit, body.watch-dw.view-guide .dw-hotspots .hw-btn.lit,
+    body.watch-dw.view-adjust .dw-hotspots .hw-btn:active, body.watch-dw.view-guide .dw-hotspots .hw-btn:active {
+      color: #ffffff !important;
+      background: radial-gradient(circle, rgba(250, 222, 164, 0.62) 0%, rgba(236, 198, 126, 0.32) 44%, rgba(232, 192, 120, 0) 74%) !important;
+      box-shadow: 0 0 16px 3px rgba(240, 204, 140, 0.42) !important;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    /* DW-5600 GUIDE — 좌측 설명 텍스트가 A·C 알파벳과 겹치지 않게 폭·줄바꿈 조정 */
+    body.watch-dw.view-guide .left-note { width: 62px; left: 7px; }
+    body.watch-dw.view-guide .left-note .ln-title { font-size: 10px; line-height: 1.28; }
+    body.watch-dw.view-guide .left-note .ln-body { font-size: 8px; line-height: 1.4; }
+    /* v76: 신규 3종 활성 시 기존 시계 스테이지 숨김 (기존 펩시·눈송이 규칙과 동일) */
+    body.watch-nautilus .f950-only, body.watch-nautilus .spb-stage, body.watch-nautilus .sub-stage, body.watch-nautilus .moon-stage, body.watch-nautilus .ro-stage, body.watch-nautilus .car-stage, body.watch-nautilus .dw-stage, body.watch-nautilus .pepsi-stage, body.watch-nautilus .snow-stage { display: none !important; }
+    body.watch-tankmust .f950-only, body.watch-tankmust .spb-stage, body.watch-tankmust .sub-stage, body.watch-tankmust .moon-stage, body.watch-tankmust .ro-stage, body.watch-tankmust .car-stage, body.watch-tankmust .dw-stage, body.watch-tankmust .pepsi-stage, body.watch-tankmust .snow-stage { display: none !important; }
+    body.watch-markxx .f950-only, body.watch-markxx .spb-stage, body.watch-markxx .sub-stage, body.watch-markxx .moon-stage, body.watch-markxx .ro-stage, body.watch-markxx .car-stage, body.watch-markxx .dw-stage, body.watch-markxx .pepsi-stage, body.watch-markxx .snow-stage { display: none !important; }
+    /* 기존 시계 활성 시 신규 3종 스테이지도 명시적으로 숨김 */
+    body:not(.watch-nautilus) .nautilus-stage, body:not(.watch-tankmust) .tank-stage, body:not(.watch-markxx) .mark-stage { display: none !important; }

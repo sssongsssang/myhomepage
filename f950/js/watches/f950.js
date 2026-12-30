@@ -404,7 +404,7 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera' || s.watchId === 'pepsi' || s.watchId === 'snowflake')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
+        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera' || s.watchId === 'pepsi' || s.watchId === 'snowflake' || s.watchId === 'nautilus' || s.watchId === 'tankmust' || s.watchId === 'markxx')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
       /* v60: 저장된 과거 시각 상태(homeOffset·dstOn·알람 등)는 복원하지 않는다 — 앱을 열면 항상 기기 현재 시간대 기본값(dstOn=false)으로 시작 */
       applyF950DeviceDefaultTime();
@@ -549,6 +549,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.onSecond(); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.onSecond(); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.onSecond(); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.onSecond(); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.onSecond(); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -909,6 +912,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.renderFeatGrid(); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.renderFeatGrid(); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.renderFeatGrid(); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.renderFeatGrid(); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.renderFeatGrid(); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -1057,6 +1063,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.startDemo(id); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.startDemo(id); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.startDemo(id); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.startDemo(id); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.startDemo(id); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -1087,6 +1096,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.togglePlayPause(); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.togglePlayPause(); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.togglePlayPause(); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.togglePlayPause(); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.togglePlayPause(); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -1107,6 +1119,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.stepDemo(delta); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.stepDemo(delta); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.stepDemo(delta); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.stepDemo(delta); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.stepDemo(delta); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
@@ -1128,6 +1143,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.setSpeed(mul); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.setSpeed(mul); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.setSpeed(mul); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.setSpeed(mul); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.setSpeed(mul); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -1160,6 +1178,9 @@
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.resetLive(); return; }
       if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.resetLive(); return; }
       if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.resetLive(); return; }
+      if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.resetLive(); return; }
+      if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.resetLive(); return; }
+      if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.resetLive(); return; }
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -1297,7 +1318,19 @@
       { key: 'snow_crown', interval: 30 },
       { key: 'snow_rinse', interval: 30 },
       { key: 'snow_magnetic', interval: 90 },
-      { key: 'snow_service', interval: 1095 }
+      { key: 'snow_service', interval: 1095 },
+      { key: 'naut_crown', interval: 30 },
+      { key: 'naut_rinse', interval: 30 },
+      { key: 'naut_water', interval: 365 },
+      { key: 'naut_service', interval: 1825 },
+      { key: 'tank_crown', interval: 30 },
+      { key: 'tank_strap', interval: 30 },
+      { key: 'tank_wr', interval: 365 },
+      { key: 'tank_service', interval: 1095 },
+      { key: 'mark_crown', interval: 30 },
+      { key: 'mark_rinse', interval: 30 },
+      { key: 'mark_wr', interval: 365 },
+      { key: 'mark_service', interval: 1825 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -1980,7 +2013,7 @@
 
     function setInteractMode(mode) {
       wbConfirmCancelPending(); /* v68 #08: 모드가 바뀌면 대기 중인 날짜 경고 취소 */
-      if ((activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'pepsi' || activeWatchId === 'snowflake') && mode === 'manual') return;
+      if ((activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'pepsi' || activeWatchId === 'snowflake' || activeWatchId === 'nautilus' || activeWatchId === 'tankmust' || activeWatchId === 'markxx') && mode === 'manual') return;
       if ((activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera' || activeWatchId === 'dw5600') && typeof liveWatchModule === 'function' && liveWatchModule(activeWatchId)) {
         const MOD = liveWatchModule(activeWatchId);
         interactMode = mode;
@@ -2105,6 +2138,9 @@
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);
       if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.syncLume(lumeOn);
       if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.syncLume(lumeOn);
+      if (typeof NAUT !== 'undefined' && activeWatchId === 'nautilus') NAUT.syncLume(lumeOn);
+      if (typeof TANK !== 'undefined' && activeWatchId === 'tankmust') TANK.syncLume(lumeOn);
+      if (typeof MARK !== 'undefined' && activeWatchId === 'markxx') MARK.syncLume(lumeOn);
     }
 
     /* ── 충전 경고: 2초 운침 시연 ── */
