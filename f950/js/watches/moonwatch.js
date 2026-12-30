@@ -327,7 +327,7 @@
         lume: false, sound: true, active: false
       };
       let els = {}, raf = 0, lastSec = -1;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null, hotTimer = 0;
       let manualMode = false, mLogLines = [], lastTap = {};
 
@@ -699,14 +699,17 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -733,7 +736,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -741,20 +744,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); setCounterRing(null); /* v70 #5 */ }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); setCounterRing(null); /* v70 #5 */ }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -817,7 +820,7 @@
       /* v55 (#26): 숨겨진 탭에서는 rAF 루프·시연 타이머를 멈추고, 복귀 시 현재 시각 기준으로 1회 동기화 */
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;

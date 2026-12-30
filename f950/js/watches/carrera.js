@@ -16,7 +16,7 @@
         modeWord: ['와인딩', '날짜', '시각'],
         windingMsg: '0단에서는 용두를 시계 방향으로 돌려야 태엽이 감깁니다. 반시계 방향은 감기지 않습니다.',
         noDateCCW: '날짜는 1단에서 시계 방향으로만 바뀝니다. 반시계 방향은 효과가 없습니다.',
-        dateDanger: '지금은 밤 9시~새벽 3시(21:00~03:00) 사이입니다 — 이 시간에 날짜를 바꾸면 날짜가 넘어가지 않을 수 있어요. 2단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 1단에서 날짜를 맞추세요.',
+        dateDanger: '지금은 밤 9시~새벽 3시(21:00~03:00) 사이입니다. 태그호이어 공식 매뉴얼(TH20-00)에는 별도 날짜 금지 시간대가 없지만, 일반 기계식 권장 예방 차원에서 안내합니다 — 날짜 변경이 걸리면 날짜가 넘어가지 않을 수 있어 2단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 1단(날짜 단수)에서 날짜를 맞추세요.',
         chronoRunningWarn: '크로노그래프가 작동 중입니다 — 먼저 A(2시) 푸셔로 정지한 뒤 B(4시) 푸셔로 리셋하세요. 작동 중에는 리셋 푸셔를 절대 누르지 마세요.',
         manualTitle: '직접 조작 · 까레라', manualCap: 'A(2시) 시작·정지 · B(4시) 리셋 · 용두 0단 와인딩 / 1단 날짜 / 2단 시각',
         manualLog: '직접 조작 모드입니다. A·B 푸셔와 용두로 크로노그래프·날짜·시각을 조작해 보세요.',
@@ -111,7 +111,7 @@
         modeWord: ['WIND', 'DATE', 'TIME'],
         windingMsg: 'At position 0 turn the crown clockwise to wind. Turning counter-clockwise does not wind the watch.',
         noDateCCW: 'The date only advances clockwise at position 1. Turning counter-clockwise has no effect.',
-        dateDanger: 'It is between 9 p.m. and 3 a.m. (21:00–03:00) — setting the date now may stop the date from changing on the next day. Move the time to a safe hour at position 2 first, then set the date at position 1.',
+        dateDanger: 'It is between 9 p.m. and 3 a.m. (21:00–03:00). The official TAG Heuer manual (TH20-00) names no date-change forbidden window; this is a general mechanical-watch precaution — to avoid any risk of the date not changing, move the time to a safe hour at position 2 first, then set the date at its position.',
         chronoRunningWarn: 'The chronograph is running — stop it with the A pusher (2 o’clock) first, then reset with the B pusher (4 o’clock). Never press the reset pusher while running.',
         manualTitle: 'Hands-on · Carrera', manualCap: 'A (2 o’clock) start · stop · B (4 o’clock) reset · crown 0 winding / 1 date / 2 time',
         manualLog: 'Hands-on mode. Use the A · B pushers and the crown to operate the chronograph, date and time.',
@@ -206,7 +206,7 @@
         modeWord: ['巻上げ', '日付', '時刻'],
         windingMsg: '0段ではリューズを時計回りに回すとぜんまいが巻けます。反時計回りでは巻けません。',
         noDateCCW: '日付は1段で時計回りに回したときだけ進みます。反時計回りは効果がありません。',
-        dateDanger: '今は午後9時〜午前3時（21:00〜03:00）の間です — この時間に日付を変えると、翌日に日付が変わらないことがあります。2段で時刻を安全な時間帯に移してから、1段で日付を合わせてください。',
+        dateDanger: '今は午後9時〜午前3時（21:00〜03:00）の間です。タグ・ホイヤーの公式マニュアル（TH20-00）に日付変更の禁止時間帯の記載はありませんが、一般的な機械式時計の予防的な案内です — 日付が変わらないおそれがあるため、2段で時刻を安全な時間帯に移してから日付用の段で日付を合わせてください。',
         chronoRunningWarn: 'クロノグラフが作動中です — 先にA（2時）プッシャーで停止してから、B（4時）プッシャーでリセットしてください。作動中はリセットプッシャーを絶対に押さないでください。',
         manualTitle: '直接操作・カレラ', manualCap: 'A（2時）開始・停止 · B（4時）リセット · リューズ0段 巻き上げ / 1段 日付 / 2段 時刻',
         manualLog: '直接操作モードです。A・Bプッシャーとリューズでクロノグラフ・日付・時刻を操作してみてください。',
@@ -363,7 +363,7 @@
         lume: false, sound: true, active: false
       };
       let els = {}, raf = 0, lastTick = -1;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null, hotTimer = 0, manualMode = false, mLogLines = [], lastTap = {};
 
       function q(id) { return document.getElementById(id); }
@@ -769,14 +769,17 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -804,7 +807,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -812,20 +815,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); setCounterRing(null); /* v70 #5 */ }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); setCounterRing(null); /* v70 #5 */ }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -888,7 +891,7 @@
       /* v55 (#26): 숨겨진 탭에서는 rAF 루프·시연 타이머를 멈추고, 복귀 시 현재 시각 기준으로 1회 동기화 */
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;

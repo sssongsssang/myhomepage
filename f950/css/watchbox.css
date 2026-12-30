@@ -3833,9 +3833,20 @@
     }
     circle.hw-glow[id$="Crown"].on { fill: rgba(238, 244, 250, 0.30) !important; }
 
-    /* ── v76(사용자 피드백): 길게 누를 때 텍스트 선택(파란 드래그)·컨텍스트 메뉴 방지 — 입력 필드만 예외 ── */
-    * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-    input, textarea, select, [contenteditable="true"], [data-selectable], [data-selectable] * {
+    /* ── v76(사용자 피드백) · v77 M10: 길게 누를 때 파란 선택·컨텍스트 메뉴는 '시계 조작 스테이지·버튼·용두·핫스팟·시트 상단 조작 컨트롤'에만 제한하고,
+       일반 설명·레퍼런스·스펙 표는 복사 가능하게 둔다 (Android 길게 누르기 버튼 파란 선택 방지는 유지) ── */
+    * { -webkit-tap-highlight-color: transparent; }
+    button, [role="button"], .hw-btn, .hw-hotspots, .hw-hotspots *, .watch-stage, .watch-stage *, .stage,
+    .stage *, .watch-zoom-wrap svg, .dc-btn, .seg, .seg *, .stepbar, .stepbar *, .feat-btn, .cat-chip,
+    .ptab, .tabbar, .tabbar *, .sheet-handle, .modal-btn, .mbtn, .mbtn-m, .bchip, .qs-grid, .qs-grid *,
+    .bp-item, .bp-item *, .crown-pill, .mode-badge, .pill, .pill-tag, .cs-actions, .cs-actions *,
+    .icon-btn, .lc-btn, .sheet-tabs, .sheet-tabs *, .sw-speed, .sw-speed *, .mctl-btns2, .mctl-btns2 *,
+    .adj-seg, .adj-seg *, .crown-seg, .crown-seg *, .check-row .care-box, .check-row .care-check {
+      -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+    }
+    input, textarea, select, [contenteditable="true"], [data-selectable], [data-selectable] *,
+    .feat-desc, .ln-title, .ln-body, .cs-spec, .cs-spec td, .cs-note, .cs-name, .cs-line, .spec-table,
+    .spec-table td, .demo-caption, .left-note, .adj-note, .warn-box, .care-meta {
       -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important;
     }
 

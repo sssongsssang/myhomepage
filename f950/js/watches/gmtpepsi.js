@@ -1,9 +1,11 @@
-// Watch Box v75 — watches/pepsi.js: Rolex GMT-Master II 126710BLRO ('펩시' · Cal. 3285) 전용 로직·데이터
+// Watch Box v77 — watches/gmtpepsi.js: Rolex GMT-Master II 126710BLRO ('펩시' · Cal. 3285) 전용 로직·데이터
 
     /* ══════════════════════════════════════════════════════════
        v75 — 8번 · 롤렉스 GMT-Master II 126710BLRO ('펩시') — PRO
        · 공식 스펙(Cal. 3285): 40mm Oystersteel · 100m · 70시간 · 주빌리 · 양방향 24시간 Cerachrom 베젤 · Chromalight 블루 야광
        · 공식 용두 4단(트리플록): 0 잠금 · 1 수동 와인딩 · 2 로컬 시침 ±1h 점핑(날짜 연동, 퀵셋 없음) · 3 기준 시각(24h GMT 바늘+분침+로컬 시침, 초침 정지)
+       · v77 MAN-01/02: 공식 베젤은 24클릭(1클릭 15° = 1시간 · 24클릭 = 360°) 양방향 24시간 베젤 —
+         반시계 회전 = +1시간(빠름·증가), 시계 방향 회전 = -1시간(이름·감소), 오프셋은 -12h~+12h로 정규화
        ══════════════════════════════════════════════════════════ */
     const PEPSI_I18N = {
       ko: {
@@ -28,21 +30,21 @@
           pepsiLume: '크로마라이트 블루 야광'
         },
         featX: {
-          pepsiBezel: ['양방향 회전', '베젤을 돌려 두 나라 시각 바늘(24시간 GMT 침)이 가리키는 세 번째 시간대를 읽습니다'],
+          pepsiBezel: ['양방향 · 24클릭', '베젤을 1클릭(15° = 1시간)씩 돌려 24시간 GMT 침이 가리키는 세 번째 시간대를 읽습니다 — 반시계 +1시간(빠름) · 시계 방향 -1시간(이름)'],
           pepsiBezelZero: ['삼각형 = 24', '12시 삼각형이 기준 시간대(홈)에 맞춰진 중립 위치입니다'],
           pepsiCrown0: ['반시계 풀기 · 시계 방향 잠금', '트리플록 스크류다운 — 조작 후 케이스 쪽으로 눌러 시계 방향으로 잠급니다'],
           pepsiWind: ['1단 · 시계 방향', '잠금을 풀고 1단에서 시계 방향으로 천천히 돌려 태엽을 감습니다 (최소 25바퀴)'],
-          pepsiLocal: ['2단 · 양방향 ±1시간', '로컬 시침만 1시간씩 점핑합니다 — 자정을 넘으면 날짜가 앞뒤로 함께 바뀝니다'],
+          pepsiLocal: ['2단 · 양방향 ±1시간', '로컬 시침만 1시간씩 점핑합니다 — 자정을 넘으면 날짜가 앞뒤로 함께 바뀝니다. 기준 시각을 맞춘 뒤 이 단수에서 날짜와 현지 시각을 함께 맞춥니다'],
           pepsiTime: ['3단 · 초침 정지', '기준 시각(24시간 빨간 바늘)과 분침·로컬 시침이 함께 움직이고 초침이 멈춥니다'],
-          pepsiInit: ['1단 → 3단 → 2단', '처음 착용 전: 수동 감기 → 3단 기준 시각 → 2단 로컬 시침 순서로 맞춥니다'],
+          pepsiInit: ['1단 → 3단 → 2단', '처음 착용 전: 수동 감기 → 3단 기준 시각 → 2단 로컬 시침(날짜·현지 시각) 순서로 맞춥니다'],
           pepsiNoQuick: ['날짜 퀵셋 없음', '날짜는 2단 로컬 시침 점핑에 연동됩니다 — 21:00~01:00처럼 피해야 할 날짜 조정 시간대가 없습니다'],
           pepsiLume: ['크로마라이트 블루', '인덱스·시·분·초침·GMT 바늘·베젤 12시 삼각형이 푸른빛으로 빛납니다']
         },
         caps: {
           pepsiBezel: [
             '1단계: 24시간 베젤은 양방향으로 자유롭게 돌아갑니다. 용두는 0단(잠금) 그대로 두고, 베젤을 돌려 세 번째 시간대를 읽을 위치에 맞춥니다.',
-            '2단계: 24시간 베젤의 눈금은 한 바퀴가 24시간입니다. 24시간 빨간 바늘(두 나라 시각 바늘)이 가리키는 베젤 숫자가 휴대하고 있는 기준 시간대이고, 베젤을 시계 방향으로 1칸(1시간) 돌리면 12시 삼각형 기준으로 세 번째 시간대가 1시간 빨라집니다.',
-            '3단계: 예를 들어 베젤을 시계 방향으로 3칸(1시간) 돌리면, 24시간 바늘이 가리키는 숫자가 1시간 앞당겨져 세 번째 도시의 시각을 바로 읽을 수 있습니다. 드래그하거나 베젤 버튼으로 1클릭(5°)씩 돌려 보세요.'
+            '2단계: 24시간 베젤의 눈금은 한 바퀴가 24시간이고 24클릭(1클릭 15° = 1시간)입니다. 24시간 빨간 바늘(두 나라 시각 바늘)이 가리키는 베젤 숫자가 휴대하고 있는 기준 시간대입니다. 베젤을 반시계 방향으로 1칸(1시간) 돌리면 12시 삼각형 기준으로 세 번째 시간대가 1시간 빨라지고, 시계 방향으로 1칸 돌리면 1시간 이르러집니다(느려집니다).',
+            '3단계: 예를 들어 베젤을 반시계 방향으로 1클릭(15° = 1시간) 돌리면, 24시간 바늘이 가리키는 숫자가 1시간 커져 세 번째 도시의 시각이 1시간 빨라진 것을 바로 읽을 수 있습니다. 시계 방향으로 1클릭 돌리면 1시간 줄어듭니다. 드래그하거나 베젤 버튼으로 1클릭(15°)씩 돌려 보세요.'
           ],
           pepsiBezelZero: [
             '1단계: 베젤을 양방향으로 돌려 12시의 삼각형(야광 인서트)이 맨 위에 다시 오도록 맞춥니다 — 이때가 기준 시간대(홈) 정렬입니다.',
@@ -69,7 +71,7 @@
           pepsiInit: [
             '1단계: 감기 — 먼저 1단에서 수동으로 태엽을 감습니다(시계 방향, 최소 25바퀴).',
             '2단계: 기준 시각 — 3단으로 뽑아 24시간 바늘·분침·로컬 시침을 함께 움직여, 자정 날짜 변화를 기준으로 기준 시간대(홈) 시각을 맞춥니다.',
-            '3단계: 로컬 시침 — 2단으로 돌려 로컬 시침을 오늘 여행지의 시각으로 ±1시간씩 점핑한 뒤, 용두를 0단까지 잠급니다.',
+            '3단계: 로컬 시침·날짜 — 2단으로 돌려 로컬 시침을 ±1시간씩 점핑해 여행지의 현지 시각과 날짜를 함께 맞춘 뒤, 용두를 0단까지 잠급니다.',
             '4단계: 마무리 — 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지(0단) 잠그고, 날짜가 올바른지 확인합니다.'
           ],
           pepsiNoQuick: [
@@ -104,21 +106,21 @@
           pepsiLume: 'Chromalight blue lume'
         },
         featX: {
-          pepsiBezel: ['Bidirectional', 'Turn the bezel to read a third time zone with the 24-hour GMT hand'],
+          pepsiBezel: ['Bidirectional · 24 clicks', 'Turn the bezel 1 click (15° = 1 hour) at a time to read a third time zone with the 24-hour GMT hand — counter-clockwise +1 h (ahead) · clockwise −1 h (earlier)'],
           pepsiBezelZero: ['Triangle = 24', 'The 12 o’clock triangle marks the home (reference) zone when aligned'],
           pepsiCrown0: ['CCW to unscrew · CW to screw down', 'Triplock screw-down — after use press toward the case and screw down clockwise'],
           pepsiWind: ['Position 1 · clockwise', 'Unscrew, then at position 1 turn slowly clockwise to wind the mainspring (at least 25 turns)'],
-          pepsiLocal: ['Position 2 · ±1h both ways', 'Only the local hour hand jumps in 1-hour steps — crossing midnight moves the date forward or back'],
+          pepsiLocal: ['Position 2 · ±1h both ways', 'Only the local hour hand jumps in 1-hour steps — crossing midnight moves the date forward or back. After setting the reference time, set the date and local time together at this position'],
           pepsiTime: ['Position 3 · stop-seconds', 'The 24-hour red hand, minute hand and local hour hand move together; the seconds hand stops'],
-          pepsiInit: ['Pos 1 → Pos 3 → Pos 2', 'Before first wear: wind → set reference time at position 3 → jump the local hour at position 2'],
+          pepsiInit: ['Pos 1 → Pos 3 → Pos 2', 'Before first wear: wind → set reference time at position 3 → set the date and local hour at position 2'],
           pepsiNoQuick: ['No quick-set date', 'The date is linked to the position 2 local-hour jump — there is no forbidden 21:00–01:00 date-setting window'],
           pepsiLume: ['Chromalight blue', 'Indices, hour, minute, second hand, GMT hand and the bezel 12 o’clock triangle glow blue']
         },
         caps: {
           pepsiBezel: [
             'Step 1: The 24-hour bezel turns freely in both directions. Keep the crown at position 0 (screwed down) and turn the bezel to the position where you want to read a third time zone.',
-            'Step 2: The 24-hour bezel completes one turn every 24 hours. The bezel numeral pointed to by the red 24-hour hand is your reference time zone. Turning the bezel clockwise by one hour makes the third time zone one hour ahead of the 12 o’clock triangle reference.',
-            'Step 3: For example, turn the bezel clockwise one hour and the 24-hour hand now reads one hour ahead — the time in a third city. Drag the bezel or use the bezel buttons to turn it 1 click (5°) at a time.'
+            'Step 2: The 24-hour bezel completes one turn every 24 hours in 24 clicks (1 click = 15° = 1 hour). The bezel numeral pointed to by the red 24-hour hand is your reference time zone. Turning the bezel counter-clockwise by one click (1 hour) makes the third time zone one hour ahead of the 12 o’clock triangle reference; turning it clockwise one click makes it one hour earlier.',
+            'Step 3: For example, turn the bezel counter-clockwise one click (15° = 1 hour) and the numeral under the 24-hour hand increases by one — one hour ahead in a third city. One click clockwise reads one hour earlier. Drag the bezel or use the bezel buttons to turn it 1 click (15°) at a time.'
           ],
           pepsiBezelZero: [
             'Step 1: Turn the bezel (both directions) until the 12 o’clock triangle (luminous insert) is back at the top — this is the reference (home zone) alignment.',
@@ -145,7 +147,7 @@
           pepsiInit: [
             'Step 1: Wind — at position 1, wind the mainspring by hand (clockwise, at least 25 turns).',
             'Step 2: Reference time — pull to position 3 and move the 24-hour hand, minute hand and local hour hand together to set the home reference time using the midnight date change.',
-            'Step 3: Local hour — push to position 2 and jump the local hour hand to the destination’s current time, then screw the crown down to position 0.',
+            'Step 3: Local hour · date — push to position 2 and jump the local hour hand ±1 hour to set both the date and the local time at your destination, then screw the crown down to position 0.',
             'Step 4: Finish — press the crown toward the case and screw it clockwise fully to position 0, then check the date is correct.'
           ],
           pepsiNoQuick: [
@@ -180,21 +182,21 @@
           pepsiLume: 'クロマライト ブルー夜光'
         },
         featX: {
-          pepsiBezel: ['両方向回転', 'ベゼルを回し、24時間GMT針が指す目盛りで第3タイムゾーンを読みます'],
+          pepsiBezel: ['両方向・24クリック', 'ベゼルを1クリック（15°＝1時間）ずつ回し、24時間GMT針が指す目盛りで第3タイムゾーンを読みます — 反時計＋1時間（進む）・時計回り−1時間（戻る）'],
           pepsiBezelZero: ['三角＝24', '12時の三角マークがホーム（基準タイムゾーン）の位置です'],
           pepsiCrown0: ['反時計で解除・時計回りでロック', 'トライロックのねじ込み式 — 使用後はケース側へ押しながら時計回りに締めます'],
           pepsiWind: ['1段・時計回り', 'ねじを緩め、1段で時計回りにゆっくり回してぜんまいを巻きます（最低25回）'],
-          pepsiLocal: ['2段・両方向±1時間', 'ローカル時針だけが1時間ずつジャンプ — 0時を越えると日付も前後に変わります'],
+          pepsiLocal: ['2段・両方向±1時間', 'ローカル時針だけが1時間ずつジャンプ — 0時を越えると日付も前後に変わります。基準時刻を合わせたあと、この段で日付と現地時刻を一緒に合わせます'],
           pepsiTime: ['3段・秒針停止', '24時間赤針・分針・ローカル時針が一緒に動き、秒針が止まります'],
-          pepsiInit: ['1段 → 3段 → 2段', '初めて装着する前に：手巻き → 3段で基準時刻 → 2段でローカル時針の順に合わせます'],
+          pepsiInit: ['1段 → 3段 → 2段', '初めて装着する前に：手巻き → 3段で基準時刻 → 2段で日付・ローカル時針の順に合わせます'],
           pepsiNoQuick: ['日付クイックセットなし', '日付は2段のローカル時針ジャンプに連動 — 21:00〜01:00のような日付調整禁止時間帯がありません'],
           pepsiLume: ['クロマライト ブルー', 'インデックス・時分秒針・GMT針・ベゼル12時の三角が青く光ります']
         },
         caps: {
           pepsiBezel: [
             'ステップ1：24時間ベゼルは両方向に自由に回ります。リューズは0段（ロック）のまま、ベゼルを回して第3タイムゾーンを読む位置に合わせます。',
-            'ステップ2：24時間ベゼルの目盛りは一周が24時間です。24時間赤針（2つのタイムゾーンを表示する針）が指すベゼルの数字が携帯している基準タイムゾーンです。ベゼルを時計回りに1時間回すと、12時の三角マーク基準で第3タイムゾーンが1時間進みます。',
-            'ステップ3：たとえばベゼルを時計回りに1時間（1時間刻み）回すと、24時間針が指す数字が1時間進み、第3の都市の時刻をそのまま読めます。ベゼルをドラッグするか、ベゼルボタンで1クリック（5°）ずつ回してみてください。'
+            'ステップ2：24時間ベゼルの目盛りは一周が24時間で、24クリック（1クリック15°＝1時間）です。24時間赤針（2つのタイムゾーンを表示する針）が指すベゼルの数字が携帯している基準タイムゾーンです。ベゼルを反時計回りに1クリック（1時間）回すと、12時の三角マーク基準で第3タイムゾーンが1時間進み、時計回りに1クリック回すと1時間戻ります。',
+            'ステップ3：たとえばベゼルを反時計回りに1クリック（15°＝1時間）回すと、24時間針が指す数字が1つ進み、第3の都市の時刻が1時間早くなったのをそのまま読めます。時計回りに1クリック回すと1時間戻ります。ベゼルをドラッグするか、ベゼルボタンで1クリック（15°）ずつ回してみてください。'
           ],
           pepsiBezelZero: [
             'ステップ1：ベゼルを両方向に回し、12時の三角マーク（夜光インサート）を真上に戻します — これが基準タイムゾーン（ホーム）の位置です。',
@@ -221,7 +223,7 @@
           pepsiInit: [
             'ステップ1：巻き上げ — まず1段で手巻きでぜんまいを巻きます（時計回り、最低25回転）。',
             'ステップ2：基準時刻 — 3段に引いて24時間針・分針・ローカル時針を一緒に動かし、0時の日付変化を基準にホームの基準時刻を合わせます。',
-            'ステップ3：ローカル時針 — 2段に戻し、ローカル時針をいまの場所の時刻へ±1時間ずつジャンプさせ、リューズを0段まで締めます。',
+            'ステップ3：ローカル時針・日付 — 2段に戻し、ローカル時針を±1時間ずつジャンプさせて旅行先の現地時刻と日付を一緒に合わせたら、リューズを0段まで締めます。',
             'ステップ4：仕上げ — リューズをケース側へ押しながら時計回りに最後まで（0段）締め、日付が正しいか確認します。'
           ],
           pepsiNoQuick: [
@@ -241,11 +243,11 @@
       sat: [
         { id: 'pepsiBezel', key: 'Bezel · 24h', steps: [
           { crown: 0, bezel: 0, lume: false, dur: 1700 },
-          { crown: 0, bezel: 3, lume: false, dur: 1900 },
-          { crown: 0, bezel: 9, lume: false, dur: 2100 }
+          { crown: 0, bezel: 1, lume: false, dur: 1900 },
+          { crown: 0, bezel: 3, lume: false, dur: 2100 }
         ] },
         { id: 'pepsiBezelZero', key: 'Triangle = 24', steps: [
-          { crown: 0, bezel: 18, lume: false, dur: 1800 },
+          { crown: 0, bezel: 6, lume: false, dur: 1800 },
           { crown: 0, bezel: 0, lume: false, dur: 1800 }
         ] }
       ],
@@ -291,7 +293,7 @@
       const CX = 530, CY = 690;
       const HOUR0 = 305.0, MIN0 = 61.5, SEC0 = 183.5, GMT0 = 151.0;
       const st = {
-        bezelClicks: 0,   // 72클릭 = 360° (1클릭 5° · 3클릭 = 1시간)
+        bezelClicks: 0,   // v77 MAN-01: 24클릭 = 360° (1클릭 15° = 1시간) — 클릭 + = 시계 방향
         crownPos: 0,      // 0 잠금 · 1 수동 감기 · 2 로컬 시침 점핑 · 3 기준 시각(초침 정지)
         localJump: 0,     // 로컬 시침 ±1시간 점핑 누적(시간)
         timeAddMin: 0,    // 기준 시각 보정(분)
@@ -302,7 +304,7 @@
         active: false
       };
       let els = {}, raf = 0, lastBeat = -1, dragReady = false;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null;
 
       function q(id) { return document.getElementById(id); }
@@ -317,7 +319,7 @@
         return hit;
       }
       function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
-      function mod72(n) { return ((Math.round(n) % 72) + 72) % 72; }
+      function mod24(n) { return ((Math.round(n) % 24) + 24) % 24; }
       function localClock(d) {
         const total = d.getHours() + st.localJump;
         const dayShift = Math.floor(total / 24);
@@ -326,7 +328,13 @@
         return { hh: hh, mm: d.getMinutes(), ss: d.getSeconds(), date: ld, dayShift: dayShift };
       }
       function fmtDate(d) { return L().dayFmt(d.getMonth() + 1, d.getDate()); }
-      function bzShiftHours() { return -st.bezelClicks * 5 / 15; }   /* 시계 방향 = 12시 기준 1시간 빨라짐 */
+      /* v77 MAN-01 · M01 · L01: 클릭 + = 시계 방향. 반시계 회전(-클릭) = +1시간(증가·빠름), 시계 방향 회전(+클릭) = -1시간(감소·이름).
+         부호 있는 오프셋(-12h~+12h)으로 정규화 — 반시계 1클릭(23)이 -23시간대가 아니라 +1h로 표시된다 */
+      function bzShiftHours() {
+        const c = mod24(st.bezelClicks);
+        if (c === 0) return 0;
+        return c <= 12 ? -c : 24 - c;
+      }
       function thirdZoneText() {
         if (!st.bezelClicks) return T('bezelZero');
         const d = nowDate();
@@ -420,7 +428,7 @@
         if (els.m) els.m.setAttribute('transform', `rotate(${(mAng - MIN0).toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${(sAng - SEC0).toFixed(2)} ${CX} ${CY})`);
         if (els.g) els.g.setAttribute('transform', `rotate(${(gAng - GMT0).toFixed(2)} ${CX} ${CY})`);
-        if (els.bezel) els.bezel.setAttribute('transform', `rotate(${st.bezelClicks * 5} ${CX} ${CY})`);
+        if (els.bezel) els.bezel.setAttribute('transform', `rotate(${st.bezelClicks * 15} ${CX} ${CY})`);
         if (els.date) {
           const txt = String(loc.date.getDate());
           if (els.date.textContent !== txt) {
@@ -459,10 +467,10 @@
       function startLoop() { stopLoop(); lastBeat = -1; raf = requestAnimationFrame(loop); }
       function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
-      /* ── 베젤: 양방향 72클릭(1클릭 5° · 3클릭 = 1시간) ── */
+      /* ── v77 MAN-01: 양방향 24클릭(1클릭 15° = 1시간 · 24클릭 = 360°) ── */
       function setBezel(clicks, silent) {
         const prev = st.bezelClicks;
-        st.bezelClicks = mod72(clicks);
+        st.bezelClicks = mod24(clicks);
         if (!silent && st.bezelClicks !== prev) clickFeedback();
         paint(); renderAdjust();
         return st.bezelClicks;
@@ -500,8 +508,8 @@
           if (d > 180) d -= 360; if (d < -180) d += 360;
           lastAng = a;
           acc += d;                       // 시계 방향 = 각도 증가 = 클릭 +
-          while (acc >= 5) { acc -= 5; bezelBy(1); }
-          while (acc <= -5) { acc += 5; bezelBy(-1); }
+          while (acc >= 15) { acc -= 15; bezelBy(1); }
+          while (acc <= -15) { acc += 15; bezelBy(-1); }
         });
         const end = () => { if (!dragging) return; dragging = false; acc = 0; try { if (pid != null && bez.releasePointerCapture) bez.releasePointerCapture(pid); } catch (err) {} pid = null; };
         bez.addEventListener('pointerup', end);
@@ -600,20 +608,23 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
         if (typeof stp.crown === 'number') setCrown(stp.crown, true);
-        if (typeof stp.bezel === 'number') st.bezelClicks = mod72(stp.bezel);
+        if (typeof stp.bezel === 'number') st.bezelClicks = mod24(stp.bezel);
         if (stp.localBy) st.localJump += stp.localBy;
         if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (stp.wind) st.windTurns += 1;
@@ -630,7 +641,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -638,20 +649,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -699,7 +710,7 @@
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;
@@ -727,11 +738,11 @@
       toastPepsi: '지금 착용 중인 롤렉스 GMT-Master II 126710BLRO 펩시입니다',
       msHintPepsi: '베젤 · 용두 0~3단',
       pepsiCatBezel: '베젤·GMT', pepsiCatSet: '용두·로컬·시각', pepsiCatLume: '야광',
-      ariaHotBezelPepsi: '베젤 (2시 방향): 짧게=24시간 베젤 1클릭, 길게=반대 방향 1클릭',
+      ariaHotBezelPepsi: '베젤 (2시 방향): 짧게=시계 방향 1클릭(15°·1시간 이름), 길게=반시계 방향 1클릭(1시간 빠름)',
       ariaHotCrownPepsi: '용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전',
       pepsiBezelCCW: '베젤 반시계', pepsiBezelCW: '베젤 시계',
       pepsiAdjBezel: '세 번째 시간대', pepsiAdjWaterV: '100m · 트리플록',
-      pepsiAdjNote: '베젤은 양방향 24시간 눈금입니다(1클릭 = 5°, 3클릭 = 1시간). 베젤을 시계 방향으로 돌리면 12시 삼각형 기준 세 번째 시간대가 1시간씩 빨라집니다. 용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기 · 2단 로컬 시침 ±1시간(양방향 · 날짜 연동) · 3단 기준 시각(초침 정지)에서 회전 버튼으로 조작합니다. 날짜 퀵셋이 없어 금지 시간대가 없습니다.',
+      pepsiAdjNote: '베젤은 양방향 24시간 눈금입니다(1클릭 = 15° = 1시간 · 24클릭 = 한 바퀴). 반시계 방향으로 돌리면 12시 삼각형 기준 세 번째 시간대가 1시간씩 빨라지고, 시계 방향으로 돌리면 1시간씩 이르러집니다. 용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기 · 2단 로컬 시침 ±1시간(양방향 · 날짜 연동) · 3단 기준 시각(초침 정지)에서 회전 버튼으로 조작합니다. 날짜 퀵셋이 없어 금지 시간대가 없습니다.',
       pepsiWarnTitle: '용두를 0단까지 꼭 잠그세요 (100m · 트리플록)',
       pepsiWarnBody: '100m(330ft) 방수는 트리플록 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다. 세라크롬 베젤은 충격에 약하니 단단한 곳에 부딪히지 않게 하세요.',
       pepsiChk1T: '용두 잠금 확인 (트리플록)', pepsiChk1D: '세척·입수 전에 용두가 0단으로 잠겨 있는지 확인',
@@ -753,11 +764,11 @@
       toastPepsi: 'Rolex GMT-Master II 126710BLRO “Pepsi” is the watch on your wrist now',
       msHintPepsi: 'Bezel · crown 0–3',
       pepsiCatBezel: 'Bezel · GMT', pepsiCatSet: 'Crown · Local · Time', pepsiCatLume: 'Lume',
-      ariaHotBezelPepsi: 'Bezel (2 o’clock side): short = 24-hour bezel 1 click, long = 1 click the other way',
+      ariaHotBezelPepsi: 'Bezel (2 o’clock side): short = 1 click clockwise (15°, −1 hour), long = 1 click counter-clockwise (+1 hour)',
       ariaHotCrownPepsi: 'Crown (3 o’clock): short = next position, long = turn crown counter-clockwise',
       pepsiBezelCCW: 'Bezel CCW', pepsiBezelCW: 'Bezel CW',
       pepsiAdjBezel: 'Third time zone', pepsiAdjWaterV: '100 m · Triplock',
-      pepsiAdjNote: 'The bezel is a bidirectional 24-hour scale (1 click = 5°, 3 clicks = 1 hour). Turning it clockwise makes the third time zone (read from the 12 o’clock triangle) one hour ahead per hour. Pick a crown position with the 0–3 buttons above: position 1 manual winding · position 2 local hour ±1 h both ways (date linked) · position 3 reference time (stop-seconds). There is no quick-set date, so there is no forbidden date-change window.',
+      pepsiAdjNote: 'The bezel is a bidirectional 24-hour scale (1 click = 15° = 1 hour · 24 clicks = one turn). Turning it counter-clockwise makes the third time zone (read from the 12 o’clock triangle) one hour ahead per click; turning it clockwise makes it one hour earlier. Pick a crown position with the 0–3 buttons above: position 1 manual winding · position 2 local hour ±1 h both ways (date linked) · position 3 reference time (stop-seconds). There is no quick-set date, so there is no forbidden date-change window.',
       pepsiWarnTitle: 'Always screw the crown fully to position 0 (100 m · Triplock)',
       pepsiWarnBody: '100 m (330 ft) water resistance is guaranteed only with the Triplock crown fully screwed down at position 0. Never unscrew the crown while wet or underwater. After contact with sea water, rinse with fresh water to remove salt and sand, and check the crown is screwed down before cleaning. The Cerachrom bezel is brittle — avoid hard knocks.',
       pepsiChk1T: 'Crown lock check (Triplock)', pepsiChk1D: 'Before cleaning or entering water, check the crown is screwed down to position 0',
@@ -779,11 +790,11 @@
       toastPepsi: '現在着用中のロレックス GMTマスターII 126710BLRO「ペプシ」です',
       msHintPepsi: 'ベゼル・リューズ 0〜3段',
       pepsiCatBezel: 'ベゼル・GMT', pepsiCatSet: 'リューズ・ローカル・時刻', pepsiCatLume: '夜光',
-      ariaHotBezelPepsi: 'ベゼル（2時側）：短押し＝24時間ベゼル1クリック、長押し＝逆方向に1クリック',
+      ariaHotBezelPepsi: 'ベゼル（2時側）：短押し＝時計回り1クリック（15°・1時間戻る）、長押し＝反時計回り1クリック（1時間進む）',
       ariaHotCrownPepsi: 'リューズ（3時）：短押し＝次の段、長押し＝リューズを反時計回りに回す',
       pepsiBezelCCW: 'ベゼル反時計', pepsiBezelCW: 'ベゼル時計回り',
       pepsiAdjBezel: '第3タイムゾーン', pepsiAdjWaterV: '100m・トライロック',
-      pepsiAdjNote: 'ベゼルは両方向の24時間目盛りです（1クリック＝5°、3クリック＝1時間）。時計回りに回すと、12時の三角マーク基準で第3タイムゾーンが1時間ずつ進みます。リューズは上の0〜3段ボタンで段を選び、1段手巻き・2段ローカル時針±1時間（両方向・日付連動）・3段基準時刻（秒針停止）で回転ボタンを使って操作します。日付クイックセットがないため、禁止時間帯はありません。',
+      pepsiAdjNote: 'ベゼルは両方向の24時間目盛りです（1クリック＝15°＝1時間・24クリックで一周）。反時計回りに回すと、12時の三角マーク基準で第3タイムゾーンが1時間ずつ進み、時計回りに回すと1時間ずつ戻ります。リューズは上の0〜3段ボタンで段を選び、1段手巻き・2段ローカル時針±1時間（両方向・日付連動）・3段基準時刻（秒針停止）で回転ボタンを使って操作します。日付クイックセットがないため、禁止時間帯はありません。',
       pepsiWarnTitle: 'リューズを0段まで必ず締めてください（100m・トライロック）',
       pepsiWarnBody: '100m（330ft）防水はトライロック リューズが0段に完全にねじ込まれているときだけ保証されます。濡れた状態や水中でリューズを緩めないでください。海水に触れた後は真水ですすいで塩・砂を洗い流し、洗浄前にはリューズが締まっているか確認します。セラクロム ベゼルは衝撃に弱いので硬いものにぶつけないでください。',
       pepsiChk1T: 'リューズのロック確認（トライロック）', pepsiChk1D: '洗浄・入水の前にリューズが0段にねじ込まれているか確認',

@@ -14,7 +14,7 @@
         heroStatus: '300M 방수 · 70시간',
         crown0: '용두 0단 · 잠금', crown1: '용두 1단 · 수동 감기', crown2: '용두 2단 · 날짜 조정', crown3: '용두 3단 · 시각 조정',
         crownS0: '0단 · 잠금', crownS1: '1단 · 수동 감기', crownS2: '2단 · 날짜 조정', crownS3: '3단 · 시각 조정',
-        dateDanger: '지금은 밤 9시~새벽 1시(21:00~01:00) 사이입니다 — 이 시간에 날짜를 바꾸면 날짜가 넘어가지 않을 수 있어요. 3단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 2단에서 날짜를 맞추세요.',
+        dateDanger: '지금은 밤 9시~새벽 1시(21:00~01:00) 사이입니다. 롤렉스 공식 매뉴얼(IMR-SUB-EN-20)에는 별도 날짜 금지 시간대가 없지만, 일반 기계식 권장 예방 차원에서 안내합니다 — 날짜 변경이 걸리면 날짜가 넘어가지 않을 수 있어 3단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 2단에서 날짜를 맞추세요.',
         elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 삼각형 정렬',
         soundOn: '소리 켜짐', soundOff: '소리 꺼짐',
         crown0Locked: '용두가 0단(잠금)입니다. 반시계 방향으로 풀어 1단에서 태엽을 감거나, 2·3단으로 뽑아 날짜·시각을 맞춥니다.',
@@ -83,7 +83,7 @@
         heroStatus: '300M · 70H',
         crown0: 'Crown 0 · Locked', crown1: 'Crown 1 · Manual winding', crown2: 'Crown 2 · Date setting', crown3: 'Crown 3 · Time setting',
         crownS0: '0 · Screwed down', crownS1: '1 · Manual winding', crownS2: '2 · Date setting', crownS3: '3 · Time setting',
-        dateDanger: 'It is between 9 p.m. and 1 a.m. (21:00–01:00) — setting the date now may stop the date from changing on the next day. Move the time to a safe hour at position 3 first, then set the date at position 2.',
+        dateDanger: 'It is between 9 p.m. and 1 a.m. (21:00–01:00). The official Rolex user guide (IMR-SUB-EN-20) names no date-change forbidden window; this is a general mechanical-watch precaution — to avoid any risk of the date not changing, move the time to a safe hour at position 3 first, then set the date at position 2.',
         elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · triangle at 12',
         soundOn: 'Sound ON', soundOff: 'Sound OFF',
         crown0Locked: 'The crown is at position 0 (screwed down). Unscrew it counter-clockwise to wind at position 1, or pull to positions 2 and 3 to set the date and time.',
@@ -152,7 +152,7 @@
         heroStatus: '300M防水 · 70時間',
         crown0: 'リューズ0段・ロック', crown1: 'リューズ1段・手巻き', crown2: 'リューズ2段・日付調整', crown3: 'リューズ3段・時刻調整',
         crownS0: '0段・ロック', crownS1: '1段・手巻き', crownS2: '2段・日付調整', crownS3: '3段・時刻調整',
-        dateDanger: '今は午後9時〜午前1時（21:00〜01:00）の間です — この時間に日付を変えると、翌日に日付が変わらないことがあります。3段で時刻を安全な時間帯に移してから、2段で日付を合わせてください。',
+        dateDanger: '今は午後9時〜午前1時（21:00〜01:00）の間です。ロレックスの公式マニュアル（IMR-SUB-EN-20）に日付変更の禁止時間帯の記載はありませんが、一般的な機械式時計の予防的な案内です — 日付が変わらないおそれがあるため、3段で時刻を安全な時間帯に移してから2段で日付を合わせてください。',
         elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時三角マーク一致',
         soundOn: 'サウンド オン', soundOff: 'サウンド オフ',
         crown0Locked: 'リューズは0段（ねじ込み）です。反時計回りに緩めて1段でゼンマイを巻くか、2・3段に引いて日付・時刻を合わせます。',
@@ -277,7 +277,7 @@
         active: false
       };
       let els = {}, raf = 0, lastBeat = -1, dragReady = false;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null;
 
       function q(id) { return document.getElementById(id); }
@@ -510,7 +510,7 @@
         } else if (st.crownPos === 2) {
           /* 2단: 시계 방향으로만 날짜가 바뀐다(반시계는 효과 없음) */
           if (dir > 0) {
-            /* v70 #1·#2: 날짜 변경 금지 시간대(21:00~01:00) — 규칙표(dateDanger) 공통 헴퍼가 wbConfirm 모달 */
+            /* v70 #1·#2 · v77 I-3: 날짜 변경 시 규칙표(dateDanger) 공통 헬퍼가 wbConfirm 모달 — 공식 매뉴얼엔 금지 시간대 없음(일반 기계식 예방 권장) */
             const applyDate = () => { st.dateAdd += 1; clickFeedback(); flashHot('crown'); paint(); renderAdjust(); };
             if (!dateChangeGuard('sub', nowDate().getHours(), T('dateDanger'), applyDate, () => { paint(); renderAdjust(); })) { flashHot('crown'); return; }
             st.dateAdd += 1;
@@ -582,14 +582,17 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -611,7 +614,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -619,20 +622,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -683,7 +686,7 @@
       /* v55 (#26): 숨겨진 탭에서는 rAF 루프·시연 타이머를 멈추고, 복귀 시 현재 시각 기준으로 1회 동기화 */
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;

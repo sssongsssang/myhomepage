@@ -1,10 +1,11 @@
-// Watch Box v76 — watches/markxx.js: IWC Pilot's Watch Mark XX (IW328201 · Cal. 32111) 전용 로직·데이터
+// Watch Box v77 — watches/markxx.js: IWC Pilot's Watch Mark XX (IW328201 · Cal. 32111) 전용 로직·데이터
 
     /* ══════════════════════════════════════════════════════════
        v76 — 12번 · IWC 파일럿 워치 마크 XX(Mark XX) IW328201 — PRO
        · 공식 스펙(Cal. 32111): 40mm × 10.8mm 스틸 · 10 bar(100m) · 120시간(5일) · 4 Hz(28,800 vph)
          급격한 기압 저하 방지 글래스 · 중앙 해킹 초침 · 12시 삼각형·3·6·9·12 인덱스·바늘 야광
        · 공식 용두 4단(스크류다운 · 매뉴얼 X/0/1/2 → 앱 0/1/2/3): 0 잠금 · 1 수동 감기(최대 120h)
+       · v77 M08: 1단 수동 감기 1바퀴 +6시간은 앱 교육용 추정치(120h÷약 20바퀴) — 공식 수치 아님
          · 2 날짜 퀵셋(시계 방향 · 21:00~03:00 금지) · 3 시각(초침 정지)
        ══════════════════════════════════════════════════════════ */
     const MARK_I18N = {
@@ -34,7 +35,7 @@
           markDate: ['2단 · 시계 방향', '시계 방향으로 날짜를 맞춥니다 (밤 9시~새벽 3시 21:00~03:00 금지)'],
           markTime: ['3단 · 초침 정지', '3단에서 초침이 멈춥니다 — 시계 방향으로 돌리면 시·분침이 앞으로 갑니다'],
           markInit: ['1단 → 3단 → 2단', '처음 착용 전: 수동 감기 → 3단 시각(자정 기준) → 2단 날짜 순서로 맞춥니다'],
-          markPower: ['120시간 (5일)', '완충하면 5일(120시간) — 1단 감기 1바퀴에 약 6시간씩 올라갑니다'],
+          markPower: ['120시간 (5일)', '완충하면 5일(120시간) — 1단 감기 1바퀴에 약 6시간씩 올라갑니다 (앱 교육용 추정치 · 공식 수치 아님)'],
           markBeat: ['8스텝 · 4 Hz', '초침이 1초에 8번 똑딱이며 흐릅니다 — 28,800회/시 · 21석 · 163부품'],
           markLume: ['12시 삼각형·인덱스·바늘', '12시 삼각형과 3·6·9·12 인덱스, 분눈금, 시·분침이 연두빛으로 빛납니다']
         },
@@ -44,7 +45,7 @@
             '2단계: 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다 — 10 bar(100m) 방수가 유효한 상태입니다.'
           ],
           markWind: [
-            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 10~20바퀴 천천히 돌려 태엽을 감습니다. 1바퀴에 약 6시간 분량이고, 최대 120시간(5일)까지 감깁니다. 반시계 방향으로는 감기지 않습니다.',
+            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 10~20바퀴 천천히 돌려 태엽을 감습니다. 이 앱에서는 1바퀴에 약 6시간(교육용 추정치)으로 계산하며, 최대 120시간(5일)까지 감깁니다. 반시계 방향으로는 감기지 않습니다.',
             '2단계: 파일럿 워치답게 파워리저브가 5일(120시간)로 길어 금요일에 벗어 두고 월요일에 다시 차도 멈추지 않습니다. 120시간을 넘지 않게 제한됩니다.'
           ],
           markDate: [
@@ -65,7 +66,7 @@
           ],
           markPower: [
             '1단계: 마크 XX의 Cal. 32111은 파워리저브가 120시간(5일)입니다. 다이얼에 파워리저브 바늘은 없고, 이 앱에서는 남은 양을 0~120시간으로 계산해 보여 줍니다.',
-            '2단계: 완전히 감으면 5일(120시간) 동안 멈추지 않습니다. 1단에서 시계 방향으로 1바퀴 감을 때마다 약 6시간씩 올라가며 120시간을 넘지 않습니다.'
+            '2단계: 완전히 감으면 5일(120시간) 동안 멈추지 않습니다. 1단에서 시계 방향으로 1바퀴 감을 때마다 약 6시간씩 올라가며 120시간을 넘지 않습니다. (1바퀴 6시간은 120시간을 약 20바퀴로 나눈 앱 교육용 추정치이며 공식 수치가 아닙니다.)'
           ],
           markBeat: [
             '1단계: Cal. 32111은 28,800회/시(4 Hz) 무브먼트입니다. 초침이 1초에 8번 똑딱이며 흐르는 것을 확인해 보세요.',
@@ -103,7 +104,7 @@
           markDate: ['Position 2 · clockwise', 'Turn clockwise to set the date (never 21:00–03:00)'],
           markTime: ['Position 3 · stop-seconds', 'The seconds hand stops at position 3 — turn clockwise to advance the hands'],
           markInit: ['Pos 1 → Pos 3 → Pos 2', 'Before first wear: wind → set the time at position 3 (midnight reference) → set the date at position 2'],
-          markPower: ['120 hours (5 days)', 'Fully wound it runs 5 days (120 hours) — each winding turn at position 1 adds about 6 hours'],
+          markPower: ['120 hours (5 days)', 'Fully wound it runs 5 days (120 hours) — each winding turn at position 1 adds about 6 hours (app educational estimate, not an official figure)'],
           markBeat: ['8 steps · 4 Hz', 'The seconds hand beats eight times a second — 28,800 vph · 21 jewels · 163 components'],
           markLume: ['12 triangle · indices · hands', 'The 12 o’clock triangle, 3·6·9·12 indices, minute track and hour/minute hands glow green-white']
         },
@@ -113,7 +114,7 @@
             'Step 2: When finished, press the crown gently toward the case and screw it clockwise fully home — 10 bar (100 m) water resistance is now active.'
           ],
           markWind: [
-            'Step 1: With the crown at position 1, turn it slowly clockwise 10–20 turns to wind the mainspring. Each turn adds about 6 hours, up to 120 hours (5 days). Turning counter-clockwise does not wind it.',
+            'Step 1: With the crown at position 1, turn it slowly clockwise 10–20 turns to wind the mainspring. This app estimates about 6 hours per turn (an educational estimate), up to 120 hours (5 days). Turning counter-clockwise does not wind it.',
             'Step 2: Like a true pilot’s watch the 5-day (120-hour) power reserve lets you take it off on Friday and put it back on Monday without stopping. It never exceeds 120 hours.'
           ],
           markDate: [
@@ -134,7 +135,7 @@
           ],
           markPower: [
             'Step 1: The Mark XX caliber 32111 has a 120-hour (5-day) power reserve. There is no power-reserve hand on the dial; this app calculates the remaining power on a 0–120 hour scale.',
-            'Step 2: Fully wound it runs 5 days (120 hours) without stopping. Each clockwise turn at position 1 adds about 6 hours, capped at 120 hours.'
+            'Step 2: Fully wound it runs 5 days (120 hours) without stopping. Each clockwise turn at position 1 adds about 6 hours, capped at 120 hours. (6 hours per turn is an app educational estimate from 120 h ÷ roughly 20 turns, not an official figure.)'
           ],
           markBeat: [
             'Step 1: Caliber 32111 beats at 28,800 vph (4 Hz). Watch the seconds hand beat eight times per second.',
@@ -172,7 +173,7 @@
           markDate: ['2段・時計回り', '時計回りに回して日付を合わせます（21:00〜03:00は禁止）'],
           markTime: ['3段・秒針停止', '3段で秒針が止まります — 時計回りで時・分針が進みます'],
           markInit: ['1段 → 3段 → 2段', '初めて装着する前に：手巻き → 3段で時刻（0時基準）→ 2段で日付の順に合わせます'],
-          markPower: ['120時間（5日）', '満巻きで5日（120時間）動きます — 1段の1回転で約6時間ずつ上がります'],
+          markPower: ['120時間（5日）', '満巻きで5日（120時間）動きます — 1段の1回転で約6時間ずつ上がります（アプリの教育用推定値・公式数値ではありません）'],
           markBeat: ['8ステップ・4 Hz', '秒針が1秒に8回刻みます — 28,800回/時・21石・163部品'],
           markLume: ['12時三角・インデックス・針', '12時の三角と3・6・9・12のインデックス、分目盛り、時・分針が緑白に光ります']
         },
@@ -182,7 +183,7 @@
             'ステップ2：操作後はケース側へ軽く押しながら時計回りに最後まで締めます — 10 bar（100m）防水が有効になります。'
           ],
           markWind: [
-            'ステップ1：リューズを緩めて1段のまま時計回りに10〜20回転ゆっくり回し、ぜんまいを巻きます。1回転で約6時間分、最大120時間（5日）まで巻けます。反時計回りでは巻けません。',
+            'ステップ1：リューズを緩めて1段のまま時計回りに10〜20回転ゆっくり回し、ぜんまいを巻きます。このアプリでは1回転で約6時間（教育用推定値）として計算し、最大120時間（5日）まで巻けます。反時計回りでは巻けません。',
             'ステップ2：パイロットウォッチらしくパワーリザーブは5日（120時間）あるので、金曜日に外して月曜日に再び着けても止まりません。120時間を超えません。'
           ],
           markDate: [
@@ -203,7 +204,7 @@
           ],
           markPower: [
             'ステップ1：マーク XX の Cal. 32111 はパワーリザーブ120時間（5日）です。文字盤にパワーリザーブ針はなく、このアプリでは残量を0〜120時間で計算して表示します。',
-            'ステップ2：満巻きで5日（120時間）止まらずに動きます。1段で時計回りに1回転巻くごとに約6時間上がり、120時間を超えません。'
+            'ステップ2：満巻きで5日（120時間）止まらずに動きます。1段で時計回りに1回転巻くごとに約6時間上がり、120時間を超えません。（1回転6時間は120時間を約20回転で割ったアプリの教育用推定値で、公式数値ではありません。）'
           ],
           markBeat: [
             'ステップ1：Cal. 32111 は28,800回/時（4 Hz）のムーブメントです。秒針が1秒に8回刻むのを確認してください。',
@@ -279,7 +280,7 @@
         active: false
       };
       let els = {}, raf = 0, lastBeat = -1;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null;
 
       function q(id) { return document.getElementById(id); }
@@ -430,6 +431,7 @@
         if (!st.active) return false;
         if (st.crownPos === 0) { toast(T('crown0Locked')); return false; }
         if (st.crownPos === 1) {
+          /* v77 M08: 1바퀴 +6h는 앱 교육용 추정치(120h ÷ 약 20바퀴) — 공식 수치 아님 */
           if (dir > 0) { st.windTurns += 1; st.powerHours = Math.min(MAX_H, st.powerHours + 6); } else { toast(T('noWind')); }
         } else if (st.crownPos === 2) {
           /* 2단: 시계 방향(dir>0)에서만 날짜 +1일, 21:00~03:00 금지 시간대는 공통 wbConfirm */
@@ -503,14 +505,17 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -518,7 +523,7 @@
         if (typeof stp.crown === 'number') setCrown(stp.crown, true);
         if (stp.dateBy) st.dateAdd += stp.dateBy;
         if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
-        if (stp.wind) { const n = (typeof stp.wind === 'number') ? stp.wind : 1; st.windTurns += n; st.powerHours = Math.min(MAX_H, st.powerHours + n * 6); }
+        if (stp.wind) { const n = (typeof stp.wind === 'number') ? stp.wind : 1; st.windTurns += n; st.powerHours = Math.min(MAX_H, st.powerHours + n * 6); }   /* v77 M08: 6h/바퀴 = 앱 교육용 추정치 */
         if (typeof stp.power === 'number') st.powerHours = Math.max(0, Math.min(MAX_H, stp.power));
         if (typeof stp.lume === 'boolean') syncLume(stp.lume);
         const stageEl = document.getElementById('markStage');
@@ -535,7 +540,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -543,20 +548,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -603,7 +608,7 @@
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;
@@ -634,7 +639,7 @@
       ariaHotCrownMark: '용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전',
       markAdjDate: '날짜', markAdjCrown: '용두', markAdjPowerL: '파워리저브',
       markAdjWaterL: '방수 / 유리', markAdjWaterV: '10 bar · 사파이어',
-      markAdjNote: '용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 10~20바퀴 · 최대 120시간, 반시계 무동작) · 2단 날짜 퀵셋(시계 방향, 밤 9시~새벽 3시 21:00~03:00 금지) · 3단 해킹 초침+시각 맞추기(시계 방향으로 시·분침 전진)에서 회전 버튼으로 조작합니다.',
+      markAdjNote: '용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 10~20바퀴 · 최대 120시간, 반시계 무동작) · 2단 날짜 퀵셋(시계 방향, 밤 9시~새벽 3시 21:00~03:00 금지) · 3단 해킹 초침+시각 맞추기(시계 방향으로 시·분침 전진)에서 회전 버튼으로 조작합니다. 1단 감기 1바퀴 약 6시간은 앱 교육용 추정치(공식 수치 아님)입니다.',
       markWarnTitle: '스크류다운 용두를 0단까지 꼭 잠그세요 (10 bar · 100m)',
       markWarnBody: '10 bar(100m) 방수는 스크류다운 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 조작하지 마세요. 볼록 사파이어 크리스털과 급격한 기압 저하 방지 글래스는 강한 충격·급격한 기압 변화를 피하고, 가죽 스트랩은 물·땀·화장품에 약하니 젖으면 통풍시켜 말리세요. 강한 자성(스마트폰·스피커 등)과 온천·사우나의 뜨거운 김, 화학용품은 피하고 정기 점검은 IWC 공식 서비스센터에서 받으세요.',
       markChk1T: '스크류다운 용두 0단 잠금 확인 (10 bar · 100m)', markChk1D: '입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인',
@@ -657,7 +662,7 @@
       ariaHotCrownMark: 'Crown (3 o’clock): short = next position, long = turn crown counter-clockwise',
       markAdjDate: 'Date', markAdjCrown: 'Crown', markAdjPowerL: 'Power reserve',
       markAdjWaterL: 'Water resistance / Glass', markAdjWaterV: '10 bar · sapphire',
-      markAdjNote: 'Pick a crown position with the 0–3 buttons above. Position 1 manual winding (clockwise · 10–20 turns · up to 120 h, counter-clockwise does nothing) · position 2 quick-set date (clockwise; never 21:00–03:00) · position 3 hacking seconds + time setting (clockwise advances the hands).',
+      markAdjNote: 'Pick a crown position with the 0–3 buttons above. Position 1 manual winding (clockwise · 10–20 turns · up to 120 h, counter-clockwise does nothing) · position 2 quick-set date (clockwise; never 21:00–03:00) · position 3 hacking seconds + time setting (clockwise advances the hands). About 6 h per winding turn is an app educational estimate, not an official figure.',
       markWarnTitle: 'Always screw the crown fully to position 0 (10 bar · 100 m)',
       markWarnBody: '10 bar (100 m) water resistance is guaranteed only with the screw-down crown fully locked at position 0. Never operate the crown while wet or underwater. Protect the convex sapphire crystal and glass secured against pressure drop from shocks and sudden pressure changes, and keep the leather strap away from water, sweat and cosmetics — let it dry in the air if wet. Avoid strong magnetism (phones, speakers), hot spa or sauna steam and chemicals, and have the watch serviced by an authorised IWC service centre.',
       markChk1T: 'Screw-down crown fully locked at 0 (10 bar · 100 m)', markChk1D: 'Before entering water or cleaning, check the crown is pressed in and screwed clockwise fully home',
@@ -680,7 +685,7 @@
       ariaHotCrownMark: 'リューズ（3時）：短押し＝次の段、長押し＝リューズを反時計回りに回す',
       markAdjDate: '日付', markAdjCrown: 'リューズ', markAdjPowerL: 'パワーリザーブ',
       markAdjWaterL: '防水・ガラス', markAdjWaterV: '10 bar・サファイア',
-      markAdjNote: 'リューズは上の0〜3段ボタンで段を選びます。1段手巻き（時計回り・10〜20回転・最大120時間、反時計回りは無効）・2段日付クイックセット（時計回り、21:00〜03:00は禁止）・3段ハッキング秒針＋時刻合わせ（時計回りで時・分針が進む）で回転ボタンを使って操作します。',
+      markAdjNote: 'リューズは上の0〜3段ボタンで段を選びます。1段手巻き（時計回り・10〜20回転・最大120時間、反時計回りは無効）・2段日付クイックセット（時計回り、21:00〜03:00は禁止）・3段ハッキング秒針＋時刻合わせ（時計回りで時・分針が進む）で回転ボタンを使って操作します。1回転あたり約6時間はアプリの教育用推定値（公式数値ではありません）です。',
       markWarnTitle: 'スクリューダウン リューズを0段まで必ず締めてください（10 bar・100m）',
       markWarnBody: '10 bar（100m）防水はスクリューダウン リューズが0段に完全に締まっているときだけ保証されます。濡れた状態や水中でリューズを操作しないでください。ドーム型サファイアクリスタルと耐気圧低下ガラスは強い衝撃や急激な気圧変化を避け、レザーストラップは水・汗・化粧品に弱いため濡れたら風通しの良い場所で乾かしてください。強い磁気（スマホ・スピーカーなど）、温泉・サウナの熱い蒸気、化学薬品を避け、定期点検はIWC正規サービスセンターで受けてください。',
       markChk1T: 'スクリューダウン リューズ0段ロック確認（10 bar・100m）', markChk1D: '入水・洗浄の前にリューズをケース側へ押しながら時計回りに最後まで締めたか確認',

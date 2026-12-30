@@ -10,7 +10,7 @@
         pillTIME: '시각 · 기본', pillALM: '알람 · 기본', pillTMR: '타이머 · 기본', pillSTW: '스톱워치 · 기본',
         setWord: '설정 중', basicWord: '기본',
         fieldNames: { TIME: ['초', '시', '분', '연', '월', '일'], ALM: ['시', '분', '월', '일'], TMR: ['시', '분', '초'] },
-        hintAlmHold: '알람 설정은 A 버튼을 길게(2초) 누르세요', hintTmrHold: '타이머 설정은 A 버튼을 길게(2초) 누르세요',
+        hintAlmHold: '알람 설정은 A 버튼을 길게(2초) 누르세요', hintTmrHold: '타이머 리셋은 정지 중에 A 버튼을 길게(2초) 누르세요',
         toastFlashOn: '알람 시 화면 깜빡이기 ON', toastFlashOff: '알람 시 화면 깜빡이기 OFF',
         toastAutoOn: '자동 반복 ON', toastAutoOff: '자동 반복 OFF',
         toastAlmNone: '알람 · 매시 정각 알림(시보) 모두 OFF', toastAlmBoth: '알람 + 매시 정각 알림(시보) ON', toastAlmOnly: '알람만 ON', toastSigOnly: '매시 정각 알림(시보)만 ON',
@@ -28,6 +28,7 @@
         logSetEnd: (m) => `${m} 설정 완료`,
         logEl: 'D 화면 조명(EL 백라이트) ON (2초)',
         logFlash: (on) => `알람 시 화면 깜빡이기 ${on ? 'ON' : 'OFF'}`,
+        logAuto: (on) => `자동 반복 ${on ? 'ON' : 'OFF'}`,
         logAlm: (t) => `알람·매시 정각 알림 상태 → ${t}`,
         logTime: (hhmm) => `시각 → ${hhmm}`,
         logD1224: (is24) => `12/24시간 → ${is24 ? '24시간' : '12시간'}`,
@@ -43,14 +44,14 @@
         featX: {
           dwTime: ['시각 모드', '현재 시각(시:분:초)과 요일(SU~SA), 월-일, 12/24시간 표시를 한눈에 보여 줍니다'],
           dwLight: ['D 버튼 · 2초', 'D(오른쪽 아래 LIGHT)를 누르면 화면 조명(EL 백라이트)이 켜져 액정 전체가 청록색으로 빛나고 약 2초 뒤에 서서히 꺼집니다'],
-          dwFlash: ['B 길게(2초)', 'B를 2초 이상 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 켜지고 LCD에 ✦ 아이콘이 표시됩니다. 알람·타이머 때 화면이 청록색으로 점멸합니다'],
+          dwFlash: ['B 길게(2초)', 'B를 2초 이상 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 켜지고 LCD에 ✦ 아이콘이 표시됩니다. 알람·타이머 때 화면이 청록색으로 점멸합니다. 꺼져 있으면 소리만 울리고, D 버튼 화면 조명은 언제든 작동합니다'],
           dwSetTime: ['A → C 이동 · B 변경', 'A를 눌러 설정에 들어가 C로 초→시→분→연→월→일을 옮기고 B로 값을 바꿉니다. 초가 30~59초일 때 B를 누르면 분이 1 올라가고 초는 00이 되며, 자정을 넘으면 날짜도 다음 날로 넘어갑니다'],
           dw1224: ['D 버튼 (설정 중)', '시각 설정 중에 D를 누를 때마다 12시간(PM 표시)과 24시간(24H 표시) 형식이 바뀝니다'],
           dwMode: ['C 버튼', 'C(왼쪽 아래 MODE)를 누를 때마다 알람(ALM) → 타이머(TMR) → 스톱워치(STW) → 시각(TIME) 순서로 바뀝니다'],
           dwAlmTone: ['B 버튼 (알람 모드)', 'B를 누를 때마다 알람+매시 정각 알림(시보) 둘 다 ON → 둘 다 OFF → 알람만 ON → 매시 정각 알림(시보)만 ON 순서로 바뀝니다'],
           dwAlmSet: ['A 길게(2초) → C 이동 · B 변경', '알람 모드에서 A를 길게 눌러 시→분→월→일 순서로 설정합니다. 월·일 조합으로 4가지가 됩니다: 매일(월 -- · 일 --), 특정일(월·일 지정), 1개월(월만 지정 · 일 --: 그 달 동안 매일), 매월(월 -- · 일만 지정: 매달 그 날)'],
-          dwTmrSet: ['A 길게 → C 이동 · B 변경 · D 자동 반복', '타이머 모드에서 A를 길게 눌러 시→분→초를 맞추고, D로 자동 반복을 켜고 끕니다. 0:00:00으로 맞추면 24시간 타이머가 됩니다'],
-          dwTmrRun: ['B 시작·정지 · A 리셋', 'B로 시작하고 다시 누르면 멈춥니다. 멈춘 상태에서 A를 누르면 처음 설정한 시간으로 돌아갑니다. 0이 되면 어느 모드에 있든 경보음이 울립니다'],
+          dwTmrSet: ['A → C 이동 · B 변경 · D 자동 반복', '타이머 모드에서 A를 짧게 눌러 시→분→초를 맞추고, D로 자동 반복을 켜고 끕니다. 0:00:00으로 맞추면 24시간 타이머가 됩니다'],
+          dwTmrRun: ['B 시작·정지 · A 길게(2초) 리셋', 'B로 시작하고 다시 누르면 멈춥니다. 멈춘 상태에서 A를 2초 이상 길게 누르면 처음 설정한 시간으로 돌아갑니다. 0이 되면 어느 모드에 있든 경보음이 최대 10초 울리고 아무 버튼이나 누르면 멈춥니다'],
           dwStw: ['B 시작·정지 · A 중간 기록(스플릿)/리셋', '1/100초까지 재고 60분이 지나면 시:분:초로 바뀝니다. 작동 중 A는 중간 기록(스플릿), 정지 중 A는 00\'00"00 리셋입니다. 최대 23:59:59까지 잽니다']
         },
         caps: {
@@ -64,11 +65,11 @@
           ],
           dwFlash: [
             '1단계: 시각 모드에서 B 버튼을 2초 이상 길게 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 켜지고 LCD 오른쪽에 ✦ 아이콘이 나타납니다.',
-            '2단계: 알람 시 화면도 깜빡이기(플래시 알림)가 켜진 상태에서 알람·타이머가 울리면 소리와 함께 액정이 청록색으로 점멸합니다(매시 정각 알림은 소리만 울립니다).',
+            '2단계: 알람 시 화면도 깜빡이기(플래시 알림)가 켜진 상태에서 알람·타이머가 울리면 소리와 함께 액정이 청록색으로 점멸합니다(매시 정각 알림은 소리만 울립니다). 꺼져 있으면 점멸하지 않고 소리만 울리며, D 버튼 화면 조명은 언제나 작동합니다.',
             '3단계: B 버튼을 다시 2초 이상 길게 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 꺼지고 ✦ 아이콘이 사라집니다.'
           ],
           dwSetTime: [
-            '1단계: 시각 모드에서 A 버튼을 누르면 설정에 들어가고 "초"가 깜빡입니다. 이때 초는 멈춥니다.',
+            '1단계: 시각 모드에서 A 버튼을 짧게 누르면 설정에 들어가고 "초"가 깜빡입니다. 이때 초는 멈춥니다.',
             '2단계: 초가 깜빡일 때 B를 누르면 초가 00으로 돌아갑니다. 30~59초 사이였다면 분이 1분 올라가고, 자정을 넘으면 날짜도 다음 날로 넘어갑니다.',
             '3단계: C를 눌러 "시"로 옮기면 시가 깜빡입니다. B를 누를 때마다 1씩 올라갑니다.',
             '4단계: C를 다시 누르면 "분"이 깜빡입니다. B로 분을 올립니다.',
@@ -100,19 +101,19 @@
             '3단계: C를 눌러 "분"으로 옮기고 B로 맞춥니다.',
             '4단계: C를 누르면 "월"이 깜빡입니다. B로 1~12월을 고르거나 "--"로 둡니다. 월을 정하고 일을 "--"로 두면 1개월 알람이 됩니다.',
             '5단계: C를 누르면 "일"이 깜빡입니다. B로 1~31일을 고르거나 "--"로 둡니다. 월을 "--"로 두고 일만 정하면 매월 알람이 됩니다.',
-            '6단계: A를 누르면 설정이 끝납니다. ① 매일(월 -- · 일 --) ② 특정일(월·일 지정) ③ 1개월(월만 지정 · 일 --: 그 달 동안 매일) ④ 매월(월 -- · 일만 지정: 매달 같은 날) 4가지로 알람이 울립니다.'
+            '6단계: A를 누르면 설정이 끝납니다. ① 매일(월 -- · 일 --) ② 특정일(월·일 지정) ③ 1개월(월만 지정 · 일 --: 그 달 동안 매일) ④ 매월(월 -- · 일만 지정: 매달 같은 날) 4가지로 알람이 울립니다. 알람은 최대 20초 울리고 아무 버튼이나 누르면 멈춥니다.'
           ],
           dwTmrSet: [
-            '1단계: 타이머 모드에서 A를 길게 누르면 설정에 들어가고 "시"가 깜빡입니다.',
+            '1단계: 타이머 모드에서 A를 짧게 누르면 설정에 들어가고 "시"가 깜빡입니다.',
             '2단계: C로 "분"·"초"를 옮기고 B로 값을 올립니다. 1초부터 24시간까지 맞출 수 있고, 시·분·초를 모두 0:00:00으로 두면 24시간 타이머가 됩니다.',
             '3단계: 설정 중에 D를 누르면 자동 반복이 켜지고 LCD 오른쪽 위에 AUTO가 표시됩니다. 한 번 더 누르면 꺼집니다.',
             '4단계: A를 누르면 설정이 끝나고 맞춘 시간이 표시됩니다.'
           ],
           dwTmrRun: [
             '1단계: 타이머 모드에서 B를 누르면 카운트다운이 시작됩니다. 1초마다 줄어드는 숫자를 볼 수 있습니다.',
-            '2단계: B를 다시 누르면 멈추고, 다시 누르면 이어서 계속됩니다. 멈춘 상태에서 A를 누르면 처음 설정한 시간으로 되돌아갑니다.',
-            '3단계: 0이 되면 어느 모드에 있든 전자 경보음이 울립니다. 알람 시 화면도 깜빡이기가 켜져 있으면 액정이 청록색으로 함께 점멸하고, 자동 반복이 켜져 있으면 처음 시간부터 다시 시작합니다.',
-            '4단계: 자동 반복이 꺼져 있을 때는 0에서 멈춥니다. A를 누르면 초기값으로 돌아가 다시 시작할 수 있습니다.'
+            '2단계: B를 다시 누르면 멈추고, 다시 누르면 이어서 계속됩니다. 멈춘 상태에서 A를 길게(2초) 누르면 처음 설정한 시간으로 되돌아갑니다.',
+            '3단계: 0이 되면 어느 모드에 있든 전자 경보음이 최대 10초 울립니다. 아무 버튼이나 누르면 멈춥니다. 알람 시 화면도 깜빡이기가 켜져 있으면 액정이 청록색으로 함께 점멸하고, 자동 반복이 켜져 있으면 예정된 종료 시각 기준으로 처음 시간부터 다시 시작합니다.',
+            '4단계: 자동 반복이 꺼져 있을 때는 0에서 멈춥니다. A를 길게(2초) 누르면 초기값으로 돌아가 다시 시작할 수 있습니다.'
           ],
           dwStw: [
             '1단계: 스톱워치 모드에서 B를 누르면 스톱워치가 시작되고 1/100초 숫자가 빠르게 올라갑니다. 60분이 지나면 시:분:초 형식으로 바뀝니다.',
@@ -130,7 +131,7 @@
         pillTIME: 'Time · Normal', pillALM: 'Alarm · Normal', pillTMR: 'Timer · Normal', pillSTW: 'Stopwatch · Normal',
         setWord: 'Setting', basicWord: 'Normal',
         fieldNames: { TIME: ['Seconds', 'Hour', 'Minutes', 'Year', 'Month', 'Day'], ALM: ['Hour', 'Minutes', 'Month', 'Day'], TMR: ['Hour', 'Minutes', 'Seconds'] },
-        hintAlmHold: 'Hold A (2 s) to set the alarm', hintTmrHold: 'Hold A (2 s) to set the timer',
+        hintAlmHold: 'Hold A (2 s) to set the alarm', hintTmrHold: 'To reset the timer, hold A (2 s) while it is stopped',
         toastFlashOn: 'Flash alert ON', toastFlashOff: 'Flash alert OFF',
         toastAutoOn: 'Auto-repeat ON', toastAutoOff: 'Auto-repeat OFF',
         toastAlmNone: 'Alarm · signal both OFF', toastAlmBoth: 'Alarm + signal ON', toastAlmOnly: 'Alarm only ON', toastSigOnly: 'Signal only ON',
@@ -148,6 +149,7 @@
         logSetEnd: (m) => `${m} setting done`,
         logEl: 'D EL backlight ON (2 s)',
         logFlash: (on) => `Flash alert ${on ? 'ON' : 'OFF'}`,
+        logAuto: (on) => `Auto-repeat ${on ? 'ON' : 'OFF'}`,
         logAlm: (t) => `Alarm · signal → ${t}`,
         logTime: (hhmm) => `Time → ${hhmm}`,
         logD1224: (is24) => `12/24-hour → ${is24 ? '24-hour' : '12-hour'}`,
@@ -163,14 +165,14 @@
         featX: {
           dwTime: ['Time mode', 'Shows the current time (H:MM:SS), day of week (SU–SA), month-day box and 12/24-hour indicator at a glance'],
           dwLight: ['D button · 2 s', 'Press D (LIGHT, lower right) and the whole LCD glows mint-cyan, fading out after about 2 seconds'],
-          dwFlash: ['B long (2 s)', 'Hold B for 2 s to turn on the flash alert — a ✦ icon appears on the LCD and the display flashes mint for alarms and the timer'],
+          dwFlash: ['B long (2 s)', 'Hold B for 2 s to turn on the flash alert — a ✦ icon appears on the LCD and the display flashes mint for alarms and the timer. When off, only the beeper sounds — the D button light works at any time'],
           dwSetTime: ['A → C moves · B changes', 'Press A to enter setting, C to move seconds→hour→minutes→year→month→day and B to change. Pressing B at 30–59 seconds resets seconds to 00 and adds one minute; crossing midnight rolls the date forward too'],
           dw1224: ['D button (in setting)', 'During time setting, each press of D toggles 12-hour (PM shown) and 24-hour (24H shown) formats'],
           dwMode: ['C button', 'Each press of C (MODE, lower left) cycles Alarm (ALM) → Timer (TMR) → Stopwatch (STW) → Time (TIME)'],
           dwAlmTone: ['B button (Alarm mode)', 'Each press of B cycles both alarm + signal ON → both OFF → alarm only ON → signal only ON'],
           dwAlmSet: ['A long (2 s) → C moves · B changes', 'In alarm mode hold A to set hour→minutes→month→day. The month/day combination gives four alarm types: daily (month --, day --), date (month+day set), 1-month (month set, day --: every day during that month), monthly (month --, day set: that day every month)'],
-          dwTmrSet: ['A long → C moves · B changes · D auto-repeat', 'In timer mode hold A to set hour→minutes→seconds; D turns auto-repeat on and off. Setting 0:00:00 gives a 24-hour timer'],
-          dwTmrRun: ['B start/stop · A reset', 'Press B to start and again to pause. While stopped, A resets to the start time. When it reaches zero the beeper sounds in any mode'],
+          dwTmrSet: ['A → C moves · B changes · D auto-repeat', 'In timer mode press A briefly to set hour→minutes→seconds; D turns auto-repeat on and off. Setting 0:00:00 gives a 24-hour timer'],
+          dwTmrRun: ['B start/stop · A long (2 s) reset', 'Press B to start and again to pause. While stopped, hold A for 2 seconds to reset to the start time. When it reaches zero the beeper sounds in any mode for up to 10 seconds; press any button to stop it'],
           dwStw: ['B start/stop · A split/reset', 'Measures to 1/100 sec; after 60 minutes it shows hours:minutes:seconds. While running A takes a split; while stopped A resets to 00\'00"00. Maximum 23:59:59']
         },
         caps: {
@@ -184,11 +186,11 @@
           ],
           dwFlash: [
             'Step 1: In time mode, hold B for 2 seconds to switch the flash alert on — a ✦ icon appears on the right of the LCD.',
-            'Step 2: With the flash alert on, the display flashes mint together with the beeper for alarms and the timer (the hourly signal only beeps).',
+            'Step 2: With the flash alert on, the display flashes mint together with the beeper for alarms and the timer (the hourly signal only beeps). When it is off, only the sound plays; the D button EL light always works.',
             'Step 3: Hold B for 2 seconds again to switch the flash alert off — the ✦ icon disappears.'
           ],
           dwSetTime: [
-            'Step 1: Press A in time mode to enter setting — "seconds" flashes and the seconds stop.',
+            'Step 1: Press A briefly in time mode to enter setting — "seconds" flashes and the seconds stop.',
             'Step 2: Press B while seconds flash to reset them to 00. If they were between 30 and 59, the minutes go up by one; crossing midnight also rolls the date forward.',
             'Step 3: Press C to move to "hour" — it flashes. Each press of B adds one hour.',
             'Step 4: Press C again to move to "minutes". Press B to raise the minutes.',
@@ -220,19 +222,19 @@
             'Step 3: Press C to move to "minutes" and set them with B.',
             'Step 4: Press C to reach "month" — choose 1–12 with B or "--". Month set with day "--" gives the 1-month alarm.',
             'Step 5: Press C for "day" — choose 1–31 with B or "--". Month "--" with a day set gives the monthly alarm.',
-            'Step 6: Press A to finish. The four alarm types are: daily (month --, day --), date (month+day set), 1-month (month set, day --: every day during that month) and monthly (month --, day set: that day every month).'
+            'Step 6: Press A to finish. The four alarm types are: daily (month --, day --), date (month+day set), 1-month (month set, day --: every day during that month) and monthly (month --, day set: that day every month). The alarm sounds for up to 20 seconds; press any button to stop it.'
           ],
           dwTmrSet: [
-            'Step 1: In timer mode hold A to enter setting — "hour" flashes.',
+            'Step 1: In timer mode press A briefly to enter setting — "hour" flashes.',
             'Step 2: Press C to move to minutes and seconds and B to raise the value (1 second to 24 hours). Setting hour, minutes and seconds all to 0:00:00 gives a 24-hour timer.',
             'Step 3: Press D while setting to switch auto-repeat on — AUTO appears at the top right of the LCD. Press again to switch it off.',
             'Step 4: Press A to finish; the set time is shown.'
           ],
           dwTmrRun: [
             'Step 1: In timer mode press B to start the countdown — the number counts down every second.',
-            'Step 2: Press B again to pause; press again to resume. While stopped, A resets to the start time.',
-            'Step 3: At zero the electronic beeper sounds in any mode. If the flash alert is on, the LCD flashes mint too; if auto-repeat is on, the timer restarts from the start time.',
-            'Step 4: With auto-repeat off the timer stops at zero. Press A to reset to the start time and go again.'
+            'Step 2: Press B again to pause; press again to resume. While stopped, hold A for 2 seconds to reset to the start time.',
+            'Step 3: At zero the electronic beeper sounds in any mode for up to 10 seconds — press any button to stop it. If the flash alert is on, the LCD flashes mint too; if auto-repeat is on, the timer restarts from the start time based on the scheduled end time.',
+            'Step 4: With auto-repeat off the timer stops at zero. Hold A for 2 seconds to reset to the start time and go again.'
           ],
           dwStw: [
             'Step 1: In stopwatch mode press B to start — the hundredths race up. After 60 minutes it switches to hours:minutes:seconds.',
@@ -250,7 +252,7 @@
         pillTIME: '時刻 · 通常', pillALM: 'アラーム · 通常', pillTMR: 'タイマー · 通常', pillSTW: 'ストップウォッチ · 通常',
         setWord: '設定中', basicWord: '通常',
         fieldNames: { TIME: ['秒', '時', '分', '年', '月', '日'], ALM: ['時', '分', '月', '日'], TMR: ['時', '分', '秒'] },
-        hintAlmHold: 'アラーム設定は A を長押し（2秒）してください', hintTmrHold: 'タイマー設定は A を長押し（2秒）してください',
+        hintAlmHold: 'アラーム設定は A を長押し（2秒）してください', hintTmrHold: 'タイマーのリセットは停止中に A を長押し（2秒）してください',
         toastFlashOn: 'フラッシュアラート ON', toastFlashOff: 'フラッシュアラート OFF',
         toastAutoOn: '自動リピート ON', toastAutoOff: '自動リピート OFF',
         toastAlmNone: 'アラーム・時報 ともに OFF', toastAlmBoth: 'アラーム＋時報 ON', toastAlmOnly: 'アラームのみ ON', toastSigOnly: '時報のみ ON',
@@ -268,6 +270,7 @@
         logSetEnd: (m) => `${m} 設定完了`,
         logEl: 'D EL バックライト ON（2秒）',
         logFlash: (on) => `フラッシュアラート ${on ? 'ON' : 'OFF'}`,
+        logAuto: (on) => `自動リピート ${on ? 'ON' : 'OFF'}`,
         logAlm: (t) => `アラーム・時報 → ${t}`,
         logTime: (hhmm) => `時刻 → ${hhmm}`,
         logD1224: (is24) => `12/24時間 → ${is24 ? '24時間' : '12時間'}`,
@@ -283,14 +286,14 @@
         featX: {
           dwTime: ['時刻モード', '現在時刻（時:分:秒）と曜日（SU〜SA）、月-日、12/24時間表示をひと目で表示します'],
           dwLight: ['D ボタン・2秒', 'D（右下 LIGHT）を押すと液晶全体が青緑色に光り、約2秒後にゆっくり消えます'],
-          dwFlash: ['B 長押し（2秒）', 'B を2秒以上押すとフラッシュアラートがオンになり、LCD に ✦ アイコンが出ます。アラーム・タイマー時に画面が青緑で点滅します'],
+          dwFlash: ['B 長押し（2秒）', 'B を2秒以上押すとフラッシュアラートがオンになり、LCD に ✦ アイコンが出ます。アラーム・タイマー時に画面が青緑で点滅します。オフなら音のみで、D ボタンのライトはいつでも点灯します'],
           dwSetTime: ['A → C 移動・B 変更', 'A で設定に入り、C で秒→時→分→年→月→日、B で値を変えます。秒が30〜59のとき B を押すと分が1つ上がり秒は00になります。日付が変わるときは日付も繰り上がります'],
           dw1224: ['D ボタン（設定中）', '時刻設定中に D を押すたびに12時間（PM表示）と24時間（24H表示）が切り替わります'],
           dwMode: ['C ボタン', 'C（左下 MODE）を押すたびにアラーム（ALM）→タイマー（TMR）→ストップウォッチ（STW）→時刻（TIME）の順に切り替わります'],
           dwAlmTone: ['B ボタン（アラームモード）', 'B を押すたびにアラーム＋時報 両方 ON → 両方 OFF → アラームのみ ON → 時報のみ ON と切り替わります'],
           dwAlmSet: ['A 長押し（2秒）→ C 移動・B 変更', 'アラームモードで A を長押しし、時→分→月→日の順に設定します。月・日の組み合わせで4種類になります：毎日（月 --・日 --）、日付指定（月・日）、1か月（月のみ・日 --：その月の間毎日）、毎月（月 --・日のみ：毎月その日）'],
-          dwTmrSet: ['A 長押し → C 移動・B 変更・D 自動リピート', 'タイマーモードで A を長押しし、時→分→秒を合わせます。D で自動リピートをオン・オフします。0:00:00 にすると24時間タイマーになります'],
-          dwTmrRun: ['B 開始・停止・A リセット', 'B で開始し、もう一度押すと停止します。停止中に A を押すと最初の時間に戻ります。0 になるとどのモードでも電子音が鳴ります'],
+          dwTmrSet: ['A → C 移動・B 変更・D 自動リピート', 'タイマーモードで A を短く押して時→分→秒を合わせます。D で自動リピートをオン・オフします。0:00:00 にすると24時間タイマーになります'],
+          dwTmrRun: ['B 開始・停止・A 長押し（2秒）リセット', 'B で開始し、もう一度押すと停止します。停止中に A を2秒以上長押しすると最初の時間に戻ります。0 になるとどのモードでも電子音が最大10秒鳴り、どのボタンを押しても止まります'],
           dwStw: ['B 開始・停止・A スプリット/リセット', '1/100秒まで計測し、60分を超えると時:分:秒に変わります。作動中 A はスプリット、停止中 A は 00\'00"00 リセットです。最大 23:59:59 まで計測できます']
         },
         caps: {
@@ -304,11 +307,11 @@
           ],
           dwFlash: [
             '1段階：時刻モードで B ボタンを2秒以上長押しするとフラッシュアラートがオンになり、LCD 右側に ✦ アイコンが現れます。',
-            '2段階：フラッシュアラートがオンのとき、アラーム・タイマーが鳴ると音とともに液晶が青緑色に点滅します（時報は音のみ）。',
+            '2段階：フラッシュアラートがオンのとき、アラーム・タイマーが鳴ると音とともに液晶が青緑色に点滅します（時報は音のみ）。オフなら点滅せず音のみで、D ボタンのライトはいつでも点灯します。',
             '3段階：B ボタンをもう一度2秒以上長押しするとフラッシュアラートがオフになり、✦ アイコンが消えます。'
           ],
           dwSetTime: [
-            '1段階：時刻モードで A ボタンを押すと設定に入り、「秒」が点滅します。この間、秒は止まります。',
+            '1段階：時刻モードで A ボタンを短く押すと設定に入り、「秒」が点滅します。この間、秒は止まります。',
             '2段階：秒が点滅しているとき B を押すと秒が00に戻ります。30〜59秒のときは分が1分上がり、日付が変わるときは日付も繰り上がります。',
             '3段階：C を押して「時」に移ると時が点滅します。B を押すたびに1ずつ上がります。',
             '4段階：C をもう一度押すと「分」が点滅します。B で分を上げます。',
@@ -340,19 +343,19 @@
             '3段階：C を押して「分」に移り、B で合わせます。',
             '4段階：C を押すと「月」が点滅します。B で1〜12月を選ぶか "--" にします。月を決めて日を "--" にすると1か月アラームです。',
             '5段階：C を押すと「日」が点滅します。B で1〜31日を選ぶか "--" にします。月を "--" にして日だけ決めると毎月アラームです。',
-            '6段階：A を押すと設定が終わります。① 毎日（月 --・日 --）② 日付指定（月・日）③ 1か月（月のみ・日 --：その月の間毎日）④ 毎月（月 --・日のみ：毎月同じ日）の4種類で鳴ります。'
+            '6段階：A を押すと設定が終わります。① 毎日（月 --・日 --）② 日付指定（月・日）③ 1か月（月のみ・日 --：その月の間毎日）④ 毎月（月 --・日のみ：毎月同じ日）の4種類で鳴ります。アラームは最大20秒鳴り、どのボタンを押しても止まります。'
           ],
           dwTmrSet: [
-            '1段階：タイマーモードで A を長押しすると設定に入り、「時」が点滅します。',
+            '1段階：タイマーモードで A を短く押すと設定に入り、「時」が点滅します。',
             '2段階：C で「分」・「秒」に移り、B で値を上げます。1秒から24時間まで合わせられ、時・分・秒をすべて 0:00:00 にすると24時間タイマーになります。',
             '3段階：設定中に D を押すと自動リピートがオンになり、LCD 右上に AUTO と表示されます。もう一度押すとオフになります。',
             '4段階：A を押すと設定が終わり、合わせた時間が表示されます。'
           ],
           dwTmrRun: [
             '1段階：タイマーモードで B を押すとカウントダウンが始まります。1秒ごとに減る数字が見えます。',
-            '2段階：B をもう一度押すと止まり、もう一度押すと続きから再開します。停止中に A を押すと最初の時間に戻ります。',
-            '3段階：0 になるとどのモードでも電子音が鳴ります。フラッシュアラートがオンなら液晶も青緑色に点滅し、自動リピートがオンなら最初の時間から再び始まります。',
-            '4段階：自動リピートがオフのときは 0 で止まります。A を押すと初期値に戻り、また開始できます。'
+            '2段階：B をもう一度押すと止まり、もう一度押すと続きから再開します。停止中に A を2秒以上長押しすると最初の時間に戻ります。',
+            '3段階：0 になるとどのモードでも電子音が最大10秒鳴ります。どのボタンを押しても止まります。フラッシュアラートがオンなら液晶も青緑色に点滅し、自動リピートがオンなら予定された終了時刻を基準に最初の時間から再び始まります。',
+            '4段階：自動リピートがオフのときは 0 で止まります。A を長押し（2秒）すると初期値に戻り、また開始できます。'
           ],
           dwStw: [
             '1段階：ストップウォッチモードで B を押すとストップウォッチが始まり、1/100秒の数字が速く進みます。60分を超えると時:分:秒表示に変わります。',
@@ -454,12 +457,13 @@
         tmrH: 0, tmrM: 1, tmrS: 0, tmrAuto: false, tmrInitMs: 60000, tmrLeftMs: 60000, tmrRunning: false, tmrEndAt: 0, tmrZero: false,
         stwRunning: false, stwStartAt: 0, stwAccMs: 0, stwSplit: false, stwSplitMs: 0, stwMax: false,
         lume: false, sound: true, hot: null,
-        alarmFiredKey: '', sigFiredKey: ''
+        alarmFiredKey: '', sigFiredKey: '', lastToneCheckMs: null,
+        alarmSounding: false, alarmStopAt: 0, alarmKind: ''
       };
       let els = {}, raf = 0, lcdBuilt = false;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let hotTimer = 0, elTimer = 0, flashTimer = 0, manualMode = false, mLogLines = [], audioCtx = null;
-      let alarmTimers = [], alarmNodes = [];
+      let alarmTimers = [], alarmNodes = [], alarmCycleTimer = 0;
       let selElsPrev = [];
 
       function q(id) { return document.getElementById(id); }
@@ -593,7 +597,9 @@
         return { y: d.getFullYear(), mo: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds(), wd: d.getDay() };
       }
       function tmrLeft(now) { return st.tmrRunning ? Math.max(0, st.tmrEndAt - now) : Math.max(0, st.tmrLeftMs); }
-      function stwRawElapsed(now) { return st.stwSplit ? st.stwSplitMs : (st.stwAccMs + (st.stwRunning ? now - st.stwStartAt : 0)); }
+      /* v77 H01: 실제 경과 시간(상한 판정·스플릿 기록용)과 LCD 표시 시간(스플릿 중 고정)을 분리 */
+      function stwActualElapsed(now) { return st.stwAccMs + (st.stwRunning ? now - st.stwStartAt : 0); }
+      function stwRawElapsed(now) { return st.stwSplit ? st.stwSplitMs : stwActualElapsed(now); }
       function stwElapsed(now) { return Math.min(STW_MAX_MS, stwRawElapsed(now)); }
       function rollSetDate(v) {
         /* v74 H01: 초 리셋이 분·시를 넘겨 자정을 넘길 때 날짜(월말·연말·윤년)까지 이월 */
@@ -605,6 +611,13 @@
         const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), c = Math.floor((ms % 1000) / 10);
         return `${p2(m)}'${p2(s)}"${p2(c)}`;
       }
+      /* v77 M03: 60분 이상은 실제 LCD 표시처럼 시:분:초(HH:MM:SS) — 타이머는 HH:MM:SS / MM:SS, 스톱워치는 HH:MM:SS / MM'SS"CC */
+      function fmtHms(ms) {
+        const tot = Math.floor(ms / 1000), h = Math.floor(tot / 3600), mi = Math.floor((tot % 3600) / 60), s = tot % 60;
+        return `${pad2(h)}:${pad2(mi)}:${pad2(s)}`;
+      }
+      function fmtTmrLog(ms) { return ms >= 3600000 ? fmtHms(ms) : `${pad2(Math.floor(ms / 60000))}:${pad2(Math.floor((ms % 60000) / 1000))}`; }
+      function fmtStwLog(ms) { return ms >= 3600000 ? fmtHms(ms) : fmtStw(ms); }
 
       function applyBlink(key) {
         selElsPrev.forEach((el) => el.classList.remove('dw-sel'));
@@ -709,10 +722,21 @@
         checkTones(now);
       }
 
+      /* v77 H02: 정확히 0초 순간에만 발동하던 알람·시보를 '이전 검사 시각 < 대상 시각 <= 현재 시각' 구간 검사로 바꿔
+         절전·백그라운드 등으로 paint가 건너뛰어도 누락되지 않게 한다. 같은 분/시 key로 중복 발동 방지. */
       function checkTones(now) {
-        const d = new Date(now + st.clockOffsetMs);
-        if (st.mode !== 'ALM' || st.setting === null) {
-          if (st.almOn && d.getSeconds() === 0) {
+        const off = st.clockOffsetMs;
+        const prevRaw = st.lastToneCheckMs;
+        st.lastToneCheckMs = now;
+        let prev = (typeof prevRaw === 'number' && now > prevRaw && now - prevRaw <= 86400000) ? prevRaw : now - 1000;
+        const appPrev = prev + off, appNow = now + off;
+        let t = Math.floor(appPrev / 60000) * 60000;
+        if (t <= appPrev) t += 60000;
+        let alarmHit = '', sigHit = '', guard = 0;
+        while (t <= appNow && guard < 1500) {
+          guard += 1;
+          const d = new Date(t);
+          if ((st.mode !== 'ALM' || st.setting === null) && st.almOn) {
             const mo = d.getMonth() + 1, dy = d.getDate();
             let match = true;
             if (st.almMonth && st.almDay) match = (mo === st.almMonth && dy === st.almDay);
@@ -720,23 +744,31 @@
             else if (st.almDay) match = (dy === st.almDay);
             if (match && d.getHours() === st.almH && d.getMinutes() === st.almM) {
               const key = `${d.getFullYear()}-${mo}-${dy} ${d.getHours()}:${d.getMinutes()}`;
-              if (st.alarmFiredKey !== key) { st.alarmFiredKey = key; alarmTone('alarm'); flashLcd(1800); }
+              if (st.alarmFiredKey !== key) alarmHit = key;
             }
           }
+          if (st.sigOn && d.getMinutes() === 0) {
+            const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()} ${d.getHours()}`;
+            if (st.sigFiredKey !== key) sigHit = key;
+          }
+          t += 60000;
         }
-        if (st.sigOn && d.getMinutes() === 0 && d.getSeconds() === 0) {
-          const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()} ${d.getHours()}`;
-          if (st.sigFiredKey !== key) { st.sigFiredKey = key; alarmTone('sig'); }
-        }
-        /* v74 M06: 타이머는 어느 모드에 있든 0초가 되면 알림(전자음 + 청록 플래시, 자동 반복 포함) */
+        if (alarmHit) { st.alarmFiredKey = alarmHit; alarmTone('alarm'); flashLcd(1800); }
+        if (sigHit) { st.sigFiredKey = sigHit; alarmTone('sig'); flashLcd(2000); }   /* v77 I-6: 공식 qw3229 — 플래시 알림 ON이면 시보(매시 정각 알림)에도 백라이트 점멸 */
+        /* v74 M06 · v77 M04: 타이머는 어느 모드에 있든 0초가 되면 알림 — 자동 반복은 실제 검사 시각이 아니라 예정된 종료 시각 기준으로 다음 주기 계산 */
         if (st.tmrRunning && st.tmrEndAt - now <= 0) {
+          const endedAt = st.tmrEndAt;
           st.tmrRunning = false; st.tmrLeftMs = 0; st.tmrZero = true;
           alarmTone('timer'); flashLcd(2000);
-          if (st.tmrAuto) { st.tmrLeftMs = st.tmrInitMs; st.tmrRunning = true; st.tmrEndAt = now + st.tmrInitMs; st.tmrZero = false; }
+          if (st.tmrAuto && st.tmrInitMs > 0) {
+            let next = endedAt + st.tmrInitMs, cycles = 0;
+            while (next <= now && cycles < 100000) { next += st.tmrInitMs; cycles += 1; }
+            st.tmrEndAt = next; st.tmrLeftMs = Math.max(0, next - now); st.tmrRunning = true; st.tmrZero = false;
+          }
         }
-        /* v74 M07: 스톱워치 23:59:59 상한 도달 시 자동 정지 + 안내 */
-        if (st.stwRunning && stwRawElapsed(now) >= STW_MAX_MS) {
-          st.stwAccMs = STW_MAX_MS; st.stwRunning = false; st.stwMax = true;
+        /* v74 M07 · v77 H01: 스톱워치는 LCD에 표시 중인 스플릿 값이 아니라 실제 경과 시간으로 23:59:59 상한 판정 */
+        if (st.stwRunning && stwActualElapsed(now) >= STW_MAX_MS) {
+          st.stwAccMs = STW_MAX_MS; st.stwRunning = false; st.stwMax = true; st.stwSplit = false; st.stwSplitMs = 0;
           toast(T('toastStwMax'));
           if (manualMode) manualLog(() => T('logStwMax'));
         }
@@ -771,6 +803,8 @@
       }
       /* v74 M03: 예약된 알람 타이머와 오디오 노드를 모두 취소·정지 — 스피커 OFF 순간 즉시 무음 */
       function stopAlarmSound() {
+        st.alarmSounding = false; st.alarmStopAt = 0; st.alarmKind = '';
+        clearTimeout(alarmCycleTimer); alarmCycleTimer = 0;
         if (alarmTimers.length) { alarmTimers.forEach((id) => clearTimeout(id)); alarmTimers = []; }
         if (alarmNodes.length) {
           alarmNodes.forEach((n) => { try { n.o.stop(0); } catch (e) {} try { n.o.disconnect(); n.g.disconnect(); } catch (e) {} });
@@ -780,24 +814,46 @@
       function alarmTone(kind) {
         if (soundOn === false) return;
         stopAlarmSound();
+        /* v77 MAN-07: 공식 3229 매뉴얼 — 알람은 최대 20초, 타이머 경보는 최대 10초, 아무 버튼이나 누르면 중단 */
+        const maxMs = kind === 'timer' ? 10000 : (kind === 'sig' ? 2000 : 20000);
         const bursts = [];
         if (kind === 'sig') { bursts.push([0, 3200, 0.06, 0.05], [0.12, 3200, 0.06, 0.05]); }
         else { for (let i = 0; i < 6; i++) { bursts.push([i * 0.24, 2400, 0.12, 0.06], [i * 0.24 + 0.12, 3600, 0.1, 0.05]); } }
-        bursts.forEach(([at, f, d, g]) => {
-          if (at === 0) { toneBurst(f, 0, d, g, true); return; }
-          const tid = setTimeout(() => {
-            alarmTimers = alarmTimers.filter((id) => id !== tid);
-            if (soundOn !== false) toneBurst(f, 0, d, g, true);
-          }, at * 1000);
-          alarmTimers.push(tid);
-        });
+        const cycleMs = kind === 'sig' ? 300 : 1440;
+        st.alarmSounding = true; st.alarmKind = kind; st.alarmStopAt = Date.now() + maxMs;
+        let cycle = 0;
+        const runCycle = () => {
+          if (!st.alarmSounding) return;
+          if (Date.now() >= st.alarmStopAt) { stopAlarmSound(); return; }
+          const base = cycle * cycleMs;
+          bursts.forEach(([at, f, d, g]) => {
+            const dt = base + at * 1000;
+            if (dt >= maxMs) return;
+            if (dt === 0) { toneBurst(f, 0, d, g, true); return; }
+            const tid = setTimeout(() => {
+              alarmTimers = alarmTimers.filter((id) => id !== tid);
+              if (soundOn === false || !st.alarmSounding) return;
+              if (Date.now() >= st.alarmStopAt) { stopAlarmSound(); return; }
+              toneBurst(f, 0, d, g, true);
+            }, dt);
+            alarmTimers.push(tid);
+          });
+          cycle += 1;
+          if (cycle * cycleMs < maxMs) {
+            alarmCycleTimer = setTimeout(runCycle, cycleMs);
+            alarmTimers.push(alarmCycleTimer);
+          }
+        };
+        runCycle();
+        const endTid = setTimeout(() => { if (st.alarmSounding) stopAlarmSound(); }, maxMs);
+        alarmTimers.push(endTid);
       }
 
       function flashLcd(ms) {
         const stg = q('dwStage'), lcd = q('dwLcd');
         if (!stg || !lcd) return;
         clearTimeout(flashTimer);
-        if (!st.flashOn) return; /* 플래시 알림 OFF면 LCD 점멸 없음 */
+        if (!st.flashOn) return; /* v77 MAN-05: 플래시 알림 OFF면 LCD 점멸 없음 — D 버튼 EL 조명(lightEL)은 별개로 항상 작동 */
         lcd.classList.add('lcd-flash');
         flashTimer = setTimeout(() => { lcd.classList.remove('lcd-flash'); }, ms || 1800);
       }
@@ -896,6 +952,7 @@
       }
       function pickMode(mode) {
         if (!st.active || ['TIME', 'ALM', 'TMR', 'STW'].indexOf(mode) === -1) return;
+        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07 */
         if (st.mode === mode && st.setting === null) return;
         st.setting = null; st.set = null; st.mode = mode;
         clickFeedback();   /* v74 M01: 모드 버튼도 클릭음 1회만 */
@@ -906,6 +963,7 @@
       /* ── 버튼 4개 동작 ── */
       function press(key, opts) {
         if (!st.active) return;
+        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 */
         const silent = !!(opts && opts.silent);   /* v74 M02: pressLong 내부 호출은 효과음 중복 금지 */
         if (!silent) clickFeedback();
         flashHot(key);
@@ -916,10 +974,11 @@
           else if (m === 'TIME') { enterSetting(); if (manualMode) { const fm = st.mode, fi = st.setting; manualLog(() => T('logSetting')(T('mode' + fm), L().fieldNames[fm][fi])); } }
           else if (m === 'ALM') { toast(T('hintAlmHold')); }
           else if (m === 'TMR') {
-            if (!st.tmrRunning) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; toast(T('toastTmrReset')); if (manualMode) manualLog(() => T('logTmrReset')); }
+            /* v77 MAN-10: 공식 3229 매뉴얼 — 타이머 설정은 A 짧게 누르기 (정지 중 긴 누름은 초기값 리셋) */
+            enterSetting(); if (manualMode) { const fm = st.mode, fi = st.setting; manualLog(() => T('logSetting')(T('mode' + fm), L().fieldNames[fm][fi])); }
           } else if (m === 'STW') {
             if (st.stwRunning) {
-              if (!st.stwSplit) { st.stwSplitMs = st.stwAccMs + (Date.now() - st.stwStartAt); st.stwSplit = true; if (manualMode) { const sm = st.stwSplitMs; manualLog(() => T('logStwSplit')(fmtStw(sm))); } }
+              if (!st.stwSplit) { st.stwSplitMs = stwActualElapsed(Date.now()); st.stwSplit = true; if (manualMode) { const sm = st.stwSplitMs; manualLog(() => T('logStwSplit')(fmtStwLog(sm))); } }
               else { st.stwSplit = false; if (manualMode) manualLog(() => T('logSplitOff')); }
             } else if (st.stwSplit) {
               /* v74 M09: 중간 기록(스플릿)을 보여 준 채 정지한 뒤 첫 A — 해제만 하고 최종 기록 표시 */
@@ -941,10 +1000,10 @@
             toast(T(tk));
             if (manualMode) manualLog(() => T('logAlm')(T(tk)));
           } else if (m === 'TMR') {
-            if (st.tmrRunning) { st.tmrLeftMs = Math.max(0, st.tmrEndAt - Date.now()); st.tmrRunning = false; if (manualMode) { const tx = fmtStw(st.tmrLeftMs); manualLog(() => T('logTmrStop')(tx)); } }
+            if (st.tmrRunning) { st.tmrLeftMs = Math.max(0, st.tmrEndAt - Date.now()); st.tmrRunning = false; if (manualMode) { const tx = fmtTmrLog(st.tmrLeftMs); manualLog(() => T('logTmrStop')(tx)); } }
             else { if (st.tmrLeftMs <= 0) st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; st.tmrEndAt = Date.now() + st.tmrLeftMs; st.tmrRunning = true; if (manualMode) manualLog(() => T('logTmrRun')); }
           } else if (m === 'STW') {
-            if (st.stwRunning) { st.stwAccMs = Math.min(STW_MAX_MS, st.stwAccMs + (Date.now() - st.stwStartAt)); st.stwRunning = false; if (manualMode) { const tx = fmtStw(st.stwAccMs); manualLog(() => T('logStwStop')(tx)); } }
+            if (st.stwRunning) { st.stwAccMs = Math.min(STW_MAX_MS, stwActualElapsed(Date.now())); st.stwRunning = false; if (manualMode) { const tx = fmtStwLog(st.stwAccMs); manualLog(() => T('logStwStop')(tx)); } }
             else if (st.stwMax) { toast(T('toastStwMax')); }
             else { st.stwStartAt = Date.now(); st.stwRunning = true; st.stwSplit = false; if (manualMode) manualLog(() => T('logStwStart')); }
           }
@@ -953,8 +1012,10 @@
           else { nextMode(); if (manualMode) { const nm = st.mode; manualLog(() => T('logMode')(T('mode' + nm))); } }
         } else if (key === 'D') {
           if (inSet) {
-            if (m === 'TIME' || m === 'ALM') { st.is24 = !st.is24; toast(T('logD1224')(st.is24)); if (manualMode) { const v24 = st.is24; manualLog(() => T('logD1224')(v24)); } }
-            else if (m === 'TMR') { st.tmrAuto = !st.tmrAuto; toast(st.tmrAuto ? T('toastAutoOn') : T('toastAutoOff')); if (manualMode) { const on = st.tmrAuto; manualLog(() => T('logPress')('D', false, T('autoWord') + ' ' + (on ? 'ON' : 'OFF'))); } }
+            if (m === 'TIME') { st.is24 = !st.is24; toast(T('logD1224')(st.is24)); if (manualMode) { const v24 = st.is24; manualLog(() => T('logD1224')(v24)); } }
+            /* v77 M06/MAN-06: 공식 3229 — ALM 설정 중 D는 12/24를 바꾸지 않는다(조명만). 12/24는 TIME 설정만 따르고 알람 표시 형식도 그것을 따른다 */
+            else if (m === 'ALM') { lightEL(2000); if (manualMode) manualLog(() => T('logEl')); }
+            else if (m === 'TMR') { st.tmrAuto = !st.tmrAuto; toast(st.tmrAuto ? T('toastAutoOn') : T('toastAutoOff')); if (manualMode) { const on = st.tmrAuto; manualLog(() => T('logAuto')(on)); } }
             else { lightEL(2000); if (manualMode) manualLog(() => T('logEl')); }
           } else { lightEL(2000); if (manualMode) manualLog(() => T('logEl')); }
         }
@@ -962,14 +1023,19 @@
       }
       function pressLong(key) {
         if (!st.active) return;
+        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 */
         clickFeedback();
         flashHot(key);
         const inSet = st.setting !== null;
         const m = st.mode;
         if (key === 'A') {
           if (inSet) { const fm = m; exitSetting(); if (manualMode) manualLog(() => T('logSetEnd')(T('mode' + fm))); }
-          else if (m === 'ALM' || m === 'TMR') { enterSetting(); if (manualMode) { const fm = st.mode, fi = st.setting; manualLog(() => T('logSetting')(T('mode' + fm), L().fieldNames[fm][fi])); } }
-          else if (m === 'TIME') { enterSetting(); if (manualMode) { const fm = st.mode, fi = st.setting; manualLog(() => T('logSetting')(T('mode' + fm), L().fieldNames[fm][fi])); } }
+          else if (m === 'ALM' || m === 'TIME') { enterSetting(); if (manualMode) { const fm = st.mode, fi = st.setting; manualLog(() => T('logSetting')(T('mode' + fm), L().fieldNames[fm][fi])); } }
+          else if (m === 'TMR') {
+            /* v77 MAN-10: 정지 중 A 길게(2초) = 처음 설정한 시간으로 리셋 (3229 매뉴얼 'press A until reset') */
+            if (!st.tmrRunning) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; toast(T('toastTmrReset')); if (manualMode) manualLog(() => T('logTmrReset')); }
+            else { toast(T('hintTmrHold')); }
+          }
           else { press('A', { silent: true }); return; }
         } else if (key === 'B') {
           if (inSet) { press('B', { silent: true }); return; }
@@ -990,7 +1056,7 @@
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
         st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
-        st.is24 = false; st.alarmFiredKey = ''; st.sigFiredKey = '';
+        st.is24 = false; st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         clearTimeout(elTimer); clearTimeout(flashTimer);
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }
         { const lcd = q('dwLcd'); if (lcd) lcd.classList.remove('lcd-flash'); }
@@ -1121,16 +1187,18 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            /* v74 H04: 시연이 끝나도 방금 설정한 값을 지우지 않는다 — 실제 시계 화면에 그대로 유지 */
-            const myId = demoId, myLen = demoSteps.length;
-            setTimeout(() => { if (demoId === myId && demoIdx === myLen - 1 && !demoPaused && st.active) setHot(null); }, 1200 * speedMul);
+            /* v74 H04: 시연이 끝나도 방금 설정한 값을 지우지 않는다 — 실제 시계 화면에 그대로 유지
+               v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) setHot(null); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -1154,8 +1222,8 @@
         if (stp.tmrZero) { st.tmrRunning = false; st.tmrLeftMs = 0; st.tmrZero = true; }
         if (stp.tmrReset) { st.tmrRunning = false; st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
         if (stp.stwRun === true) { st.stwMax = false; st.stwRunning = true; st.stwSplit = false; st.stwAccMs = 0; st.stwStartAt = Date.now() - (stp.stwFrom || 0); }
-        if (stp.stwRun === false) { if (st.stwRunning) { st.stwAccMs = Math.min(STW_MAX_MS, st.stwAccMs + (Date.now() - st.stwStartAt)); st.stwRunning = false; st.stwSplit = false; } }
-        if (stp.stwSplit === true) { st.stwSplitMs = (typeof stp.stwFrom === 'number') ? stp.stwFrom : (st.stwAccMs + (Date.now() - st.stwStartAt)); st.stwSplit = true; }
+        if (stp.stwRun === false) { if (st.stwRunning) { st.stwAccMs = Math.min(STW_MAX_MS, stwActualElapsed(Date.now())); st.stwRunning = false; st.stwSplit = false; } }
+        if (stp.stwSplit === true) { st.stwSplitMs = (typeof stp.stwFrom === 'number') ? stp.stwFrom : stwActualElapsed(Date.now()); st.stwSplit = true; }
         if (stp.stwSplit === false) st.stwSplit = false;
         if (stp.stwReset) { st.stwRunning = false; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false; }
         if (stp.el === true) lightEL(2000);
@@ -1168,7 +1236,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         stopAlarmSound();
         resetStateCore();   /* v74 M10: 새 시연은 깨끗한 초기 상태에서 독립 실행 */
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
@@ -1178,16 +1246,16 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       /* ── 직접 조작(GUIDE 수동 패널) ── */
@@ -1227,20 +1295,21 @@
       /* v74 M10: 시연·수동 진입 전에 이전 설정/임시 상태를 깨끗한 기본값으로 리셋 */
       function resetStateCore() {
         stopAlarmSound();
+        clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(elTimer); clearTimeout(flashTimer); clearTimeout(hotTimer);
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
         st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
-        st.alarmFiredKey = ''; st.sigFiredKey = '';
+        st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }
         { const lcd = q('dwLcd'); if (lcd) lcd.classList.remove('lcd-flash'); }
         setLumeVisual(false);
         setHot(null);
       }
       function resetLive() {
-        clearTimeout(demoT); clearTimeout(elTimer); clearTimeout(flashTimer); clearTimeout(hotTimer);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(elTimer); clearTimeout(flashTimer); clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         mLogLines = [];
         setPlayIcon(false);
@@ -1250,7 +1319,7 @@
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
         st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
-        st.alarmFiredKey = ''; st.sigFiredKey = '';
+        st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         setLumeVisual(false);
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }
         { const lcd = q('dwLcd'); if (lcd) lcd.classList.remove('lcd-flash'); }
@@ -1315,7 +1384,7 @@
         { const lcd = q('dwLcd'); if (lcd) lcd.classList.remove('lcd-flash'); }
       }
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
-      function pause() { if (!st.active) return; stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer); }
+      function pause() { if (!st.active) return; stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer); }
       function resume() { if (!st.active) return; paint(); renderAdjust(); startLoop(); if (demoId && !demoPaused && demoIdx >= 0) schedule(); }
 
       function cache() {

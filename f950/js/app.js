@@ -1,4 +1,4 @@
-// Watch Box v72 — app.js: 초기화(initV22 · initV37) · 탭 라우팅 · 시계 전환(applyWatchUI · setActiveWatch · Pro 미리보기) 엔트리
+// Watch Box v77 — app.js: 초기화(initV22 · initV37) · 탭 라우팅 · 시계 전환(applyWatchUI · setActiveWatch · Pro 미리보기) 엔트리
 
     /* v37: 하단 5탭 인덱스 — 브랜드(0) · 검색(1) · 쇼케이스(2) · 보관함(3) · 설정(모달, 4) */
     const TAB_NAV_IDX = { brands: 0, search: 1, demo: 2, vault: 3 };
@@ -197,6 +197,11 @@
       if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : (sub ? 'Rolex Submariner Date' : (moon ? 'Omega Speedmaster' : (ro ? 'Audemars Piguet' : (car ? 'TAG Heuer Carrera' : (dw ? 'G-SHOCK DW-5600' : (pepsi ? 'Rolex GMT-Master II' : (snow ? 'Grand Seiko Snowflake' : (naut ? 'Patek Philippe Nautilus' : (tank ? 'Cartier Tank Must' : (mark ? 'IWC Mark XX' : 'Citizen Attesa F950'))))))))));
       const hm = document.getElementById('heroModel');
       if (hm) hm.textContent = w.hero || w.short;
+      /* v77: hero 상태 알약 아이콘 — F950(전파·GPS)만 위성 아이콘, 기계식·디지털 시계는 중립 시계 아이콘 */
+      const hsSvg = document.querySelector('#heroStatus svg');
+      if (hsSvg) hsSvg.innerHTML = (!spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark)
+        ? '<circle cx="12" cy="12" r="2.2"/><path d="M12 6.4a5.6 5.6 0 0 1 5.6 5.6M12 3.4a8.6 8.6 0 0 1 8.6 8.6"/><path d="M5.5 13.5 10.2 18.2M8.1 10.9l7.4-7.4M4.2 14.8l5 5"/>'
+        : '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.4 2"/>';
       try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : (sub ? 'Watch Box — ROLEX SUBMARINER 126610LN' : (moon ? 'Watch Box — OMEGA SPEEDMASTER MOONWATCH' : (ro ? 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST' : (car ? 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210' : (dw ? 'Watch Box — CASIO G-SHOCK DW-5600E-1' : (pepsi ? 'Watch Box — ROLEX GMT-MASTER II 126710BLRO' : (snow ? 'Watch Box — GRAND SEIKO SNOWFLAKE SBGA211' : (naut ? 'Watch Box — PATEK PHILIPPE NAUTILUS 5711/1A-010' : (tank ? 'Watch Box — CARTIER TANK MUST LARGE WSTA0041' : (mark ? 'Watch Box — IWC PILOT’S WATCH MARK XX IW328201' : 'Watch Box — CITIZEN ATTESA F950')))))))))); } catch (e) {}
       const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume']
         : (sub ? ['subCatBezel', 'subCatTime', 'subCatLume']

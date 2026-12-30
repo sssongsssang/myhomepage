@@ -33,7 +33,7 @@
           snowPower: ['7~8시 부채꼴 눈금', '태엽에 남은 양을 0~72시간 눈금으로 보여줍니다 — 1단에서 감으면 바늘이 올라갑니다'],
           snowGlide: ['매끈한 연속 이동', '기계식의 똑딱거림 없이 초침이 미끄러지듯 연속으로 흐릅니다(Spring Drive)'],
           snowCrown0: ['반시계 풀기 · 시계 방향 잠금', '스크류다운 — 조작 후 케이스 쪽으로 눌러 시계 방향으로 잠급니다 (10 bar)'],
-          snowWind: ['1단 · 시계 방향', '시계 방향으로 5바퀴 ≈ 10시간, 최대 72시간 — 반시계는 감기지 않습니다'],
+          snowWind: ['1단 · 시계 방향', '정지 상태에서는 5바퀴(≈10시간) 감은 뒤 초침이 움직이기까지 약 30초 기다립니다 — 최대 72시간, 반시계는 감기지 않습니다'],
           snowDate: ['2단 · 반시계', '반시계로 돌려 날짜를 맞춥니다 (밤 9시~새벽 1시 21:00~01:00 금지)'],
           snowTime: ['3단 · 초침 정지', '3단에서 초침이 멈춥니다 — 반시계로 돌리면 시·분침이 앞으로 갑니다 (30분 이상 정지 금지)'],
           snowInit: ['1단 → 3단 → 2단', '처음 착용 전: 수동 감기 → 3단 시각(자정 기준) → 2단 날짜 순서로 맞춥니다'],
@@ -53,7 +53,7 @@
             '2단계: 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다 — 10 bar(100m) 방수가 유효한 상태입니다.'
           ],
           snowWind: [
-            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 천천히 돌려 태엽을 감습니다. 5바퀴 감으면 약 10시간 분량이고, 최대 약 72시간까지 감깁니다. 반시계 방향으로는 감기지 않습니다. 파워리저브 바늘이 올라가는 것을 확인하세요.'
+            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 천천히 돌려 태엽을 감습니다. 5바퀴 감으면 약 10시간 분량이고, 최대 약 72시간까지 감깁니다. 반시계 방향으로는 감기지 않습니다. 정지해 있던 시계는 감은 뒤 초침이 움직이기까지 약 30초 기다리세요(공식 9R65 안내). 파워리저브 바늘이 올라가는 것을 확인하세요.'
           ],
           snowDate: [
             '1단계: 용두를 풀어 2단(첫 번째 홈)으로 뽑습니다. 밤 9시(21:00)~새벽 1시(01:00) 사이에는 날짜를 바꾸지 마세요 — 날짜가 바뀌지 않는 고장의 원인이 됩니다.',
@@ -66,7 +66,7 @@
             '3단계: 시각을 맞춘 뒤 용두를 1단으로 돌려 넣고, 케이스 쪽으로 가볍게 누르며 시계 방향으로 끝까지 잠급니다(0단). 초침이 즉시 매끈하게 흐르기 시작합니다.'
           ],
           snowInit: [
-            '1단계: 감기 — 1단에서 시계 방향으로 수동으로 태엽을 감습니다(5바퀴 ≈ 10시간, 최대 72시간).',
+            '1단계: 감기 — 1단에서 시계 방향으로 수동으로 태엽을 감습니다(5바퀴 ≈ 10시간, 최대 72시간). 멈춰 있던 시계는 감은 뒤 약 30초 기다리면 초침이 움직입니다.',
             '2단계: 시각 — 3단으로 뽑아 초침을 멈추고, 날짜가 바뀌는 순간을 자정으로 삼아 시각을 맞춥니다.',
             '3단계: 날짜 — 2단으로 돌려 반시계 방향으로 날짜를 맞추고(21:00~01:00 금지), 용두를 0단까지 잠급니다.',
             '4단계: 마무리 — 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지(0단) 잠그고, 초침이 매끈하게 흐르는지 확인합니다.'
@@ -106,7 +106,7 @@
           snowPower: ['7–8 o’clock sector', 'Shows how much mainspring power remains on a 0–72 hour scale — winding at position 1 raises the hand'],
           snowGlide: ['Smooth continuous sweep', 'The seconds hand glides continuously with none of the mechanical tick (Spring Drive)'],
           snowCrown0: ['CCW to unscrew · CW to screw down', 'Screw-down — after use press toward the case and screw down clockwise (10 bar)'],
-          snowWind: ['Position 1 · clockwise', '5 turns ≈ 10 hours, up to 72 hours — counter-clockwise does not wind'],
+          snowWind: ['Position 1 · clockwise', 'From stopped, wind 5 turns (≈10 h) and wait about 30 seconds for the seconds hand to start — up to 72 hours, counter-clockwise does not wind'],
           snowDate: ['Position 2 · counter-clockwise', 'Turn counter-clockwise to set the date (never 21:00–01:00)'],
           snowTime: ['Position 3 · stop-seconds', 'The seconds hand stops at position 3 — turn counter-clockwise to advance the hands (do not leave stopped over 30 min)'],
           snowInit: ['Pos 1 → Pos 3 → Pos 2', 'Before first wear: wind → set the time at position 3 (midnight reference) → set the date at position 2'],
@@ -126,7 +126,7 @@
             'Step 2: When finished, press the crown gently toward the case and screw it clockwise fully home — 10 bar (100 m) water resistance is now active.'
           ],
           snowWind: [
-            'Step 1: With the crown at position 1, turn it slowly clockwise to wind the mainspring. 5 turns add about 10 hours; fully wound it holds about 72 hours. Turning counter-clockwise does not wind it. Watch the power-reserve hand rise.'
+            'Step 1: With the crown at position 1, turn it slowly clockwise to wind the mainspring. 5 turns add about 10 hours; fully wound it holds about 72 hours. Turning counter-clockwise does not wind it. After winding a stopped watch, wait about 30 seconds for the seconds hand to start (Grand Seiko 9R65 guidance). Watch the power-reserve hand rise.'
           ],
           snowDate: [
             'Step 1: Unscrew the crown and pull it out to position 2 (first notch). Do not change the date between 9:00 p.m. and 1:00 a.m. (21:00–01:00) — the date may fail to change.',
@@ -139,7 +139,7 @@
             'Step 3: Push the crown back to position 1, apply gentle pressure toward the case and screw it down clockwise (position 0). The seconds hand starts gliding immediately.'
           ],
           snowInit: [
-            'Step 1: Wind — at position 1 turn clockwise by hand (5 turns ≈ 10 hours, up to 72 hours).',
+            'Step 1: Wind — at position 1 turn clockwise by hand (5 turns ≈ 10 hours, up to 72 hours). A stopped watch starts its seconds hand about 30 seconds after winding.',
             'Step 2: Time — pull to position 3, stop the seconds hand and set the time using the midnight date change.',
             'Step 3: Date — push to position 2, turn counter-clockwise to set the date (never 21:00–01:00), then screw the crown down to position 0.',
             'Step 4: Finish — press the crown toward the case and screw it clockwise fully to position 0, and check the seconds hand starts gliding smoothly.'
@@ -179,7 +179,7 @@
           snowPower: ['7〜8時 扇形目盛り', 'ぜんまいの残量を0〜72時間の目盛りで表示 — 1段で巻くと針が上がります'],
           snowGlide: ['滑らかな連続運針', '機械式のカチカチ音のない、滑るように連続する秒針（スプリングドライブ）'],
           snowCrown0: ['反時計で解除・時計回りでロック', 'スクリューダウン — 使用後はケース側へ押しながら時計回りに締めます（10 bar）'],
-          snowWind: ['1段・時計回り', '時計回りに5回転で約10時間、最大72時間 — 反時計回りでは巻けません'],
+          snowWind: ['1段・時計回り', '停止中は5回転（約10時間）巻いてから秒針が動き出すまで約30秒待ちます — 最大72時間、反時計回りでは巻けません'],
           snowDate: ['2段・反時計回り', '反時計回りに回して日付を合わせます（21:00〜01:00は禁止）'],
           snowTime: ['3段・秒針停止', '3段で秒針が止まります — 反時計回りで時・分針が進みます（30分以上の停止は禁止）'],
           snowInit: ['1段 → 3段 → 2段', '初めて装着する前に：手巻き → 3段で時刻（0時基準）→ 2段で日付の順に合わせます'],
@@ -199,7 +199,7 @@
             'ステップ2：操作後はケース側へ軽く押しながら時計回りに最後まで締めます — 10 bar（100m）防水が有効になります。'
           ],
           snowWind: [
-            'ステップ1：リューズを緩めて1段のまま時計回りにゆっくり回し、ぜんまいを巻きます。5回転で約10時間分、最大約72時間まで巻けます。反時計回りでは巻けません。パワーリザーブの針が上がるのを確認してください。'
+            'ステップ1：リューズを緩めて1段のまま時計回りにゆっくり回し、ぜんまいを巻きます。5回転で約10時間分、最大約72時間まで巻けます。反時計回りでは巻けません。止まっていた時計は巻いたあと秒針が動き出すまで約30秒待ってください（9R65公式案内）。パワーリザーブの針が上がるのを確認してください。'
           ],
           snowDate: [
             'ステップ1：リューズを緩めて2段（1つ目のノッチ）へ引き出します。午後9時（21:00）〜午前1時（01:00）の間は日付を変えないでください — 日付が変わらない故障の原因になります。',
@@ -212,7 +212,7 @@
             'ステップ3：時刻を合わせたらリューズを1段に戻し、ケース側へ軽く押しながら時計回りに最後まで締めます（0段）。秒針がすぐに滑らかに流れ始めます。'
           ],
           snowInit: [
-            'ステップ1：巻き上げ — 1段で時計回りに手巻きでぜんまいを巻きます（5回転で約10時間、最大72時間）。',
+            'ステップ1：巻き上げ — 1段で時計回りに手巻きでぜんまいを巻きます（5回転で約10時間、最大72時間）。止まっていた時計は巻いたあと約30秒で秒針が動き出します。',
             'ステップ2：時刻 — 3段に引いて秒針を止め、日付が変わる瞬間を0時として時刻を合わせます。',
             'ステップ3：日付 — 2段に戻し、反時計回りに日付を合わせ（21:00〜01:00は禁止）、リューズを0段まで締めます。',
             'ステップ4：仕上げ — リューズをケース側へ押しながら時計回りに最後まで（0段）締め、秒針が滑らかに流れるか確認します。'
@@ -296,7 +296,7 @@
         active: false
       };
       let els = {}, raf = 0, lastBeat = -1, dragReady = false;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null;
 
       function q(id) { return document.getElementById(id); }
@@ -539,14 +539,17 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
@@ -571,7 +574,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -579,20 +582,20 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
@@ -639,7 +642,7 @@
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;
@@ -670,13 +673,13 @@
       ariaHotCrownSnow: '용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전',
       snowAdjDate: '날짜', snowAdjCrown: '용두', snowAdjPowerL: '파워리저브',
       snowAdjWaterL: '방수 / 유리', snowAdjWaterV: '10 bar · 듀얼커브 사파이어',
-      snowAdjNote: '용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 5바퀴 ≈ 10시간 · 최대 72시간, 반시계 무동작) · 2단 날짜 퀵셋(반시계, 밤 9시~새벽 1시 21:00~01:00 금지) · 3단 초침 정지+시각 맞추기(반시계로 시·분침 전진, 30분 이상 정지 금지)에서 회전 버튼으로 조작합니다. 눈송이는 드레스 다이얼로 야광이 없습니다.',
+      snowAdjNote: '용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 5바퀴 ≈ 10시간 · 최대 72시간, 반시계 무동작, 정지 상태는 감은 뒤 약 30초 대기) · 2단 날짜 퀵셋(반시계, 밤 9시~새벽 1시 21:00~01:00 금지) · 3단 초침 정지+시각 맞추기(반시계로 시·분침 전진, 30분 이상 정지 금지)에서 회전 버튼으로 조작합니다. 눈송이는 드레스 다이얼로 야광이 없습니다.',
       snowWarnTitle: '용두를 0단까지 꼭 잠그세요 (10 bar · 100m)',
       snowWarnBody: '10 bar(100m) 방수는 스크류다운 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 조작하지 마세요. 고강도 티타늄은 가볍고 튼튼하지만 강한 자성(스마트폰·스피커·자석 등 · 항자성 4,800 A/m)과 온천·사우나의 뜨거운 김, 화학용품은 피하고, 바닷물·땀에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으세요.',
       snowChk1T: '스크류다운 용두 0단 잠금 확인 (100m)', snowChk1D: '입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인',
       snowChk2T: '고강도 티타늄 브레이슬릿 세척 (민물)', snowChk2D: '땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 건조',
       snowChk3T: '자성 주의 (항자성 4,800 A/m)', snowChk3D: '스마트폰·스피커·자석 가까이 두지 않기 — 자화되면 정확도가 떨어집니다',
-      snowChk4T: '정기 점검 (사용 환경에 따라 3년 이상)', snowChk4D: '정확도 저하·이상이 느껴지면 그랜드세이코 공식 서비스센터에서 점검·오버홀',
+      snowChk4T: '정기 점검 (사용 환경에 따라 3년 이상)', snowChk4D: '정확도 저하·이상이 느껴지면 그랜드세이코 공식 서비스센터에서 점검·오버홀 — 3단 초침 정지는 30분 이상 두지 말고, 정지 상태에서 5회 감기(≈10시간) 후 약 30초 기다리기',
       snowSpecTitle: 'Heritage “Snowflake” SBGA211 (Cal. 9R65) 스펙',
       snowSpecGlassL: '유리', snowSpecDialL: '다이얼', snowSpecOtherL: '기능', snowSpecCaseL: '케이스',
       snowSpecMoveV: 'Cal. 9R65 스프링 드라이브 자동권 (수동 감기 겸용)',
@@ -695,13 +698,13 @@
       ariaHotCrownSnow: 'Crown (3 o’clock): short = next position, long = turn crown counter-clockwise',
       snowAdjDate: 'Date', snowAdjCrown: 'Crown', snowAdjPowerL: 'Power reserve',
       snowAdjWaterL: 'Water resistance / Glass', snowAdjWaterV: '10 bar · dual-curved sapphire',
-      snowAdjNote: 'Pick a crown position with the 0–3 buttons above. Position 1 manual winding (clockwise · 5 turns ≈ 10 h · up to 72 h, counter-clockwise does nothing) · position 2 quick-set date (counter-clockwise; never 21:00–01:00) · position 3 stop-seconds + time setting (counter-clockwise advances the hands; do not leave stopped over 30 minutes). The Snowflake is a dress dial with no lume.',
+      snowAdjNote: 'Pick a crown position with the 0–3 buttons above. Position 1 manual winding (clockwise · 5 turns ≈ 10 h · up to 72 h, counter-clockwise does nothing; after winding a stopped watch wait about 30 seconds) · position 2 quick-set date (counter-clockwise; never 21:00–01:00) · position 3 stop-seconds + time setting (counter-clockwise advances the hands; do not leave stopped over 30 minutes). The Snowflake is a dress dial with no lume.',
       snowWarnTitle: 'Always screw the crown fully to position 0 (10 bar · 100 m)',
       snowWarnBody: '10 bar (100 m) water resistance is guaranteed only with the screw-down crown fully locked at position 0. Never operate the crown while wet or underwater. High-Intensity Titanium is light and tough, but avoid strong magnetism (phones, speakers, magnets · anti-magnetic 4,800 A/m), hot spa or sauna steam and chemicals. After sea water or sweat, rinse with fresh water and wipe with a soft cloth.',
       snowChk1T: 'Screw-down crown fully locked at 0 (100 m)', snowChk1D: 'Before entering water or cleaning, check the crown is pressed in and screwed clockwise fully home',
       snowChk2T: 'High-Intensity Titanium bracelet cleaning (fresh water)', snowChk2D: 'Wipe sweat, dust and sea water with a soft cloth moistened with fresh water; clean the bracelet with a soft brush and dry',
       snowChk3T: 'Magnetism caution (anti-magnetic 4,800 A/m)', snowChk3D: 'Keep away from phones, speakers and magnets — magnetisation affects accuracy',
-      snowChk4T: 'Regular service (over 3 years depending on use)', snowChk4D: 'If accuracy drops or something feels wrong, have it checked by a Grand Seiko service centre',
+      snowChk4T: 'Regular service (over 3 years depending on use)', snowChk4D: 'If accuracy drops or something feels wrong, have it checked by a Grand Seiko service centre — never leave the seconds stopped over 30 minutes; after 5 turns (≈10 h) from stopped, wait about 30 seconds',
       snowSpecTitle: 'Heritage “Snowflake” SBGA211 (Cal. 9R65) specs',
       snowSpecGlassL: 'Glass', snowSpecDialL: 'Dial', snowSpecOtherL: 'Functions', snowSpecCaseL: 'Case',
       snowSpecMoveV: 'Cal. 9R65 Spring Drive automatic with manual winding',
@@ -720,13 +723,13 @@
       ariaHotCrownSnow: 'リューズ（3時）：短押し＝次の段、長押し＝リューズを反時計回りに回す',
       snowAdjDate: '日付', snowAdjCrown: 'リューズ', snowAdjPowerL: 'パワーリザーブ',
       snowAdjWaterL: '防水・ガラス', snowAdjWaterV: '10 bar・デュアルカーブ サファイア',
-      snowAdjNote: 'リューズは上の0〜3段ボタンで段を選びます。1段手巻き（時計回り・5回転で約10時間・最大72時間、反時計回りは無効）・2段日付クイックセット（反時計回り、21:00〜01:00は禁止）・3段秒針停止＋時刻合わせ（反時計回りで時・分針が進む、30分以上の停止は禁止）で回転ボタンを使って操作します。スノーフレークはドレスダイヤルで夜光はありません。',
+      snowAdjNote: 'リューズは上の0〜3段ボタンで段を選びます。1段手巻き（時計回り・5回転で約10時間・最大72時間、反時計回りは無効、停止中は巻いたあと約30秒待つ）・2段日付クイックセット（反時計回り、21:00〜01:00は禁止）・3段秒針停止＋時刻合わせ（反時計回りで時・分針が進む、30分以上の停止は禁止）で回転ボタンを使って操作します。スノーフレークはドレスダイヤルで夜光はありません。',
       snowWarnTitle: 'リューズを0段まで必ず締めてください（10 bar・100m）',
       snowWarnBody: '10 bar（100m）防水はスクリューダウン リューズが0段に完全に締まっているときだけ保証されます。濡れた状態や水中でリューズを操作しないでください。高強度チタンは軽くて強い素材ですが、強い磁気（スマホ・スピーカー・磁石など・耐磁性能4,800 A/m）や温泉・サウナの熱い蒸気、化学製品は避け、海水・汗に触れた後は真水ですすいで乾いた布で拭いてください。',
       snowChk1T: 'スクリューダウン リューズ0段ロック確認（100m）', snowChk1D: '入水・洗浄の前にリューズをケース側へ押しながら時計回りに最後まで締めたか確認',
       snowChk2T: '高強度チタン ブレスレット洗浄（真水）', snowChk2D: '汗・埃・海水は真水に濡らした柔らかい布で拭き、ブレスレットは柔らかいブラシで洗って乾燥',
       snowChk3T: '磁気への注意（耐磁性能 4,800 A/m）', snowChk3D: 'スマホ・スピーカー・磁石の近くに置かない — 着磁すると精度が落ちます',
-      snowChk4T: '定期点検（使用環境により3年以上）', snowChk4D: '精度低下や異常を感じたら、グランドセイコー正規サービスセンターで点検・オーバーホール',
+      snowChk4T: '定期点検（使用環境により3年以上）', snowChk4D: '精度低下や異常を感じたら、グランドセイコー正規サービスセンターで点検・オーバーホール — 3段の秒針停止は30分以上続けず、停止中から5回転（約10時間）巻いたら約30秒待つ',
       snowSpecTitle: 'ヘリテージ「スノーフレーク」SBGA211（Cal. 9R65）仕様',
       snowSpecGlassL: 'ガラス', snowSpecDialL: '文字盤', snowSpecOtherL: '機能', snowSpecCaseL: 'ケース',
       snowSpecMoveV: 'Cal. 9R65 スプリングドライブ自動巻き（手巻き付き）',

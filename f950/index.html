@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=76">
+  <link rel="manifest" href="manifest.webmanifest?v=77">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=76">
+  <link rel="stylesheet" href="./css/watchbox.css?v=77">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -1282,7 +1282,7 @@
                   <button class="mbtn-m b" onclick="dwCall('manualTap','B',0)" data-i18n="dwMBtnB">B · 시작/정지/증가</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','C',0)" data-i18n="dwMBtnC">C · 모드/이동</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','D',0)" data-i18n="dwMBtnD">D · 화면 조명</button>
-                  <button class="mbtn-m" onclick="dwCall('manualTap','A',1)" data-i18n="dwMBtnALong">A 길게 · 설정</button>
+                  <button class="mbtn-m" onclick="dwCall('manualTap','A',1)" data-i18n="dwMBtnALong">A 길게 · 알람 설정/타이머 리셋</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','B',1)" data-i18n="dwMBtnBLong">B 길게 · 화면 깜빡임</button>
                 </div>
                 <div class="mctl-row mctl-state-row" style="margin-top:8px; align-items:flex-start;">
@@ -1995,7 +1995,7 @@
           <table class="spec-table">
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="specMoveV">Cal. F950 (비수신 시 월 ±5초)</td></tr>
             <tr><td data-i18n="specRunL">구동 시간</td><td data-i18n="specRunV">완충 1.5년 (절전 모드 5년)</td></tr>
-            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="specMatV">수퍼 티타늄 DLC / 사파이어</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="specMatV">수퍼 티타늄 / 사파이어</td></tr>
             <tr><td data-i18n="specWRL">방수 / 무게</td><td data-i18n="specWRV">10기압 (100m) / 약 100g</td></tr>
           </table>
         </div>
@@ -2200,20 +2200,20 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=76"></script>
-  <script src="./js/catalog.js?v=76"></script>
-  <script src="./js/watches/f950.js?v=76"></script>
-  <script src="./js/watches/spb143.js?v=76"></script>
-  <script src="./js/watches/submariner.js?v=76"></script>
-  <script src="./js/watches/moonwatch.js?v=76"></script>
-  <script src="./js/watches/royaloak.js?v=76"></script>
-  <script src="./js/watches/carrera.js?v=76"></script>
-  <script src="./js/watches/dw5600.js?v=76"></script>
-  <script src="./js/watches/gmtpepsi.js?v=76"></script>
-  <script src="./js/watches/snowflake.js?v=76"></script>
-  <script src="./js/watches/nautilus.js?v=76"></script>
-  <script src="./js/watches/tankmust.js?v=76"></script>
-  <script src="./js/watches/markxx.js?v=76"></script>
-  <script src="./js/app.js?v=76"></script>
+  <script src="./js/core.js?v=77"></script>
+  <script src="./js/catalog.js?v=77"></script>
+  <script src="./js/watches/f950.js?v=77"></script>
+  <script src="./js/watches/spb143.js?v=77"></script>
+  <script src="./js/watches/submariner.js?v=77"></script>
+  <script src="./js/watches/moonwatch.js?v=77"></script>
+  <script src="./js/watches/royaloak.js?v=77"></script>
+  <script src="./js/watches/carrera.js?v=77"></script>
+  <script src="./js/watches/dw5600.js?v=77"></script>
+  <script src="./js/watches/gmtpepsi.js?v=77"></script>
+  <script src="./js/watches/snowflake.js?v=77"></script>
+  <script src="./js/watches/nautilus.js?v=77"></script>
+  <script src="./js/watches/tankmust.js?v=77"></script>
+  <script src="./js/watches/markxx.js?v=77"></script>
+  <script src="./js/app.js?v=77"></script>
 </body>
 </html>

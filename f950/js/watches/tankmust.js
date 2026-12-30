@@ -1,10 +1,11 @@
-// Watch Box v76 — watches/tankmust.js: Cartier Tank Must Large (WSTA0041 · 고효율 쿼츠) 전용 로직·데이터
+// Watch Box v77 — watches/tankmust.js: Cartier Tank Must Large (WSTA0041 · 고효율 쿼츠) 전용 로직·데이터
 
     /* ══════════════════════════════════════════════════════════
        v76 — 11번 · 까르띠에 탱크 머스트 라지(Tank Must Large) WSTA0041 — PRO
        · 공식 스펙: 직사각형 드레스 워치 33.7 × 25.5mm · 스틸 · 3 bar(30m) · 사파이어
          고효율 쿼츠(약 8년 배터리) · 블루 스틸 검형 시·분침 · 로마 숫자 · 블루 스피넬 카보숑 용두
        · 공식 용두 2단: 0 푸시인 잠금(3 bar) · 1 시각 맞추기 (초침 없음 · 날짜 없음 · 야광 없음)
+       · v77 MAN-03/M07: 용두 1단으로 뽑으면 바늘이 그 자리에서 완전히 멈추고(해킹), 0단으로 밀어 넣는 순간부터 설정한 시각 기준으로 작동 재개
        ══════════════════════════════════════════════════════════ */
     const TANK_I18N = {
       ko: {
@@ -16,7 +17,7 @@
         crown0Locked: '용두가 0단(눌러 넣은 상태)입니다. 용두를 한 칸 뽑아 1단으로 만들면 시각을 맞출 수 있습니다.',
         turnUnit: '분', hourUnit: '시간', battWord: '배터리', battTag: '예시',
         noLume: '야광 없음 — 탱크 머스트는 드레스 다이얼입니다. 로마 숫자와 블루 스틸 바늘에 축광 도료가 없어 야광이 빛나지 않습니다.',
-        timeOnlyNote: '탱크 머스트는 초침과 날짜 창이 없는 시·분 2바늘 쿼츠 시계입니다 — 분침이 1분에 한 번 똑딱 움직이고 시침이 따라갑니다.',
+        timeOnlyNote: '탱크 머스트는 초침과 날짜 창이 없는 시·분 2바늘 쿼츠 시계입니다 — 평소에는 분침이 1분에 한 번 똑딱 움직이고, 용두를 1단으로 뽑으면 바늘이 그 자리에서 멈춥니다.',
         demoWord: '시연', modeAuto: '쿼츠 · 고효율', modeBadgeSet: '용두 · 시각', modeBadgeWind: '용두 · 기본', livePill: '실시간',
         previewBadge: (n) => `Pro 미리보기 · ${n}초`,
         featN: {
@@ -25,8 +26,8 @@
         },
         featX: {
           tankCrown0: ['눌러 넣으면 0단 잠금', '용두를 케이스 쪽으로 끝까지 눌러 넣으면 3 bar(30m) 방수가 유효합니다'],
-          tankTime: ['1단 · 시계 방향', '용두를 한 칸 뽑아 시계 방향으로 돌리면 시·분침이 함께 앞으로 갑니다'],
-          tankInit: ['1단 → 0단', '용두를 뽑아 현재 시각에 맞춘 뒤, 케이스 쪽으로 꾹 눌러 넣습니다'],
+          tankTime: ['1단 · 시계 방향', '용두를 한 칸 뽑으면 바늘이 그 자리에서 멈추고, 시계 방향으로 돌리면 분침이 1분씩 앞으로 갑니다'],
+          tankInit: ['1단 → 0단', '용두를 뽑아(바늘 정지) 현재 시각에 맞춘 뒤, 케이스 쪽으로 꾹 눌러 넣으면 설정한 시각부터 다시 움직입니다'],
           tankBattery: ['약 8년', '고효율 쿼츠 무브먼트로 배터리 수명이 약 8년입니다 — 초침이 없어 소모가 적습니다'],
           tankLume: ['야광 없음', '드레스 다이얼 — 축광 도료가 없어 녹색 야광이 빛나지 않습니다']
         },
@@ -36,13 +37,13 @@
             '2단계: 용두가 0단에 완전히 눌러 들어가야 3 bar(약 30m) 방수가 보장됩니다. 물속이나 젖은 상태에서는 용두를 조작하지 마세요.'
           ],
           tankTime: [
-            '1단계: 용두를 한 칸(1단) 뽑습니다. 시·분 두 바늘만 있는 시계라 1단은 시각 조정 하나뿐입니다 — 초침과 날짜는 없습니다.',
-            '2단계: 용두를 시계 방향으로 돌리면 분침이 똑딱 움직이며 시침이 함께 앞으로 갑니다. 원하는 시각보다 몇 분 뒤로 맞춘 뒤 시계 방향으로 돌려 정확히 맞추면 편합니다.',
-            '3단계: 시각을 맞춘 뒤 용두를 케이스 쪽으로 끝까지 눌러 넣습니다(0단). 분침이 다시 움직이기 시작하면 방수가 유효한 상태입니다.'
+            '1단계: 용두를 한 칸(1단) 뽑습니다. 시·분 두 바늘만 있는 시계라 1단은 시각 조정 하나뿐입니다 — 용두를 뽑은 순간 바늘이 그 자리에서 멈춥니다(초침과 날짜는 없습니다).',
+            '2단계: 용두를 시계 방향으로 돌리면 멈춰 있던 분침이 1분씩 똑딱 움직이며 시침이 함께 앞으로 갑니다. 원하는 시각보다 몇 분 뒤로 맞춘 뒤 시계 방향으로 돌려 정확히 맞추면 편합니다.',
+            '3단계: 시각을 맞춘 뒤 용두를 케이스 쪽으로 끝까지 눌러 넣습니다(0단). 용두를 누르는 순간부터 설정한 시각 기준으로 바늘이 다시 움직이며, 방수는 이 0단 상태에서만 유효합니다.'
           ],
           tankInit: [
-            '1단계: 용두를 한 칸 뽑아(1단) 시계 방향으로 돌려 현재 시각에 맞춥니다.',
-            '2단계: 용두를 케이스 쪽으로 꾹 눌러 넣어 0단으로 되돌립니다 — 3 bar 방수는 이 상태에서만 보장됩니다.'
+            '1단계: 용두를 한 칸 뽑아(1단 — 바늘이 멈춥니다) 시계 방향으로 돌려 현재 시각에 맞춥니다.',
+            '2단계: 용두를 케이스 쪽으로 꾹 눌러 넣어 0단으로 되돌리면 설정한 시각부터 다시 작동합니다 — 3 bar 방수는 이 상태에서만 보장됩니다.'
           ],
           tankBattery: [
             '1단계: 탱크 머스트 라지(WSTA0041)는 고효율 쿼츠 무브먼트를 씁니다. 초침이 없어 전력 소모가 적어 배터리 수명이 약 8년입니다.',
@@ -63,7 +64,7 @@
         crown0Locked: 'The crown is at position 0 (pushed in). Pull it out one notch to position 1 to set the time.',
         turnUnit: ' min', hourUnit: ' h', battWord: 'Battery', battTag: 'Example',
         noLume: 'No lume — the Tank Must is a dress dial. The Roman numerals and blued-steel hands have no luminous coating, so nothing glows in the dark.',
-        timeOnlyNote: 'The Tank Must is a two-hand (hour and minute) quartz watch with no seconds hand and no date — the minute hand jumps once a minute and the hour hand follows.',
+        timeOnlyNote: 'The Tank Must is a two-hand (hour and minute) quartz watch with no seconds hand and no date — the minute hand jumps once a minute, and pulling the crown to position 1 stops the hands on the spot.',
         demoWord: 'Demo', modeAuto: 'QUARTZ · HIGH AUTONOMY', modeBadgeSet: 'CROWN · TIME', modeBadgeWind: 'CROWN · PUSH-IN', livePill: 'LIVE',
         previewBadge: (n) => `Pro preview · ${n}s`,
         featN: {
@@ -72,8 +73,8 @@
         },
         featX: {
           tankCrown0: ['Press in to lock at position 0', 'Push the crown fully into the case and 3 bar (30 m) water resistance is active'],
-          tankTime: ['Position 1 · clockwise', 'Pull the crown out one notch and turn clockwise — hour and minute hands advance together'],
-          tankInit: ['Pos 1 → Pos 0', 'Pull the crown, set the current time, then press it firmly into the case'],
+          tankTime: ['Position 1 · clockwise', 'Pull the crown out one notch — the hands stop on the spot; turn clockwise to advance the minute hand one minute at a time'],
+          tankInit: ['Pos 1 → Pos 0', 'Pull the crown (hands stop), set the current time, then press it firmly into the case — it resumes from the time you set'],
           tankBattery: ['About 8 years', 'The high-autonomy quartz movement gives about 8 years of battery life — no seconds hand means very low consumption'],
           tankLume: ['No lume', 'Dress dial — there is no luminous paint, so no green glow appears']
         },
@@ -83,13 +84,13 @@
             'Step 2: 3 bar (about 30 m) water resistance is guaranteed only with the crown pushed fully home at position 0. Never operate the crown while wet or underwater.'
           ],
           tankTime: [
-            'Step 1: Pull the crown out one notch to position 1. This is a two-hand watch with only hour and minute hands, so position 1 does one thing: time setting — there is no seconds hand and no date.',
-            'Step 2: Turn the crown clockwise and the minute hand ticks forward, taking the hour hand with it. Setting a few minutes past the target and then turning back to the exact time makes fine setting easier.',
-            'Step 3: Push the crown firmly back into the case to position 0. Once the minute hand starts moving again, water resistance is active.'
+            'Step 1: Pull the crown out one notch to position 1. This is a two-hand watch with only hour and minute hands, so position 1 does one thing: time setting — the hands stop on the spot as soon as the crown is pulled (there is no seconds hand and no date).',
+            'Step 2: Turn the crown clockwise and the stopped minute hand ticks forward one minute at a time, taking the hour hand with it. Setting a few minutes past the target and then turning back to the exact time makes fine setting easier.',
+            'Step 3: Push the crown firmly back into the case to position 0. The hands resume from the time you set the moment you push it in, and water resistance holds only in this position 0 state.'
           ],
           tankInit: [
-            'Step 1: Pull the crown one notch (position 1) and turn it clockwise to set the current time.',
-            'Step 2: Press the crown firmly into the case to return to position 0 — 3 bar water resistance holds only in this state.'
+            'Step 1: Pull the crown one notch (position 1 — the hands stop) and turn it clockwise to set the current time.',
+            'Step 2: Press the crown firmly into the case to return to position 0 — the watch resumes from the time you set, and 3 bar water resistance holds only in this state.'
           ],
           tankBattery: [
             'Step 1: The Tank Must Large (WSTA0041) uses a high-autonomy quartz movement. With no seconds hand its power draw is very low, giving about 8 years of battery life.',
@@ -110,7 +111,7 @@
         crown0Locked: 'リューズは0段（押し込まれた状態）です。リューズを1段引き出すと時刻を合わせられます。',
         turnUnit: '分', hourUnit: '時間', battWord: 'バッテリー', battTag: '例',
         noLume: '夜光なし — タンク マストはドレスダイヤルです。ローマ数字とブルースチール針に蓄光塗料がないため、暗所で光りません。',
-        timeOnlyNote: 'タンク マストは秒針も日付もない時・分2針のクオーツ時計です — 分針が1分ごとに1回刻み、時針がそれに従います。',
+        timeOnlyNote: 'タンク マストは秒針も日付もない時・分2針のクオーツ時計です — 分針は1分ごとに1回刻み、リューズを1段引き出すと針はその場で止まります。',
         demoWord: 'デモ', modeAuto: 'クオーツ・高効率', modeBadgeSet: 'リューズ・時刻', modeBadgeWind: 'リューズ・通常', livePill: 'ライブ',
         previewBadge: (n) => `Pro プレビュー · ${n}秒`,
         featN: {
@@ -119,8 +120,8 @@
         },
         featX: {
           tankCrown0: ['押し込むと0段ロック', 'リューズをケース側へ最後まで押し込むと3 bar（30m）防水が有効になります'],
-          tankTime: ['1段・時計回り', 'リューズを1段引き、時計回りに回すと時・分針が一緒に進みます'],
-          tankInit: ['1段 → 0段', 'リューズを引いて現在時刻に合わせ、ケース側へ押し戻します'],
+          tankTime: ['1段・時計回り', 'リューズを1段引き出すと針はその場で止まり、時計回りに回すと分針が1分ずつ進みます'],
+          tankInit: ['1段 → 0段', 'リューズを引き出し（針は停止）現在時刻に合わせてからケース側へ押し込むと、設定した時刻から再び動きます'],
           tankBattery: ['約8年', '高効率クオーツで電池寿命は約8年 — 秒針がないため消費が少ない'],
           tankLume: ['夜光なし', 'ドレスダイヤル — 蓄光塗料がないため緑の夜光は光りません']
         },
@@ -130,13 +131,13 @@
             'ステップ2：リューズが0段に完全に押し込まれているときだけ3 bar（約30m）防水が保証されます。水中・濡れた状態で操作しないでください。'
           ],
           tankTime: [
-            'ステップ1：リューズを1段引き出します。時・分の2針だけの時計なので、1段は時刻合わせだけです — 秒針も日付もありません。',
-            'ステップ2：リューズを時計回りに回すと分針が刻みながら進み、時針も一緒に動きます。目標より数分先まで進めてから戻すと合わせやすくなります。',
-            'ステップ3：時刻を合わせたらリューズをケース側へ最後まで押し込みます（0段）。分針が再び動き出せば防水が有効です。'
+            'ステップ1：リューズを1段引き出します。時・分の2針だけの時計なので、1段は時刻合わせだけです — リューズを引いた瞬間に針はその場で止まります（秒針と日付はありません）。',
+            'ステップ2：リューズを時計回りに回すと、止まっていた分針が1分ずつ刻みながら進み、時針も一緒に動きます。目標より数分先まで進めてから戻すと合わせやすくなります。',
+            'ステップ3：時刻を合わせたらリューズをケース側へ最後まで押し込みます（0段）。押し込んだ瞬間から設定した時刻を基準に針が再び動き出し、防水はこの0段の状態でのみ有効です。'
           ],
           tankInit: [
-            'ステップ1：リューズを1段引き、時計回りに回して現在時刻に合わせます。',
-            'ステップ2：リューズをケース側へ押し込んで0段に戻します — 3 bar防水はこの状態でだけ保証されます。'
+            'ステップ1：リューズを1段引き（針は停止）、時計回りに回して現在時刻に合わせます。',
+            'ステップ2：リューズをケース側へ押し込んで0段に戻すと、設定した時刻から再び動き出します — 3 bar防水はこの状態でだけ保証されます。',
           ],
           tankBattery: [
             'ステップ1：タンク マスト ラージ（WSTA0041）は高効率クオーツムーブメントを搭載します。秒針がないため消費電力が少なく、電池寿命は約8年です。',
@@ -185,15 +186,17 @@
       const CX = 530, CY = 690;
       const HOUR0 = 304.4, MIN0 = 47.7;
       const st = {
-        crownPos: 0,      // 0 기본 · 1 시각 조정
+        crownPos: 0,      // 0 기본 · 1 시각 조정(뽑으면 바늘 정지)
         timeAddMin: 0,
+        hackBaseMs: null, // v77 MAN-03: 1단 용두를 뽑아 멈춘 시각(고정 기준)
+        hackFromMs: null, // v77 MAN-03: 1단으로 뽑은 순간의 기준 시각(조정량 표시용)
         battPct: 92,
         lume: false,
         sound: true,
         active: false
       };
       let els = {}, raf = 0, lastMin = -1;
-      let demoT = null, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
+      let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let audioCtx = null;
 
       function q(id) { return document.getElementById(id); }
@@ -207,7 +210,8 @@
         Object.values(TANK_FEATURES).forEach(arr => { const f = arr.find(x => x.id === id); if (f) hit = f; });
         return hit;
       }
-      function nowDate() { return new Date(Date.now() + st.timeAddMin * 60000); }
+      /* v77 MAN-03: 용두 1단으로 뽑은 동안 바늘 완전 정지 — 밀어 넣는 순간부터 설정 시각 기준으로 재개 */
+      function nowDate() { return new Date(st.hackBaseMs != null ? st.hackBaseMs : Date.now() + st.timeAddMin * 60000); }
 
       function cache() {
         els = {
@@ -289,7 +293,8 @@
         if (els.adjTime) els.adjTime.textContent = hm;
         if (els.modeBadge) els.modeBadge.textContent = st.crownPos === 1 ? T('modeBadgeSet') : T('modeAuto');
         if (els.crownPill) els.crownPill.textContent = T('crown' + st.crownPos);
-        if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && st.timeAddMin ? ` · ${st.timeAddMin >= 0 ? '+' : ''}${st.timeAddMin}${T('turnUnit')}` : '');
+        const _delta = st.crownPos === 1 ? (st.hackBaseMs != null && st.hackFromMs != null ? Math.round((st.hackBaseMs - st.hackFromMs) / 60000) : Math.round(st.timeAddMin)) : 0;
+        if (els.adjCrown) els.adjCrown.textContent = T('crownS' + st.crownPos) + (st.crownPos === 1 && _delta ? ` · ${_delta >= 0 ? '+' : ''}${_delta}${T('turnUnit')}` : '');
         document.querySelectorAll('#tankCrownSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.dcrown) === st.crownPos));
         { const dcd = q('tankCrownDesc'); if (dcd) dcd.textContent = T('crownS' + st.crownPos); }
         if (els.adjBatt) els.adjBatt.innerHTML = `${Math.round(st.battPct)}% <span class="ex-tag">${T('battTag')}</span>`;
@@ -310,6 +315,9 @@
       /* ── 용두: 0 기본(푸시인) · 1 시각 조정(시계 방향 전진) ── */
       function setCrown(pos, silent) {
         const next = ((pos % 2) + 2) % 2;
+        /* v77 MAN-03: 0→1 뽑으면 그 시각에 고정(해킹), 1→0 밀어 넣으면 설정 시각을 새 오프셋으로 반영해 재개 */
+        if (next === 1 && st.crownPos !== 1) { st.hackFromMs = Date.now() + st.timeAddMin * 60000; st.hackBaseMs = st.hackFromMs; }
+        if (st.crownPos === 1 && next !== 1 && st.hackBaseMs != null) { st.timeAddMin = (st.hackBaseMs - Date.now()) / 60000; st.hackBaseMs = null; st.hackFromMs = null; }
         st.crownPos = next;
         if (!silent) { clickFeedback(); if (next > 0) { clearTimeout(hotTimer); setHot('crown'); } else { clearTimeout(hotTimer); setHot(null); } }
         paint(); renderAdjust();
@@ -326,14 +334,14 @@
         if (!st.active) return false;
         if (st.crownPos === 0) { toast(T('crown0Locked')); return false; }
         /* 1단: 시계 방향(dir>0)으로 돌리면 시·분침이 앞으로 */
-        st.timeAddMin += dir > 0 ? 1 : -1;
+        if (st.hackBaseMs != null) st.hackBaseMs += (dir > 0 ? 1 : -1) * 60000; else st.timeAddMin += dir > 0 ? 1 : -1;
         clickFeedback();
         flashHot('crown');
         paint(); renderAdjust();
         return true;
       }
       function resetOffsets() {
-        st.timeAddMin = 0; st.crownPos = 0; st.battPct = 92;
+        st.timeAddMin = 0; st.crownPos = 0; st.hackBaseMs = null; st.hackFromMs = null; st.battPct = 92;
         clearTimeout(hotTimer); setHot(null);
         paint(); renderAdjust();
       }
@@ -399,20 +407,23 @@
         renderFeatGrid();
       }
       function schedule() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT);
         if (demoPaused || demoIdx < 0 || demoIdx >= demoSteps.length) return;
         const stp = demoSteps[demoIdx];
+        const myGen = demoGen;
         demoT = setTimeout(() => {
+          if (myGen !== demoGen) return;
           if (demoIdx + 1 < demoSteps.length) { demoIdx += 1; showStep(); schedule(); }
           else {
             demoStepPill.dataset.done = '1'; setDemoPillText(t('doneWord'));
-            setTimeout(() => { if (demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
+            /* v77 M09: 복원 대기 타이머를 세대 토큰으로 관리 — 새 시연이 시작되면 이전 타이머는 무시 */
+            demoDoneT = setTimeout(() => { if (myGen === demoGen && demoIdx === demoSteps.length - 1 && !demoPaused && st.active) resetLive(); }, 1200 * speedMul);
           }
         }, (stp.dur || 1600) * speedMul);
       }
       function applyStep(stp) {
         if (typeof stp.crown === 'number') setCrown(stp.crown, true);
-        if (stp.timeBy) st.timeAddMin += stp.timeBy;
+        if (stp.timeBy) { if (st.hackBaseMs != null) st.hackBaseMs += stp.timeBy * 60000; else st.timeAddMin += stp.timeBy; }
         if (typeof stp.batt === 'number') st.battPct = Math.max(0, Math.min(100, stp.batt));
         if (typeof stp.lume === 'boolean') syncLume(stp.lume);
         const stageEl = document.getElementById('tankStage');
@@ -429,7 +440,7 @@
       }
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
         showStep(); schedule();
@@ -437,24 +448,24 @@
       function togglePlayPause() {
         if (!demoId) return;
         demoPaused = !demoPaused; setPlayIcon(demoPaused);
-        if (demoPaused) clearTimeout(demoT); else schedule();
+        if (demoPaused) { clearTimeout(demoT); clearTimeout(demoDoneT); } else schedule();
       }
       function stepDemo(delta) {
         if (!demoId || !demoSteps.length) return;
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         demoPaused = true; setPlayIcon(true);
         demoIdx = Math.max(0, Math.min(demoSteps.length - 1, demoIdx + delta));
         showStep();
       }
-      function stopDemo() { clearTimeout(demoT); clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
+      function stopDemo() { clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1; clearTimeout(hotTimer); demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false; setHot(null); }
       function setSpeed() { if (demoId && !demoPaused) schedule(); }
 
       function resetLive() {
-        clearTimeout(demoT);
+        clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(hotTimer);
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         setPlayIcon(false);
-        st.timeAddMin = 0; st.crownPos = 0; st.battPct = 92;
+        st.timeAddMin = 0; st.crownPos = 0; st.hackBaseMs = null; st.hackFromMs = null; st.battPct = 92;
         setLumeVisual(false);
         setHot(null);
         { const se = document.getElementById('tankStage'); if (se) { se.classList.remove('winding'); se.classList.remove('beat'); } }
@@ -484,7 +495,7 @@
       function activate() {
         if (!els.svg) cache();
         st.active = true;
-        st.crownPos = 0; st.timeAddMin = 0; st.battPct = 92;
+        st.crownPos = 0; st.timeAddMin = 0; st.hackBaseMs = null; st.hackFromMs = null; st.battPct = 92;
         initHotspotBind();
         startLoop();
         resetLive();
@@ -497,7 +508,7 @@
       function onSecond() { if (!st.active) return; paint(); renderAdjust(); }
       function pause() {
         if (!st.active) return;
-        stopLoop(); clearTimeout(demoT); clearTimeout(hotTimer);
+        stopLoop(); clearTimeout(demoT); clearTimeout(demoDoneT); clearTimeout(hotTimer);
       }
       function resume() {
         if (!st.active) return;

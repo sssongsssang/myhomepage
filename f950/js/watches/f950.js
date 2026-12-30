@@ -442,7 +442,7 @@
       if (activeWatchId !== 'f950') return;
       if (activeDemoId || demoSavedState) resetToLive();
       demoSavedState = null;
-      clearTimeout(demoTimer); clearInterval(chronoTimer); clearInterval(chgTimer);
+      clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1; clearInterval(chronoTimer); clearInterval(chgTimer);
       handsFrozen = false; overrideHands = false;
       restoreF950DeviceState();
       if (modeBadge) modeBadge.textContent = 'MODE · TME';
@@ -463,6 +463,8 @@
     let demoIndex = -1;
     let demoPaused = false;
     let demoTimer = null;
+    let demoDoneT = null;   /* v77 M09: 시연 종료 후 복원 대기 타이머 */
+    let demoGen = 0;        /* v77 M09: 시연 세대 토큰 — 새 시연 시작 시 이전 대기 타이머 무효화 */
     let chronoTimer = null;
     let chronoSec = 0;
     let overrideHands = false;
@@ -1024,20 +1026,22 @@
     }
 
     function scheduleNextStep() {
-      clearTimeout(demoTimer);
+      clearTimeout(demoTimer); clearTimeout(demoDoneT);
       if (demoPaused || demoIndex < 0 || demoIndex >= demoSteps.length) return;
       const st = demoSteps[demoIndex];
+      const myGen = demoGen;
       demoTimer = setTimeout(() => {
+        if (myGen !== demoGen) return;
         if (demoIndex + 1 < demoSteps.length) {
           demoIndex += 1;
           showCurrentStep();
           scheduleNextStep();
         } else {
-          // 시연 완료 후 1.4초 뒤 실시간 시계 복귀
+          // 시연 완료 후 1.2초 뒤 실시간 시계 복귀 (v77 M09: 세대 토큰 일치 시에만)
           demoStepPill.dataset.done = '1';
           setDemoPillText(t('doneWord'));
-          setTimeout(() => {
-            if (demoIndex === demoSteps.length - 1 && !demoPaused) resetToLive();
+          demoDoneT = setTimeout(() => {
+            if (myGen === demoGen && demoIndex === demoSteps.length - 1 && !demoPaused) resetToLive();
           }, 1200 * speedMul);
         }
       }, (st.dur || 1600) * speedMul);
@@ -1074,7 +1078,7 @@
       if (!found) return;
       if (!demoSavedState) demoSavedState = snapshotDemoState(); /* v34: 시연 진입 시 실제 상태 스냅샷(재시작 시 최초 스냅샷 유지) */
 
-      clearTimeout(demoTimer);
+      clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
       activeDemoId = found.id;
       demoSteps = found.steps;
@@ -1103,7 +1107,7 @@
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
       if (demoPaused) {
-        clearTimeout(demoTimer);
+        clearTimeout(demoTimer); clearTimeout(demoDoneT);
         clearInterval(chronoTimer);
       } else {
         scheduleNextStep();
@@ -1123,7 +1127,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.stepDemo(delta); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
-      clearTimeout(demoTimer);
+      clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
       demoPaused = true;
       setPlayIcon(true);
@@ -1181,7 +1185,7 @@
       if (activeWatchId === 'nautilus' && typeof NAUT !== 'undefined' && NAUT.ready) { NAUT.resetLive(); return; }
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.resetLive(); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.resetLive(); return; }
-      clearTimeout(demoTimer);
+      clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
       handsFrozen = false;
@@ -2044,7 +2048,7 @@
       const grid = document.getElementById('featGrid');
       const chips = document.querySelector('.cat-chips');
       if (mode === 'manual') {
-        clearTimeout(demoTimer);
+        clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
         clearInterval(chronoTimer);
         clearInterval(chgTimer);
         handsFrozen = false;
