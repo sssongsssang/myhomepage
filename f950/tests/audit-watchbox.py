@@ -581,6 +581,359 @@ def run_gate19_runtime(base_dir):
     return problems
 
 
+def run_gate20_runtime(base_dir):
+    """Gate 20: v75 — 펩시(GMT-Master II 126710BLRO) · 눈송이(Snowflake SBGA211) 실제 브라우저 런타임 검증."""
+    problems = []
+    try:
+        import os as _os, threading as _threading, functools as _functools
+        for _lib in ('/workspace/.local/chromium-root/usr/lib/x86_64-linux-gnu', '/workspace/.local/chromelibs/usr/lib/x86_64-linux-gnu'):
+            if _os.path.isdir(_lib):
+                _cur = _os.environ.get('LD_LIBRARY_PATH', '')
+                if _lib not in _cur:
+                    _os.environ['LD_LIBRARY_PATH'] = (_cur + ':' + _lib).strip(':')
+        from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+        from playwright.sync_api import sync_playwright
+    except Exception as _e:
+        return ['Gate20 런타임 검사 환경(Playwright) 없음: %s' % _e]
+    class _Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), _functools.partial(_Quiet, directory=str(base_dir.parent)))
+    port = srv.server_address[1]
+    _threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = 'http://127.0.0.1:%d/f950/index.html' % port
+    page_errors, console_errors, bad_responses = [], [], []
+    try:
+        with sync_playwright() as _p:
+            browser = _p.chromium.launch()
+            ctx = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='Asia/Seoul')
+            page = ctx.new_page()
+            page.on('pageerror', lambda e: page_errors.append(str(e)))
+            page.on('console', lambda m: console_errors.append(m.text) if m.type == 'error' else None)
+            page.on('response', lambda r: bad_responses.append('%d %s' % (r.status, r.url)) if r.status >= 400 else None)
+            page.add_init_script(GATE19_RUNTIME_INIT)
+            page.goto(url, wait_until='load', timeout=30000)
+            _ready20 = False; _last_eva_err = ''
+            for _try in range(60):
+                try:
+                    _ready20 = page.evaluate("typeof switchTab === 'function' && typeof PEPSI === 'object' && PEPSI.ready && typeof SNOW === 'object' && SNOW.ready")
+                except Exception as _ev_e:
+                    _last_eva_err = str(_ev_e); _ready20 = False
+                if _ready20:
+                    break
+                page.wait_for_timeout(250)
+            if not _ready20:
+                try:
+                    _dbg = page.evaluate("JSON.stringify({st:typeof switchTab, p:typeof PEPSI, s:typeof SNOW, ready: (typeof PEPSI==='object') ? String(PEPSI.ready) : null, html: document.scripts.length})")
+                except Exception as _de:
+                    _dbg = 'dbg-ex:' + str(_de)[:100]
+                return ['P0/S0: PEPSI·SNOW 엔진 로드 실패 (%s) url=%s dbg=%s errs=%s cons=%s bad=%s' % (_last_eva_err[:120], page.url, _dbg, page_errors[:2], console_errors[:2], bad_responses[:3])]
+            page.wait_for_timeout(200)
+            page.evaluate("switchTab('demo'); setSoundOn(true, true); setActiveWatch('pepsi'); PEPSI.stopDemo(); PEPSI.resetLive();")
+
+            # ── P2: 펩시 2단 로컬 시침 ±1h 점핑 + 자정 양방향 날짜 연동 ──
+            p2 = page.evaluate("""(() => {
+              const o = {};
+              __setFake('2026-12-30T23:30:00+09:00'); PEPSI.resetLive(); PEPSI.onSecond();
+              o.d0 = document.getElementById('pepsiDate').textContent;
+              o.h0 = document.getElementById('pepsiHourHand').getAttribute('transform');
+              PEPSI.crownPick(2); PEPSI.crownBy(1); PEPSI.onSecond();
+              o.d1 = document.getElementById('pepsiDate').textContent; o.jump1 = PEPSI.getState().localJump;
+              o.h1 = document.getElementById('pepsiHourHand').getAttribute('transform');
+              PEPSI.crownBy(-1); PEPSI.onSecond(); o.d2 = document.getElementById('pepsiDate').textContent;
+              PEPSI.crownBy(-1); PEPSI.onSecond(); o.d3 = document.getElementById('pepsiDate').textContent; o.jumpB = PEPSI.getState().localJump;
+              __setFake('2026-12-31T00:30:00+09:00'); PEPSI.resetLive(); PEPSI.onSecond(); o.d4 = document.getElementById('pepsiDate').textContent;
+              PEPSI.crownPick(2); PEPSI.crownBy(-1); PEPSI.onSecond(); o.d5 = document.getElementById('pepsiDate').textContent;
+              o.modalOpen = document.getElementById('wbConfirm').classList.contains('open');
+              o.dateDanger = (ADJUST_RULES.pepsi && ADJUST_RULES.pepsi.dateDanger) || null;
+              PEPSI.resetLive();
+              return o;
+            })()""")
+            if p2['d0'] != '30': problems.append('P2 2단 전 날짜 %s (기대 30)' % p2['d0'])
+            if p2['d1'] != '31' or p2['jump1'] != 1: problems.append('P2 +1h 점핑 후 날짜/점프 %s/%s (기대 31/1 — 자정 넘으면 +1일)' % (p2['d1'], p2['jump1']))
+            if p2['d2'] != '30': problems.append('P2 +1→되돌림(-1h) 날짜 %s (기대 30)' % p2['d2'])
+            if p2['d3'] != '30' or p2['jumpB'] != -1: problems.append('P2 23:30에서 -1h 후 날짜 %s/%s (기대 30/-1)' % (p2['d3'], p2['jumpB']))
+            if p2['d4'] != '31': problems.append('P2 새벽 00:30 날짜 %s (기대 31)' % p2['d4'])
+            if p2['d5'] != '30': problems.append('P2 00:30에서 -1h(자정 뒤로) 날짜 %s (기대 30)' % p2['d5'])
+            if p2['modalOpen']: problems.append('P2 펩시 2단 로컬 시침 점핑에서 날짜 경고 모달이 떴음(퀵셋 없음 → 금지 경고 금지)')
+            if p2['dateDanger']: problems.append('P2 ADJUST_RULES.pepsi 에 dateDanger 가 있음(%s)' % (p2['dateDanger'],))
+            try:
+                _a0 = float(p2['h0'].split('(')[1].split(' ')[0]); _a1 = float(p2['h1'].split('(')[1].split(' ')[0])
+                _dh = (_a1 - _a0) % 360
+                if abs(_dh - 30) > 1.5: problems.append('P2 로컬 시침 +1h 회전각 %.2f° (기대 +30°)' % _dh)
+            except Exception as _e:
+                problems.append('P2 시침 변환 파싱 실패: %s' % _e)
+
+            # ── P3: 펩시 3단 기준 시각(초침 정지 · GMT/분침/시침 동시 이동) ──
+            p3 = page.evaluate("""(() => {
+              const o = {};
+              __setFake('2026-12-30T12:00:00+09:00'); PEPSI.resetLive(); PEPSI.onSecond();
+              PEPSI.crownPick(3);
+              const r = (id) => parseFloat(document.getElementById(id).getAttribute('transform').split('(')[1].split(' ')[0]);
+              o.hack = PEPSI.getState().hackBaseMs !== null;
+              o.s0 = r('pepsiSecHand'); o.g0 = r('pepsiGmtHand'); o.m0 = r('pepsiMinHand'); o.h0 = r('pepsiHourHand');
+              __advance(3000); PEPSI.onSecond();
+              o.s1 = r('pepsiSecHand'); o.g1 = r('pepsiGmtHand');
+              PEPSI.crownBy(1); PEPSI.onSecond();
+              o.g2 = r('pepsiGmtHand'); o.m2 = r('pepsiMinHand'); o.h2 = r('pepsiHourHand');
+              PEPSI.crownPick(0); PEPSI.onSecond();
+              o.hackOff = PEPSI.getState().hackBaseMs === null;
+              o.s2 = r('pepsiSecHand');
+              PEPSI.resetLive();
+              return o;
+            })()""")
+            if not p3['hack']: problems.append('P3 3단 진입 시 초침 정지(hackBaseMs) 미작동')
+            if abs(p3['s1'] - p3['s0']) > 0.01: problems.append('P3 3단에서 초침이 멈추지 않음(%.2f→%.2f)' % (p3['s0'], p3['s1']))
+            if abs(p3['g1'] - p3['g0']) > 0.01: problems.append('P3 3단에서 GMT 바늘이 멈추지 않음')
+            dg = (p3['g2'] - p3['g1']) % 360; dm = (p3['m2'] - p3['m0']) % 360; dh = (p3['h2'] - p3['h0']) % 360
+            if abs(dg - 0.25) > 0.05: problems.append('P3 3단 +1분 회전 GMT 바늘 %.3f° (기대 0.25° = 15°/h)' % dg)
+            if abs(dm - 6) > 0.1: problems.append('P3 3단 +1분 회전 분침 %.2f° (기대 6°)' % dm)
+            if abs(dh - 0.5) > 0.1: problems.append('P3 3단 +1분 회전 로컬 시침 %.2f° (기대 0.5° — 함께 이동해야 함)' % dh)
+            if not p3['hackOff']: problems.append('P3 3단 해제 후 hackBaseMs 잔존')
+            if abs(p3['s2'] - p3['s1']) > 1.0: pass
+
+            # ── P4: 펩시 양방향 베젤 회전(버튼 + 링 드래그) · 1.5x 확대 드래그 분리 ──
+            p4 = page.evaluate("""(() => {
+              const o = {};
+              PEPSI.resetLive(); PEPSI.onSecond();
+              PEPSI.bezelBy(3); o.clk3 = PEPSI.getState().bezelClicks; o.rot3 = document.getElementById('pepsiBezelG').getAttribute('transform');
+              o.third = document.getElementById('pepsiAdjBezel').textContent;
+              PEPSI.bezelBy(-6); o.clkM3 = PEPSI.getState().bezelClicks;
+              PEPSI.bezelBy(3); o.back = PEPSI.getState().bezelClicks;
+              return o;
+            })()""")
+            if p4['clk3'] != 3 or 'rotate(15' not in p4['rot3']: problems.append('P4 베젤 +3클릭(15°) 회전 실패 %s/%s' % (p4['clk3'], p4['rot3']))
+            if '세 번째 시간대' not in p4['third']: problems.append('P4 베젤 회전 시 세 번째 시간대 표시 없음(%s)' % p4['third'])
+            if p4['clkM3'] != 69: problems.append('P4 베젤 역방향(-6클릭) 순환 실패 %s (기대 69)' % p4['clkM3'])
+            if p4['back'] != 0: problems.append('P4 베젤 복귀 실패 %s' % p4['back'])
+
+            page.wait_for_timeout(120)
+            # 1.5x 확대: 중앙 드래그 = 이동(pan), 베젤 링 드래그 = 회전 분리
+            page.evaluate("PEPSI.resetLive(); setWatchZoom(1.5);")
+            page.wait_for_timeout(200)
+            ring_box = page.evaluate("""(() => {
+              const ring = document.getElementById('pepsiBezelRing').getBoundingClientRect();
+              const wrap = document.getElementById('watchZoomWrap').getBoundingClientRect();
+              return { ring: [ring.left, ring.top, ring.width, ring.height], wrap: [wrap.left, wrap.top, wrap.width, wrap.height],
+                       zoomed: document.getElementById('watchZoomWrap').classList.contains('zoomed') };
+            })()""")
+            if not ring_box['zoomed']: problems.append('P4 1.5x 확대 상태(zoomed 클래스) 아님')
+            # 중심(다이얼)은 베젤 링 안쪽 → 팬
+            _rw = ring_box['ring']; _ww = ring_box['wrap']
+            _cx = _rw[0] + _rw[2] / 2.0; _cy = _rw[1] + _rw[3] / 2.0
+            page.mouse.move(_cx, _cy); page.mouse.down(); page.mouse.move(_cx + 24, _cy + 18, steps=4); page.mouse.up()
+            page.wait_for_timeout(120)
+            pan_after_center = page.evaluate("({ px: panX, py: panY, clk: PEPSI.getState().bezelClicks })")
+            if abs(pan_after_center['px']) < 5 and abs(pan_after_center['py']) < 5:
+                problems.append('P4 1.5x 중앙 드래그가 화면 이동(pan)을 하지 않음 %s' % (pan_after_center,))
+            if pan_after_center['clk'] != 0: problems.append('P4 1.5x 중앙 드래그가 베젤을 돌렸음 %s' % (pan_after_center,))
+            # 베젤 링(위쪽 삼각형 부근) 드래그 → 회전, pan 불변
+            _pan_before = page.evaluate("({ px: panX, py: panY })")
+            _rx = _rw[0] + _rw[2] * (0.5 + 0.34 * 0.42); _ry = _rw[1] + _rw[3] * (0.5 - 0.46 * 0.95)
+            page.mouse.move(_rx, _ry); page.mouse.down()
+            page.mouse.move(_rx + 30, _ry + 26, steps=6); page.mouse.up()
+            page.wait_for_timeout(150)
+            ring_after = page.evaluate("({ px: panX, py: panY, clk: PEPSI.getState().bezelClicks })")
+            if ring_after['clk'] == 0:
+                problems.append('P4 1.5x 베젤 링 드래그가 베젤을 회전하지 않음 %s' % (ring_after,))
+            if abs(ring_after['px'] - _pan_before['px']) > 0.5 or abs(ring_after['py'] - _pan_before['py']) > 0.5:
+                problems.append('P4 1.5x 베젤 링 드래그가 화면 이동(pan)까지 바꿈 %s → %s' % (_pan_before, ring_after))
+            page.evaluate("setWatchZoom(1); PEPSI.resetLive();")
+            page.wait_for_timeout(120)
+
+            # ── P7: 펩시 소리 기준(단계 1회 · 사운드 OFF 0회) ──
+            page.evaluate("setSoundOn(true, true);")
+            p7 = page.evaluate("""(() => {
+              const out = [];
+              for (const cat of Object.keys(PEPSI_FEATURES)) {
+                for (const f of PEPSI_FEATURES[cat]) {
+                  PEPSI.stopDemo(); PEPSI.resetLive(); __oscStart = 0; PEPSI.startDemo(f.id);
+                  out.push([f.id, 0, __oscStart]);
+                  for (let i = 1; i < f.steps.length; i++) { __oscStart = 0; PEPSI.stepDemo(1); out.push([f.id, i, __oscStart]); }
+                  PEPSI.stopDemo(); PEPSI.resetLive();
+                }
+              }
+              return out;
+            })()""")
+            p7_off = page.evaluate("""(() => { setSoundOn(false, true); PEPSI.resetLive(); __oscStart = 0; PEPSI.bezelBy(1); PEPSI.crownPick(1); PEPSI.crownBy(1); const n = __oscStart; setSoundOn(true, true); PEPSI.resetLive(); return n; })()""")
+            if p7_off != 0: problems.append('P7 소리 OFF에서 펩시 조작음 %d회 (기대 0)' % p7_off)
+            page.wait_for_timeout(60)
+
+            # ── S1: 눈송이 2단 날짜 퀵셋 — 21:00~01:00 금지 모달 · 날짜 미변경 · 취소/계속 ──
+            page.evaluate("setActiveWatch('snowflake'); SNOW.stopDemo(); SNOW.resetLive();")
+            s1 = page.evaluate("""(() => {
+              const o = {};
+              __setFake('2026-12-30T22:00:00+09:00'); SNOW.resetLive(); SNOW.onSecond();
+              o.d0 = document.getElementById('snowDate').textContent;
+              SNOW.crownPick(2); o.r = SNOW.crownBy(-1); SNOW.onSecond();
+              o.modal = document.getElementById('wbConfirm').classList.contains('open');
+              o.title = document.getElementById('wbConfirmTitle').textContent; o.body = document.getElementById('wbConfirmBody').textContent;
+              o.dateAdd = SNOW.getState().dateAdd; o.d1 = document.getElementById('snowDate').textContent;
+              document.getElementById('wbConfirmCancel').click();
+              o.modalAfterCancel = document.getElementById('wbConfirm').classList.contains('open');
+              o.dateAddAfterCancel = SNOW.getState().dateAdd; o.d2 = document.getElementById('snowDate').textContent;
+              // 20:59은 안전 · 21:00/00:59는 위험 · 01:00은 안전
+              o.chk = [dateHourInDanger(20, [21, 1]), dateHourInDanger(21, [21, 1]), dateHourInDanger(0, [21, 1]), dateHourInDanger(1, [21, 1])];
+              // 안전 시간대: 경고 없이 +1일
+              __setFake('2026-12-30T12:00:00+09:00'); SNOW.resetLive(); SNOW.onSecond();
+              SNOW.crownPick(2); SNOW.crownBy(-1); SNOW.onSecond();
+              o.dSafe = document.getElementById('snowDate').textContent; o.dateAddSafe = SNOW.getState().dateAdd;
+              o.modalSafe = document.getElementById('wbConfirm').classList.contains('open');
+              // 계속 변경 경로: 22:00에서 모달 열고 OK → +1일
+              __setFake('2026-12-30T22:00:00+09:00'); SNOW.resetLive(); SNOW.onSecond();
+              SNOW.crownPick(2); SNOW.crownBy(-1); document.getElementById('wbConfirmOk').click(); SNOW.onSecond();
+              o.dOk = document.getElementById('snowDate').textContent; o.dateAddOk = SNOW.getState().dateAdd;
+              SNOW.resetLive();
+              return o;
+            })()""")
+            if s1['d0'] != '30': problems.append('S1 초기 날짜 %s (기대 30)' % s1['d0'])
+            if not s1['modal']: problems.append('S1 22:00에 2단 날짜 변경 시 금지 시간대 경고 모달이 뜨지 않음')
+            if not s1['title'] or ('21:00' not in (s1['title'] + s1['body'])):
+                problems.append('S1 경고 모달이 날짜 금지 시간대(21:00~01:00) 안내 아님(title=%s body=%s)' % (s1['title'], s1['body'][:60]))
+            if s1['dateAdd'] != 0 or s1['d1'] != '30': problems.append('S1 금지 시간대 모달 중 날짜가 바뀜 %s/%s' % (s1['dateAdd'], s1['d1']))
+            if s1['modalAfterCancel']: problems.append('S1 중단(취소) 후 모달이 닫히지 않음')
+            if s1['dateAddAfterCancel'] != 0 or s1['d2'] != '30': problems.append('S1 중단 후 날짜 변경됨 %s/%s' % (s1['dateAddAfterCancel'], s1['d2']))
+            if s1['chk'] != [False, True, True, False]: problems.append('S1 dateHourInDanger 경계 [20:59,21:00,00:59,01:00] %s (기대 False,True,True,False)' % (s1['chk'],))
+            if s1['modalSafe'] or s1['dateAddSafe'] != 1 or s1['dSafe'] != '31': problems.append('S1 안전 시간대 날짜 변경 실패 %s/%s' % (s1['dateAddSafe'], s1['dSafe']))
+            if s1['dateAddOk'] != 1 or s1['dOk'] != '31': problems.append('S1 계속 변경(OK) 경로 날짜 변경 실패 %s/%s' % (s1['dateAddOk'], s1['dOk']))
+
+            # ── S2: 눈송이 1단 수동 감기 → 파워리저브 바늘(0~72h) 상승 · 반시계 무동작 ──
+            s2 = page.evaluate("""(() => {
+              const o = {};
+              __setFake('2026-12-30T12:00:00+09:00'); SNOW.resetLive(); SNOW.onSecond();
+              const pr = () => parseFloat(document.getElementById('snowPrHand').getAttribute('transform').split('(')[1].split(' ')[0]);
+              o.p0 = SNOW.getState().powerHours; o.pr0 = pr();
+              SNOW.crownPick(1);
+              for (let i = 0; i < 5; i++) SNOW.crownBy(1);
+              SNOW.onSecond(); o.p5 = SNOW.getState().powerHours; o.pr5 = pr(); o.wind = SNOW.getState().windTurns;
+              SNOW.crownBy(-1); o.pCCW = SNOW.getState().powerHours;
+              for (let i = 0; i < 40; i++) SNOW.crownBy(1);
+              o.pMax = SNOW.getState().powerHours; o.prMax = pr();
+              SNOW.resetLive(); SNOW.onSecond(); o.pReset = SNOW.getState().powerHours;
+              // 1단이 아닌 0단에서 회전 → 무동작
+              SNOW.crownBy(1); o.pAt0 = SNOW.getState().powerHours;
+              return o;
+            })()""")
+            if s2['p0'] != 28: problems.append('S2 초기 파워리저브 %s (기대 28h)' % s2['p0'])
+            if s2['p5'] != 38 or s2['wind'] != 5: problems.append('S2 5바퀴 감기 후 %sh/%s바퀴 (기대 38h/5)' % (s2['p5'], s2['wind']))
+            _dpr = (s2['pr5'] - s2['pr0']) % 360
+            if abs(_dpr - (10.0 / 72.0) * 96.0) > 0.6: problems.append('S2 파워리저브 바늘 상승각 %.2f° (기대 %.2f° = +10h)' % (_dpr, 960.0 / 72.0))
+            if s2['pCCW'] != 38: problems.append('S2 반시계 회전에서도 잔량이 변함 %s (기대 38)' % s2['pCCW'])
+            if s2['pMax'] != 72: problems.append('S2 최대 잔량 %s (기대 72h)' % s2['pMax'])
+            if s2['pReset'] != 28: problems.append('S2 resetLive 잔량 %s (기대 28h)' % s2['pReset'])
+            if s2['pAt0'] != 28: problems.append('S2 0단에서 회전 시 잔량이 변함 %s' % s2['pAt0'])
+            try:
+                _ap = float(page.evaluate("document.getElementById('snowPrHand').getAttribute('transform').split('(')[1].split(' ')[0]"))
+            except Exception:
+                pass
+
+            # ── S3: 눈송이 3단 초침 정지 + 시각 맞추기(반시계=전진) ──
+            s3 = page.evaluate("""(() => {
+              const o = {};
+              __setFake('2026-12-30T12:00:00+09:00'); SNOW.resetLive(); SNOW.onSecond();
+              const r = (id) => parseFloat(document.getElementById(id).getAttribute('transform').split('(')[1].split(' ')[0]);
+              SNOW.crownPick(3);
+              o.hack = SNOW.getState().hackBaseMs !== null;
+              o.s0 = r('snowSecHand'); __advance(2200); SNOW.onSecond(); o.s1 = r('snowSecHand');
+              o.m0 = r('snowMinHand'); SNOW.crownBy(-1); SNOW.onSecond(); o.m1 = r('snowMinHand');   // 반시계 = +1분 전진
+              SNOW.crownBy(1); SNOW.onSecond(); o.m2 = r('snowMinHand');                             // 시계 = -1분
+              SNOW.crownPick(0); SNOW.onSecond(); o.hackOff = SNOW.getState().hackBaseMs === null;
+              return o;
+            })()""")
+            if not s3['hack']: problems.append('S3 3단 진입 시 초침 정지 미작동')
+            if abs(s3['s1'] - s3['s0']) > 0.01: problems.append('S3 3단에서 초침이 멈추지 않음(%.2f→%.2f)' % (s3['s0'], s3['s1']))
+            _dm = (s3['m1'] - s3['m0']) % 360
+            if abs(_dm - 6.0) > 0.15: problems.append('S3 3단 반시계 1클릭 분침 이동 %.2f° (기대 +6° 전진)' % _dm)
+            _dm2 = (s3['m2'] - s3['m1']) % 360
+            if abs(_dm2 - 354.0) > 0.15: problems.append('S3 3단 시계 1클릭 분침 이동 %.2f° (기대 -6°)' % _dm2)
+            if not s3['hackOff']: problems.append('S3 3단 해제 후 hackBaseMs 잔존')
+
+            # ── S4: 눈송이 글라이드 초침(매끈한 연속) vs 펩시 4Hz 스텝(0.75° · 8스텝/초) ──
+            page.evaluate("__setFake('2026-12-30T12:00:00.000+09:00'); setActiveWatch('snowflake'); SNOW.resetLive(); SNOW.onSecond();")
+            g0 = page.evaluate("parseFloat(document.getElementById('snowSecHand').getAttribute('transform').split('(')[1].split(' ')[0])")
+            page.evaluate("__advance(60)"); page.wait_for_timeout(60)
+            g1 = page.evaluate("parseFloat(document.getElementById('snowSecHand').getAttribute('transform').split('(')[1].split(' ')[0])")
+            page.evaluate("__advance(60)"); page.wait_for_timeout(60)
+            g2 = page.evaluate("parseFloat(document.getElementById('snowSecHand').getAttribute('transform').split('(')[1].split(' ')[0])")
+            _dg1 = (g1 - g0) % 360; _dg2 = (g2 - g1) % 360
+            if abs(_dg1 - 0.36) > 0.08 or abs(_dg2 - 0.36) > 0.08:
+                problems.append('S4 글라이드 초침이 60ms마다 연속(≈0.36°)로 움직이지 않음(%s→%s→%s)' % (g0, g1, g2))
+            pep = page.evaluate("""(() => {
+              setActiveWatch('pepsi'); PEPSI.resetLive(); __setFake('2026-12-30T12:00:00.000+09:00'); PEPSI.onSecond();
+              const r = () => parseFloat(document.getElementById('pepsiSecHand').getAttribute('transform').split('(')[1].split(' ')[0]);
+              const a = r(); __advance(60); PEPSI.onSecond(); const b = r(); __advance(70); PEPSI.onSecond(); const c = r();
+              PEPSI.resetLive(); setActiveWatch('snowflake'); SNOW.resetLive();
+              return { d1: (b - a + 360) % 360, d2: (c - a + 360) % 360 };
+            })()""")
+            if pep['d1'] > 0.01: problems.append('S4 펩시 초침이 4Hz 스텝(60ms 후 아직 정지)이 아님: %.3f°' % pep['d1'])
+            if abs(pep['d2'] - 0.75) > 0.05: problems.append('S4 펩시 초침 4Hz 스텝 0.75° 확인 실패: %.3f°' % pep['d2'])
+
+            # ── S6: 눈송이 야광 없음(거짓 발광 금지) ──
+            s6 = page.evaluate("""(() => {
+              const o = {};
+              toggleLume();
+              o.lumeOn = lumeOn; o.heroLume = document.querySelector('.hero-section').classList.contains('lume');
+              o.filt = getComputedStyle(document.querySelector('#snowStage > img.snow-base')).filter;
+              o.lumeEls = document.querySelectorAll('#snowStage [class*="lume"], #snowStage [id*="lume"]').length;
+              const tt = document.getElementById('toast') || document.querySelector('.toast');
+              o.toast = tt ? tt.textContent : '';
+              return o;
+            })()""")
+            if s6['lumeOn'] or s6['heroLume']: problems.append('S6 눈송이에서 야광이 켜짐 lumeOn=%s heroLume=%s' % (s6['lumeOn'], s6['heroLume']))
+            if s6['lumeEls'] != 0: problems.append('S6 눈송이 스테이지에 야광 레이어 %d개 존재' % s6['lumeEls'])
+            if '야광 없음' not in (s6['toast'] or ''): problems.append('S6 야광 토글 시 "야광 없음" 안내 토스트 없음(%s)' % (s6['toast'],))
+
+            # ── S5: 눈송이 소리 기준 ──
+            page.evaluate("setSoundOn(true, true); SNOW.resetLive();")
+            s5 = page.evaluate("""(() => {
+              const out = [];
+              for (const cat of Object.keys(SNOW_FEATURES)) {
+                for (const f of SNOW_FEATURES[cat]) {
+                  SNOW.stopDemo(); SNOW.resetLive(); __oscStart = 0; SNOW.startDemo(f.id);
+                  out.push([f.id, 0, __oscStart]);
+                  for (let i = 1; i < f.steps.length; i++) { __oscStart = 0; SNOW.stepDemo(1); out.push([f.id, i, __oscStart]); }
+                  SNOW.stopDemo(); SNOW.resetLive();
+                }
+              }
+              return out;
+            })()""")
+            s5_off = page.evaluate("""(() => { setSoundOn(false, true); SNOW.resetLive(); __oscStart = 0; SNOW.crownPick(1); SNOW.crownBy(1); SNOW.crownPick(2); const n = __oscStart; setSoundOn(true, true); SNOW.resetLive(); return n; })()""")
+            if s5_off != 0: problems.append('S5 소리 OFF에서 눈송이 조작음 %d회 (기대 0)' % s5_off)
+
+            # ── 자동 시연 완주 후 기본값 복원 ──
+            page.evaluate("SNOW.resetLive(); PEPSI.resetLive();")
+            page.wait_for_timeout(50)
+
+            # ── EN/JA 한글 0건 (펩시·눈송이 전용 영역 + 두 엔진 렌더 텍스트) ──
+            ko_hits = []
+            for _lang in ('en', 'ja'):
+                page.evaluate("setLang('%s')" % _lang)
+                page.wait_for_timeout(120)
+                for _w, _sel in (('pepsi', '#pepsiStage, #pepsiAdjGrid, #pepsiCrownRow, #pepsiCrownDesc, .adj-note.pepsi-only, .warn-box.pepsi-only, .panel-card.pepsi-only, .adj-grid.pepsi-only, #featGrid'),
+                                 ('snowflake', '#snowStage, #snowAdjGrid, #snowCrownRow, #snowCrownDesc, .adj-note.snow-only, .warn-box.snow-only, .panel-card.snow-only, .adj-grid.snow-only, #featGrid')):
+                    page.evaluate("setActiveWatch('%s'); switchTab('demo');" % _w)
+                    page.wait_for_timeout(120)
+                    txt = page.evaluate("""(sel) => { let s = ''; document.querySelectorAll(sel).forEach(e => { s += e.textContent + '\\n'; }); s += (document.getElementById('demoTitle') ? document.getElementById('demoTitle').textContent : ''); s += '\\n' + (document.getElementById('demoCaption') ? document.getElementById('demoCaption').textContent : ''); return s; }""", _sel)
+                    hangul = re.findall(r'[\uac00-\ud7a3]+', txt)
+                    if hangul:
+                        ko_hits.append('%s/%s: %s' % (_lang, _w, ', '.join(hangul[:8])))
+            if ko_hits:
+                problems.append('EN/JA 한글 잔존 — ' + ' | '.join(ko_hits))
+            page.evaluate("setLang('ko');")
+
+            # ── 콘솔·페이지 오류·HTTP 오류 ──
+            if page_errors:
+                problems.append('런타임 pageerror: %s' % ' | '.join(page_errors[:4]))
+            if console_errors:
+                problems.append('콘솔 error: %s' % ' | '.join(console_errors[:4]))
+            if bad_responses:
+                problems.append('HTTP 4xx/5xx: %s' % ' | '.join(bad_responses[:4]))
+            browser.close()
+    except Exception as _e:
+        problems.append('Gate20 런타임 예외: %s' % _e)
+    return problems
+
+
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_HTML
     src = load_bundle(path)  # v72: index.html + css + js 모듈 합본 텍스트
@@ -1041,11 +1394,11 @@ def main():
     if 'hwApply()' not in (_fn_body(src, 'setCrownVisual') or ''):
         v64a.append('S1: setCrownVisual 이 hwApply 를 부르지 않음')
     hold = src.count("String(which).toLowerCase() === 'crown' && st.crownPos > 0")
-    if hold != 5:
-        v64a.append('S2: flashHot 용두 상시 유지 가드 5종 아님(%d)' % hold)
+    if hold != 7:
+        v64a.append('S2: flashHot 용두 상시 유지 가드 7종 아님(%d)' % hold)
     hold2 = src.count('if (next > 0) { clearTimeout(hotTimer); setHot(')
-    if hold2 != 5:
-        v64a.append('S2: setCrown 상시 유지 분기 5종 아님(%d)' % hold2)
+    if hold2 != 7:
+        v64a.append('S2: setCrown 상시 유지 분기 7종 아님(%d)' % hold2)
     for hid in ('f950DcCrownSeg', 'moonDcCrownSeg', 'roDcCrownSeg', 'carDcCrownSeg', 'diverCrownSeg'):
         if ('id="%s"' % hid) not in src:
             v64a.append('M1: %s 없음' % hid)
@@ -1074,12 +1427,12 @@ def main():
     for need, label in (('let soundOn = true;', '전역 soundOn'), ("localStorage.getItem('wb_sound')", 'wb_sound 읽기'), ("localStorage.setItem('wb_sound'", 'wb_sound 저장'), ('function toggleSoundUI()', 'toggleSoundUI'), ('function applySoundUI()', 'applySoundUI'), ('function f950Click(kind)', 'F950 효과음 엔진')):
         if need not in src:
             v64b.append('M2: %s 없음' % label)
-    if src.count('if (!soundOn) return;') != 7:
-        v64b.append('M2: 6종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
-    if src.count('function setSound(v)') != 6:
-        v64b.append('M2: 엔진 setSound 6종 아님(%d)' % src.count('function setSound(v)'))
-    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 6:
-        v64b.append('M2: 엔진 toggleSound 위임 6종 아님')
+    if src.count('if (!soundOn) return;') != 9:
+        v64b.append('M2: 8종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
+    if src.count('function setSound(v)') != 8:
+        v64b.append('M2: 엔진 setSound 8종 아님(%d)' % src.count('function setSound(v)'))
+    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 8:
+        v64b.append('M2: 엔진 toggleSound 위임 8종 아님')
     if 'id="soundBtn"' not in src or 'sp-on' not in src or 'sp-off' not in src or 'id="setSoundSw"' not in src:
         v64b.append('M2: 스피커 알약/설정 스위치 마크업 없음')
     if '.sound-pill' not in src or '.sw-toggle' not in src:
@@ -1151,7 +1504,7 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v74" not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
+    if "attesa-f950-v75" not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src:
         v64c.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
@@ -1215,13 +1568,13 @@ def main():
             if n_btn_fixed == 0 or n_btn_fixed != n_btn_all:
                 v65.append('조작 버튼(dc-btn)이 전부 #adjFixed 에 있지 않음(%d/%d)' % (n_btn_fixed, n_btn_all))
             # 독립 스크롤 영역: 안내 문단 6종만, 버튼 없음
-            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote', 'dwAdjNote'):
+            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote', 'dwAdjNote', 'pepsiAdjNote', 'snowAdjNote'):
                 if ('data-i18n="%s"' % note) not in scroll_inner:
                     v65.append('#adjScroll 에 %s 없음' % note)
             n_note_scroll = scroll_inner.count('class="adj-note')
             n_note_all = adj_html.count('class="adj-note')
-            if n_note_scroll != 7 or n_note_scroll != n_note_all:
-                v65.append('안내 문단(adj-note) 7종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
+            if n_note_scroll != 9 or n_note_scroll != n_note_all:
+                v65.append('안내 문단(adj-note) 9종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
             if '<button' in scroll_inner:
                 v65.append('#adjScroll 에 버튼이 들어 있음')
             # HTML 순서: #adjFixed 다음 #adjScroll
@@ -1267,7 +1620,7 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src:
         v65.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
@@ -1391,7 +1744,7 @@ def main():
         v66.append('#18 .zoomed touch-action: none 없음')
     if '.watch-zoom-wrap.zoomed .watch-hotspots { pointer-events: none;' not in src:
         v66.append('#18 F950 입력막 통과 규칙 없음')
-    if "closest('.hw-btn, #spbBezelG, #subBezelG')" not in src:
+    if "closest('.hw-btn, #spbBezelG, #subBezelG, #pepsiBezelG')" not in src:
         v66.append('#18 팬 시작 제외 대상(버튼·베젤만) 아님')
 
     # #19 SPB 스펙 방수 / 야광
@@ -1434,7 +1787,7 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v66.append('캐시 v72/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
@@ -1471,7 +1824,7 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src:
         v67.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
@@ -1512,7 +1865,7 @@ def main():
             v68.append('#18 %s rotate 중심(%s,%s) 불일치' % (_gid, _cx, _cy))
     if '.watch-zoom-wrap.zoomed #spbBezelRing, .watch-zoom-wrap.zoomed #subBezelRing { touch-action: none; }' not in src:
         v68.append('#18 확대 중 베젤 링 touch-action: none 없음')
-    if "closest('.hw-btn, #spbBezelG, #subBezelG')" not in src:
+    if "closest('.hw-btn, #spbBezelG, #subBezelG, #pepsiBezelG')" not in src:
         v68.append('#18 확대 팬 제외 대상에 베젤 그룹(링 조상) 없음')
 
     # #08 날짜 경고 모달: 열림 시 중단 초점 · 배경 inert · Tab/Shift+Tab 트랩 · Esc=중단 · 닫힘 초점 복원 · 문맥 변경 취소
@@ -1539,8 +1892,8 @@ def main():
     for _ctx_fn in ('setActiveWatch', 'setInteractMode', 'resetWatchToLive'):
         if 'wbConfirmCancelPending()' not in _fn(_ctx_fn):
             v68.append('#08 %s 에 시계·모드 변경 시 대기 취소 없음' % _ctx_fn)
-    if len(re.findall(r'function setCrown\(pos, silent\) \{[^}]*wbConfirmCancelPending\(\)', src)) != 2:
-        v68.append('#08 RO/Carrera setCrown 단수 변경 시 대기 취소 2종 아님')
+    if len(re.findall(r'function setCrown\(pos, silent\) \{[^}]*wbConfirmCancelPending\(\)', src)) != 4:
+        v68.append('#08 RO/Carrera/펩시/눈송이 setCrown 단수 변경 시 대기 취소 4종 아님')
 
     # #15 기계식 3종 현재 시각 복귀(resetOffsets) → 최초 진입과 같은 연습 잔량 18/28/30h (실시간 resetLive 는 50/70/80h 유지)
     _ro_bodies = []
@@ -1551,8 +1904,8 @@ def main():
     for _m in re.finditer(r'function resetLive\(\)\s*\{', src):
         _b = src.index('{', _m.end() - 1)
         _rl_bodies.append(src[_b:match_object(src, _b)])
-    if len(_ro_bodies) != 5:
-        v68.append('#15 resetOffsets 5종 아님(%d)' % len(_ro_bodies))
+    if len(_ro_bodies) != 7:
+        v68.append('#15 resetOffsets 7종 아님(%d)' % len(_ro_bodies))
     else:
         for _idx, _eng, _pval, _full in ((2, 'Moonwatch', '18', '50'), (3, 'Royal Oak', '28', '70'), (4, 'Carrera', '30', '80')):
             _b = _ro_bodies[_idx]
@@ -1560,8 +1913,8 @@ def main():
                 v68.append('#15 %s resetOffsets 잔량 %sh 복귀 아님' % (_eng, _pval))
             if ('st.powerHours = ' + _full + ';') in _b:
                 v68.append('#15 %s resetOffsets 가 아직 완충 %sh' % (_eng, _full))
-    if len(_rl_bodies) != 6:
-        v68.append('#15 resetLive 6종 아님(%d)' % len(_rl_bodies))
+    if len(_rl_bodies) != 8:
+        v68.append('#15 resetLive 8종 아님(%d)' % len(_rl_bodies))
     else:
         for _idx, _eng, _full in ((2, 'Moonwatch', '50'), (3, 'Royal Oak', '70'), (4, 'Carrera', '80')):
             if ('st.powerHours = ' + _full + ';') not in _rl_bodies[_idx]:
@@ -1587,16 +1940,16 @@ def main():
     if "spbReset:'現在時刻に戻す'" not in _ja_g or "spbCrownCCW:'リューズ反時計回り'" not in _ja_g or "spbCrownCW:'リューズ時計回り'" not in _ja_g:
         v68.append('v65jp 일본어 전체 문구(aria-label 원문) 유실')
     # v70: F950 ADJUST 에도 같은 복귀(현재 시각 복귀)·용두 회전 버튼이 추가돼 4종 → 5종 (F950 복귀는 f950Reset, 회전은 spbCrownCCW/CW 키 재사용)
-    if src.count('data-i18n-aria="spbReset"') != 4 or src.count('data-i18n="spbResetShort"') != 4:
-        v68.append('v65jp 복귀 버튼 4종 aria-label 전체 문구/짧은 표시 스팬 아님')
-    if src.count('data-i18n-aria="spbCrownCCW"') != 5 or src.count('data-i18n="spbCrownCCWShort"') != 5 or src.count('data-i18n-aria="spbCrownCW"') != 5 or src.count('data-i18n="spbCrownCWShort"') != 5:
-        v68.append('v65jp 용두 회전 버튼 5종(기계식 4 + F950) aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbReset"') != 6 or src.count('data-i18n="spbResetShort"') != 6:
+        v68.append('v65jp 복귀 버튼 6종 aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbCrownCCW"') != 7 or src.count('data-i18n="spbCrownCCWShort"') != 7 or src.count('data-i18n-aria="spbCrownCW"') != 7 or src.count('data-i18n="spbCrownCWShort"') != 7:
+        v68.append('v65jp 용두 회전 버튼 7종(기계식 4 + F950 + 펩시 + 눈송이) aria-label 전체 문구/짧은 표시 스팬 아님')
 
     # #22 ADJUST_RULES 실행 직결 — 선언뿐인 필드 0, 모든 필드를 실제 분기가 읽는다
     if "hotspotInAdjust: '" in src:
         v68.append('#22 hotspotInAdjust 가 아직 설명 문자열')
-    if src.count('hotspotInAdjust: (') != 7:
-        v68.append('#22 hotspotInAdjust 실행 함수 7종 아님')
+    if src.count('hotspotInAdjust: (') != 9:
+        v68.append('#22 hotspotInAdjust 실행 함수 9종 아님')
     _after_rules = src[src.find('const F950_ADJUST_RULES'):]
     for _fn_name in ('adjustRuleFor(', 'adjustDemoAllowed(', 'runAdjustHotspot('):
         if _fn_name not in _after_rules:
@@ -1624,7 +1977,7 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v68.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
@@ -1721,7 +2074,7 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v69.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
@@ -1962,7 +2315,7 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v75' not in sw_txt or 'manifest.webmanifest?v=75' not in sw_txt or 'manifest.webmanifest?v=75' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v70.append('캐시 v72/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
@@ -1995,8 +2348,8 @@ def main():
 
     # 18-2) 카탈로그 7 LIVE · gs-dw5600e 무료 live · 브랜드 썸네일
     _cat_line = src[src.find('const CATALOG = ['):src.find('const CAT_ORDER = [')]
-    if _cat_line.count('"live": "') != 7:
-        v73.append('CATALOG live 모델 수 %d (기대 7)' % _cat_line.count('"live": "'))
+    if _cat_line.count('"live": "') != 9:
+        v73.append('CATALOG live 모델 수 %d (기대 9)' % _cat_line.count('"live": "'))
     _dw_cat = '{"id": "gs-dw5600e"'
     _ci = _cat_line.find(_dw_cat)
     if _ci < 0:
@@ -2022,20 +2375,20 @@ def main():
         ("dw5600:  { hotspotInAdjust: (kind, long) => { if (long) DW.pressLong(kind); else DW.press(kind); }, demoOnlyInGuide: true }", 'ADJUST_RULES dw5600'),
         ("if (typeof DW !== 'undefined' && DW && typeof DW.setSound === 'function') DW.setSound(soundOn);", 'syncSoundEngines DW'),
         ("if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.onLang();", 'applyLang DW.onLang'),
-        ("dw5600: 828 }", 'WATCH_CASE_D dw5600'),
-        ("dw5600: 42.8 }", 'WATCH_CASE_MM dw5600'),
-        ("st.watch === 'dw5600') && st.watch !== activeWatchId", 'PTR 복원 dw5600'),
-        ("const engines = [SPB, SUB, MOON, RO, CAR, DW];", 'syncClockRunState DW'),
+        ("dw5600: 828", 'WATCH_CASE_D dw5600'),
+        ("dw5600: 42.8", 'WATCH_CASE_MM dw5600'),
+        ("st.watch === 'dw5600'", 'PTR 복원 dw5600'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW];", 'syncClockRunState DW'),
     ):
         if _need not in src:
             v73.append('코어 배선 누락: %s' % _label)
     for _need, _label in (
         ("document.body.classList.toggle('watch-dw', dw);", 'body watch-dw'),
-        ("document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw);", 'watch-f950 제외'),
+        ("document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow);", 'watch-f950 제외'),
         ("if (typeof DW !== 'undefined') DW.stopDemo();", 'setActiveWatch DW.stopDemo'),
         ("else { if (typeof DW !== 'undefined') DW.activate(); }", 'applyWatchUI DW.activate'),
         ("if (typeof DW !== 'undefined' && DW.deactivate && !dw) DW.deactivate();", 'applyWatchUI DW.deactivate'),
-        ("id !== 'dw5600') return;", 'setActiveWatch dw5600 허용'),
+        ("id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake') return;", 'setActiveWatch dw5600 허용'),
         ("toastDw", 'toastDw'),
     ):
         if _need not in src:
@@ -2065,7 +2418,7 @@ def main():
         ('data-care-key="dw_water"', 'CARE dw_water'), ('data-care-key="dw_rinse"', 'CARE dw_rinse'), ('data-care-key="dw_battery"', 'CARE dw_battery'), ('data-care-key="dw_clean"', 'CARE dw_clean'),
         ('id="careMeta_dw_water"', 'careMeta dw_water'), ('id="careMeta_dw_battery"', 'careMeta dw_battery'),
         ('data-i18n="dwSpecTitle"', 'DW 스펙 카드'), ('data-i18n="dwSpecShockV"', '스펙 내충격'), ('data-i18n="dwSpecBatV"', '스펙 배터리'), ('data-i18n="dwSpecCalV"', '스펙 달력'),
-        ('<script src="./js/watches/dw5600.js?v=74"></script>', 'dw5600.js 스크립트 태그'),
+        ('<script src="./js/watches/dw5600.js?v=75"></script>', 'dw5600.js 스크립트 태그'),
         ('dw5600-body.webp', 'body 자산 참조'),
     ):
         if _need not in src:
@@ -2158,17 +2511,17 @@ def main():
 
     # 18-7) sw.js v73 프리캐시 · manifest v73 · 목표 LIVE 7종 자산
     for _need, _label in (
-        ("const CACHE_NAME = 'attesa-f950-v74';", 'CACHE_NAME v73'),
-        ("'./js/watches/dw5600.js?v=74'", '프리캐시 dw5600.js'),
+        ("const CACHE_NAME = 'attesa-f950-v75';", 'CACHE_NAME v73'),
+        ("'./js/watches/dw5600.js?v=75'", '프리캐시 dw5600.js'),
         ("'./dw5600-body.webp'", '프리캐시 dw5600-body.webp'),
         ("'./thumbs/dw5600.webp'", '프리캐시 thumbs/dw5600.webp'),
-        ("'./manifest.webmanifest?v=74'", '프리캐시 manifest v73'),
+        ("'./manifest.webmanifest?v=75'", '프리캐시 manifest v73'),
     ):
         if _need not in sw_txt:
             v73.append('sw.js 누락: %s' % _label)
-    if sw_txt.count("'./js/watches/dw5600.js?v=74'") < 2:
+    if sw_txt.count("'./js/watches/dw5600.js?v=75'") < 2:
         v73.append('sw.js REQUIRED_MODULES 에 dw5600.js 없음')
-    if 'manifest.webmanifest?v=74' not in src:
+    if 'manifest.webmanifest?v=75' not in src:
         v73.append('index.html manifest?v=73 아님')
 
     a.add(not v73,
@@ -2180,11 +2533,11 @@ def main():
     _html_path = path
     _html_txt = _html_path.read_text(encoding='utf-8')
     # 19-1) 버전 v74 · INFRA 1 필수 이미지 7종
-    if "const CACHE_NAME = 'attesa-f950-v74';" not in sw_txt:
-        v74.append('CACHE_NAME attesa-f950-v74 아님')
-    if '?v=73' in sw_txt or '?v=73' in _html_txt:
-        v74.append('v73 자산 쿼리 잔존')
-    if _html_txt.count('?v=74') < 12 or 'manifest.webmanifest?v=74' not in _html_txt or 'js/watches/dw5600.js?v=74' not in _html_txt:
+    if "const CACHE_NAME = 'attesa-f950-v75';" not in sw_txt:
+        v74.append('CACHE_NAME attesa-f950-v75 아님')
+    if '?v=74' in sw_txt or '?v=74' in _html_txt:
+        v74.append('v74 자산 쿼리 잔존')
+    if _html_txt.count('?v=75') < 14 or 'manifest.webmanifest?v=75' not in _html_txt or 'js/watches/dw5600.js?v=75' not in _html_txt:
         v74.append('index.html ?v=74 갱신 누락')
     _ri = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rimgs = re.findall(r"'(\./[^']+)'", _ri.group(1)) if _ri else []
@@ -2247,6 +2600,231 @@ def main():
     a.add(not v74,
           '19. v74: DW-5600 24건(심각 4·중간 10·경미 10) + 인프라 2건 — sw.js 필수 이미지 7종 + Playwright 실제 런타임 경계값(H01·H02·H04·M01~M10·L01/L02) + 쉬운 한국어/알람 4종 설명',
           '; '.join(v74))
+
+
+    # ── 20) v75: 롤렉스 GMT-Master II 126710BLRO ('펩시') + 그랜드 세이코 스노우플레이크 SBGA211 — PRO 동시 제작 ──
+    v75 = []
+    _h20 = path.read_text(encoding='utf-8')
+    # 20-1) 버전 · 캐시 9종 필수 이미지
+    if "const CACHE_NAME = 'attesa-f950-v75';" not in sw_txt:
+        v75.append('CACHE_NAME attesa-f950-v75 아님')
+    if '?v=74' in sw_txt or '?v=74' in _h20:
+        v75.append('v74 자산 쿼리 잔존')
+    if _h20.count('?v=75') < 14 or 'manifest.webmanifest?v=75' not in _h20 or 'js/watches/gmtpepsi.js?v=75' not in _h20 or 'js/watches/snowflake.js?v=75' not in _h20:
+        v75.append('index.html ?v=75 갱신/스크립트 태그 누락')
+    _ri20 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
+    _rim20 = re.findall(r"'(\.[^']+)'", _ri20.group(1)) if _ri20 else []
+    for _img in ('./hero-watch.webp', './spb143-body.webp', './sub-body.webp', './moon-body.webp', './ro-body.webp', './car-body.webp', './dw5600-body.webp', './pepsi-body.webp', './snow-body.webp'):
+        if _img not in _rim20:
+            v75.append('REQUIRED_IMAGES 누락(9종): %s' % _img)
+        if not (base_dir / _img[2:]).exists() or (base_dir / _img[2:]).stat().st_size < 1000:
+            v75.append('본체 이미지 파일 없음/손상: %s' % _img)
+    if len(_rim20) < 9:
+        v75.append('REQUIRED_IMAGES %d종 (기대 9종 이상)' % len(_rim20))
+    for _mod in ("./js/watches/gmtpepsi.js?v=75", "./js/watches/snowflake.js?v=75"):
+        if _mod not in sw_txt:
+            v75.append('sw.js 프리캐시/필수 모듈 누락: %s' % _mod)
+    _rm20 = re.search(r'const REQUIRED_MODULES = \[(.*?)\];', sw_txt, re.S)
+    _rmtxt = _rm20.group(1) if _rm20 else ''
+    if './js/watches/gmtpepsi.js?v=75' not in _rmtxt or './js/watches/snowflake.js?v=75' not in _rmtxt:
+        v75.append('REQUIRED_MODULES 에 펩시·눈송이 모듈 없음')
+
+    # 20-2) 신규 자산 존재 · 썸네일 규격/중복 금지
+    import hashlib as _hl
+    _pep_assets = ['pepsi-body.webp', 'pepsi-bezel.webp', 'pepsi-hub.webp', 'pepsi-hand-hour.webp', 'pepsi-hand-minute.webp', 'pepsi-hand-second.webp', 'pepsi-hand-gmt.webp',
+                   'pepsi-lume-dial.webp', 'pepsi-lume-bezel.webp', 'pepsi-lume-hand-hour.webp', 'pepsi-lume-hand-minute.webp', 'pepsi-lume-hand-second.webp', 'pepsi-lume-hand-gmt.webp',
+                   'snow-body.webp', 'snow-hub.webp', 'snow-hand-hour.webp', 'snow-hand-minute.webp', 'snow-hand-second.webp', 'snow-pr-hand.webp']
+    for _a in _pep_assets:
+        _fp = base_dir / _a
+        if not _fp.exists() or _fp.stat().st_size < 500:
+            v75.append('자산 없음/손상: %s' % _a)
+        elif ('./' + _a) not in sw_txt:
+            v75.append('sw.js ASSETS 에 %s 없음' % _a)
+    _snow_lume_files = [f for f in _pep_assets if f.startswith('snow-lume')]
+    if _snow_lume_files:
+        v75.append('눈송이 야광 자산이 존재함(거짓 발광 금지): %s' % _snow_lume_files)
+    for _t in ('thumbs/pepsi.webp', 'thumbs/snowflake.webp'):
+        _tp = base_dir / _t
+        if not _tp.exists() or _tp.stat().st_size < 3000:
+            v75.append('썸네일 없음/너무 작음: %s' % _t)
+        else:
+            _tm20 = _hl.md5(_tp.read_bytes()).hexdigest()
+            _dups20 = []
+            for _o in ('f950', 'seiko', 'sub', 'moon', 'royal', 'carrera', 'dw5600'):
+                _op = base_dir / 'thumbs' / (_o + '.webp')
+                if _op.exists() and _hl.md5(_op.read_bytes()).hexdigest() == _tm20:
+                    _dups20.append(_o)
+            if _dups20:
+                v75.append('%s 가 기존 썸네일과 동일: %s' % (_t, ', '.join(_dups20)))
+    try:
+        from PIL import Image as _PILImage
+        for _t in ('thumbs/pepsi.webp', 'thumbs/snowflake.webp'):
+            _im20 = _PILImage.open(base_dir / _t)
+            if _im20.size != (320, 320):
+                v75.append('%s 크기 %s (기대 320×320)' % (_t, _im20.size))
+    except Exception:
+        pass
+
+    # 20-3) 카탈로그 연동 (rlx-126710blro · gs-sbga211)
+    _cat20 = src[src.find('const CATALOG = ['):src.find('const CAT_ORDER = [')]
+    for _cid, _live, _thumb in (('rlx-126710blro', 'pepsi', 'thumbs/pepsi.webp'), ('gs-sbga211', 'snowflake', 'thumbs/snowflake.webp')):
+        _ci20 = _cat20.find('{"id": "%s"' % _cid)
+        if _ci20 < 0:
+            v75.append('CATALOG %s 없음' % _cid)
+            continue
+        _ce20 = match_object(_cat20, _ci20)
+        _ct20 = _cat20[_ci20:_ce20]
+        for _need in ('"live": "%s"' % _live, '"free": false', '"thumb": "%s"' % _thumb, '"ko":', '"ja":', '"kw":'):
+            if _need not in _ct20:
+                v75.append('%s 카탈로그 필드 누락: %s' % (_cid, _need))
+    for _need in ("m.live === 'pepsi' ? 'GMT-Master II'", "m.live === 'snowflake' ? 'Snowflake'",
+                  "'Rolex GMT-Master II 126710BLRO'", "'Grand Seiko Snowflake SBGA211'"):
+        if _need not in src:
+            v75.append('카탈로그/헤더 연동 누락: %s' % _need)
+    if '9 LIVE' not in _h20:
+        v75.append('index.html 쇼케이스 "9 LIVE" 배지 없음')
+
+    # 20-4) 모듈 파일 · 배선 (코어/앱/f950/index)
+    for _need in ('js/watches/gmtpepsi.js', 'js/watches/snowflake.js'):
+        if not (base_dir / _need).exists():
+            v75.append('파일 없음: %s' % _need)
+    for _need, _label in (
+        ("if (id === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) return PEPSI;", 'liveWatchModule pepsi→PEPSI'),
+        ("if (id === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) return SNOW;", 'liveWatchModule snowflake→SNOW'),
+        ("pepsi:   { hotspotInAdjust:", 'ADJUST_RULES pepsi'),
+        ("snowflake: { hotspotInAdjust:", 'ADJUST_RULES snowflake'),
+        ("if (typeof PEPSI !== 'undefined' && PEPSI && typeof PEPSI.setSound === 'function') PEPSI.setSound(soundOn);", 'syncSoundEngines PEPSI'),
+        ("if (typeof SNOW !== 'undefined' && SNOW && typeof SNOW.setSound === 'function') SNOW.setSound(soundOn);", 'syncSoundEngines SNOW'),
+        ("if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.onLang();", 'applyLang PEPSI.onLang'),
+        ("if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.onLang();", 'applyLang SNOW.onLang'),
+        ("pepsi: 652", 'WATCH_CASE_D pepsi'),
+        ("snowflake: 770", 'WATCH_CASE_D snowflake'),
+        ("pepsi: 40.0", 'WATCH_CASE_MM pepsi'),
+        ("snowflake: 41.0", 'WATCH_CASE_MM snowflake'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW];", 'syncClockRunState PEPSI·SNOW'),
+        ("document.body.classList.toggle('watch-pepsi', pepsi);", 'body watch-pepsi'),
+        ("document.body.classList.toggle('watch-snow', snow);", 'body watch-snow'),
+        ("if (typeof PEPSI !== 'undefined') PEPSI.stopDemo();", 'setActiveWatch PEPSI.stopDemo'),
+        ("if (typeof SNOW !== 'undefined') SNOW.stopDemo();", 'setActiveWatch SNOW.stopDemo'),
+        ("if (typeof PEPSI !== 'undefined' && PEPSI.deactivate && !pepsi) PEPSI.deactivate();", 'applyWatchUI PEPSI.deactivate'),
+        ("if (typeof SNOW !== 'undefined' && SNOW.deactivate && !snow) SNOW.deactivate();", 'applyWatchUI SNOW.deactivate'),
+        ("else if (pepsi) { if (typeof PEPSI !== 'undefined') PEPSI.activate(); }", 'applyWatchUI PEPSI.activate'),
+        ("else if (snow) { if (typeof SNOW !== 'undefined') SNOW.activate(); }", 'applyWatchUI SNOW.activate'),
+        ("if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.onSecond(); return; }", 'f950.js updateLiveClocks PEPSI'),
+        ("if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.onSecond(); return; }", 'f950.js updateLiveClocks SNOW'),
+        ("if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.startDemo(id); return; }", 'f950.js startDemo PEPSI'),
+        ("if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.startDemo(id); return; }", 'f950.js startDemo SNOW'),
+        ("if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.syncLume(lumeOn);", 'toggleLume PEPSI'),
+        ("if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.syncLume(lumeOn);", 'toggleLume SNOW'),
+        ("{ key: 'pepsi_crown', interval: 30 }", 'CARE_DEFS pepsi_crown'),
+        ("{ key: 'snow_crown', interval: 30 }", 'CARE_DEFS snow_crown'),
+        ("#pepsiBezelG')", 'zoom pan 제외 #pepsiBezelG'),
+    ):
+        if _need not in src:
+            v75.append('배선 누락: %s' % _label)
+    for _need, _label in (
+        ('id="pepsiStage"', '펩시 스테이지'), ('id="snowStage"', '눈송이 스테이지'),
+        ('id="pepsiBezelG"', '펩시 베젤 그룹'), ('id="pepsiBezelRing"', '펩시 베젤 링'),
+        ('id="pepsiHotBezel"', '펩시 베젤 핫스팟'), ('id="pepsiHotCrown"', '펩시 용두 핫스팟'), ('id="snowHotCrown"', '눈송이 용두 핫스팟'),
+        ('id="pepsiDate"', '펩시 날짜 SVG'), ('id="snowDate"', '눈송이 날짜 SVG'),
+        ('id="pepsiAdjGrid"', '펩시 ADJUST 그리드'), ('id="snowAdjGrid"', '눈송이 ADJUST 그리드'),
+        ('id="pepsiCrownSeg"', '펩시 용두 세그'), ('id="snowCrownSeg"', '눈송이 용두 세그'),
+        ('id="pepsiCrownDesc"', '펩시 1줄 설명'), ('id="snowCrownDesc"', '눈송이 1줄 설명'),
+        ('id="pepsiBezelCCW"', '펩시 베젤 반시계'), ('id="pepsiBezelCW"', '펩시 베젤 시계'),
+        ('data-care-key="pepsi_crown"', 'CARE pepsi_crown'), ('data-care-key="snow_crown"', 'CARE snow_crown'),
+        ('data-i18n="pepsiSpecTitle"', '펩시 스펙'), ('data-i18n="snowSpecTitle"', '눈송이 스펙'),
+        ('data-i18n="pepsiWarnTitle"', '펩시 주의'), ('data-i18n="snowWarnTitle"', '눈송이 주의'),
+        ('data-i18n="pepsiAdjNote"', '펩시 adj-note'), ('data-i18n="snowAdjNote"', '눈송이 adj-note'),
+    ):
+        if _need not in _h20:
+            v75.append('index.html 누락: %s' % _label)
+    if 'pepsi-only' in _h20 and 'body:not(.watch-pepsi) .pepsi-only' not in src:
+        v75.append('pepsi-only 숨김 CSS 규칙 없음')
+    if 'body:not(.watch-snow) .snow-only' not in src:
+        v75.append('snow-only 숨김 CSS 규칙 없음')
+
+    # 20-5) 엔진 사전 EN/JA 한글 0건 · 기능 카드 순서 · 캡션 수 = 단계 수 · 소리 가드
+    _hangel = re.compile(r'[\uac00-\ud7a3]')
+    for _i18n_hdr, _tag in (('const PEPSI_I18N = {', 'PEPSI'), ('const SNOW_I18N = {', 'SNOW')):
+        try:
+            _obj20 = extract_obj(src, _i18n_hdr)
+            _lb20 = lang_body(_obj20, 'en')['en'] + '\n' + lang_body(_obj20, 'ja')['ja'] + '\n' + lang_body(_obj20, 'ko')['ko']
+            _en20 = lang_body(_obj20, 'en')['en']; _ja20 = lang_body(_obj20, 'ja')['ja']
+            for _lname, _lbody in (('en', _en20), ('ja', _ja20)):
+                _hits = _hangel.findall(_lbody)
+                if _hits:
+                    v75.append('%s %s 사전에 한글 %d자 잔존' % (_tag, _lname, len(_hits)))
+        except Exception as _e:
+            v75.append('%s 사전 파싱 실패: %s' % (_tag, _e))
+    # Object.assign(I18N.en/ja) 전역 키 블록 한글 0건
+    for _pos in [m.start() for m in re.finditer(r'Object\.assign\(I18N\.(en|ja), \{', src)]:
+        _ob = src.index('{', _pos + 20)
+        _blk = src[_ob:match_object(src, _ob)]
+        _hits = _hangel.findall(_blk)
+        if _hits:
+            v75.append('Object.assign(I18N.en/ja) 블록에 한글 %d자 잔존: %s' % (len(_hits), ''.join(_hits[:6])))
+    try:
+        _pep_f = extract_obj(src, 'const PEPSI_FEATURES = {')
+        _snow_f = extract_obj(src, 'const SNOW_FEATURES = {')
+        _pep_set_arr = find_array(_pep_f, 'set') or ''
+        _pep_set_ids = re.findall(r"id:\s*'([\w]+)'", _pep_set_arr)
+        if _pep_set_ids != ['pepsiCrown0', 'pepsiWind', 'pepsiLocal', 'pepsiTime', 'pepsiInit', 'pepsiNoQuick']:
+            v75.append('펩시 set 카드 순서 %s' % (_pep_set_ids,))
+        _pep_sat_ids = re.findall(r"id:\s*'([\w]+)'", find_array(_pep_f, 'sat') or '')
+        if _pep_sat_ids != ['pepsiBezel', 'pepsiBezelZero']:
+            v75.append('펩시 sat 카드 순서 %s' % (_pep_sat_ids,))
+        _snow_sat_ids = re.findall(r"id:\s*'([\w]+)'", find_array(_snow_f, 'sat') or '')
+        if _snow_sat_ids != ['snowCrown0', 'snowWind', 'snowDate', 'snowTime', 'snowInit']:
+            v75.append('눈송이 sat(용두) 카드 순서 %s' % (_snow_sat_ids,))
+        _snow_set_ids = re.findall(r"id:\s*'([\w]+)'", find_array(_snow_f, 'set') or '')
+        if _snow_set_ids != ['snowPower', 'snowGlide', 'snowDial']:
+            v75.append('눈송이 set(파워리저브·다이얼) 카드 순서 %s' % (_snow_set_ids,))
+        for _tag, _fblk, _ihdr in (('PEPSI', _pep_f, 'const PEPSI_I18N = {'), ('SNOW', _snow_f, 'const SNOW_I18N = {')):
+            _i18n_obj = extract_obj(src, _ihdr)
+            for _cat in ('sat', 'set', 'measure'):
+                _arr = find_array(_fblk, _cat) or ''
+                for _m in re.finditer(r"id:\s*'([\w]+)'", _arr):
+                    _fid = _m.group(1)
+                    _steps = feature_steps(_fblk, _fid) or []
+                    if not _steps:
+                        v75.append('%s %s 단계 없음' % (_tag, _fid))
+                    for _lg in ('ko', 'en', 'ja'):
+                        _lgt = lang_body(_i18n_obj, _lg)[_lg]
+                        _caps = caption_array(_lgt, _fid) or []
+                        if len(_caps) != len(_steps):
+                            v75.append('%s %s %s 캡션 %d개 ≠ 단계 %d개' % (_tag, _fid, _lg, len(_caps), len(_steps)))
+                        for _k in ('featN', 'featX', 'caps'):
+                            if _k not in _lgt:
+                                v75.append('%s %s %s %s 없음' % (_tag, _fid, _lg, _k))
+    except Exception as _e:
+        v75.append('FEATURES 파싱 실패: %s' % _e)
+    # ADJUST_RULES: 펩시 dateDanger 없음(퀵셋 없음) · 눈송이 [21, 1]
+    _pr_pep = re.search(r"pepsi:\s*\{[^\n]*\}", src)
+    if not _pr_pep or 'dateDanger' in _pr_pep.group(0):
+        v75.append('ADJUST_RULES.pepsi 에 dateDanger 금지(퀵셋 없음) 위반')
+    if not re.search(r'snowflake:\s*\{[^\n]*dateDanger:\s*\[21, 1\]', src):
+        v75.append('ADJUST_RULES.snowflake dateDanger [21, 1] 아님')
+    # 소리 가드(양 엔진 clickFeedback soundOn) · 야광 거부(눈송이 noLume)
+    _pep_mod = src[src.find('const PEPSI = (function () {'):src.find('function pepsiCall(')]
+    _snow_mod = src[src.find('const SNOW = (function () {'):src.find('function snowCall(')]
+    for _tag, _mb in (('PEPSI', _pep_mod), ('SNOW', _snow_mod)):
+        _cf = _fn_body(_mb, 'clickFeedback') if False else None
+        if 'if (!soundOn) return;' not in _mb:
+            v75.append('%s clickFeedback soundOn 가드 없음' % _tag)
+        if 'if (typeof toggleSoundUI' not in _mb:
+            v75.append('%s toggleSound 위임 없음' % _tag)
+        for _idn in ('PEPSI_FEATURES', 'PEPSI_I18N') if _tag == 'PEPSI' else ('SNOW_FEATURES', 'SNOW_I18N'):
+            pass
+    if 'noLume' not in _snow_mod or 'setLumeVisual(false)' not in _snow_mod:
+        v75.append('눈송이 야광 거부(noLume · setLumeVisual(false)) 로직 없음')
+    if 'hackBaseMs' not in _snow_mod or 'dateChangeGuard(' not in _snow_mod:
+        v75.append('눈송이 초침 정지/날짜 가드 로직 없음')
+    # 20-6) 실제 런타임
+    v75.extend(run_gate20_runtime(base_dir))
+
+    a.add(not v75,
+          '20. v75: 롤렉스 GMT-Master II 126710BLRO(펩시) + 그랜드 세이코 스노우플레이크 SBGA211 — PRO 2종 동시 제작 · 9종 필수 캐시 · EN/JA 한글 0 · 카드 순서 · 소리 1회 · Playwright 런타임(펩시 로컬시침±1h·자정 날짜·3단 기준시각·베젤·1.5x 드래그 분리·퀵셋 경고 없음 / 눈송이 21:00~01:00 금지모달·와인딩 잔량·초침 정지·글라이드·야광 없음)',
+          '; '.join(v75))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()

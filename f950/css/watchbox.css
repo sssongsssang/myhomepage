@@ -235,7 +235,7 @@
     .watch-zoom-wrap.zoomed .watch-hotspots { pointer-events: none; touch-action: none; }
     .watch-zoom-wrap.zoomed .watch-hotspots .hw-btn { pointer-events: auto; touch-action: none; }
     .watch-zoom-wrap.zoomed .spb-hotspots { touch-action: none; }
-    .watch-zoom-wrap.zoomed .spb-hotspots .hw-btn, .watch-zoom-wrap.zoomed #spbBezelG, .watch-zoom-wrap.zoomed #subBezelG { touch-action: none; }
+    .watch-zoom-wrap.zoomed .spb-hotspots .hw-btn, .watch-zoom-wrap.zoomed #spbBezelG, .watch-zoom-wrap.zoomed #subBezelG, .watch-zoom-wrap.zoomed #pepsiBezelG { touch-action: none; }
     .watch-zoom-wrap.zoomed #spbBezelRing, .watch-zoom-wrap.zoomed #subBezelRing { touch-action: none; }
     .watch-stage {
       position: absolute;
@@ -3671,3 +3671,59 @@
     }
     body.watch-dw .mode-switch { display: flex !important; }
     #sheetGuide.manual-mode #manualPanel #dwModeSeg button.active { background: rgba(233,207,164,.14) !important; border-color: rgba(233,207,164,.42) !important; color: #e9cfa4 !important; }
+
+    /* ══ v75: 8번 롤렉스 GMT-Master II 126710BLRO ('펩시') · 9번 그랜드 세이코 스노우플레이크 SBGA211 ══ */
+    body:not(.watch-pepsi) .pepsi-only { display: none !important; }
+    body:not(.watch-snow) .snow-only { display: none !important; }
+    body.watch-pepsi .f950-only, body.watch-pepsi .spb-stage, body.watch-pepsi .sub-stage, body.watch-pepsi .moon-stage, body.watch-pepsi .ro-stage, body.watch-pepsi .car-stage, body.watch-pepsi .dw-stage { display: none !important; }
+    body.watch-snow .f950-only, body.watch-snow .spb-stage, body.watch-snow .sub-stage, body.watch-snow .moon-stage, body.watch-snow .ro-stage, body.watch-snow .car-stage, body.watch-snow .dw-stage { display: none !important; }
+    .pepsi-stage, .snow-stage { display: none; }
+    body.watch-pepsi .pepsi-stage { display: block; }
+    body.watch-snow .snow-stage { display: block; }
+    body.watch-pepsi .watch-hotspots, body.watch-snow .watch-hotspots { display: none !important; }
+    body.watch-pepsi .mode-switch, body.watch-snow .mode-switch { display: none !important; }
+    /* ── 펩시 ── */
+    #pepsiStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #pepsiStage > img.pepsi-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .pepsi-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .pepsi-svg .pepsi-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .pepsi-svg .pepsi-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #pepsiBezelG { pointer-events: none; touch-action: none; }
+    #pepsiBezelG image { pointer-events: none; }
+    #pepsiBezelRing { pointer-events: stroke; cursor: grab; touch-action: none; }
+    #pepsiBezelRing:active { cursor: grabbing; }
+    .watch-zoom-wrap.zoomed #pepsiBezelRing { touch-action: none; }
+    #pepsiDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #161616; }
+    body.watch-pepsi .hero-section.lume #pepsiStage > img.pepsi-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-pepsi .hero-section.lume .pepsi-svg .pepsi-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-pepsi .hero-section.lume #pepsiStage > img.pepsi-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #6fd8ff) drop-shadow(0 0 9px #2b9fe6) !important;
+    }
+    body.watch-pepsi .hero-section.lume .pepsi-svg .pepsi-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #7fe2ff) drop-shadow(0 0 7px #2b9fe6);
+    }
+    .pepsi-wind-glow {
+      position: absolute; left: 84.0%; top: 46.5%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-pepsi #pepsiStage.winding .pepsi-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    /* ── 눈송이 ── */
+    #snowStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    .snow-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .snow-svg .snow-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    #snowDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #1c1f24; }
+    .snow-wind-glow {
+      position: absolute; left: 87.3%; top: 46.5%; width: 9.5%; aspect-ratio: 1; margin: -4.75% 0 0 -4.75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-snow #snowStage.winding .snow-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    /* 글라이드 초침 시연 강조 */
+    body.watch-snow #snowStage.glide .snow-sec-g .snow-photo { filter: drop-shadow(0 0 2px rgba(70, 140, 255, 0.95)) drop-shadow(0 0 6px rgba(70, 140, 255, 0.65)); }
+    /* 눈송이: 야광 없음(드레스 다이얼) — lume 상태에서도 감광·발광을 하지 않는다 */
+    body.watch-snow .hero-section.lume #snowStage > img.snow-base { filter: none; }

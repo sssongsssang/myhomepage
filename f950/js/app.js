@@ -107,13 +107,17 @@
       sub: '서브마리너',
       moon: '문워치',
       royal: '로열 오크',
-      carrera: '까레라'
+      carrera: '까레라',
+      pepsi: 'GMT-Master II 펩시',
+      snowflake: '스노우플레이크 SBGA211'
     };
     function tapCollection(id) {
       if (id === 'sub') { startSubPreview(); return; } /* v36: 서브마리너 = 5초 실동작 미리보기 → Pro 잠금 */
       if (id === 'moon') { if (DEV_UNLOCK_ALL) openShowcaseModel('moon'); else startProPreview('moon'); return; }
       if (id === 'royal') { if (DEV_UNLOCK_ALL) openShowcaseModel('royal'); else startProPreview('royal'); return; }
       if (id === 'carrera') { if (DEV_UNLOCK_ALL) openShowcaseModel('carrera'); else startProPreview('carrera'); return; }
+      if (id === 'pepsi') { if (DEV_UNLOCK_ALL) openShowcaseModel('pepsi'); else startProPreview('pepsi'); return; }
+      if (id === 'snowflake') { if (DEV_UNLOCK_ALL) openShowcaseModel('snowflake'); else startProPreview('snowflake'); return; }
       if (id === 'f950' || id === 'seiko' || id === 'dw5600') {
         if (activeWatchId === id) { toast(t(id === 'seiko' ? 'toastSeiko' : (id === 'dw5600' ? 'toastDw' : 'toastF950'))); return; }
         setActiveWatch(id);
@@ -123,7 +127,7 @@
     }
     /* v30: 시계 전환 — F950 상태(16기능·48단계·설정)는 그대로 보존하고 화면만 바꾼다 */
     function setActiveWatch(id) {
-      if (id !== 'f950' && id !== 'seiko' && id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'dw5600') return;
+      if (id !== 'f950' && id !== 'seiko' && id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake') return;
       wbConfirmCancelPending(); /* v68 #08: 시계가 바뀌면 대기 중인 날짜 경고 취소 */
       /* v36: 다른 시계로 전환하면 진행 중인 실동작 미리보기는 정리 */
       if (id !== 'sub' && typeof subPreview !== 'undefined' && subPreview) {
@@ -139,13 +143,15 @@
       if (typeof RO !== 'undefined') RO.stopDemo();
       if (typeof CAR !== 'undefined') CAR.stopDemo();
       if (typeof DW !== 'undefined') DW.stopDemo();
+      if (typeof PEPSI !== 'undefined') PEPSI.stopDemo();
+      if (typeof SNOW !== 'undefined') SNOW.stopDemo();
       cancelSheetMotion(); isClosing = false;
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.remove('tab-aux');
       document.body.classList.add('view-hero');
       activeWatchId = id;
       activeCat = 'sat'; /* v59: 시계를 바꾸면 GUIDE 첫 탭부터 (탭 수가 다른 로얄 오크 등) */
-      if ((id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera') || DEV_UNLOCK_ALL) { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 저장 안 함 · v37 DEV_UNLOCK_ALL이면 서브마리너도 착용 시계로 저장 */
+      if ((id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'pepsi' && id !== 'snowflake') || DEV_UNLOCK_ALL) { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 저장 안 함 · v37 DEV_UNLOCK_ALL이면 서브마리너도 착용 시계로 저장 */
       applyWatchUI();
     }
     function applyWatchUI() {
@@ -156,29 +162,35 @@
       const ro = activeWatchId === 'royal';
       const car = activeWatchId === 'carrera';
       const dw = activeWatchId === 'dw5600';
+      const pepsi = activeWatchId === 'pepsi';
+      const snow = activeWatchId === 'snowflake';
+      document.body.classList.toggle('watch-pepsi', pepsi);
+      document.body.classList.toggle('watch-snow', snow);
       document.body.classList.toggle('watch-spb', spb);
       document.body.classList.toggle('watch-sub', sub);
       document.body.classList.toggle('watch-moon', moon);
       document.body.classList.toggle('watch-ro', ro);
       document.body.classList.toggle('watch-car', car);
       document.body.classList.toggle('watch-dw', dw);
-      document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw);
+      document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow);
       document.querySelectorAll('.col-item').forEach(el => el.classList.toggle('active', el.dataset.id === activeWatchId));
       const w = WATCHES.find(x => x.id === activeWatchId) || WATCHES[0];
       const b1 = document.querySelector('.hdr-brand .b1'), b2 = document.querySelector('.hdr-brand .b2');
       if (b1) b1.textContent = w.brand;
       if (b2) b2.textContent = w.model;
       const hsT1 = document.querySelector('.hdr-sheet .t1');
-      if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : (sub ? 'Rolex Submariner Date' : (moon ? 'Omega Speedmaster' : (ro ? 'Audemars Piguet' : (car ? 'TAG Heuer Carrera' : (dw ? 'G-SHOCK DW-5600' : 'Citizen Attesa F950')))));
+      if (hsT1) hsT1.textContent = spb ? 'Seiko Prospex SPB143' : (sub ? 'Rolex Submariner Date' : (moon ? 'Omega Speedmaster' : (ro ? 'Audemars Piguet' : (car ? 'TAG Heuer Carrera' : (dw ? 'G-SHOCK DW-5600' : (pepsi ? 'Rolex GMT-Master II' : (snow ? 'Grand Seiko Snowflake' : 'Citizen Attesa F950')))))));
       const hm = document.getElementById('heroModel');
       if (hm) hm.textContent = w.hero || w.short;
-      try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : (sub ? 'Watch Box — ROLEX SUBMARINER 126610LN' : (moon ? 'Watch Box — OMEGA SPEEDMASTER MOONWATCH' : (ro ? 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST' : (car ? 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210' : (dw ? 'Watch Box — CASIO G-SHOCK DW-5600E-1' : 'Watch Box — CITIZEN ATTESA F950'))))); } catch (e) {}
+      try { document.title = spb ? 'Watch Box — SEIKO PROSPEX SPB143' : (sub ? 'Watch Box — ROLEX SUBMARINER 126610LN' : (moon ? 'Watch Box — OMEGA SPEEDMASTER MOONWATCH' : (ro ? 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST' : (car ? 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210' : (dw ? 'Watch Box — CASIO G-SHOCK DW-5600E-1' : (pepsi ? 'Watch Box — ROLEX GMT-MASTER II 126710BLRO' : (snow ? 'Watch Box — GRAND SEIKO SNOWFLAKE SBGA211' : 'Watch Box — CITIZEN ATTESA F950'))))))); } catch (e) {}
       const catKeys = spb ? ['spbCatBezel', 'spbCatTime', 'spbCatLume']
         : (sub ? ['subCatBezel', 'subCatTime', 'subCatLume']
         : (moon ? ['moonCatChrono', 'moonCatSet', 'moonCatLume']
         : (ro ? ['roCatCrown', 'roCatLume']
         : (car ? ['carCatChrono', 'carCatCrown', 'carCatLume']
-        : (dw ? ['catDwTime', 'catDwAlarm', 'catDwTimer'] : ['catSat', 'catSet', 'catMeasure', 'catStatus'])))));
+        : (dw ? ['catDwTime', 'catDwAlarm', 'catDwTimer']
+        : (pepsi ? ['pepsiCatBezel', 'pepsiCatSet', 'pepsiCatLume']
+        : (snow ? ['snowCatCrown', 'snowCatPower', 'snowCatLume'] : ['catSat', 'catSet', 'catMeasure', 'catStatus'])))))));
       document.querySelectorAll('.cat-chip').forEach((c, i) => {
         const sp = c.querySelector('span');
         if (i < catKeys.length) {
@@ -189,17 +201,17 @@
         }
       });
       /* v59: 시계별 탭 수가 달라져도 없는 카테고리(status 등)가 남지 않게 첫 탭으로 보정 */
-      const availCats = spb ? ['sat', 'set', 'measure'] : (sub ? ['sat', 'set', 'measure'] : (moon ? ['sat', 'set', 'measure'] : (ro ? ['sat', 'set'] : (car ? ['sat', 'set', 'measure'] : (dw ? ['sat', 'set', 'measure'] : ['sat', 'set', 'measure', 'status'])))));
+      const availCats = spb ? ['sat', 'set', 'measure'] : (sub ? ['sat', 'set', 'measure'] : (moon ? ['sat', 'set', 'measure'] : (ro ? ['sat', 'set'] : (car ? ['sat', 'set', 'measure'] : (dw ? ['sat', 'set', 'measure'] : (pepsi ? ['sat', 'set', 'measure'] : (snow ? ['sat', 'set', 'measure'] : ['sat', 'set', 'measure', 'status'])))))));
       if (availCats.indexOf(activeCat) === -1) activeCat = 'sat';
       document.querySelectorAll('.cat-chip').forEach((c, i) => c.classList.toggle('active', i < catKeys.length && c.dataset.cat === activeCat));
       const msHintEl = document.querySelector('.ms-hint');
-      if (msHintEl) { const mk = car ? 'msHintCar' : (ro ? 'msHintRoyal' : (moon ? 'msHintMoon' : (dw ? 'msHintDw' : 'msHint'))); msHintEl.dataset.i18n = mk; msHintEl.textContent = t(mk); }
+      if (msHintEl) { const mk = car ? 'msHintCar' : (ro ? 'msHintRoyal' : (moon ? 'msHintMoon' : (dw ? 'msHintDw' : (pepsi ? 'msHintPepsi' : (snow ? 'msHintSnow' : 'msHint'))))); msHintEl.dataset.i18n = mk; msHintEl.textContent = t(mk); }
       document.querySelectorAll('.sheet-tabs .st-btn').forEach(b => {
         if (!/tabCare/.test(b.dataset.i18n || '')) return;
         b.dataset.i18n = 'tabCareGuide';
         b.textContent = t('tabCareGuide');
       });
-      if (spb || sub || moon || ro || car || dw) {
+      if (spb || sub || moon || ro || car || dw || pepsi || snow) {
         handsFrozen = false; overrideHands = false;
         lightHardware(null);
         if (interactMode === 'manual') setInteractMode('auto');
@@ -209,11 +221,15 @@
         if (typeof RO !== 'undefined' && RO.deactivate && !ro) RO.deactivate();
         if (typeof CAR !== 'undefined' && CAR.deactivate && !car) CAR.deactivate();
         if (typeof DW !== 'undefined' && DW.deactivate && !dw) DW.deactivate();
+        if (typeof PEPSI !== 'undefined' && PEPSI.deactivate && !pepsi) PEPSI.deactivate();
+        if (typeof SNOW !== 'undefined' && SNOW.deactivate && !snow) SNOW.deactivate();
         if (spb) { SPB.activate(); }
         else if (sub) { if (typeof SUB !== 'undefined') SUB.activate(); }
         else if (moon) { if (typeof MOON !== 'undefined') MOON.activate(); }
         else if (ro) { if (typeof RO !== 'undefined') RO.activate(); }
         else if (car) { if (typeof CAR !== 'undefined') CAR.activate(); }
+        else if (pepsi) { if (typeof PEPSI !== 'undefined') PEPSI.activate(); }
+        else if (snow) { if (typeof SNOW !== 'undefined') SNOW.activate(); }
         else { if (typeof DW !== 'undefined') DW.activate(); }
         renderWatchSlots();
       } else {
@@ -223,6 +239,8 @@
         if (typeof RO !== 'undefined') RO.deactivate();
         if (typeof CAR !== 'undefined') CAR.deactivate();
         if (typeof DW !== 'undefined') DW.deactivate();
+        if (typeof PEPSI !== 'undefined') PEPSI.deactivate();
+        if (typeof SNOW !== 'undefined') SNOW.deactivate();
         if (interactMode === 'manual') setInteractMode('auto');
         document.querySelectorAll('.cat-chip span').forEach((sp, i) => { if (catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); } });
         resetToLive();

@@ -199,11 +199,11 @@
       }
     };
     const COL_NAMES = {
-      ko: { f950:'F950', seiko:'SPB143', sub:'서브마리너', moon:'문워치', royal:'로열 오크', carrera:'까레라', dw5600:'G-SHOCK' },
-      en: { f950:'F950', seiko:'SPB143', sub:'Submariner', moon:'Moonwatch', royal:'Royal Oak', carrera:'Carrera', dw5600:'G-SHOCK' },
-      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カレラ', dw5600:'G-SHOCK' }
+      ko: { f950:'F950', seiko:'SPB143', sub:'서브마리너', moon:'문워치', royal:'로열 오크', carrera:'까레라', dw5600:'G-SHOCK', pepsi:'GMT 펩시', snowflake:'스노우플레이크' },
+      en: { f950:'F950', seiko:'SPB143', sub:'Submariner', moon:'Moonwatch', royal:'Royal Oak', carrera:'Carrera', dw5600:'G-SHOCK', pepsi:'GMT Pepsi', snowflake:'Snowflake' },
+      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カレラ', dw5600:'G-SHOCK', pepsi:'GMT ペプシ', snowflake:'スノーフレーク' }
     };
-    const PRO_NAME = { ko:{sub:'서브마리너',moon:'문워치',royal:'로열 오크 15510ST',carrera:'까레라'}, en:{sub:'Submariner 126610LN',moon:'Speedmaster Moonwatch',royal:'Royal Oak 15510ST',carrera:'Carrera Chronograph'}, ja:{sub:'サブマリーナー 126610LN',moon:'スピードマスター ムーンウォッチ',royal:'ロイヤル オーク 15510ST',carrera:'カレラ クロノグラフ'} };
+    const PRO_NAME = { ko:{sub:'서브마리너',moon:'문워치',royal:'로열 오크 15510ST',carrera:'까레라',pepsi:'GMT-Master II 펩시',snowflake:'스노우플레이크 SBGA211'}, en:{sub:'Submariner 126610LN',moon:'Speedmaster Moonwatch',royal:'Royal Oak 15510ST',carrera:'Carrera Chronograph',pepsi:'GMT-Master II Pepsi',snowflake:'Snowflake SBGA211'}, ja:{sub:'サブマリーナー 126610LN',moon:'スピードマスター ムーンウォッチ',royal:'ロイヤル オーク 15510ST',carrera:'カレラ クロノグラフ',pepsi:'GMTマスターII ペプシ',snowflake:'スノーフレーク SBGA211'} };
     const STEP_FMT = {
       ko: (i, n, s) => `${i}/${n} 단계${s ? ' · ' + s : ''}`,
       en: (i, n, s) => `Step ${i}/${n}${s ? ' · ' + s : ''}`,
@@ -239,6 +239,8 @@
       if (typeof RO !== 'undefined' && RO && typeof RO.setSound === 'function') RO.setSound(soundOn);
       if (typeof CAR !== 'undefined' && CAR && typeof CAR.setSound === 'function') CAR.setSound(soundOn);
       if (typeof DW !== 'undefined' && DW && typeof DW.setSound === 'function') DW.setSound(soundOn);
+      if (typeof PEPSI !== 'undefined' && PEPSI && typeof PEPSI.setSound === 'function') PEPSI.setSound(soundOn);
+      if (typeof SNOW !== 'undefined' && SNOW && typeof SNOW.setSound === 'function') SNOW.setSound(soundOn);
     }
     function applySoundUI() {
       const sb = document.getElementById('soundBtn');
@@ -319,6 +321,8 @@
       if (typeof RO !== 'undefined' && activeWatchId === 'royal') RO.onLang();
       if (typeof CAR !== 'undefined' && activeWatchId === 'carrera') CAR.onLang();
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.onLang();
+      if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.onLang();
+      if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.onLang();
       if (typeof vcApplyAll === 'function') vcApplyAll(); /* v42: 언어가 바뀐 박스 글씨 세로 정중앙 재보정 */
     }
     /* 재생/일시정지 아이콘·aria 상태 (언어 반영) */
@@ -364,7 +368,9 @@
       moon:    { hotspotInAdjust: (kind, long, adjustOpen) => { if (kind === 'A') MOON.manualTap('A'); else if (kind === 'B') MOON.manualTap('B'); else if (kind === 'Crown') { if (long && adjustOpen) MOON.manualRot(-1); else MOON.manualSetCrown(MOON.getState().crownPos === 0 ? 1 : 0); } }, demoOnlyInGuide: true },
       royal:   { hotspotInAdjust: (kind, long) => { if (long) RO.manualRot(1); else RO.manualSetCrown((RO.getState().crownPos + 1) % 4); }, demoOnlyInGuide: true, dateDanger: [18, 1] },
       carrera: { hotspotInAdjust: (kind, long, adjustOpen) => { if (kind === 'A') CAR.manualTap('A'); else if (kind === 'B') CAR.manualTap('B'); else if (kind === 'Crown') { if (long && adjustOpen) CAR.manualRot(1); else CAR.manualSetCrown((CAR.getState().crownPos + 1) % 3); } }, demoOnlyInGuide: true, dateDanger: [21, 3] },
-      dw5600:  { hotspotInAdjust: (kind, long) => { if (long) DW.pressLong(kind); else DW.press(kind); }, demoOnlyInGuide: true }
+      dw5600:  { hotspotInAdjust: (kind, long) => { if (long) DW.pressLong(kind); else DW.press(kind); }, demoOnlyInGuide: true },
+      pepsi:   { hotspotInAdjust: (kind, long) => { if (kind === 'bezel') PEPSI.bezelBy(long ? -1 : 1); else { if (long) PEPSI.crownBy(-1); else PEPSI.crownNext(); } }, demoOnlyInGuide: true },
+      snowflake: { hotspotInAdjust: (kind, long) => { if (long) SNOW.crownBy(-1); else SNOW.crownNext(); }, demoOnlyInGuide: true, dateDanger: [21, 1] }
     };
     const F950_ADJUST_RULES = ADJUST_RULES.f950;
     function isAdjustSheetOpen() { return document.body.classList.contains('view-adjust'); }
@@ -407,6 +413,8 @@
       if (id === 'royal' && typeof RO !== 'undefined' && RO.ready) return RO;
       if (id === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) return CAR;
       if (id === 'dw5600' && typeof DW !== 'undefined' && DW.ready) return DW;
+      if (id === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) return PEPSI;
+      if (id === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) return SNOW;
       return null;
     }
     function resetWatchToLive(watchId) {
@@ -432,6 +440,8 @@
       { id: 'royal', short: 'Royal Oak 15510ST', brand: 'AUDEMARS PIGUET', model: 'Royal Oak Selfwinding 41mm · 15510ST.OO.1320ST.01 · 4302', hero: 'ROYAL OAK 15510ST · CAL. 4302', ready: true },
       { id: 'carrera', short: 'Carrera CBS2210', brand: 'TAG HEUER', model: 'Carrera Chronograph 39mm · CBS2210.FC6534 · TH20-00', hero: 'CARRERA GLASSBOX · TH20-00', ready: true },
       { id: 'dw5600', short: 'G-SHOCK DW-5600', brand: 'CASIO G-SHOCK', model: 'DW-5600E-1 · Module 3229 · Digital', hero: 'G-SHOCK DW-5600E-1 · 3229', ready: true },
+      { id: 'pepsi', short: 'GMT-Master II 펩시', brand: 'ROLEX', model: 'GMT-Master II · 126710BLRO · 3285', hero: 'GMT-MASTER II 126710BLRO · 3285', ready: true },
+      { id: 'snowflake', short: 'Snowflake SBGA211', brand: 'GRAND SEIKO', model: 'Heritage Snowflake · SBGA211 · 9R65 Spring Drive', hero: 'SNOWFLAKE SBGA211 · 9R65', ready: true },
       { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
     ];
 
@@ -532,7 +542,7 @@
       const vis = clockIsVisible();
       if (!force && vis === !clockPausedHidden) return;
       clockPausedHidden = !vis;
-      const engines = [SPB, SUB, MOON, RO, CAR, DW];
+      const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW];
       if (!vis) {
         engines.forEach((e) => { if (e && typeof e.pause === 'function') e.pause(); });
         return;
@@ -595,8 +605,8 @@
        - 쇼케이스(view-hero): 실물 케이스 mm 비율 그대로 (F950 44.0mm = 1.000, 문워치 42.0 = 0.955, 로얄오크·서브 41.0 = 0.932, SPB143 40.5 = 0.920, 까레라 39.0 = 0.886)
        - GUIDE · ADJUST: 6종 모두 같은 작업 크기(케이스 지름 1.0 통일) — 작은 시계도 1.25x 없이 큼직하게 조작·감상
        기준(이미지 좌표계, 1060px 캔버스) 실측 케이스 지름: F950 956 · SPB143 846 · Submariner 668 · Moonwatch 674 · Royal Oak 882 · Carrera 716 */
-    const WATCH_CASE_D = { f950: 956, seiko: 846, sub: 668, moon: 674, royal: 882, carrera: 716, dw5600: 828 };
-    const WATCH_CASE_MM = { f950: 44.0, seiko: 40.5, sub: 41.0, moon: 42.0, royal: 41.0, carrera: 39.0, dw5600: 42.8 };
+    const WATCH_CASE_D = { f950: 956, seiko: 846, sub: 668, moon: 674, royal: 882, carrera: 716, dw5600: 828, pepsi: 652, snowflake: 770 };
+    const WATCH_CASE_MM = { f950: 44.0, seiko: 40.5, sub: 41.0, moon: 42.0, royal: 41.0, carrera: 39.0, dw5600: 42.8, pepsi: 40.0, snowflake: 41.0 };
     const WORK_CASE_TARGET = 850; /* GUIDE·ADJUST 공통 작업 크기(케이스 지름, 이미지 좌표계) */
     const WATCH_HERO_SCALE = {};
     const WATCH_WORK_SCALE = {};
@@ -673,7 +683,7 @@
         if (watchZoom <= 1) return;
         if (typeof e.button === 'number' && e.button !== 0) return;
         /* v66 #18: 투명 입력막(.watch-hotspots) 전체를 막지 않고 실제 버튼(.hw-btn)과 베젤 링만 제외 → 확대 중 다이얼 어디서나 드래그 팬 */
-        if (e.target && e.target.closest && e.target.closest('.hw-btn, #spbBezelG, #subBezelG')) return;
+        if (e.target && e.target.closest && e.target.closest('.hw-btn, #spbBezelG, #subBezelG, #pepsiBezelG')) return;
         dragging = true;
         sx = e.clientX; sy = e.clientY;
         ox = panX; oy = panY;
@@ -1757,7 +1767,7 @@
       } catch (e) { return null; }
     }
     function ptrApplyRestoreVars(st) {
-      if (st.watch && (st.watch === 'f950' || st.watch === 'seiko' || st.watch === 'sub' || st.watch === 'moon' || st.watch === 'royal' || st.watch === 'carrera' || st.watch === 'dw5600') && st.watch !== activeWatchId) {
+      if (st.watch && (st.watch === 'f950' || st.watch === 'seiko' || st.watch === 'sub' || st.watch === 'moon' || st.watch === 'royal' || st.watch === 'carrera' || st.watch === 'dw5600' || st.watch === 'pepsi' || st.watch === 'snowflake') && st.watch !== activeWatchId) {
         activeWatchId = st.watch;
         if (typeof applyWatchUI === 'function') applyWatchUI();
       }

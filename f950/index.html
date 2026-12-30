@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=74">
+  <link rel="manifest" href="manifest.webmanifest?v=75">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=74">
+  <link rel="stylesheet" href="./css/watchbox.css?v=75">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -36,7 +36,7 @@
         <div class="t1"><svg class="hdr-watch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/><path d="M12 10.2v2.1l1.4.8"/></svg><span>Watch Box</span></div>
         <div class="t2"><span class="hdr-brand" id="listHdrSub">브랜드 컬렉션</span></div>
       </div>
-      <span class="hdr-live-pill"><i></i>7 LIVE</span>
+      <span class="hdr-live-pill"><i></i>9 LIVE</span>
     </div>
     <div class="hdr-show">
       <button class="icon-btn" id="showBackBtn" onclick="showcaseBack()" aria-label="뒤로 가기" data-i18n-aria="ariaBack"><svg class="ico16" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></svg></button>
@@ -473,6 +473,71 @@
             <span class="hw-tag silver dw-only tag-single" id="dwTagC" data-hot="dwHotC" data-side="left" style="left:-4%; top:56.83%;">C</span>
             <span class="hw-tag silver dw-only tag-single" id="dwTagD" data-hot="dwHotD" style="left:99.2%; top:55.17%;">D</span>
           </div>
+
+          <div class="watch-stage pepsi-stage" id="pepsiStage">
+            <img class="pepsi-base" src="pepsi-body.webp" alt="Rolex GMT-Master II 126710BLRO" fetchpriority="high" decoding="sync">
+            <img class="pepsi-lume-dial pepsi-lume-el" src="pepsi-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
+            <svg class="pepsi-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g id="pepsiBezelG">
+                <image class="pepsi-photo" href="pepsi-bezel.webp" x="180" y="340" width="700" height="700"/>
+                <image class="pepsi-lume-el pepsi-lume-bezel" href="pepsi-lume-bezel.webp" x="180" y="340" width="700" height="700"/>
+                <circle id="pepsiBezelRing" cx="530" cy="690" r="286" fill="none" stroke="transparent" stroke-width="112" pointer-events="stroke"/>
+              </g>
+              <text id="pepsiDate" x="682.2" y="683" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-size="50" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="66" lengthAdjust="spacingAndGlyphs">28</text>
+              <g id="pepsiGmtHand">
+                <image class="pepsi-photo" href="pepsi-hand-gmt.webp" x="210" y="370" width="640" height="640"/>
+                <image class="pepsi-lume-el pepsi-lume-hand" href="pepsi-lume-hand-gmt.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="pepsiHourHand">
+                <image class="pepsi-photo" href="pepsi-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+                <image class="pepsi-lume-el pepsi-lume-hand" href="pepsi-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="pepsiMinHand">
+                <image class="pepsi-photo" href="pepsi-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+                <image class="pepsi-lume-el pepsi-lume-hand" href="pepsi-lume-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="pepsiSecHand">
+                <image class="pepsi-photo" href="pepsi-hand-second.webp" x="210" y="370" width="640" height="640"/>
+                <image class="pepsi-lume-el pepsi-lume-hand" href="pepsi-lume-hand-second.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <image class="pepsi-photo" id="pepsiHub" href="pepsi-hub.webp" x="510" y="670" width="40" height="40"/>
+              <circle id="pepsiGlowBezel" class="hw-glow" cx="757" cy="513" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <circle id="pepsiGlowCrown" class="hw-glow" cx="890" cy="690" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+            </svg>
+            <div class="pepsi-wind-glow"></div>
+            <div class="spb-hotspots">
+              <button id="pepsiHotBezel" class="hw-btn" style="left:71.4%; top:34.6%;" aria-label="베젤 (2시 방향): 짧게=24시간 베젤 1클릭, 길게=반대 방향 1클릭" data-i18n-aria="ariaHotBezelPepsi"></button>
+              <button id="pepsiHotCrown" class="hw-btn crown" style="left:84.0%; top:46.5%;" aria-label="용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전" data-i18n-aria="ariaHotCrownPepsi"></button>
+            </div>
+            <span class="hw-tag gold wide pepsi-only" id="pepsiTagBezel" data-hot="pepsiHotBezel" style="left:94.5%; top:34.6%;">Bezel</span>
+            <span class="hw-tag silver crown-label pepsi-only" id="pepsiTagCrown" data-hot="pepsiHotCrown" style="left:103.6%; top:46.5%;">Crown</span>
+          </div>
+
+          <div class="watch-stage snow-stage" id="snowStage">
+            <img class="snow-base" src="snow-body.webp" alt="Grand Seiko Snowflake SBGA211" fetchpriority="high" decoding="sync">
+            <svg class="snow-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <text id="snowDate" x="748.1" y="697" text-anchor="middle" dominant-baseline="central" fill="#1c1f24" font-size="46" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="27" lengthAdjust="spacingAndGlyphs">6</text>
+              <g id="snowPrHand">
+                <image class="snow-photo" href="snow-pr-hand.webp" x="146.1" y="485.5" width="640" height="640"/>
+              </g>
+              <g id="snowHourHand">
+                <image class="snow-photo" href="snow-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="snowMinHand">
+                <image class="snow-photo" href="snow-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="snowSecHand" class="snow-sec-g">
+                <image class="snow-photo" href="snow-hand-second.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <image class="snow-photo" id="snowHub" href="snow-hub.webp" x="506" y="666" width="48" height="48"/>
+              <circle id="snowGlowCrown" class="hw-glow" cx="925" cy="690" r="40" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+            </svg>
+            <div class="snow-wind-glow"></div>
+            <div class="spb-hotspots">
+              <button id="snowHotCrown" class="hw-btn crown" style="left:87.3%; top:46.5%;" aria-label="용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전" data-i18n-aria="ariaHotCrownSnow"></button>
+            </div>
+            <span class="hw-tag silver crown-label snow-only" id="snowTagCrown" data-hot="snowHotCrown" style="left:110.5%; top:46.5%;">Crown</span>
+          </div>
           </div>
           <!-- v37: 쇼케이스 시계 영역 우측 하단 — 달/해 모노라인 원형 낮·밤(야광) 토글 -->
           <button class="lume-fab" id="lumeFab" onclick="toggleLume()" aria-label="야광" data-i18n-aria="ariaLume" title="야광" data-i18n-title="ariaLume">
@@ -648,6 +713,42 @@
                 <div class="adj-val" id="dwAdjLight">OFF</div>
               </div>
             </div>
+            <div class="adj-grid pepsi-only" id="pepsiAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="pepsiAdjBezel">세 번째 시간대</div>
+                <div class="adj-val" id="pepsiAdjBezel">12시 정렬 · 기준 시간대</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+                <div class="adj-val" id="pepsiAdjDate">—</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+                <div class="adj-val" id="pepsiAdjCrownV">0단 · 잠금</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjWater">방수</div>
+                <div class="adj-val"><span data-i18n="pepsiAdjWaterV">100m · 트리플록</span></div>
+              </div>
+            </div>
+            <div class="adj-grid snow-only" id="snowAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="snowAdjDate">날짜</div>
+                <div class="adj-val" id="snowAdjDate">—</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="snowAdjCrown">용두</div>
+                <div class="adj-val" id="snowAdjCrownV">0단 · 잠금</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="snowAdjPowerL">파워리저브</div>
+                <div class="adj-val" id="snowAdjPower">28h / 72h</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="snowAdjWaterL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="snowAdjWaterV">10 bar (100m) · 듀얼커브 사파이어</span></div>
+              </div>
+            </div>
             <div class="dc-title" data-i18n="dcTitle">직접 조작</div>
             <div class="dc-crown-row f950-only" id="f950DcCrownRow">
               <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
@@ -758,6 +859,40 @@
               <button class="dc-btn" id="dwDcBLong" onclick="dwCall('pressLong','B')"><span class="dc-key">B</span><span data-i18n="dwBtnBLong">길게 · 화면 깜빡임</span></button>
               <button class="dc-btn reset-live" id="dwResetBtn" onclick="dwCall('resetNow')" aria-label="현재 시각 복귀" data-i18n-aria="dwReset" title="현재 시각 복귀" data-i18n-title="dwReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="dwReset">현재 시각 복귀</span></button>
             </div>
+            <div class="dc-crown-row pepsi-only" id="pepsiCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="pepsiCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="pepsiCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="pepsiCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="pepsiCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+                <button type="button" data-dcrown="3" onclick="pepsiCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc pepsi-only" id="pepsiCrownDesc">0단 · 잠금</div>
+            <div class="dc-row pepsi-only">
+              <button class="dc-btn" id="pepsiBezelCCW" onclick="pepsiCall('bezelBy',-1)" aria-label="베젤 반시계" data-i18n-aria="pepsiBezelCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 0 2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="pepsiBezelCCW">베젤 반시계</span></button>
+              <button class="dc-btn" id="pepsiBezelCW" onclick="pepsiCall('bezelBy',1)" aria-label="베젤 시계" data-i18n-aria="pepsiBezelCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="pepsiBezelCW">베젤 시계</span></button>
+            </div>
+            <div class="dc-row pepsi-only spb-dc-row">
+              <button class="dc-btn" id="pepsiCrownCCW" onclick="pepsiCall('crownBy',-1)" aria-label="용두 반시계" data-i18n-aria="spbCrownCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCWShort">용두 반시계</span></button>
+              <button class="dc-btn" id="pepsiCrownCW" onclick="pepsiCall('crownBy',1)" aria-label="용두 시계" data-i18n-aria="spbCrownCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCWShort">용두 시계</span></button>
+              <button class="dc-btn reset-live" id="pepsiResetBtn" onclick="pepsiCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="spbReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbResetShort">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row snow-only" id="snowCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="snowCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="snowCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="snowCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="snowCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+                <button type="button" data-dcrown="3" onclick="snowCall('crownPick',3)" data-i18n="crownSeg3">3단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc snow-only" id="snowCrownDesc">0단 · 잠금</div>
+            <div class="dc-row snow-only spb-dc-row">
+              <button class="dc-btn" id="snowCrownCCW" onclick="snowCall('crownBy',-1)" aria-label="용두 반시계" data-i18n-aria="spbCrownCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCWShort">용두 반시계</span></button>
+              <button class="dc-btn" id="snowCrownCW" onclick="snowCall('crownBy',1)" aria-label="용두 시계" data-i18n-aria="spbCrownCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCWShort">용두 시계</span></button>
+              <button class="dc-btn reset-live" id="snowResetBtn" onclick="snowCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="spbReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbResetShort">현재 시각 복귀</span></button>
+            </div>
           </div>
           <div class="adj-scroll" id="adjScroll">
             <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 위 0~2단 버튼으로 단수를 고르고, 용두 반시계·시계 버튼으로 돌립니다. 시계 위 B·용두·A를 직접 눌러도 되고, 시계 위 용두를 길게 누르면 시계 방향으로 회전합니다.</div>
@@ -767,6 +902,8 @@
             <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
             <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
             <div class="adj-note dw-only" data-i18n="dwAdjNote">G-SHOCK에는 용두가 없습니다. 왼쪽 위 ADJUST(A)로 설정을 시작·종료하고, 왼쪽 아래 MODE(C)로 모드를 바꾸거나 설정 항목을 옮깁니다. 오른쪽 위 START/STOP(B)은 시작·정지·값 올리기(2초 길게=알람 시 화면도 깜빡이기), 오른쪽 아래 LIGHT(D)는 화면 조명(EL 백라이트)(2초)이며 시각 설정 중에는 12/24시간을 바꿉니다.</div>
+            <div class="adj-note pepsi-only" data-i18n="pepsiAdjNote">베젤은 양방향 24시간 눈금입니다(1클릭 = 5°, 3클릭 = 1시간). 용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기 · 2단 로컬 시침 ±1시간(양방향 · 날짜 연동) · 3단 기준 시각(초침 정지)에서 회전 버튼으로 조작합니다. 날짜 퀵셋이 없어 금지 시간대가 없습니다.</div>
+            <div class="adj-note snow-only" data-i18n="snowAdjNote">용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 5바퀴 ≈ 10시간 · 최대 72시간) · 2단 날짜 퀵셋(반시계, 21:00~01:00 금지) · 3단 초침 정지+시각 맞추기(반시계로 전진, 30분 이상 정지 금지)에서 회전 버튼으로 조작합니다. 눈송이는 드레스 다이얼로 야광이 없습니다.</div>
             <div class="adj-persist" data-i18n="adjPersistNote">창을 닫거나 새로고침하면 연습값은 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.</div>
           </div>
         </div>
@@ -994,6 +1131,14 @@
         <div class="warn-box dw-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="dwWarnTitle">충격 방지 구조(쇼크 레지스트) · 20기압(200m) 방수</span></strong><br>
           <span data-i18n="dwWarnBody">20기압(200m) 방수는 버튼이 눌러 넣어진 상태에서 보장됩니다. 물속에서 버튼을 누르지 마세요. 온천·사우나의 뜨거운 김과 유황, 화학 제품은 수지 밴드와 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 마른 천으로 닦으며, 오래 착용하면 밴드 틈을 주기적으로 씻어 주세요.</span>
+        </div>
+        <div class="warn-box pepsi-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="pepsiWarnTitle">용두를 0단까지 꼭 잠그세요 (100m · 트리플록)</span></strong><br>
+          <span data-i18n="pepsiWarnBody">100m(330ft) 방수는 트리플록 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물에 닿은 뒤에는 민물로 헹궈 소금·모래를 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다. 세라크롬 베젤은 충격에 약하니 단단한 곳에 부딪히지 않게 하세요.</span>
+        </div>
+        <div class="warn-box snow-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="snowWarnTitle">용두를 0단까지 꼭 잠그세요 (10 bar · 100m)</span></strong><br>
+          <span data-i18n="snowWarnBody">10 bar(100m) 방수는 스크류다운 용두가 0단으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 조작하지 마세요. 고강도 티타늄은 가볍고 튼튼하지만 강한 자성(스마트폰·스피커·자석 등 · 항자성 4,800 A/m)과 온천·사우나의 뜨거운 김, 화학용품은 피하고, 바닷물·땀에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으세요.</span>
         </div>
         <div class="warn-box f950-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="careWarnTitle">온천·사우나 입욕 시 착용 금지</span></strong><br>
@@ -1360,6 +1505,115 @@
           </table>
         </div>
 
+        <div class="panel-card pepsi-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+        <div class="check-row" data-care-key="pepsi_crown" onclick="toggleCareCheck(this, 'pepsi_crown')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="pepsiChk1T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="pepsiChk1D"></div>
+              <div class="care-meta" id="careMeta_pepsi_crown"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="pepsi_bezel" onclick="toggleCareCheck(this, 'pepsi_bezel')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="pepsiChk2T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="pepsiChk2D"></div>
+              <div class="care-meta" id="careMeta_pepsi_bezel"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="pepsi_rinse" onclick="toggleCareCheck(this, 'pepsi_rinse')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="pepsiChk3T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="pepsiChk3D"></div>
+              <div class="care-meta" id="careMeta_pepsi_rinse"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="pepsi_service" onclick="toggleCareCheck(this, 'pepsi_service')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="pepsiChk4T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="pepsiChk4D"></div>
+              <div class="care-meta" id="careMeta_pepsi_service"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="pepsi_overhaul" onclick="toggleCareCheck(this, 'pepsi_overhaul')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="pepsiChk5T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="pepsiChk5D"></div>
+              <div class="care-meta" id="careMeta_pepsi_overhaul"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+        <div class="panel-card pepsi-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="pepsiSpecTitle">GMT-Master II 126710BLRO (Cal. 3285) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="pepsiSpecMoveV">Cal. 3285 오토매틱 (양방향 퍼페추얼 로터) · 약 70시간</td></tr>
+            <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="pepsiSpecAccV">슈퍼레이티브 크로노미터 −2/+2초/일 (케이싱 후)</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="pepsiSpecMatV">오이스터스틸 40mm / 사파이어 + 사이클롭스 렌즈</td></tr>
+            <tr><td data-i18n="pepsiSpecWRL">방수 / 야광</td><td data-i18n="pepsiSpecWRV">100m(330ft) / 크로마라이트 (푸른빛)</td></tr>
+            <tr><td data-i18n="pepsiSpecBezelL">베젤 · 용두</td><td data-i18n="pepsiSpecBezelV">양방향 24시간 세라크롬 베젤(레드·블루) · 24시간 바늘 · 트리플록 스크류다운 용두</td></tr>
+            <tr><td data-i18n="pepsiSpecBraceL">브레이슬릿</td><td data-i18n="pepsiSpecBraceV">주빌리 5열 솔리드 링크 · 오이스터록 안전 클래스프 + 이지링크(약 5mm)</td></tr>
+          </table>
+        </div>
+        <div class="panel-card snow-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+        <div class="check-row" data-care-key="snow_crown" onclick="toggleCareCheck(this, 'snow_crown')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="snowChk1T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="snowChk1D"></div>
+              <div class="care-meta" id="careMeta_snow_crown"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="snow_rinse" onclick="toggleCareCheck(this, 'snow_rinse')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="snowChk2T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="snowChk2D"></div>
+              <div class="care-meta" id="careMeta_snow_rinse"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="snow_magnetic" onclick="toggleCareCheck(this, 'snow_magnetic')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="snowChk3T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="snowChk3D"></div>
+              <div class="care-meta" id="careMeta_snow_magnetic"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        <div class="check-row" data-care-key="snow_service" onclick="toggleCareCheck(this, 'snow_service')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="snowChk4T"></div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="snowChk4D"></div>
+              <div class="care-meta" id="careMeta_snow_service"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+        <div class="panel-card snow-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="snowSpecTitle">Heritage “Snowflake” SBGA211 (Cal. 9R65) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="snowSpecMoveV">Cal. 9R65 스프링 드라이브 자동권 (수동 감기 겸용)</td></tr>
+            <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="snowSpecPRV">약 72시간 (3일)</td></tr>
+            <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="snowSpecAccV">월차 ±15초 (일차 ±1초)</td></tr>
+            <tr><td data-i18n="specMatL">케이스</td><td data-i18n="snowSpecCaseV">고강도 티타늄 41.0mm × 러그 투 러그 49.0mm × 두께 12.5mm · 100g · 밴드 폭 20mm</td></tr>
+            <tr><td data-i18n="specWRL">방수 · 항자성</td><td data-i18n="snowSpecWRV">10 bar (100m) · 항자성 4,800 A/m</td></tr>
+            <tr><td data-i18n="snowSpecGlassL">유리</td><td data-i18n="snowSpecGlassV">듀얼 커브드 사파이어 크리스털 (내면 반사 방지 코팅) · 시스루 케이스백</td></tr>
+            <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="snowSpecDialV">스노우플레이크 패턴 (특수 은도금) · 블루 템퍼드 스틸 초침 · 7~8시 파워리저브 인디케이터</td></tr>
+            <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="snowSpecOtherV">30석 · 글라이드 모션 초침 · 야광 없음(드레스 다이얼) · 푸시 버튼 3단 접이식 클래스프</td></tr>
+          </table>
+        </div>
+
         <div class="panel-card moon-only">
           <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="moonSpecTitle">Speedmaster Moonwatch Professional (3861) 스펙</span></span></div>
           <table class="spec-table">
@@ -1582,15 +1836,17 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=74"></script>
-  <script src="./js/catalog.js?v=74"></script>
-  <script src="./js/watches/f950.js?v=74"></script>
-  <script src="./js/watches/spb143.js?v=74"></script>
-  <script src="./js/watches/submariner.js?v=74"></script>
-  <script src="./js/watches/moonwatch.js?v=74"></script>
-  <script src="./js/watches/royaloak.js?v=74"></script>
-  <script src="./js/watches/carrera.js?v=74"></script>
-  <script src="./js/watches/dw5600.js?v=74"></script>
-  <script src="./js/app.js?v=74"></script>
+  <script src="./js/core.js?v=75"></script>
+  <script src="./js/catalog.js?v=75"></script>
+  <script src="./js/watches/f950.js?v=75"></script>
+  <script src="./js/watches/spb143.js?v=75"></script>
+  <script src="./js/watches/submariner.js?v=75"></script>
+  <script src="./js/watches/moonwatch.js?v=75"></script>
+  <script src="./js/watches/royaloak.js?v=75"></script>
+  <script src="./js/watches/carrera.js?v=75"></script>
+  <script src="./js/watches/dw5600.js?v=75"></script>
+  <script src="./js/watches/gmtpepsi.js?v=75"></script>
+  <script src="./js/watches/snowflake.js?v=75"></script>
+  <script src="./js/app.js?v=75"></script>
 </body>
 </html>

@@ -277,7 +277,7 @@
         logResetNow: '現在時刻に戻す',
         featN: {
           dwTime: '基本画面 — 時刻・日付・曜日', dwLight: 'EL バックライト — 青緑の光', dwFlash: 'フラッシュアラート ON/OFF', dwSetTime: '時刻・カレンダー合わせ', dw1224: '12/24時間表示切替',
-          dwMode: 'モード切替 時刻・アラーム・タイマー・ストップウォッチ', dwAlmTone: 'アラーム・時報の ON/OFF', dwAlmSet: 'アラーム時刻・日付合わせ',
+          dwMode: 'モード切替', dwAlmTone: 'アラーム・時報の ON/OFF', dwAlmSet: 'アラーム時刻・日付合わせ',
           dwTmrSet: 'タイマー設定・自動リピート', dwTmrRun: 'カウントダウン開始・停止・リセット', dwStw: 'ストップウォッチ — 1/100秒計測'
         },
         featX: {

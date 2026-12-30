@@ -404,7 +404,7 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
+        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera' || s.watchId === 'pepsi' || s.watchId === 'snowflake')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
       /* v60: 저장된 과거 시각 상태(homeOffset·dstOn·알람 등)는 복원하지 않는다 — 앱을 열면 항상 기기 현재 시간대 기본값(dstOn=false)으로 시작 */
       applyF950DeviceDefaultTime();
@@ -547,6 +547,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.onSecond(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.onSecond(); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.onSecond(); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.onSecond(); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -905,6 +907,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.renderFeatGrid(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.renderFeatGrid(); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.renderFeatGrid(); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.renderFeatGrid(); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -1051,6 +1055,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.startDemo(id); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.startDemo(id); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.startDemo(id); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.startDemo(id); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -1079,6 +1085,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.togglePlayPause(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.togglePlayPause(); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.togglePlayPause(); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.togglePlayPause(); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -1097,6 +1105,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.stepDemo(delta); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.stepDemo(delta); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.stepDemo(delta); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.stepDemo(delta); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
@@ -1116,6 +1126,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.setSpeed(mul); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.setSpeed(mul); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.setSpeed(mul); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.setSpeed(mul); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -1146,6 +1158,8 @@
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.resetLive(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.resetLive(); return; }
       if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.resetLive(); return; }
+      if (activeWatchId === 'pepsi' && typeof PEPSI !== 'undefined' && PEPSI.ready) { PEPSI.resetLive(); return; }
+      if (activeWatchId === 'snowflake' && typeof SNOW !== 'undefined' && SNOW.ready) { SNOW.resetLive(); return; }
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -1274,7 +1288,16 @@
       { key: 'dw_water', interval: 365 },
       { key: 'dw_rinse', interval: 30 },
       { key: 'dw_battery', interval: 730 },
-      { key: 'dw_clean', interval: 30 }
+      { key: 'dw_clean', interval: 30 },
+      { key: 'pepsi_crown', interval: 30 },
+      { key: 'pepsi_bezel', interval: 30 },
+      { key: 'pepsi_rinse', interval: 30 },
+      { key: 'pepsi_service', interval: 180 },
+      { key: 'pepsi_overhaul', interval: 3650 },
+      { key: 'snow_crown', interval: 30 },
+      { key: 'snow_rinse', interval: 30 },
+      { key: 'snow_magnetic', interval: 90 },
+      { key: 'snow_service', interval: 1095 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -1957,7 +1980,7 @@
 
     function setInteractMode(mode) {
       wbConfirmCancelPending(); /* v68 #08: 모드가 바뀌면 대기 중인 날짜 경고 취소 */
-      if ((activeWatchId === 'seiko' || activeWatchId === 'sub') && mode === 'manual') return;
+      if ((activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'pepsi' || activeWatchId === 'snowflake') && mode === 'manual') return;
       if ((activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera' || activeWatchId === 'dw5600') && typeof liveWatchModule === 'function' && liveWatchModule(activeWatchId)) {
         const MOD = liveWatchModule(activeWatchId);
         interactMode = mode;
@@ -2080,6 +2103,8 @@
       if (typeof RO !== 'undefined' && activeWatchId === 'royal') RO.syncLume(lumeOn);
       if (typeof CAR !== 'undefined' && activeWatchId === 'carrera') CAR.syncLume(lumeOn);
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);
+      if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.syncLume(lumeOn);
+      if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.syncLume(lumeOn);
     }
 
     /* ── 충전 경고: 2초 운침 시연 ── */
