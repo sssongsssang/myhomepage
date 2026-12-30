@@ -635,6 +635,12 @@
         const tr = tag.getBoundingClientRect();
         if (!hr.width || !tr.width) return;
         const baseCenter = wr.left + (baseLeft / 100) * wr.width;
+        if (tag.dataset.side === 'left') {
+          /* v73: 왼쪽 버튼(A·C — G-SHOCK DW-5600) 라벨은 바깥 왼쪽에 붙인다 */
+          const c = Math.max(6 + tr.width / 2, Math.min(baseCenter, hr.left - 8 - tr.width / 2));
+          tag.style.left = (((c - wr.left) / wr.width) * 100).toFixed(2) + '%';
+          return;
+        }
         const needShift = (hr.right + 8) - (baseCenter - tr.width / 2);
         const maxShift = Math.max(0, (window.innerWidth - 6) - (baseCenter + tr.width / 2));
         const shift = Math.min(Math.max(0, needShift), maxShift);
