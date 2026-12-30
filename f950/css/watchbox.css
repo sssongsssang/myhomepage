@@ -3629,3 +3629,45 @@
       #sheetAdjust .dc-crown-desc { height: 13px; line-height: 13px; margin-bottom: 3px; }
       #sheetAdjust .dc-row { margin-top: 3px; }
     }
+
+    /* ══════════════════════════════════════════════════════════
+       v73 — Step 7: CASIO G-SHOCK DW-5600E-1 (Module 3229 · 첫 디지털 · 무료)
+       실사 누끼(공식 정면 팩샷) + 실시간 LCD 7세그먼트 오버레이 + EL 백라이트(청록)
+       버튼 4개: A(ADJUST 좌상) · B(START/STOP 우상) · C(MODE 좌하) · D(LIGHT 우하)
+       ══════════════════════════════════════════════════════════ */
+    body.watch-dw .f950-only, body.watch-dw .spb-stage, body.watch-dw .sub-stage, body.watch-dw .moon-stage, body.watch-dw .ro-stage, body.watch-dw .car-stage { display: none !important; }
+    body.watch-dw .spb-only, body.watch-dw .spb143-only, body.watch-dw .sub-only, body.watch-dw .moon-only, body.watch-dw .ro-only, body.watch-dw .car-only { display: none !important; }
+    .dw-stage { display: none; }
+    body.watch-dw .dw-stage { display: block; }
+    body.watch-dw .watch-hotspots { display: none !important; }
+    body:not(.watch-dw) .dw-only { display: none !important; }
+    #dwStage > img.dw-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    .dw-lcd {
+      position: absolute; left: 29.12%; top: 37.83%; width: 37.57%; height: 16.83%;
+      border-radius: 9% / 14%; overflow: hidden; pointer-events: none;
+      background: linear-gradient(158deg, #d3e5e2 0%, #c3dad6 46%, #b2ccc8 100%);
+      box-shadow: inset 0 1.5px 3px rgba(0,0,0,.45), inset 0 0 0 1.5px rgba(16,24,22,.65), 0 0 0 1px rgba(255,255,255,.10);
+      transition: background .45s ease, box-shadow .45s ease;
+    }
+    .dw-lcd svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .dw-lcd .dw-sel { animation: dwBlink 1s steps(1, end) infinite; }
+    @keyframes dwBlink { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .dw-el-aura {
+      position: absolute; left: 23%; top: 32.5%; width: 50%; height: 27.5%; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+      background: radial-gradient(ellipse at 50% 50%, rgba(62,240,208,.34) 0%, rgba(20,200,184,.10) 52%, rgba(20,200,184,0) 74%); filter: blur(2px);
+    }
+    body.watch-dw .hero-section.lume #dwStage .dw-lcd,
+    body.watch-dw #dwStage.el-flash .dw-lcd {
+      background: radial-gradient(ellipse at 50% 42%, #9dfff2 0%, #3ef0d0 40%, #14c8b8 100%);
+      box-shadow: inset 0 0 14px rgba(232,255,250,.8), inset 0 0 0 1.5px rgba(8,66,60,.55), 0 0 18px 5px rgba(62,240,208,.72), 0 0 46px 12px rgba(20,200,184,.36);
+    }
+    body.watch-dw .hero-section.lume #dwStage .dw-el-aura,
+    body.watch-dw #dwStage.el-flash .dw-el-aura { opacity: 1; }
+    body.watch-dw .hero-section.lume #dwStage > img.dw-base { filter: none !important; }
+    .dw-lcd.lcd-flash { animation: dwLcdFlash .32s steps(1, end) 6; }
+    @keyframes dwLcdFlash {
+      0% { background: radial-gradient(ellipse at 50% 42%, #9dfff2 0%, #3ef0d0 40%, #14c8b8 100%); box-shadow: inset 0 0 14px rgba(232,255,250,.8), 0 0 20px 6px rgba(62,240,208,.75); }
+      50% { background: linear-gradient(158deg, #d3e5e2 0%, #c3dad6 46%, #b2ccc8 100%); box-shadow: inset 0 1.5px 3px rgba(0,0,0,.45), inset 0 0 0 1.5px rgba(16,24,22,.65); }
+    }
+    body.watch-dw .mode-switch { display: flex !important; }
+    #sheetGuide.manual-mode #manualPanel #dwModeSeg button.active { background: rgba(233,207,164,.14) !important; border-color: rgba(233,207,164,.42) !important; color: #e9cfa4 !important; }

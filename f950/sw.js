@@ -1,17 +1,18 @@
-const CACHE_NAME = 'attesa-f950-v72';
+const CACHE_NAME = 'attesa-f950-v73';
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=72',
-  './js/core.js?v=72',
-  './js/catalog.js?v=72',
-  './js/watches/f950.js?v=72',
-  './js/watches/spb143.js?v=72',
-  './js/watches/submariner.js?v=72',
-  './js/watches/moonwatch.js?v=72',
-  './js/watches/royaloak.js?v=72',
-  './js/watches/carrera.js?v=72',
-  './js/app.js?v=72',
+  './css/watchbox.css?v=73',
+  './js/core.js?v=73',
+  './js/catalog.js?v=73',
+  './js/watches/f950.js?v=73',
+  './js/watches/spb143.js?v=73',
+  './js/watches/submariner.js?v=73',
+  './js/watches/moonwatch.js?v=73',
+  './js/watches/royaloak.js?v=73',
+  './js/watches/carrera.js?v=73',
+  './js/watches/dw5600.js?v=73',
+  './js/app.js?v=73',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -26,6 +27,7 @@ const ASSETS = [
   './thumbs/moon.webp',
   './thumbs/royal.webp',
   './thumbs/carrera.webp',
+  './thumbs/dw5600.webp',
   './spb143-body.webp',
   './spb143-bezel.webp',
   './spb143-lume-dial.webp',
@@ -79,7 +81,8 @@ const ASSETS = [
   './car-lume-dial.webp',
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
-  './manifest.webmanifest?v=72'
+  './dw5600-body.webp',
+  './manifest.webmanifest?v=73'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -89,16 +92,17 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=72',
-  './js/core.js?v=72',
-  './js/catalog.js?v=72',
-  './js/watches/f950.js?v=72',
-  './js/watches/spb143.js?v=72',
-  './js/watches/submariner.js?v=72',
-  './js/watches/moonwatch.js?v=72',
-  './js/watches/royaloak.js?v=72',
-  './js/watches/carrera.js?v=72',
-  './js/app.js?v=72'
+  './css/watchbox.css?v=73',
+  './js/core.js?v=73',
+  './js/catalog.js?v=73',
+  './js/watches/f950.js?v=73',
+  './js/watches/spb143.js?v=73',
+  './js/watches/submariner.js?v=73',
+  './js/watches/moonwatch.js?v=73',
+  './js/watches/royaloak.js?v=73',
+  './js/watches/carrera.js?v=73',
+  './js/watches/dw5600.js?v=73',
+  './js/app.js?v=73'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {

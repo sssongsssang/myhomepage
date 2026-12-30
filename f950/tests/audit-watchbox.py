@@ -42,6 +42,9 @@
       #7 .feat-desc 2줄(-webkit-line-clamp:2) / #8 F950 직접 조작 A·B·용두 700ms 잔광(flashHardware) /
       #9 용두 단수 1줄 설명·배지 용어 통일(수동 감기·날짜 조정·시각 조정) / #10 Submariner subInitOrder 1단계: 2단계: 3단계: /
       #11 F950 상태·점검 카드 정렬(rxres·autorx → 위성·시간, rollover → 시계·설정) · 캐시 v72
+  18. v73: G-SHOCK DW-5600E-1 (Module 3229) — 실사 누끼+썸네일 자산 · 실시간 LCD 7세그먼트(4모드 TIME/ALM/TMR/STW) ·
+      EL 백라이트(청록) · 버튼 4개(A/B/C/D) · 무료 LIVE 7종 배선(카탈로그·WATCHES·ADJUST_RULES·liveWatchModule·resetLive)
+      · 도감/브랜드 썸네일 · CARE 4항목+스펙 · AUDIT 7 LIVE · sw v73 프리캐시
   ▶ 하나라도 실패하면 non-zero exit (1)
 
 의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
@@ -84,6 +87,7 @@ I18N_BLOCKS = [
     ('Moonwatch', 'const MOON_I18N = {'),
     ('RoyalOak', 'const RO_I18N = {'),
     ('Carrera', 'const CAR_I18N = {'),
+    ('DW5600', 'const DW_I18N = {'),
 ]
 
 FEATURE_BLOCKS = [
@@ -93,6 +97,7 @@ FEATURE_BLOCKS = [
     ('Moonwatch', 'const MOON_FEATURES = {', ['sat', 'set', 'measure']),
     ('RoyalOak', 'const RO_FEATURES = {', ['sat', 'set']),
     ('Carrera', 'const CAR_FEATURES = {', ['sat', 'set', 'measure']),
+    ('DW5600', 'const DW_FEATURES = {', ['sat', 'set', 'measure']),
 ]
 
 
@@ -337,7 +342,7 @@ def main():
                'roWarnTitle', 'roChk1T', 'roChk4T', 'carWarnTitle', 'carChk1T', 'carChk4T'):
         if not re.search(r'(?<![A-Za-z0-9_])' + ck + r':', g_ko):
             problems.append('CARE 보존 확인 실패: %s 없음' % ck)
-    if 'const CARE_DEFS = [' not in src or 'class="warn-box moon-only"' not in src or 'class="warn-box ro-only"' not in src or 'class="warn-box car-only"' not in src:
+    if 'const CARE_DEFS = [' not in src or 'class="warn-box moon-only"' not in src or 'class="warn-box ro-only"' not in src or 'class="warn-box car-only"' not in src or 'class="warn-box dw-only"' not in src:
         problems.append('CARE 경고 박스/CARE_DEFS 구조 없음')
     a.add(not problems, '3. 5종 기계식 CARE 중복 4번째 탭 0건 · RO 2탭/나머지 3탭/F950 4탭 유지 · CARE 정보 100% 보존', '; '.join(problems))
 
@@ -604,7 +609,7 @@ def main():
             reset_problems.append('resetWatchToLive 가 liveWatchModule 로 5종 엔진을 찾지 않음')
         # 5종 엔진은 liveWatchModule 에서 id → 엔진(SPB/SUB/MOON/RO/CAR)으로 이어져야 한다
         if mod_body:
-            for wid, eng in (('seiko', 'SPB'), ('sub', 'SUB'), ('moon', 'MOON'), ('royal', 'RO'), ('carrera', 'CAR')):
+            for wid, eng in (('seiko', 'SPB'), ('sub', 'SUB'), ('moon', 'MOON'), ('royal', 'RO'), ('carrera', 'CAR'), ('dw5600', 'DW')):
                 if not re.search(r"id\s*===\s*'" + wid + r"'[^;\n]*\b" + eng + r'\b', mod_body):
                     reset_problems.append('liveWatchModule 에 %s → %s 매핑 없음' % (wid, eng))
         # 자동/수동 모드와 무관하게 각 엔진 resetLive/manualLeave 로 복원하는지
@@ -682,6 +687,9 @@ def main():
         ('CAR', 'const CAR = (function () {',
          ['st.crownPos = 0', 'st.dateAdd = 0', 'st.timeAddMin = 0', 'st.chronoRun = false', 'st.chronoAccum = 0',
           'st.chronoStart = 0', 'st.hackBaseMs = null', 'st.powerHours = 80', 'setLumeVisual(false)', 'demoId = null'], ['resetLive', 'manualLeave']),
+        ('DW', 'const DW = (function () {',
+         ["st.mode = 'TIME'", 'st.setting = null', 'st.clockOffsetMs = 0', 'st.tmrRunning = false', 'st.stwRunning = false',
+          'st.flashOn = false', 'setLumeVisual(false)', 'demoId = null'], ['resetLive', 'manualLeave']),
     ]
     for name, header, expect_fields, exports in module_specs:
         mi = src.find(header)
@@ -752,12 +760,12 @@ def main():
     for need, label in (('let soundOn = true;', '전역 soundOn'), ("localStorage.getItem('wb_sound')", 'wb_sound 읽기'), ("localStorage.setItem('wb_sound'", 'wb_sound 저장'), ('function toggleSoundUI()', 'toggleSoundUI'), ('function applySoundUI()', 'applySoundUI'), ('function f950Click(kind)', 'F950 효과음 엔진')):
         if need not in src:
             v64b.append('M2: %s 없음' % label)
-    if src.count('if (!soundOn) return;') != 6:
-        v64b.append('M2: 5종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
-    if src.count('function setSound(v)') != 5:
-        v64b.append('M2: 엔진 setSound 5종 아님(%d)' % src.count('function setSound(v)'))
-    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 5:
-        v64b.append('M2: 엔진 toggleSound 위임 5종 아님')
+    if src.count('if (!soundOn) return;') != 7:
+        v64b.append('M2: 6종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
+    if src.count('function setSound(v)') != 6:
+        v64b.append('M2: 엔진 setSound 6종 아님(%d)' % src.count('function setSound(v)'))
+    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 6:
+        v64b.append('M2: 엔진 toggleSound 위임 6종 아님')
     if 'id="soundBtn"' not in src or 'sp-on' not in src or 'sp-off' not in src or 'id="setSoundSw"' not in src:
         v64b.append('M2: 스피커 알약/설정 스위치 마크업 없음')
     if '.sound-pill' not in src or '.sw-toggle' not in src:
@@ -829,7 +837,7 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v72" not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src:
+    if "attesa-f950-v73" not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
         v64c.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
@@ -880,6 +888,9 @@ def main():
                 ('id="dcA"', 'F950 A 버튼'), ('id="dcB"', 'F950 B 버튼'), ('id="f950ResetBtn"', 'F950 현재 시각 복귀'),
                 ('id="spbBezelBtn"', '베젤 1클릭'), ('id="spbCrownCCW"', 'SPB 용두 반시계'),
                 ('id="moonDcA"', 'Moon A 버튼'), ('id="roCrownCCW"', 'RO 용두 반시계'), ('id="carDcA"', 'Carrera A 버튼'),
+                ('id="dwAdjGrid"', 'DW 2×2 그리드'), ('id="dwDcModeSeg"', 'DW 모드 세그'),
+                ('id="dwDcDesc"', 'DW 1줄 설명'), ('id="dwDcA"', 'DW A 버튼'), ('id="dwDcB"', 'DW B 버튼'),
+                ('id="dwDcC"', 'DW C 버튼'), ('id="dwDcD"', 'DW D 버튼'), ('id="dwResetBtn"', 'DW 지금 시각 복귀'),
             ):
                 if need not in fixed_inner:
                     v65.append('#adjFixed 에 %s(%s) 없음' % (label, need))
@@ -890,13 +901,13 @@ def main():
             if n_btn_fixed == 0 or n_btn_fixed != n_btn_all:
                 v65.append('조작 버튼(dc-btn)이 전부 #adjFixed 에 있지 않음(%d/%d)' % (n_btn_fixed, n_btn_all))
             # 독립 스크롤 영역: 안내 문단 6종만, 버튼 없음
-            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote'):
+            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote', 'dwAdjNote'):
                 if ('data-i18n="%s"' % note) not in scroll_inner:
                     v65.append('#adjScroll 에 %s 없음' % note)
             n_note_scroll = scroll_inner.count('class="adj-note')
             n_note_all = adj_html.count('class="adj-note')
-            if n_note_scroll != 6 or n_note_scroll != n_note_all:
-                v65.append('안내 문단(adj-note) 6종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
+            if n_note_scroll != 7 or n_note_scroll != n_note_all:
+                v65.append('안내 문단(adj-note) 7종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
             if '<button' in scroll_inner:
                 v65.append('#adjScroll 에 버튼이 들어 있음')
             # HTML 순서: #adjFixed 다음 #adjScroll
@@ -942,7 +953,7 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
         v65.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
@@ -1094,7 +1105,7 @@ def main():
                 v66.append('#21 %s %s 없음' % (_lang, _k))
 
     # #22 6종 ADJUST 공통 규칙표/디스패처
-    for _k in ('f950:', 'seiko:', 'sub:', 'moon:', 'royal:', 'carrera:'):
+    for _k in ('f950:', 'seiko:', 'sub:', 'moon:', 'royal:', 'carrera:', 'dw5600:'):
         if _k not in src[src.find('const ADJUST_RULES = {'):src.find('const F950_ADJUST_RULES')]:
             v66.append('#22 ADJUST_RULES %s 없음' % _k)
     if 'function isAdjustSheetOpen()' not in src or 'function dateHourInDanger(' not in src:
@@ -1109,7 +1120,7 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v66.append('캐시 v72/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
@@ -1146,7 +1157,7 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
         v67.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
@@ -1235,12 +1246,15 @@ def main():
                 v68.append('#15 %s resetOffsets 잔량 %sh 복귀 아님' % (_eng, _pval))
             if ('st.powerHours = ' + _full + ';') in _b:
                 v68.append('#15 %s resetOffsets 가 아직 완충 %sh' % (_eng, _full))
-    if len(_rl_bodies) != 5:
-        v68.append('#15 resetLive 5종 아님(%d)' % len(_rl_bodies))
+    if len(_rl_bodies) != 6:
+        v68.append('#15 resetLive 6종 아님(%d)' % len(_rl_bodies))
     else:
         for _idx, _eng, _full in ((2, 'Moonwatch', '50'), (3, 'Royal Oak', '70'), (4, 'Carrera', '80')):
             if ('st.powerHours = ' + _full + ';') not in _rl_bodies[_idx]:
                 v68.append('#15 %s resetLive 실시간 기본 잔량 %sh 유지 아님' % (_eng, _full))
+        for _need in ("st.mode = 'TIME'", 'st.setting = null', 'st.tmrRunning = false', 'st.stwRunning = false', 'setLumeVisual(false)', 'demoId = null'):
+            if _need not in _rl_bodies[5]:
+                v68.append('#15 DW5600 resetLive 기본값 복원(%s) 없음' % _need)
     if src.count('function practiceStart()') != 3 or 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
         v68.append('#15 practiceStart 3종(18/28/30h) 없음')
 
@@ -1267,8 +1281,8 @@ def main():
     # #22 ADJUST_RULES 실행 직결 — 선언뿐인 필드 0, 모든 필드를 실제 분기가 읽는다
     if "hotspotInAdjust: '" in src:
         v68.append('#22 hotspotInAdjust 가 아직 설명 문자열')
-    if src.count('hotspotInAdjust: (') != 6:
-        v68.append('#22 hotspotInAdjust 실행 함수 6종 아님')
+    if src.count('hotspotInAdjust: (') != 7:
+        v68.append('#22 hotspotInAdjust 실행 함수 7종 아님')
     _after_rules = src[src.find('const F950_ADJUST_RULES'):]
     for _fn_name in ('adjustRuleFor(', 'adjustDemoAllowed(', 'runAdjustHotspot('):
         if _fn_name not in _after_rules:
@@ -1296,7 +1310,7 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v68.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
@@ -1309,7 +1323,7 @@ def main():
     # 16-1) 엔진 영역 분리: SPB/SUB/MOON/RO/CAR = 각 (function () { ... }) IIFE 본문, F950 = 파일 시작 ~ SPB 엔진 시작
     _eng_heads = [('SPB', 'const SPB = (function () {'), ('SUB', 'const SUB = (function () {'),
                   ('MOON', 'const MOON = (function () {'), ('RO', 'const RO = (function () {'),
-                  ('CAR', 'const CAR = (function () {')]
+                  ('CAR', 'const CAR = (function () {'), ('DW', 'const DW = (function () {')]
     _eng_spans = {}
     for _en, _mk in _eng_heads:
         _pos = src.find(_mk)
@@ -1321,13 +1335,13 @@ def main():
     _regions = {}
     if _eng_spans:
         _regions['F950'] = src[:min(sp[0] for sp in _eng_spans.values())]
-        for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR'):
+        for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR', 'DW'):
             if _en in _eng_spans:
                 _regions[_en] = src[_eng_spans[_en][0]:_eng_spans[_en][1]]
 
     # 16-2) 기계식 5종: applyStep(자동 시연 단계 전환) + 직접 조작(applyStep 밖) 양쪽에 clickFeedback() 호출,
     #      clickFeedback 본문에 soundOn 가드 + OscillatorNode.start 존재
-    for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR'):
+    for _en in ('SPB', 'SUB', 'MOON', 'RO', 'CAR', 'DW'):
         _r = _regions.get(_en, '')
         if not _r:
             continue
@@ -1393,7 +1407,7 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v69.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
@@ -1634,12 +1648,218 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v72' not in sw_txt or 'manifest.webmanifest?v=72' not in sw_txt or 'manifest.webmanifest?v=72' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v70.append('캐시 v72/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
           '17. v70: 11건 통일·마무리 — #1·#2 날짜 금지 시간대 4종 공통 wbConfirm 모달(Sub 수정) · #3 msHintCar · #4 F950 용두 회전 버튼+adjNote · #5 카운터 링 3단계+쉬운 캡션 · #6 crown-pill 넘침 0+짧은 화면 adjScroll · #7 feat-desc 2줄 · #8 F950 A·B 700ms 잔광 · #9 용두 용어 통일 · #10 subInitOrder 1단계: · #11 F950 카드 정렬 · 캐시 v72',
           '; '.join(v70))
+
+    # ── 18) v73: G-SHOCK DW-5600E-1 (Module 3229 · 첫 디지털 · 무료) ──
+    v73 = []
+    base_dir = path.resolve().parent
+    # 18-1) 자산 존재 + 썸네일 중복 금지
+    _body = base_dir / 'dw5600-body.webp'
+    _thumb = base_dir / 'thumbs' / 'dw5600.webp'
+    if not _body.exists() or _body.stat().st_size < 50000:
+        v73.append('자산 dw5600-body.webp 없음/너무 작음')
+    if not _thumb.exists() or _thumb.stat().st_size < 3000:
+        v73.append('자산 thumbs/dw5600.webp 없음/너무 작음')
+    if _thumb.exists():
+        import hashlib
+        _tm = hashlib.md5(_thumb.read_bytes()).hexdigest()
+        _dups = []
+        for _o in ('f950', 'seiko', 'sub', 'moon', 'royal', 'carrera'):
+            _op = base_dir / 'thumbs' / (_o + '.webp')
+            if _op.exists() and hashlib.md5(_op.read_bytes()).hexdigest() == _tm:
+                _dups.append(_o)
+        if _dups:
+            v73.append('thumbs/dw5600.webp 가 기존 썸네일과 동일: %s' % ', '.join(_dups))
+    for _need in ('js/watches/dw5600.js',):
+        if not (base_dir / _need).exists():
+            v73.append('파일 없음: ' + _need)
+
+    # 18-2) 카탈로그 7 LIVE · gs-dw5600e 무료 live · 브랜드 썸네일
+    _cat_line = src[src.find('const CATALOG = ['):src.find('const CAT_ORDER = [')]
+    if _cat_line.count('"live": "') != 7:
+        v73.append('CATALOG live 모델 수 %d (기대 7)' % _cat_line.count('"live": "'))
+    _dw_cat = '{"id": "gs-dw5600e"'
+    _ci = _cat_line.find(_dw_cat)
+    if _ci < 0:
+        v73.append('CATALOG gs-dw5600e 없음')
+    else:
+        _ce = match_object(_cat_line, _ci)
+        _ct = _cat_line[_ci:_ce]
+        for _need in ('"live": "dw5600"', '"free": true', '"thumb": "thumbs/dw5600.webp"', '"case": "42.8mm"', '"cal": "Module 3229"', '"ko":', '"ja":', '"kw":'):
+            if _need not in _ct:
+                v73.append('gs-dw5600e 카탈로그 필드 누락: %s' % _need)
+    _gsh = src[src.find('"key": "gshock"'):src.find('"key": "gshock"') + 700]
+    if '"thumb": "thumbs/dw5600.webp"' not in _gsh:
+        v73.append('CAT_BRANDS gshock thumb 미연결')
+    if "m.live === 'dw5600' ? 'G-SHOCK'" not in src:
+        v73.append('catLiveShort dw5600 없음')
+    if "'Casio G-SHOCK DW-5600E-1'" not in src:
+        v73.append('쇼케이스 헤더 타이틀 DW-5600 없음')
+
+    # 18-3) 코어/앱 배선
+    for _need, _label in (
+        ("{ id: 'dw5600', short: 'G-SHOCK DW-5600'", 'WATCHES dw5600'),
+        ("if (id === 'dw5600' && typeof DW !== 'undefined' && DW.ready) return DW;", 'liveWatchModule dw5600→DW'),
+        ("dw5600:  { hotspotInAdjust: (kind, long) => { if (long) DW.pressLong(kind); else DW.press(kind); }, demoOnlyInGuide: true }", 'ADJUST_RULES dw5600'),
+        ("if (typeof DW !== 'undefined' && DW && typeof DW.setSound === 'function') DW.setSound(soundOn);", 'syncSoundEngines DW'),
+        ("if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.onLang();", 'applyLang DW.onLang'),
+        ("dw5600: 828 }", 'WATCH_CASE_D dw5600'),
+        ("dw5600: 42.8 }", 'WATCH_CASE_MM dw5600'),
+        ("st.watch === 'dw5600') && st.watch !== activeWatchId", 'PTR 복원 dw5600'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW];", 'syncClockRunState DW'),
+    ):
+        if _need not in src:
+            v73.append('코어 배선 누락: %s' % _label)
+    for _need, _label in (
+        ("document.body.classList.toggle('watch-dw', dw);", 'body watch-dw'),
+        ("document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw);", 'watch-f950 제외'),
+        ("if (typeof DW !== 'undefined') DW.stopDemo();", 'setActiveWatch DW.stopDemo'),
+        ("else { if (typeof DW !== 'undefined') DW.activate(); }", 'applyWatchUI DW.activate'),
+        ("if (typeof DW !== 'undefined' && DW.deactivate && !dw) DW.deactivate();", 'applyWatchUI DW.deactivate'),
+        ("id !== 'dw5600') return;", 'setActiveWatch dw5600 허용'),
+        ("toastDw", 'toastDw'),
+    ):
+        if _need not in src:
+            v73.append('앱 배선 누락: %s' % _label)
+    for _need, _label in (
+        ("if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.onSecond(); return; }", 'updateLiveClocks DW'),
+        ("if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.renderFeatGrid(); return; }", 'renderFeatGrid DW'),
+        ("if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.startDemo(id); return; }", 'startDemo DW'),
+        ("if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.resetLive(); return; }", 'resetToLive DW'),
+        ("if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);", 'toggleLume DW'),
+        ("s.watchId === 'dw5600'", 'loadState dw5600'),
+        ("{ key: 'dw_water', interval: 365 }", 'CARE_DEFS dw_water'),
+        ("{ key: 'dw_battery', interval: 730 }", 'CARE_DEFS dw_battery'),
+        ("activeWatchId === 'dw5600') && typeof liveWatchModule === 'function' && liveWatchModule(activeWatchId)", 'setInteractMode DW'),
+    ):
+        if _need not in src:
+            v73.append('f950.js 배선 누락: %s' % _label)
+
+    # 18-4) index.html — 히어로 스테이지 · LCD · 핫스팟 4 · ADJUST · GUIDE 수동 · CARE · 스크립트
+    for _need, _label in (
+        ('id="dwStage"', 'DW 스테이지'), ('id="dwLcd"', 'LCD 창'), ('id="dwLcdSvg"', 'LCD SVG'),
+        ('id="dwHotA"', 'A 핫스팟'), ('id="dwHotB"', 'B 핫스팟'), ('id="dwHotC"', 'C 핫스팟'), ('id="dwHotD"', 'D 핫스팟'),
+        ('id="dwAdjGrid"', 'ADJUST 2×2'), ('id="dwDcModeSeg"', 'ADJUST 모드 세그'), ('id="dwDcDesc"', 'ADJUST 1줄 설명'),
+        ('id="dwDcA"', 'dcA'), ('id="dwDcB"', 'dcB'), ('id="dwDcC"', 'dcC'), ('id="dwDcD"', 'dcD'),
+        ('id="dwDcALong"', 'dcA long'), ('id="dwDcBLong"', 'dcB long'), ('id="dwResetBtn"', 'dwReset'),
+        ('id="dwModeSeg"', '수동 모드 세그'), ('id="dwModeDesc"', '수동 모드 설명'), ('id="dwMStateLine"', '수동 상태줄'), ('id="dwMLog"', '수동 로그'),
+        ('data-care-key="dw_water"', 'CARE dw_water'), ('data-care-key="dw_rinse"', 'CARE dw_rinse'), ('data-care-key="dw_battery"', 'CARE dw_battery'), ('data-care-key="dw_clean"', 'CARE dw_clean'),
+        ('id="careMeta_dw_water"', 'careMeta dw_water'), ('id="careMeta_dw_battery"', 'careMeta dw_battery'),
+        ('data-i18n="dwSpecTitle"', 'DW 스펙 카드'), ('data-i18n="dwSpecShockV"', '스펙 내충격'), ('data-i18n="dwSpecBatV"', '스펙 배터리'), ('data-i18n="dwSpecCalV"', '스펙 달력'),
+        ('<script src="./js/watches/dw5600.js?v=73"></script>', 'dw5600.js 스크립트 태그'),
+        ('dw5600-body.webp', 'body 자산 참조'),
+    ):
+        if _need not in src:
+            v73.append('index.html 누락: %s' % _label)
+    if 'id="dwHotCrown"' in src or 'dwCrown' in src:
+        v73.append('DW 에 용두(crown) 요소 잔존')
+
+    # 18-5) DW 모듈 — 4모드·버튼 4개·EL·점멸·A/B/C/D 동작·12/24·알람·타이머·스톱워치
+    try:
+        _dw_i18n = extract_obj(src, 'const DW_I18N = {')
+        _dw_i18n_langs = {l: lang_body(_dw_i18n, l)[l] for l in ('ko', 'en', 'ja')}
+    except Exception as _e:
+        _dw_i18n_langs = {}
+        v73.append('DW_I18N 파싱 실패: %s' % _e)
+    try:
+        _dw_feats = extract_obj(src, 'const DW_FEATURES = {')
+    except Exception as _e:
+        _dw_feats = ''
+        v73.append('DW_FEATURES 없음: %s' % _e)
+    if _dw_feats:
+        _dw_cat_ms = list(re.finditer(r'(?m)^      (\w+):\s*\[', _dw_feats))
+        _dw_cats = [m.group(1) for m in _dw_cat_ms]
+        if _dw_cats != ['sat', 'set', 'measure']:
+            v73.append('DW_FEATURES 카테고리 %s (기대 sat/set/measure)' % _dw_cats)
+        _dw_ids = re.findall(r"id:\s*'([\w]+)'", _dw_feats)
+        if len(_dw_ids) < 10:
+            v73.append('DW 기능 카드 %d장 (기대 10장 이상)' % len(_dw_ids))
+        if len(_dw_ids) != len(set(_dw_ids)):
+            v73.append('DW 기능 카드 id 중복')
+        for _fid in _dw_ids:
+            _steps = feature_steps(_dw_feats, _fid) or []
+            if not _steps:
+                v73.append('DW %s 단계 없음' % _fid)
+            for _l in ('ko', 'en', 'ja'):
+                _caps = caption_array(_dw_i18n_langs.get(_l, ''), _fid) or []
+                if len(_caps) != len(_steps):
+                    v73.append('DW %s %s 캡션 %d개 ≠ 단계 %d개' % (_fid, _l, len(_caps), len(_steps)))
+    for _need, _label in (
+        ("if (stp.mode && stp.mode !== st.mode)", 'applyStep mode 전환'),
+        ("else if (m === 'TIME') {", 'TIME 설정'),
+        ("} else if (m === 'ALM') {", 'ALM 모드'),
+        ("} else if (m === 'TMR') {", 'TMR 모드'),
+        ("} else if (m === 'STW') {", 'STW 모드'),
+        ("const order = ['TIME', 'ALM', 'TMR', 'STW'];", 'C 모드 순환 4모드'),
+        ("st.almOn = seq[idx][0]; st.sigOn = seq[idx][1];", 'B 알람·시보 4단계 순환'),
+        ("st.flashOn = !st.flashOn;", 'B 길게 플래시 알림'),
+        ("if (st.tmrAuto) { st.tmrLeftMs = st.tmrInitMs; st.tmrRunning = true; st.tmrEndAt = now + st.tmrInitMs; st.tmrZero = false; }", '타이머 AUTO 반복'),
+        ("if (st.sigOn && d.getMinutes() === 0 && d.getSeconds() === 0) {", '시보 정각'),
+        ("if (match && d.getHours() === st.almH && d.getMinutes() === st.almM) {", '알람 일치'),
+        ("function tmrLeft(now)", '타이머 계산'), ("function stwElapsed(now)", '스톱워치 계산'),
+        ("SEG_MAP", '7세그먼트 맵'), ("function segPolys(", '7세그먼트 폴리곤'),
+        ("els.icoAlm = gAlm;", '알람 아이콘'), ("els.icoSig = gSig;", '시보 아이콘'), ("els.icoFlash = gFlash;", '플래시 아이콘'),
+        ("function lightEL(ms)", 'EL 백라이트'), ("function flashLcd(ms)", '플래시 LCD'),
+        ("applyBlink(sel);", '설정 점멸 적용'),
+        ("if (key === 'A') {", 'A 버튼'), ("} else if (key === 'B') {", 'B 버튼'), ("} else if (key === 'C') {", 'C 버튼'), ("} else if (key === 'D') {", 'D 버튼'),
+        ("function pressLong(key)", '길게 누르기'),
+        ("function manualEnter()", '수동 진입'), ("function manualLeave()", '수동 종료'),
+        ("function resetNow()", '지금 시각 복귀'),
+        ("st.is24 ? '24H' : (o.h >= 12 ? 'PM' : '')", 'PM/24H 표시'),
+        ("st.setting = (st.setting + 1) % len;", 'C 설정 항목 이동'),
+        ("if (f === 's') { const add = v.s >= 30 ? 1 : 0; v.s = 0;", '초 리셋 30~59 +1분'),
+    ):
+        if _need not in src:
+            v73.append('DW 모듈 누락: %s' % _label)
+    if 'st.crownPos' in src[src.find('const DW = (function () {'):src.find('function dwCall(')]:
+        v73.append('DW 모듈에 용두(crownPos) 잔존')
+    for _need, _label in (
+        ('.dw-lcd {', 'DW LCD CSS'), ('@keyframes dwBlink', '점멸 키프레임'),
+        ('body.watch-dw .hero-section.lume #dwStage .dw-lcd', 'EL ON 규칙'), ('#14c8b8', 'EL 청록 #14c8b8'), ('#3ef0d0', 'EL 민트 #3ef0d0'),
+        ('body.watch-dw #dwStage.el-flash .dw-lcd', 'D EL 2초 규칙'), ('@keyframes dwLcdFlash', '플래시 점멸 키프레임'),
+        ('body:not(.watch-dw) .dw-only { display: none !important; }', 'dw-only 숨김'), ('body.watch-dw .dw-stage { display: block; }', 'dw-stage 표시'),
+        ('.dw-lcd .dw-sel { animation: dwBlink 1s steps(1, end) infinite; }', 'dw-sel 점멸'),
+        ('body.watch-dw .hero-section.lume #dwStage > img.dw-base { filter: none !important; }', 'EL 중 본체 유지'),
+    ):
+        if _need not in src:
+            v73.append('DW CSS 누락: %s' % _label)
+
+    # 18-6) 전역 I18N DW 키 3언어 + 가이드 3탭 라벨
+    _g_i18n = extract_obj(src, 'const I18N = {')
+    for _l in ('ko', 'en', 'ja'):
+        _lb = lang_body(_g_i18n, _l)[_l]
+        for _k in ('toastDw', 'msHintDw', 'catDwTime', 'catDwAlarm', 'catDwTimer', 'ariaHotDwA', 'ariaHotDwB', 'ariaHotDwC', 'ariaHotDwD',
+                   'dwAdjNote', 'dwWarnTitle', 'dwWarnBody', 'dwSpecTitle', 'dwReset'):
+            if not re.search(r'(?<![A-Za-z0-9_])' + _k + r'\s*:', _lb):
+                v73.append('I18N %s %s 없음' % (_l, _k))
+        for _n in range(1, 5):
+            for _suf in ('T', 'D'):
+                if ('dwChk%d%s' % (_n, _suf)) not in _lb:
+                    v73.append('I18N %s dwChk%d%s 없음' % (_l, _n, _suf))
+
+    # 18-7) sw.js v73 프리캐시 · manifest v73 · 목표 LIVE 7종 자산
+    for _need, _label in (
+        ("const CACHE_NAME = 'attesa-f950-v73';", 'CACHE_NAME v73'),
+        ("'./js/watches/dw5600.js?v=73'", '프리캐시 dw5600.js'),
+        ("'./dw5600-body.webp'", '프리캐시 dw5600-body.webp'),
+        ("'./thumbs/dw5600.webp'", '프리캐시 thumbs/dw5600.webp'),
+        ("'./manifest.webmanifest?v=73'", '프리캐시 manifest v73'),
+    ):
+        if _need not in sw_txt:
+            v73.append('sw.js 누락: %s' % _label)
+    if sw_txt.count("'./js/watches/dw5600.js?v=73'") < 2:
+        v73.append('sw.js REQUIRED_MODULES 에 dw5600.js 없음')
+    if 'manifest.webmanifest?v=73' not in src:
+        v73.append('index.html manifest?v=73 아님')
+
+    a.add(not v73,
+          '18. v73: G-SHOCK DW-5600E-1 — 실사 누끼·썸네일 자산 · 실시간 LCD 7세그먼트(TIME/ALM/TMR/STW) · EL 백라이트(청록) · 버튼 4개(A/B/C/D) · 무료 LIVE 7종 배선 · CARE/스펙 · sw v73',
+          '; '.join(v73))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()

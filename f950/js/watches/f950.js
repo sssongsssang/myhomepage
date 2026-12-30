@@ -404,7 +404,7 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
+        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
       /* v60: 저장된 과거 시각 상태(homeOffset·dstOn·알람 등)는 복원하지 않는다 — 앱을 열면 항상 기기 현재 시간대 기본값(dstOn=false)으로 시작 */
       applyF950DeviceDefaultTime();
@@ -546,6 +546,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.onSecond(); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.onSecond(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.onSecond(); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -903,6 +904,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.renderFeatGrid(); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.renderFeatGrid(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.renderFeatGrid(); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -1048,6 +1050,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.startDemo(id); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.startDemo(id); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.startDemo(id); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -1075,6 +1078,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.togglePlayPause(); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.togglePlayPause(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.togglePlayPause(); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -1092,6 +1096,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.stepDemo(delta); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.stepDemo(delta); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.stepDemo(delta); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
@@ -1110,6 +1115,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.setSpeed(mul); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.setSpeed(mul); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.setSpeed(mul); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -1139,6 +1145,7 @@
       if (activeWatchId === 'moon' && typeof MOON !== 'undefined' && MOON.ready) { MOON.resetLive(); return; }
       if (activeWatchId === 'royal' && typeof RO !== 'undefined' && RO.ready) { RO.resetLive(); return; }
       if (activeWatchId === 'carrera' && typeof CAR !== 'undefined' && CAR.ready) { CAR.resetLive(); return; }
+      if (activeWatchId === 'dw5600' && typeof DW !== 'undefined' && DW.ready) { DW.resetLive(); return; }
       clearTimeout(demoTimer);
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -1263,7 +1270,11 @@
       { key: 'car_crown', interval: 30 },
       { key: 'car_rinse', interval: 30 },
       { key: 'car_water', interval: 730 },
-      { key: 'car_service', interval: 1825 }
+      { key: 'car_service', interval: 1825 },
+      { key: 'dw_water', interval: 365 },
+      { key: 'dw_rinse', interval: 30 },
+      { key: 'dw_battery', interval: 730 },
+      { key: 'dw_clean', interval: 30 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -1947,8 +1958,8 @@
     function setInteractMode(mode) {
       wbConfirmCancelPending(); /* v68 #08: 모드가 바뀌면 대기 중인 날짜 경고 취소 */
       if ((activeWatchId === 'seiko' || activeWatchId === 'sub') && mode === 'manual') return;
-      if ((activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera') && typeof (activeWatchId === 'carrera' ? CAR : (activeWatchId === 'royal' ? RO : MOON)) !== 'undefined') {
-        const MOD = activeWatchId === 'carrera' ? CAR : (activeWatchId === 'royal' ? RO : MOON);
+      if ((activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera' || activeWatchId === 'dw5600') && typeof liveWatchModule === 'function' && liveWatchModule(activeWatchId)) {
+        const MOD = liveWatchModule(activeWatchId);
         interactMode = mode;
         if (typeof cancelManualHold === 'function') { cancelManualHold(); cancelManualFlash(); }
         const gsM2 = document.getElementById('sheetGuide'); if (gsM2) gsM2.classList.toggle('manual-mode', mode === 'manual');
@@ -2068,6 +2079,7 @@
       if (typeof MOON !== 'undefined' && activeWatchId === 'moon') MOON.syncLume(lumeOn);
       if (typeof RO !== 'undefined' && activeWatchId === 'royal') RO.syncLume(lumeOn);
       if (typeof CAR !== 'undefined' && activeWatchId === 'carrera') CAR.syncLume(lumeOn);
+      if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);
     }
 
     /* ── 충전 경고: 2초 운침 시연 ── */
