@@ -6,7 +6,7 @@
     python3 myhomepage/f950/tests/audit-watchbox.py          # 저장소 안 사본 — 기본 경로 자동
     python3 scripts/audit-watchbox.py [myhomepage/f950/index.html]   # 저장소 밖 사본
     python3 scripts/audit-watchbox.py <다른 index.html 경로>  # 릴리즈 전 비교용
-  (의존성 없음: 파이썬 표준 라이브러리만 사용. 실패가 하나라도 있으면 exit 1)
+  (정적 게이트 1~18: 파이썬 표준 라이브러리만 사용 · 게이트 19 실제 런타임: Playwright Chromium 필요. 실패가 하나라도 있으면 exit 1)
 
 점검 항목 (Watch Box v59 재발 방지 + v60~v63 문구·자동 복원 검사 8종):
   1. 6종 ko 사전에 'Demo' 영문 잔존 0건
@@ -44,10 +44,15 @@
       #11 F950 상태·점검 카드 정렬(rxres·autorx → 위성·시간, rollover → 시계·설정) · 캐시 v72
   18. v73: G-SHOCK DW-5600E-1 (Module 3229) — 실사 누끼+썸네일 자산 · 실시간 LCD 7세그먼트(4모드 TIME/ALM/TMR/STW) ·
       EL 백라이트(청록) · 버튼 4개(A/B/C/D) · 무료 LIVE 7종 배선(카탈로그·WATCHES·ADJUST_RULES·liveWatchModule·resetLive)
-      · 도감/브랜드 썸네일 · CARE 4항목+스펙 · AUDIT 7 LIVE · sw v73 프리캐시
+      · 도감/브랜드 썸네일 · CARE 4항목+스펙 · AUDIT 7 LIVE · sw v74 프리캐시
+  19. v74: DW-5600 24건(심각 4·중간 10·경미 10)+인프라 2건 — sw.js 필수 이미지 7종 승격 · H03 알람 4종 설명 3언어 ·
+      L03~L10 쉬운 한국어/용어 통일 정적 검사 + Playwright 실제 브라우저에서 경계값 실행 검증
+      (H01 자정·월말·윤년 이월 · H02 24h 타이머 · H04 시연 설정값 반영 · M01/M02 소리 1회 · M03 즉시 음소거 ·
+       M04/M05 LCD 점멸 위치 · M06 타 모드 타이머 종료 · M07 24h 스톱워치 상한 · M08 복귀 시 EL OFF · M09 스플릿 해제 순서 ·
+       M10 시연 독립 실행 · L01/L02 EN/JA 한글 0건)
   ▶ 하나라도 실패하면 non-zero exit (1)
 
-의존성: 파이썬 표준 라이브러리만 사용. 새 시계 배포 전에 무조건 실행한다.
+의존성: 정적 검사는 파이썬 표준 라이브러리만, 게이트 19는 Playwright(Chromium)를 사용한다. 새 시계 배포 전에 무조건 실행한다.
 """
 import json
 import re
@@ -265,6 +270,315 @@ class Audit:
         print('-' * 66)
         print('RESULT: %d/%d PASS — %s' % (passed, total, 'PASS' if passed == total else 'FAIL'))
         return passed == total
+
+
+GATE19_RUNTIME_INIT = r"""(() => {
+  const RealDate = Date;
+  window.__fakeNow = RealDate.now();
+  class FakeDate extends RealDate {
+    constructor(...a){ if (a.length === 0) super(window.__fakeNow); else super(...a); }
+    static now(){ return window.__fakeNow; }
+  }
+  FakeDate.parse = RealDate.parse; FakeDate.UTC = RealDate.UTC;
+  window.Date = FakeDate;
+  window.__setFake = (iso) => { window.__fakeNow = RealDate.parse(iso); };
+  window.__advance = (ms) => { window.__fakeNow += ms; };
+  window.__oscStart = 0; window.__oscStop = 0;
+  const proto = window.OscillatorNode && OscillatorNode.prototype;
+  if (proto && !proto.__patched) {
+    proto.__patched = true;
+    const os = proto.start, ost = proto.stop;
+    proto.start = function(...a){ window.__oscStart++; return os.apply(this, a); };
+    proto.stop = function(...a){ window.__oscStop++; return ost.apply(this, a); };
+  }
+  window.__lcd = function(){
+    const svg = document.getElementById('dwLcdSvg');
+    const digs = Array.from(svg.querySelectorAll('.dw-dig'));
+    const map = {};
+    [['abcdef','0'],['bc','1'],['abged','2'],['abgcd','3'],['fgbc','4'],['afgcd','5'],['afgecd','6'],['abc','7'],['abcdefg','8'],['abcdfg','9'],['g','-']].forEach(([k,v])=>{ map[k.split('').sort().join('')]=v; });
+    const read = (g) => {
+      let s = '';
+      g.querySelectorAll('polygon').forEach((p,i)=>{ if (parseFloat(p.getAttribute('opacity')) > 0.5) s += 'abcdefg'[i]; });
+      const sorted = s.split('').sort().join('');
+      if (sorted === '') return ' ';
+      return map[sorted] !== undefined ? map[sorted] : '?';
+    };
+    const main = digs.slice(0,4).map(d=>read(d)).join('');
+    const small = digs.slice(4,6).map(d=>read(d)).join('');
+    const txt = (x) => { const e = Array.from(svg.querySelectorAll('text')).find(t=>t.getAttribute('x')===String(x) && (t.style.display !== 'none')); return e ? e.textContent : ''; };
+    const wd = Array.from(svg.querySelectorAll('text')).find(t=>t.getAttribute('x')==='128');
+    const dm = Array.from(svg.querySelectorAll('text')).find(t=>t.getAttribute('x')==='246');
+    const dd = Array.from(svg.querySelectorAll('text')).find(t=>t.getAttribute('x')==='326');
+    const sel = digs.map((d,i)=>d.classList.contains('dw-sel')?i:-1).filter(i=>i>=0);
+    const selTexts = Array.from(svg.querySelectorAll('text.dw-sel')).map(t=>({x:t.getAttribute('x'), txt:t.textContent}));
+    return { main, small, wd: wd?wd.textContent:'', dm: dm?dm.textContent:'', dd: dd?dd.textContent:'', sub: txt(285), sel, selTexts };
+  };
+})();
+"""
+
+
+def run_gate19_runtime(base_dir):
+    """Gate 19: 실제 브라우저(Playwright Chromium)에서 f950을 열어 DW-5600 엔진의 경계값을 실행 검증."""
+    problems = []
+    try:
+        import os as _os, threading as _threading, functools as _functools
+        for _lib in ('/workspace/.local/chromium-root/usr/lib/x86_64-linux-gnu', '/workspace/.local/chromelibs/usr/lib/x86_64-linux-gnu'):
+            if _os.path.isdir(_lib):
+                _cur = _os.environ.get('LD_LIBRARY_PATH', '')
+                if _lib not in _cur:
+                    _os.environ['LD_LIBRARY_PATH'] = (_cur + ':' + _lib).strip(':')
+        from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+        from playwright.sync_api import sync_playwright
+    except Exception as _e:
+        return ['Gate19 런타임 검사 환경(Playwright) 없음: %s' % _e]
+    class _Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), _functools.partial(_Quiet, directory=str(base_dir.parent)))
+    port = srv.server_address[1]
+    _threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = 'http://127.0.0.1:%d/f950/index.html' % port
+    page_errors = []
+
+    def _j(v, *keys):
+        try:
+            for k in keys:
+                v = v[k]
+            return v
+        except Exception:
+            return None
+
+    try:
+        with sync_playwright() as _p:
+            browser = _p.chromium.launch()
+            ctx = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='Asia/Seoul')
+            page = ctx.new_page()
+            page.on('pageerror', lambda e: page_errors.append(str(e)))
+            page.add_init_script(GATE19_RUNTIME_INIT)
+            page.goto(url, wait_until='load', timeout=30000)
+            page.wait_for_timeout(700)
+            page.evaluate("switchTab('demo'); setActiveWatch('dw5600')")
+            page.wait_for_timeout(150)
+            if page.evaluate("typeof DW !== 'object' || !DW.ready"):
+                problems.append('H01~M10: DW 엔진 로드 실패')
+                return problems
+
+            # ── H01 자정·월말·윤년 이월 (12/31 23:59:45 +1분, 2/28, 윤년 2/28) ──
+            h01 = page.evaluate("""(() => {
+              const out = [];
+              for (const [iso, ey, em, ed, ewd] of [
+                ['2026-12-31T23:59:45+09:00', 2027, 1, 1, 'FR'],
+                ['2027-02-28T23:59:45+09:00', 2027, 3, 1, 'MO'],
+                ['2028-02-28T23:59:45+09:00', 2028, 2, 29, 'TU']]) {
+                __setFake(iso); DW.resetNow(); DW.press('A'); DW.press('D'); DW.press('B'); DW.press('A'); DW.onSecond();
+                const st = DW.getState(); const d = new Date(__fakeNow + st.clockOffsetMs); const lcd = __lcd();
+                out.push({ iso, y: d.getFullYear(), mo: d.getMonth() + 1, da: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds(), wd: 'SU MO TU WE TH FR SA'.split(' ')[d.getDay()], lcd, ey, em, ed, ewd });
+              }
+              return out;
+            })()""")
+            for r in h01:
+                if (r['y'], r['mo'], r['da'], r['h'], r['mi'], r['s']) != (r['ey'], r['em'], r['ed'], 0, 0, 0):
+                    problems.append('H01 자정 이월 실패 %s → %s (%s)' % (r['iso'], (r['y'], r['mo'], r['da'], r['h'], r['mi']), (r['ey'], r['em'], r['ed'])))
+                if str(r['wd']) != r['ewd'] or r['lcd']['wd'] != r['ewd']:
+                    problems.append('H01 요일 이월 실패 %s → %s/%s(기대 %s)' % (r['iso'], r['wd'], r['lcd']['wd'], r['ewd']))
+                if r['lcd']['main'] != '0000' or r['lcd']['small'] != '00' or str(int(r['lcd']['dm'] or 0)) != str(r['em']) or int(r['lcd']['dd'] or 0) != r['ed']:
+                    problems.append('H01 LCD 이월 실패 %s → %s' % (r['iso'], r['lcd']))
+
+            # ── H02 24시간 타이머: 0:00:00 설정 → 24:00:00 표시·카운트다운 ──
+            page.evaluate("""(() => { __setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); DW.pickMode('TMR');
+              DW.pressLong('A'); DW.press('C'); for (let i = 0; i < 59; i++) DW.press('B'); DW.press('C'); DW.press('A'); DW.onSecond(); })()""")
+            h02 = page.evaluate("(() => { const s = DW.getState(); return { init: s.tmrInitMs, left: s.tmrLeftMs, lcd: __lcd() }; })()")
+            if h02['init'] != 86400000 or h02['left'] != 86400000:
+                problems.append('H02 24h 타이머 설정값 %s (기대 86400000)' % (h02['init'],))
+            if h02['lcd']['main'] != '2400' or h02['lcd']['small'] != '00':
+                problems.append('H02 24h 표시 %s:%s (기대 2400:00)' % (h02['lcd']['main'], h02['lcd']['small']))
+            page.evaluate("DW.press('B'); __advance(1000); DW.onSecond();")
+            h02b = page.evaluate("(() => { const s = DW.getState(); return { run: s.tmrRunning, endAgo: s.tmrEndAt - __fakeNow, lcd: __lcd() }; })()")
+            if (not h02b['run']) or h02b['endAgo'] != 86399000 or h02b['lcd']['main'] != '2359' or h02b['lcd']['small'] != '59':
+                problems.append('H02 24h 카운트다운 1초 후 %s' % (h02b,))
+
+            # ── M01·M02 효과음 1회 보장 ──
+            page.evaluate("__setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); setSoundOn(true, true); DW.stopDemo();")
+            def _osc(js):
+                return page.evaluate("(function(){ window.__oscStart = 0; %s; return window.__oscStart; })()" % js)
+            n_c = _osc("DW.press('C')")
+            if n_c != 1:
+                problems.append('M01 C 모드 전환 효과음 %d회 (기대 1회)' % n_c)
+            n_almb = _osc("DW.press('B')")
+            if n_almb != 1:
+                problems.append('M01 알람 B 효과음 %d회 (기대 1회)' % n_almb)
+            page.evaluate("DW.resetNow(); DW.pressLong('A');")
+            n_longb = _osc("DW.pressLong('B')")
+            if n_longb != 1:
+                problems.append('M02 설정 중 B 길게 효과음 %d회 (기대 1회)' % n_longb)
+            n_pick = _osc("DW.pickMode('STW')")
+            if n_pick != 1:
+                problems.append('M01 모드 버튼(pickMode) 효과음 %d회 (기대 1회)' % n_pick)
+
+            # ── M04 타이머 설정 점멸 위치: 항상 HH:MM:SS ──
+            page.evaluate("DW.resetNow(); DW.pickMode('TMR'); DW.pressLong('A'); DW.onSecond();")
+            m04 = [page.evaluate("__lcd()")]
+            page.evaluate("DW.press('C'); DW.onSecond();"); m04.append(page.evaluate("__lcd()"))
+            page.evaluate("DW.press('C'); DW.onSecond();"); m04.append(page.evaluate("__lcd()"))
+            exp_sel = [[0, 1], [2, 3], [4, 5]]
+            for i, lcd in enumerate(m04):
+                if lcd['sel'] != exp_sel[i] or len(lcd['main']) != 4 or any(ch == ' ' for ch in lcd['main']) or len(lcd['small']) != 2 or any(ch == ' ' for ch in lcd['small']):
+                    problems.append('M04 타이머 설정 %d번째 자리 점멸/표시 오류 sel=%s main=%r small=%r' % (i + 1, lcd['sel'], lcd['main'], lcd['small']))
+
+            # ── M05 알람 날짜(-- --) 표시와 월·일 점멸 ──
+            page.evaluate("DW.resetNow(); DW.pickMode('ALM'); DW.onSecond();")
+            m05n = page.evaluate("__lcd()")
+            if m05n['dm'] != '--' or m05n['dd'] != '--':
+                problems.append('M05 매일 알람 표시가 -- -- 아님: %r %r (sub=%r)' % (m05n['dm'], m05n['dd'], m05n['sub']))
+            page.evaluate("DW.pressLong('A'); DW.press('C'); DW.press('C'); DW.onSecond();")
+            m05m = page.evaluate("__lcd()")
+            page.evaluate("DW.press('C'); DW.onSecond();")
+            m05d = page.evaluate("__lcd()")
+            if not any(t['x'] == '246' and t['txt'] == '--' for t in m05m['selTexts']) or m05m['dm'] != '--' or m05m['dd'] != '--':
+                problems.append('M05 월 설정 점멸 누락: %s' % (m05m['selTexts'],))
+            if not any(t['x'] == '326' and t['txt'] == '--' for t in m05d['selTexts']) or m05d['dm'] != '--' or m05d['dd'] != '--':
+                problems.append('M05 일 설정 점멸 누락: %s' % (m05d['selTexts'],))
+
+            # ── M09 스톱워치 스플릿 중 정지 → A 해제 → A 리셋 ──
+            page.evaluate("""(() => { __setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); DW.pickMode('STW');
+              DW.press('B'); __advance(12340); DW.press('A'); __advance(5000); DW.press('B'); DW.onSecond(); })()""")
+            m09a = page.evaluate("(() => { const s = DW.getState(); return { run: s.stwRunning, split: s.stwSplit, acc: s.stwAccMs, lcd: __lcd() }; })()")
+            page.evaluate("DW.press('A'); DW.onSecond();")
+            m09b = page.evaluate("(() => { const s = DW.getState(); return { run: s.stwRunning, split: s.stwSplit, acc: s.stwAccMs, lcd: __lcd() }; })()")
+            page.evaluate("DW.press('A'); DW.onSecond();")
+            m09c = page.evaluate("(() => { const s = DW.getState(); return { run: s.stwRunning, split: s.stwSplit, acc: s.stwAccMs, lcd: __lcd() }; })()")
+            if m09a['run'] or not m09a['split'] or m09a['acc'] != 17340:
+                problems.append('M09 스플릿 중 정지 상태 이상: %s' % (m09a,))
+            if m09b['split'] or m09b['acc'] != 17340 or m09b['lcd']['main'] != '0017' or m09b['lcd']['small'] != '34':
+                problems.append('M09 첫 A 후 최종 기록 표시 오류: %s' % (m09b,))
+            if m09c['acc'] != 0 or m09c['lcd']['main'] != '0000' or m09c['lcd']['small'] != '00':
+                problems.append('M09 두 번째 A 후 리셋 오류: %s' % (m09c,))
+
+            # ── M07 스톱워치 23:59:59 상한 ──
+            page.evaluate("""(() => { __setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); DW.pickMode('STW');
+              DW.press('B'); __advance(86400000); DW.onSecond(); })()""")
+            page.wait_for_timeout(120)
+            m07 = page.evaluate("(() => { const s = DW.getState(); return { run: s.stwRunning, max: s.stwMax, acc: s.stwAccMs, lcd: __lcd(), toast: document.getElementById('toast').textContent }; })()")
+            if m07['run'] or not m07['max'] or m07['acc'] != 86399000 or m07['lcd']['main'] != '2359' or m07['lcd']['small'] != '59':
+                problems.append('M07 스톱워치 상한 처리 오류: %s' % (m07,))
+            if '23:59:59' not in (m07.get('toast') or '') and m07['lcd'].get('sub') != 'MAX':
+                problems.append('M07 상한 안내 표시 없음: toast=%r sub=%r' % (m07.get('toast'), m07['lcd'].get('sub')))
+
+            # ── M06 다른 모드(TIME)에서 타이머 0초 종료: 전자음 + 청록 플래시 + 자동 반복 ──
+            page.evaluate("""(() => { __setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); setSoundOn(true, true);
+              DW.pressLong('B'); DW.pickMode('TMR'); DW.pressLong('A'); DW.press('C');
+              for (let i = 0; i < 59; i++) DW.press('B'); DW.press('C'); DW.press('B'); DW.press('D'); DW.press('A');
+              DW.press('B'); DW.press('C'); DW.press('C'); __advance(1000);
+              window.__oscStart = 0; DW.onSecond(); })()""")
+            page.wait_for_timeout(250)
+            m06 = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, run: s.tmrRunning, zero: s.tmrZero, auto: s.tmrAuto, flashOn: s.flashOn, osc: window.__oscStart, lcdFlash: document.getElementById('dwLcd').classList.contains('lcd-flash') }; })()")
+            if m06['mode'] != 'TIME' or not m06['run'] or not m06['auto'] or m06['zero']:
+                problems.append('M06 TIME 모드 타이머 종료/자동 반복 상태 오류: %s' % (m06,))
+            if m06['osc'] < 2 or not m06['lcdFlash'] or not m06['flashOn']:
+                problems.append('M06 TIME 모드 타이머 종료 알림(전자음/청록 플래시) 누락: %s' % (m06,))
+
+            # ── M03 알람 도중 스피커 OFF 즉시 무음 (예약 타이머·노드 정지) ──
+            page.evaluate("""(() => { DW.setSound(false); DW.resetNow(); setSoundOn(true, true);
+              DW.pickMode('TMR'); DW.pressLong('A'); DW.press('C'); for (let i = 0; i < 59; i++) DW.press('B');
+              DW.press('C'); DW.press('B'); DW.press('A'); DW.press('B'); __advance(1000);
+              window.__oscStart = 0; window.__oscStop = 0; DW.onSecond(); })()""")
+            m03a = page.evaluate("({ osc: window.__oscStart, stop: window.__oscStop })")
+            page.evaluate("setSoundOn(false, true)")
+            m03b = page.evaluate("({ osc: window.__oscStart, stop: window.__oscStop })")
+            page.wait_for_timeout(1300)
+            m03c = page.evaluate("({ osc: window.__oscStart, stop: window.__oscStop })")
+            if m03a['osc'] < 1 or m03b['stop'] < m03a['osc'] or m03c['osc'] != m03a['osc']:
+                problems.append('M03 스피커 OFF 즉시 무음 실패: 발사=%s off직후=%s 1.3초후=%s' % (m03a, m03b, m03c))
+            page.evaluate("setSoundOn(true, true); DW.resetNow();")
+
+            # ── M08 복귀 시 일시 조명(D) + 지속 야광(EL) 모두 OFF ──
+            page.evaluate("DW.resetNow(); toggleLume(); DW.press('D');")
+            m08a = page.evaluate("({ lume: document.querySelector('.hero-section').classList.contains('lume'), el: document.getElementById('dwStage').classList.contains('el-flash'), st: DW.getState().lume, on: lumeOn })")
+            page.evaluate("DW.resetNow(); DW.onSecond();")
+            m08b = page.evaluate("({ lume: document.querySelector('.hero-section').classList.contains('lume'), el: document.getElementById('dwStage').classList.contains('el-flash'), st: DW.getState().lume, on: lumeOn, adj: document.getElementById('dwAdjLight').textContent })")
+            if not (m08a['lume'] and m08a['el'] and m08a['st']):
+                problems.append('M08 사전 상태 준비 실패: %s' % (m08a,))
+            if m08b['lume'] or m08b['el'] or m08b['st'] or m08b['on'] or m08b['adj'] != 'OFF':
+                problems.append('M08 복귀 후 조명 잔재: %s' % (m08b,))
+
+            # ── M10 시연 간 상태 오염 방지 ──
+            page.evaluate("setSoundOn(true, true); DW.resetNow(); speedMul = 1; DW.startDemo('dwAlmTone');")
+            m10a = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, alm: s.almOn, sig: s.sigOn }; })()")
+            page.evaluate("DW.startDemo('dwTime');")
+            m10b = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, alm: s.almOn, sig: s.sigOn, setting: s.setting }; })()")
+            page.evaluate("DW.resetNow(); DW.startDemo('dwSetTime'); DW.stepDemo(1);")
+            page.evaluate("DW.startDemo('dwTmrSet');")
+            m10c = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, setting: s.setting, is24: s.is24, set: s.set }; })()")
+            if not (m10a['mode'] == 'ALM' and m10a['alm'] and m10a['sig']):
+                problems.append('M10 dwAlmTone 1단계 상태가 아님: %s' % (m10a,))
+            if m10b['mode'] != 'TIME' or m10b['alm'] or m10b['sig'] or m10b['setting'] is not None:
+                problems.append('M10 새 시연 시작 시 이전 상태 오염: %s' % (m10b,))
+            if m10c['mode'] != 'TMR' or m10c['setting'] != 0 or m10c['is24'] or not m10c['set'] or (m10c['set'].get('h'), m10c['set'].get('mi'), m10c['set'].get('s')) != (0, 1, 0):
+                problems.append('M10 dwSetTime 도중 새 시연 시작 상태 오염: %s' % (m10c,))
+            page.evaluate("DW.stopDemo(); DW.resetNow();")
+
+            # ── H04 자동 시연 마지막 단계 설정값이 실제 시계 화면에 반영·유지 ──
+            page.evaluate("speedMul = 0.02; __setFake('2026-12-30T12:00:00+09:00'); DW.resetNow(); DW.startDemo('dwAlmSet');")
+            page.wait_for_timeout(800)
+            h04a = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, setting: s.setting, almH: s.almH, almM: s.almM, pill: document.getElementById('demoStepPill').textContent, done: document.getElementById('demoStepPill').dataset.done }; })()")
+            page.wait_for_timeout(300)
+            h04a2 = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, setting: s.setting, almH: s.almH }; })()")
+            if h04a['setting'] is not None or h04a['almH'] != 8 or h04a['mode'] != 'ALM' or h04a2['almH'] != 8 or h04a2['setting'] is not None:
+                problems.append('H04 알람 설정 시연 결과 미반영: %s / %s' % (h04a, h04a2))
+            page.evaluate("DW.stopDemo(); DW.resetNow(); DW.startDemo('dwTmrSet');")
+            page.wait_for_timeout(600)
+            h04b = page.evaluate("(() => { const s = DW.getState(); return { mode: s.mode, setting: s.setting, auto: s.tmrAuto, init: s.tmrInitMs }; })()")
+            if h04b['setting'] is not None or h04b['mode'] != 'TMR' or not h04b['auto'] or h04b['init'] != 60000:
+                problems.append('H04 타이머 설정 시연 결과 미반영: %s' % (h04b,))
+            page.evaluate("DW.stopDemo(); __setFake('2026-12-30T23:59:45+09:00'); DW.resetNow(); DW.startDemo('dwSetTime');")
+            page.wait_for_timeout(1000)
+            h04c = page.evaluate("(() => { const s = DW.getState(); const d = new Date(__fakeNow + s.clockOffsetMs); return { setting: s.setting, y: d.getFullYear(), mo: d.getMonth() + 1, da: d.getDate(), h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds(), offset: s.clockOffsetMs }; })()")
+            if h04c['setting'] is not None or (h04c['y'], h04c['mo'], h04c['da'], h04c['h'], h04c['mi'], h04c['s']) != (2026, 12, 31, 0, 0, 0) or not h04c['offset']:
+                problems.append('H04 시각 설정 시연 결과 미반영: %s' % (h04c,))
+            page.evaluate("speedMul = 1; DW.stopDemo(); DW.resetNow();")
+
+            # ── L01·L02 EN/JA 로그·설명에 한글 0건 + 언어별 문구 확인 ──
+            for _lg, _plus, _split in (('en', '(+1 min)', 'Split released'), ('ja', '(+1分)', 'スプリット解除')):
+                page.evaluate("(function(lg){ setLang(lg); document.getElementById('dwMLog').innerHTML = ''; document.getElementById('toast').textContent = ''; __setFake('2026-12-30T23:59:45+09:00'); DW.resetNow(); DW.manualEnter(); "
+                              "DW.manualTap('A', false); DW.manualTap('B', false); DW.manualTap('A', false); DW.manualTap('C', false); DW.manualTap('B', false); DW.manualTap('C', false); DW.manualTap('C', false); "
+                              "DW.manualTap('B', false); __advance(12340); DW.manualTap('A', false); __advance(5000); DW.manualTap('B', false); DW.manualTap('A', false); DW.manualTap('C', false); DW.manualTap('B', true); })(%s)" % ('"%s"' % _lg))
+                _l = page.evaluate("""(() => {
+                  const log = document.getElementById('dwMLog').textContent;
+                  const toast = document.getElementById('toast').textContent;
+                  const chunks = [];
+                  for (const cat of ['sat', 'set', 'measure']) {
+                    for (const f of (window.DW && DW.findFeat ? [] : [])) {}
+                  }
+                  for (const fid of ['dwTime','dwLight','dwFlash','dwSetTime','dw1224','dwMode','dwAlmTone','dwAlmSet','dwTmrSet','dwTmrRun','dwStw']) {
+                    const f = DW.findFeat(fid);
+                    chunks.push(DW.tFeatN(fid)); chunks.push(DW.tFeatX(fid).join(' '));
+                    for (let i = 0; i < f.steps.length; i++) chunks.push(DW.capOf(fid, i));
+                  }
+                  const s = DW.getState();
+                  chunks.push(DW.tFeatN('dwTime'));
+                  return { log, toast, text: chunks.join(' '), mstate: (function(){ try { return document.getElementById('dwMStateLine').textContent; } catch(e){ return ''; } })() };
+                })()""")
+                _all = (_l['log'] or '') + '\n' + (_l['toast'] or '') + '\n' + (_l['text'] or '') + '\n' + (_l['mstate'] or '')
+                if re.search(r'[\uac00-\ud7a3]', _all):
+                    problems.append('L01/L02 %s 텍스트에 한글 잔존: %s' % (_lg, re.findall(r'.{0,12}[\uac00-\ud7a3]+.{0,12}', _all)[:3]))
+                if _plus not in (_l['log'] or ''):
+                    problems.append('L01 %s 로그에 %r 없음' % (_lg, _plus))
+                if _split not in (_l['log'] or ''):
+                    problems.append('L02 %s 로그에 %r 없음' % (_lg, _split))
+                page.evaluate("DW.manualLeave()")
+            page.evaluate("setLang('ko'); DW.resetNow();")
+
+            if page_errors:
+                problems.append('런타임 JS 예외 %d건: %s' % (len(page_errors), page_errors[:2]))
+            browser.close()
+    except Exception as _e:
+        problems.append('Gate19 런타임 검사 예외: %s' % _e)
+    finally:
+        try:
+            srv.shutdown()
+        except Exception:
+            pass
+    return problems
 
 
 def main():
@@ -837,7 +1151,7 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v73" not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
+    if "attesa-f950-v74" not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
         v64c.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
@@ -953,7 +1267,7 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
         v65.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
@@ -1120,7 +1434,7 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v66.append('캐시 v72/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
@@ -1157,7 +1471,7 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src:
         v67.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
@@ -1310,7 +1624,7 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v68.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
@@ -1407,7 +1721,7 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v69.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
@@ -1648,7 +1962,7 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v73' not in sw_txt or 'manifest.webmanifest?v=73' not in sw_txt or 'manifest.webmanifest?v=73' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v74' not in sw_txt or 'manifest.webmanifest?v=74' not in sw_txt or 'manifest.webmanifest?v=74' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v70.append('캐시 v72/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
@@ -1751,7 +2065,7 @@ def main():
         ('data-care-key="dw_water"', 'CARE dw_water'), ('data-care-key="dw_rinse"', 'CARE dw_rinse'), ('data-care-key="dw_battery"', 'CARE dw_battery'), ('data-care-key="dw_clean"', 'CARE dw_clean'),
         ('id="careMeta_dw_water"', 'careMeta dw_water'), ('id="careMeta_dw_battery"', 'careMeta dw_battery'),
         ('data-i18n="dwSpecTitle"', 'DW 스펙 카드'), ('data-i18n="dwSpecShockV"', '스펙 내충격'), ('data-i18n="dwSpecBatV"', '스펙 배터리'), ('data-i18n="dwSpecCalV"', '스펙 달력'),
-        ('<script src="./js/watches/dw5600.js?v=73"></script>', 'dw5600.js 스크립트 태그'),
+        ('<script src="./js/watches/dw5600.js?v=74"></script>', 'dw5600.js 스크립트 태그'),
         ('dw5600-body.webp', 'body 자산 참조'),
     ):
         if _need not in src:
@@ -1844,22 +2158,95 @@ def main():
 
     # 18-7) sw.js v73 프리캐시 · manifest v73 · 목표 LIVE 7종 자산
     for _need, _label in (
-        ("const CACHE_NAME = 'attesa-f950-v73';", 'CACHE_NAME v73'),
-        ("'./js/watches/dw5600.js?v=73'", '프리캐시 dw5600.js'),
+        ("const CACHE_NAME = 'attesa-f950-v74';", 'CACHE_NAME v73'),
+        ("'./js/watches/dw5600.js?v=74'", '프리캐시 dw5600.js'),
         ("'./dw5600-body.webp'", '프리캐시 dw5600-body.webp'),
         ("'./thumbs/dw5600.webp'", '프리캐시 thumbs/dw5600.webp'),
-        ("'./manifest.webmanifest?v=73'", '프리캐시 manifest v73'),
+        ("'./manifest.webmanifest?v=74'", '프리캐시 manifest v73'),
     ):
         if _need not in sw_txt:
             v73.append('sw.js 누락: %s' % _label)
-    if sw_txt.count("'./js/watches/dw5600.js?v=73'") < 2:
+    if sw_txt.count("'./js/watches/dw5600.js?v=74'") < 2:
         v73.append('sw.js REQUIRED_MODULES 에 dw5600.js 없음')
-    if 'manifest.webmanifest?v=73' not in src:
+    if 'manifest.webmanifest?v=74' not in src:
         v73.append('index.html manifest?v=73 아님')
 
     a.add(not v73,
           '18. v73: G-SHOCK DW-5600E-1 — 실사 누끼·썸네일 자산 · 실시간 LCD 7세그먼트(TIME/ALM/TMR/STW) · EL 백라이트(청록) · 버튼 4개(A/B/C/D) · 무료 LIVE 7종 배선 · CARE/스펙 · sw v73',
           '; '.join(v73))
+
+    # ── 19) v74: DW-5600 24건 + 인프라 2건 — 정적 검사 + 실제 런타임 경계값 ──
+    v74 = []
+    _html_path = path
+    _html_txt = _html_path.read_text(encoding='utf-8')
+    # 19-1) 버전 v74 · INFRA 1 필수 이미지 7종
+    if "const CACHE_NAME = 'attesa-f950-v74';" not in sw_txt:
+        v74.append('CACHE_NAME attesa-f950-v74 아님')
+    if '?v=73' in sw_txt or '?v=73' in _html_txt:
+        v74.append('v73 자산 쿼리 잔존')
+    if _html_txt.count('?v=74') < 12 or 'manifest.webmanifest?v=74' not in _html_txt or 'js/watches/dw5600.js?v=74' not in _html_txt:
+        v74.append('index.html ?v=74 갱신 누락')
+    _ri = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
+    _rimgs = re.findall(r"'(\./[^']+)'", _ri.group(1)) if _ri else []
+    for _img in ('./hero-watch.webp', './spb143-body.webp', './sub-body.webp', './moon-body.webp', './ro-body.webp', './car-body.webp', './dw5600-body.webp'):
+        if _img not in _rimgs:
+            v74.append('INFRA1 REQUIRED_IMAGES 누락: %s' % _img)
+        if not (base_dir / _img[2:]).exists() or (base_dir / _img[2:]).stat().st_size < 1000:
+            v74.append('INFRA1 본체 이미지 파일 없음/손상: %s' % _img)
+    if 'REQUIRED_SHELL.concat(REQUIRED_MODULES, REQUIRED_IMAGES)' not in sw_txt:
+        v74.append('INFRA1 install 필수 목록에 REQUIRED_IMAGES 미연결')
+    if 'const optional = ASSETS.filter((u) => required.indexOf(u) === -1);' not in sw_txt:
+        v74.append('INFRA1 optional 필터 구조 변경됨')
+
+    # 19-2) H03 알람 4종류 설명 정확히 구분(3언어)
+    _dw_langs = dicts.get('DW5600') or {}
+    _h03 = {
+        'ko': ['매일(월 -- · 일 --)', '1개월(월만 지정 · 일 --', '매월(월 -- · 일만 지정'],
+        'en': ['daily (month --, day --)', '1-month (month set, day --', 'monthly (month --, day set'],
+        'ja': ['毎日（月 --・日 --）', '1か月（月のみ・日 --', '毎月（月 --・日のみ'],
+    }
+    for _lang, _pats in _h03.items():
+        _b = _dw_langs.get(_lang, '')
+        for _pat in _pats:
+            if _b.count(_pat) < 2:
+                v74.append('H03 %s 알람 4종 구분 문구 부족(%s: %d회)' % (_lang, _pat, _b.count(_pat)))
+    if '1개월(매달 같은 날)' in _dw_langs.get('ko', '') or '1-month alarm (same day every month)' in _dw_langs.get('en', '') or '1か月アラーム（毎月同じ日）' in _dw_langs.get('ja', ''):
+        v74.append('H03 옛 잘못된 1개월 알람 설명 잔존')
+
+    # 19-3) L03~L10 쉬운 한국어·용어 통일 (DW ko 사전 + 전역 ko DW 키 + index 정적 기본값)
+    _dwko = _dw_langs.get('ko', '')
+    _gk = (dicts.get('F950') or {}).get('ko', '')
+    _gdw = '\n'.join(l for l in _gk.split('\n') if re.search(r'dw[A-Z]|Dw|DW|catDw|toastDw|msHintDw', l))
+    _koko = _dwko + '\n' + _gdw
+    if not re.search(r'(?<!충격 방지 구조\()쇼크 레지스트', _koko) is None:
+        pass
+    if re.search(r'(?<!충격 방지 구조\()쇼크 레지스트', _koko) or '충격 방지 구조' not in _dwko:
+        v74.append('L03 충격 방지 구조(쇼크 레지스트) 순화 누락')
+    if re.search(r'(?<!매시 정각 알림\()시보', _koko) or '매시 정각 알림' not in _koko:
+        v74.append('L04 매시 정각 알림(시보) 순화 누락')
+    if re.search(r'(?<!화면 조명\()EL 백라이트', _koko) or '화면 조명' not in _koko:
+        v74.append('L05 화면 조명(EL 백라이트) 순화 누락')
+    if re.search(r'(?<!알람 시 화면도 깜빡이기\()플래시 알림', _koko) or '화면 깜빡이기' not in _dwko:
+        v74.append('L06 알람 시 화면도 깜빡이기(플래시 알림) 순화 누락')
+    if re.search(r'(?<!중간 기록\()스플릿', _koko) or '중간 기록(스플릿)' not in _dwko:
+        v74.append('L07 중간 기록(스플릿) 순화 누락')
+    if '자동 반복' not in _dwko or '자동 반복 AUTO' in _koko:
+        v74.append('L08 자동 반복 문구 통일 누락')
+    _mreset = re.search(r"(?<![A-Za-z0-9_])dwReset\s*:\s*'([^']*)'", _gk)
+    if not _mreset or _mreset.group(1) != '현재 시각 복귀' or 'data-i18n="dwReset">현재 시각 복귀<' not in _html_txt:
+        v74.append('L09 현재 시각 복귀 문구 통일 누락')
+    _dwmod_txt = src[src.find('const DW = (function () {'):src.find('function dwCall(')]
+    if 'MODE · ' in _dwmod_txt or ' · SET' in _dwmod_txt or 'L().modeBadge(' not in _dwmod_txt:
+        v74.append('L10 MODE·TIME·SET 상태 표기 잔존/쉬운 상태 설명 누락')
+    if 'id="dwAdjMode">TIME' in _html_txt or "dwAdjLightL:'화면 조명'" not in _gdw or "dwAdjAlarmL:'알람 · 정각 알림'" not in _gdw:
+        v74.append('L05/L10 전역 ko DW 라벨 통일 누락')
+
+    # 19-4) 실제 런타임 경계값 (Playwright)
+    v74.extend(run_gate19_runtime(base_dir))
+
+    a.add(not v74,
+          '19. v74: DW-5600 24건(심각 4·중간 10·경미 10) + 인프라 2건 — sw.js 필수 이미지 7종 + Playwright 실제 런타임 경계값(H01·H02·H04·M01~M10·L01/L02) + 쉬운 한국어/알람 4종 설명',
+          '; '.join(v74))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()

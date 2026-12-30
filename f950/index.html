@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=73">
+  <link rel="manifest" href="manifest.webmanifest?v=74">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=73">
+  <link rel="stylesheet" href="./css/watchbox.css?v=74">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -464,9 +464,9 @@
             <div class="dw-el-aura" aria-hidden="true"></div>
             <div class="spb-hotspots dw-hotspots">
               <button id="dwHotA" class="hw-btn" style="left:9.98%; top:44.67%;" aria-label="A 버튼 (왼쪽 위 · 조절): 짧게=설정 시작·종료, 길게=알람·타이머 설정" data-i18n-aria="ariaHotDwA">A</button>
-              <button id="dwHotB" class="hw-btn" style="left:89.08%; top:38.83%;" aria-label="B 버튼 (오른쪽 위 · 시작/정지): 짧게=시작·정지·값 올리기, 길게=플래시 알림" data-i18n-aria="ariaHotDwB">B</button>
+              <button id="dwHotB" class="hw-btn" style="left:89.08%; top:38.83%;" aria-label="B 버튼 (오른쪽 위 · 시작/정지): 짧게=시작·정지·값 올리기, 길게=알람 시 화면 깜빡이기" data-i18n-aria="ariaHotDwB">B</button>
               <button id="dwHotC" class="hw-btn" style="left:10.92%; top:56.83%;" aria-label="C 버튼 (왼쪽 아래 · 모드): 짧게=모드 전환·설정 항목 이동" data-i18n-aria="ariaHotDwC">C</button>
-              <button id="dwHotD" class="hw-btn" style="left:87.68%; top:55.17%;" aria-label="D 버튼 (오른쪽 아래 · 라이트): 짧게=EL 백라이트, 설정 중에는 12/24시간 전환" data-i18n-aria="ariaHotDwD">D</button>
+              <button id="dwHotD" class="hw-btn" style="left:87.68%; top:55.17%;" aria-label="D 버튼 (오른쪽 아래 · 라이트): 짧게=화면 조명(EL 백라이트), 설정 중에는 12/24시간 전환" data-i18n-aria="ariaHotDwD">D</button>
             </div>
             <span class="hw-tag silver dw-only tag-single" id="dwTagA" data-hot="dwHotA" data-side="left" style="left:-4%; top:44.67%;">A</span>
             <span class="hw-tag silver dw-only tag-single" id="dwTagB" data-hot="dwHotB" style="left:99.2%; top:38.83%;">B</span>
@@ -633,18 +633,18 @@
             <div class="adj-grid dw-only" id="dwAdjGrid">
               <div class="adj-cell">
                 <div class="adj-label" data-i18n="dwAdjModeL">모드</div>
-                <div class="adj-val" id="dwAdjMode">TIME · 시각</div>
+                <div class="adj-val" id="dwAdjMode">시각</div>
               </div>
               <div class="adj-cell">
                 <div class="adj-label" data-i18n="dwAdjSetL">설정 항목</div>
                 <div class="adj-val" id="dwAdjSet">—</div>
               </div>
               <div class="adj-cell">
-                <div class="adj-label" data-i18n="dwAdjAlarmL">알람 · 시보</div>
-                <div class="adj-val" id="dwAdjAlarm">ALM OFF · SIG OFF</div>
+                <div class="adj-label" data-i18n="dwAdjAlarmL">알람 · 정각 알림</div>
+                <div class="adj-val" id="dwAdjAlarm">알람 OFF · 정각 알림 OFF</div>
               </div>
               <div class="adj-cell">
-                <div class="adj-label" data-i18n="dwAdjLightL">EL 백라이트</div>
+                <div class="adj-label" data-i18n="dwAdjLightL">화면 조명</div>
                 <div class="adj-val" id="dwAdjLight">OFF</div>
               </div>
             </div>
@@ -744,19 +744,19 @@
                 <button type="button" data-dmode="STW" onclick="dwCall('pickMode','STW')">STW</button>
               </div>
             </div>
-            <div class="dc-crown-desc dw-only" id="dwDcDesc">TIME · 기본</div>
+            <div class="dc-crown-desc dw-only" id="dwDcDesc">시각 · 기본</div>
             <div class="dc-row dw-only">
               <button class="dc-btn" id="dwDcA" onclick="dwCall('press','A')"><span class="dc-key">A</span><span data-i18n="dwBtnA">조절·설정</span></button>
               <button class="dc-btn" id="dwDcB" onclick="dwCall('press','B')"><span class="dc-key">B</span><span data-i18n="dwBtnB">시작·증가</span></button>
             </div>
             <div class="dc-row dw-only spb-dc-row">
               <button class="dc-btn" id="dwDcC" onclick="dwCall('press','C')"><span class="dc-key">C</span><span data-i18n="dwBtnC">모드·이동</span></button>
-              <button class="dc-btn" id="dwDcD" onclick="dwCall('press','D')"><span class="dc-key">D</span><span data-i18n="dwBtnD">라이트</span></button>
+              <button class="dc-btn" id="dwDcD" onclick="dwCall('press','D')"><span class="dc-key">D</span><span data-i18n="dwBtnD">화면 조명</span></button>
             </div>
             <div class="dc-row dw-only spb-dc-row">
               <button class="dc-btn" id="dwDcALong" onclick="dwCall('pressLong','A')"><span class="dc-key">A</span><span data-i18n="dwBtnALong">길게 · 설정</span></button>
-              <button class="dc-btn" id="dwDcBLong" onclick="dwCall('pressLong','B')"><span class="dc-key">B</span><span data-i18n="dwBtnBLong">길게 · 플래시</span></button>
-              <button class="dc-btn reset-live" id="dwResetBtn" onclick="dwCall('resetNow')" aria-label="지금 시각으로" data-i18n-aria="dwReset" title="지금 시각으로" data-i18n-title="dwReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="dwReset">지금 시각으로</span></button>
+              <button class="dc-btn" id="dwDcBLong" onclick="dwCall('pressLong','B')"><span class="dc-key">B</span><span data-i18n="dwBtnBLong">길게 · 화면 깜빡임</span></button>
+              <button class="dc-btn reset-live" id="dwResetBtn" onclick="dwCall('resetNow')" aria-label="현재 시각 복귀" data-i18n-aria="dwReset" title="현재 시각 복귀" data-i18n-title="dwReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="dwReset">현재 시각 복귀</span></button>
             </div>
           </div>
           <div class="adj-scroll" id="adjScroll">
@@ -766,7 +766,7 @@
             <div class="adj-note moon-only" data-i18n="moonAdjNote">A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.</div>
             <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
             <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
-            <div class="adj-note dw-only" data-i18n="dwAdjNote">G-SHOCK에는 용두가 없습니다. 왼쪽 위 ADJUST(A)로 설정을 시작·종료하고, 왼쪽 아래 MODE(C)로 모드를 바꾸거나 설정 항목을 옮깁니다. 오른쪽 위 START/STOP(B)은 시작·정지·값 올리기(2초 길게=플래시 알림), 오른쪽 아래 LIGHT(D)는 EL 백라이트(2초)이며 TIME 설정 중에는 12/24시간을 바꿉니다.</div>
+            <div class="adj-note dw-only" data-i18n="dwAdjNote">G-SHOCK에는 용두가 없습니다. 왼쪽 위 ADJUST(A)로 설정을 시작·종료하고, 왼쪽 아래 MODE(C)로 모드를 바꾸거나 설정 항목을 옮깁니다. 오른쪽 위 START/STOP(B)은 시작·정지·값 올리기(2초 길게=알람 시 화면도 깜빡이기), 오른쪽 아래 LIGHT(D)는 화면 조명(EL 백라이트)(2초)이며 시각 설정 중에는 12/24시간을 바꿉니다.</div>
             <div class="adj-persist" data-i18n="adjPersistNote">창을 닫거나 새로고침하면 연습값은 초기화되고, 관리 체크·소리 설정 등만 저장됩니다.</div>
           </div>
         </div>
@@ -935,16 +935,16 @@
                     <button data-dmode="STW" onclick="dwCall('pickMode','STW')">STW</button>
                   </div>
                 </div>
-                <div class="mctl-crown-desc" id="dwModeDesc">TIME · 기본</div>
+                <div class="mctl-crown-desc" id="dwModeDesc">시각 · 기본</div>
               </div>
               <div class="mctl-card mctl-btns-card dw-only">
                 <div class="mctl-btns2">
                   <button class="mbtn-m a" onclick="dwCall('manualTap','A',0)" data-i18n="dwMBtnA">A · 조절/설정</button>
                   <button class="mbtn-m b" onclick="dwCall('manualTap','B',0)" data-i18n="dwMBtnB">B · 시작/정지/증가</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','C',0)" data-i18n="dwMBtnC">C · 모드/이동</button>
-                  <button class="mbtn-m" onclick="dwCall('manualTap','D',0)" data-i18n="dwMBtnD">D · 라이트</button>
+                  <button class="mbtn-m" onclick="dwCall('manualTap','D',0)" data-i18n="dwMBtnD">D · 화면 조명</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','A',1)" data-i18n="dwMBtnALong">A 길게 · 설정</button>
-                  <button class="mbtn-m" onclick="dwCall('manualTap','B',1)" data-i18n="dwMBtnBLong">B 길게 · 플래시</button>
+                  <button class="mbtn-m" onclick="dwCall('manualTap','B',1)" data-i18n="dwMBtnBLong">B 길게 · 화면 깜빡임</button>
                 </div>
                 <div class="mctl-row mctl-state-row" style="margin-top:8px; align-items:flex-start;">
                   <span class="mctl-label" data-i18n="mCurLabel">현재</span>
@@ -992,7 +992,7 @@
           <span data-i18n="carWarnBody">방수 10 bar(100m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 크로노그래프 푸셔와 용두는 물속에서 조작하지 말고, 젖은 상태나 물속에서는 용두를 뽑지 마세요. 바닷물·염소 물에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으며, 가죽 스트랩은 물·화장품·땀에 약하니 젖으면 통풍시켜 말리고 열로 건조하지 마세요. 온천·사우나의 뜨거운 김과 화학용품, 강한 자기장(스마트폰·스피커 등)과 큰 충격을 피하고, 오버홀은 5~6년마다, 방수 점검은 2년마다 타그호이어 공식 서비스센터에서 받으세요.</span>
         </div>
         <div class="warn-box dw-only">
-          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="dwWarnTitle">쇼크 레지스트 · 20기압(200m) 방수</span></strong><br>
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="dwWarnTitle">충격 방지 구조(쇼크 레지스트) · 20기압(200m) 방수</span></strong><br>
           <span data-i18n="dwWarnBody">20기압(200m) 방수는 버튼이 눌러 넣어진 상태에서 보장됩니다. 물속에서 버튼을 누르지 마세요. 온천·사우나의 뜨거운 김과 유황, 화학 제품은 수지 밴드와 패킹을 상하게 하니 입욕 전에는 꼭 벗으세요. 바닷물·수영 후에는 민물로 헹구고 마른 천으로 닦으며, 오래 착용하면 밴드 틈을 주기적으로 씻어 주세요.</span>
         </div>
         <div class="warn-box f950-only">
@@ -1350,7 +1350,7 @@
         <div class="panel-card dw-only">
           <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="dwSpecTitle">DW-5600E-1 (Module 3229) 스펙</span></span></div>
           <table class="spec-table">
-            <tr><td data-i18n="dwSpecShockL">내충격</td><td data-i18n="dwSpecShockV">쇼크 레지스트 (G-SHOCK 구조)</td></tr>
+            <tr><td data-i18n="dwSpecShockL">내충격</td><td data-i18n="dwSpecShockV">충격 방지 구조(쇼크 레지스트)</td></tr>
             <tr><td data-i18n="dwSpecWrL">방수</td><td data-i18n="dwSpecWrV">20기압 (200m)</td></tr>
             <tr><td data-i18n="dwSpecGlassL">유리</td><td data-i18n="dwSpecGlassV">미네랄 글라스</td></tr>
             <tr><td data-i18n="dwSpecCaseL">케이스 / 밴드</td><td data-i18n="dwSpecCaseV">레진 · 48.9 × 42.8 × 13.4mm · 53g</td></tr>
@@ -1582,15 +1582,15 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=73"></script>
-  <script src="./js/catalog.js?v=73"></script>
-  <script src="./js/watches/f950.js?v=73"></script>
-  <script src="./js/watches/spb143.js?v=73"></script>
-  <script src="./js/watches/submariner.js?v=73"></script>
-  <script src="./js/watches/moonwatch.js?v=73"></script>
-  <script src="./js/watches/royaloak.js?v=73"></script>
-  <script src="./js/watches/carrera.js?v=73"></script>
-  <script src="./js/watches/dw5600.js?v=73"></script>
-  <script src="./js/app.js?v=73"></script>
+  <script src="./js/core.js?v=74"></script>
+  <script src="./js/catalog.js?v=74"></script>
+  <script src="./js/watches/f950.js?v=74"></script>
+  <script src="./js/watches/spb143.js?v=74"></script>
+  <script src="./js/watches/submariner.js?v=74"></script>
+  <script src="./js/watches/moonwatch.js?v=74"></script>
+  <script src="./js/watches/royaloak.js?v=74"></script>
+  <script src="./js/watches/carrera.js?v=74"></script>
+  <script src="./js/watches/dw5600.js?v=74"></script>
+  <script src="./js/app.js?v=74"></script>
 </body>
 </html>

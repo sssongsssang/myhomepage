@@ -1,18 +1,18 @@
-const CACHE_NAME = 'attesa-f950-v73';
+const CACHE_NAME = 'attesa-f950-v74';
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=73',
-  './js/core.js?v=73',
-  './js/catalog.js?v=73',
-  './js/watches/f950.js?v=73',
-  './js/watches/spb143.js?v=73',
-  './js/watches/submariner.js?v=73',
-  './js/watches/moonwatch.js?v=73',
-  './js/watches/royaloak.js?v=73',
-  './js/watches/carrera.js?v=73',
-  './js/watches/dw5600.js?v=73',
-  './js/app.js?v=73',
+  './css/watchbox.css?v=74',
+  './js/core.js?v=74',
+  './js/catalog.js?v=74',
+  './js/watches/f950.js?v=74',
+  './js/watches/spb143.js?v=74',
+  './js/watches/submariner.js?v=74',
+  './js/watches/moonwatch.js?v=74',
+  './js/watches/royaloak.js?v=74',
+  './js/watches/carrera.js?v=74',
+  './js/watches/dw5600.js?v=74',
+  './js/app.js?v=74',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -82,7 +82,7 @@ const ASSETS = [
   './car-lume-hand-hour.webp',
   './car-lume-hand-minute.webp',
   './dw5600-body.webp',
-  './manifest.webmanifest?v=73'
+  './manifest.webmanifest?v=74'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -92,22 +92,32 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=73',
-  './js/core.js?v=73',
-  './js/catalog.js?v=73',
-  './js/watches/f950.js?v=73',
-  './js/watches/spb143.js?v=73',
-  './js/watches/submariner.js?v=73',
-  './js/watches/moonwatch.js?v=73',
-  './js/watches/royaloak.js?v=73',
-  './js/watches/carrera.js?v=73',
-  './js/watches/dw5600.js?v=73',
-  './js/app.js?v=73'
+  './css/watchbox.css?v=74',
+  './js/core.js?v=74',
+  './js/catalog.js?v=74',
+  './js/watches/f950.js?v=74',
+  './js/watches/spb143.js?v=74',
+  './js/watches/submariner.js?v=74',
+  './js/watches/moonwatch.js?v=74',
+  './js/watches/royaloak.js?v=74',
+  './js/watches/carrera.js?v=74',
+  './js/watches/dw5600.js?v=74',
+  './js/app.js?v=74'
+];
+/* v74 INFRA 1: 실동작 7종 시계 본체 이미지를 필수 프리캐시로 승격 — 오프라인에서도 100% 표시 */
+const REQUIRED_IMAGES = [
+  './hero-watch.webp',
+  './spb143-body.webp',
+  './sub-body.webp',
+  './moon-body.webp',
+  './ro-body.webp',
+  './car-body.webp',
+  './dw5600-body.webp'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const required = REQUIRED_SHELL.concat(REQUIRED_MODULES);
+    const required = REQUIRED_SHELL.concat(REQUIRED_MODULES, REQUIRED_IMAGES);
     const shellResults = await Promise.allSettled(
       required.map((u) => cache.add(new Request(u, { cache: 'reload' })))
     );
