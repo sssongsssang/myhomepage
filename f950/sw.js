@@ -1,23 +1,23 @@
-const CACHE_NAME = 'attesa-f950-v78';
+const CACHE_NAME = 'attesa-f950-v79';
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=78',
-  './js/core.js?v=78',
-  './js/catalog.js?v=78',
-  './js/watches/f950.js?v=78',
-  './js/watches/spb143.js?v=78',
-  './js/watches/submariner.js?v=78',
-  './js/watches/moonwatch.js?v=78',
-  './js/watches/royaloak.js?v=78',
-  './js/watches/carrera.js?v=78',
-  './js/watches/dw5600.js?v=78',
-  './js/watches/gmtpepsi.js?v=78',
-  './js/watches/snowflake.js?v=78',
-  './js/watches/nautilus.js?v=78',
-  './js/watches/tankmust.js?v=78',
-  './js/watches/markxx.js?v=78',
-  './js/app.js?v=78',
+  './css/watchbox.css?v=79',
+  './js/core.js?v=79',
+  './js/catalog.js?v=79',
+  './js/watches/f950.js?v=79',
+  './js/watches/spb143.js?v=79',
+  './js/watches/submariner.js?v=79',
+  './js/watches/moonwatch.js?v=79',
+  './js/watches/royaloak.js?v=79',
+  './js/watches/carrera.js?v=79',
+  './js/watches/dw5600.js?v=79',
+  './js/watches/gmtpepsi.js?v=79',
+  './js/watches/snowflake.js?v=79',
+  './js/watches/nautilus.js?v=79',
+  './js/watches/tankmust.js?v=79',
+  './js/watches/markxx.js?v=79',
+  './js/app.js?v=79',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -131,7 +131,7 @@ const ASSETS = [
   './thumbs/nautilus.webp',
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
-  './manifest.webmanifest?v=78'
+  './manifest.webmanifest?v=79'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -141,22 +141,22 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=78',
-  './js/core.js?v=78',
-  './js/catalog.js?v=78',
-  './js/watches/f950.js?v=78',
-  './js/watches/spb143.js?v=78',
-  './js/watches/submariner.js?v=78',
-  './js/watches/moonwatch.js?v=78',
-  './js/watches/royaloak.js?v=78',
-  './js/watches/carrera.js?v=78',
-  './js/watches/dw5600.js?v=78',
-  './js/watches/gmtpepsi.js?v=78',
-  './js/watches/snowflake.js?v=78',
-  './js/watches/nautilus.js?v=78',
-  './js/watches/tankmust.js?v=78',
-  './js/watches/markxx.js?v=78',
-  './js/app.js?v=78'
+  './css/watchbox.css?v=79',
+  './js/core.js?v=79',
+  './js/catalog.js?v=79',
+  './js/watches/f950.js?v=79',
+  './js/watches/spb143.js?v=79',
+  './js/watches/submariner.js?v=79',
+  './js/watches/moonwatch.js?v=79',
+  './js/watches/royaloak.js?v=79',
+  './js/watches/carrera.js?v=79',
+  './js/watches/dw5600.js?v=79',
+  './js/watches/gmtpepsi.js?v=79',
+  './js/watches/snowflake.js?v=79',
+  './js/watches/nautilus.js?v=79',
+  './js/watches/tankmust.js?v=79',
+  './js/watches/markxx.js?v=79',
+  './js/app.js?v=79'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */

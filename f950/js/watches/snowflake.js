@@ -30,7 +30,7 @@
           snowTime: '3단 · 초침 정지 + 시각 맞추기', snowInit: '처음 맞추는 순서', snowLume: '야광 없음(드레스 다이얼)', snowDial: '스노우플레이크 다이얼'
         },
         featX: {
-          snowPower: ['7~8시 부채꼴 눈금', '태엽에 남은 양을 0~72시간 눈금으로 보여줍니다 — 1단에서 감으면 바늘이 올라갑니다'],
+          snowPower: ['7~8시 부채꼴 눈금', '태엽에 남은 양을 0~72시간 눈금으로 보여줍니다 — 1단에서 감으면 바늘이 위(0시간)에서 왼쪽 아래 검은 표시(72시간)로 내려갑니다'],
           snowGlide: ['매끈한 연속 이동', '기계식의 똑딱거림 없이 초침이 미끄러지듯 연속으로 흐릅니다(Spring Drive)'],
           snowCrown0: ['반시계 풀기 · 시계 방향 잠금', '스크류다운 — 조작 후 케이스 쪽으로 눌러 시계 방향으로 잠급니다 (10 bar)'],
           snowWind: ['1단 · 시계 방향', '정지 상태에서는 5바퀴(≈10시간) 감은 뒤 초침이 움직이기까지 약 30초 기다립니다 — 최대 72시간, 반시계는 감기지 않습니다'],
@@ -42,8 +42,8 @@
         },
         caps: {
           snowPower: [
-            '1단계: 7~8시 방향의 부채꼴 눈금이 파워리저브(태엽에 남은 양)입니다. 바늘은 태엽이 감길수록 왼쪽 아래(0시간)에서 오른쪽 위(72시간)로 올라갑니다.',
-            '2단계: 완전히 감으면 약 72시간(3일) 갑니다. 1단에서 시계 방향으로 5바퀴 감을 때마다 약 10시간씩 올라가며, 최대 72시간을 넘지 않습니다.'
+            '1단계: 7~8시 방향의 부채꼴 눈금이 파워리저브(태엽에 남은 양)입니다. 바늘은 태엽이 감길수록 맨 위(0시간, 방전)에서 왼쪽 아래(약 72시간, 만충 · 검은 표시)로 내려갑니다 — 눈금 막대는 아래(만충)로 갈수록 길어집니다.',
+            '2단계: 완전히 감으면 약 72시간(3일) 갑니다. 1단에서 시계 방향으로 5바퀴 감을 때마다 약 10시간씩 내려가며, 왼쪽 아래 검은 표시(최대 72시간)를 넘지 않습니다.'
           ],
           snowGlide: [
             '1단계: 스프링 드라이브만의 글라이드 모션 — 초침이 똑딱거리지 않고 눈송이 위를 미끄러지듯 끊임없이 흐릅니다. 초침은 블루 템퍼드 스틸(열처리한 푸른 강철)입니다.'
@@ -53,7 +53,7 @@
             '2단계: 조작이 끝나면 용두를 케이스 쪽으로 가볍게 누르면서 시계 방향으로 끝까지 잠급니다 — 10 bar(100m) 방수가 유효한 상태입니다.'
           ],
           snowWind: [
-            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 천천히 돌려 태엽을 감습니다. 5바퀴 감으면 약 10시간 분량이고, 최대 약 72시간까지 감깁니다. 반시계 방향으로는 감기지 않습니다. 정지해 있던 시계는 감은 뒤 초침이 움직이기까지 약 30초 기다리세요(공식 9R65 안내). 파워리저브 바늘이 올라가는 것을 확인하세요.'
+            '1단계: 용두를 풀어 1단 상태에서 시계 방향으로 천천히 돌려 태엽을 감습니다. 5바퀴 감으면 약 10시간 분량이고, 최대 약 72시간까지 감깁니다. 반시계 방향으로는 감기지 않습니다. 정지해 있던 시계는 감은 뒤 초침이 움직이기까지 약 30초 기다리세요(공식 9R65 안내). 파워리저브 바늘이 내려가는 것을 확인하세요.'
           ],
           snowDate: [
             '1단계: 용두를 풀어 2단(첫 번째 홈)으로 뽑습니다. 밤 9시(21:00)~새벽 1시(01:00) 사이에는 날짜를 바꾸지 마세요 — 날짜가 바뀌지 않는 고장의 원인이 됩니다.',
@@ -103,7 +103,7 @@
           snowTime: 'Position 3 · Stop-seconds + time setting', snowInit: 'Initial setting order', snowLume: 'No lume (dress dial)', snowDial: 'Snowflake dial'
         },
         featX: {
-          snowPower: ['7–8 o’clock sector', 'Shows how much mainspring power remains on a 0–72 hour scale — winding at position 1 raises the hand'],
+          snowPower: ['7–8 o’clock sector', 'Shows how much mainspring power remains on a 0–72 hour scale — winding at position 1 moves the hand down from the top (0 h) to the lower-left black mark (72 h)'],
           snowGlide: ['Smooth continuous sweep', 'The seconds hand glides continuously with none of the mechanical tick (Spring Drive)'],
           snowCrown0: ['CCW to unscrew · CW to screw down', 'Screw-down — after use press toward the case and screw down clockwise (10 bar)'],
           snowWind: ['Position 1 · clockwise', 'From stopped, wind 5 turns (≈10 h) and wait about 30 seconds for the seconds hand to start — up to 72 hours, counter-clockwise does not wind'],
@@ -115,8 +115,8 @@
         },
         caps: {
           snowPower: [
-            'Step 1: The fan-shaped scale at 7–8 o’clock is the power-reserve indicator. As the mainspring is wound, the hand rises from the lower left (0 hours) to the upper right (72 hours).',
-            'Step 2: Fully wound it runs about 72 hours (3 days). At position 1 each 5 clockwise turns add about 10 hours, up to the 72-hour maximum.'
+            'Step 1: The fan-shaped scale at 7–8 o’clock is the power-reserve indicator. As the mainspring is wound, the hand moves down from the top (0 hours, unwound) to the lower left (about 72 hours, fully wound · black mark) — the tick bars get longer toward full at the bottom.',
+            'Step 2: Fully wound it runs about 72 hours (3 days). At position 1 each 5 clockwise turns add about 10 hours — the hand steps down toward the lower-left black mark, up to the 72-hour maximum.'
           ],
           snowGlide: [
             'Step 1: Spring Drive’s glide motion — the seconds hand does not tick but flows continuously over the snowflake dial. The seconds hand is heat-blued tempered steel.'
@@ -126,7 +126,7 @@
             'Step 2: When finished, press the crown gently toward the case and screw it clockwise fully home — 10 bar (100 m) water resistance is now active.'
           ],
           snowWind: [
-            'Step 1: With the crown at position 1, turn it slowly clockwise to wind the mainspring. 5 turns add about 10 hours; fully wound it holds about 72 hours. Turning counter-clockwise does not wind it. After winding a stopped watch, wait about 30 seconds for the seconds hand to start (Grand Seiko 9R65 guidance). Watch the power-reserve hand rise.'
+            'Step 1: With the crown at position 1, turn it slowly clockwise to wind the mainspring. 5 turns add about 10 hours; fully wound it holds about 72 hours. Turning counter-clockwise does not wind it. After winding a stopped watch, wait about 30 seconds for the seconds hand to start (Grand Seiko 9R65 guidance). Watch the power-reserve hand move down.'
           ],
           snowDate: [
             'Step 1: Unscrew the crown and pull it out to position 2 (first notch). Do not change the date between 9:00 p.m. and 1:00 a.m. (21:00–01:00) — the date may fail to change.',
@@ -176,7 +176,7 @@
           snowTime: '3段・秒針停止＋時刻合わせ', snowInit: '初回設定の順序', snowLume: '夜光なし（ドレスダイヤル）', snowDial: 'スノーフレーク文字盤'
         },
         featX: {
-          snowPower: ['7〜8時 扇形目盛り', 'ぜんまいの残量を0〜72時間の目盛りで表示 — 1段で巻くと針が上がります'],
+          snowPower: ['7〜8時 扇形目盛り', 'ぜんまいの残量を0〜72時間の目盛りで表示 — 1段で巻くと針は上（0時間）から左下の黒い印（72時間）へ下がります'],
           snowGlide: ['滑らかな連続運針', '機械式のカチカチ音のない、滑るように連続する秒針（スプリングドライブ）'],
           snowCrown0: ['反時計で解除・時計回りでロック', 'スクリューダウン — 使用後はケース側へ押しながら時計回りに締めます（10 bar）'],
           snowWind: ['1段・時計回り', '停止中は5回転（約10時間）巻いてから秒針が動き出すまで約30秒待ちます — 最大72時間、反時計回りでは巻けません'],
@@ -188,8 +188,8 @@
         },
         caps: {
           snowPower: [
-            'ステップ1：7〜8時方向の扇形の目盛りがパワーリザーブ（ぜんまいの残量）です。ぜんまいが巻かれるほど、針は左下（0時間）から右上（72時間）へ上がります。',
-            'ステップ2：満巻きで約72時間（3日）動きます。1段で時計回りに5回転巻くごとに約10時間上がり、最大72時間を超えません。'
+            'ステップ1：7〜8時方向の扇形の目盛りがパワーリザーブ（ぜんまいの残量）です。ぜんまいが巻かれるほど、針は一番上（0時間・巻き上げなし）から左下（約72時間・満巻き・黒い印）へ下がります — 目盛りの棒は下（満巻き）に近いほど長くなります。',
+            'ステップ2：満巻きで約72時間（3日）動きます。1段で時計回りに5回転巻くごとに約10時間分ずつ針が下がり、左下の黒い印（最大72時間）を超えません。'
           ],
           snowGlide: [
             'ステップ1：スプリングドライブだけの滑らかな運針 — 秒針はカチカチと刻まず、雪の文字盤の上を滑るように絶えず流れ続けます。秒針は焼き入れしたブルースチールです。'
@@ -199,7 +199,7 @@
             'ステップ2：操作後はケース側へ軽く押しながら時計回りに最後まで締めます — 10 bar（100m）防水が有効になります。'
           ],
           snowWind: [
-            'ステップ1：リューズを緩めて1段のまま時計回りにゆっくり回し、ぜんまいを巻きます。5回転で約10時間分、最大約72時間まで巻けます。反時計回りでは巻けません。止まっていた時計は巻いたあと秒針が動き出すまで約30秒待ってください（9R65公式案内）。パワーリザーブの針が上がるのを確認してください。'
+            'ステップ1：リューズを緩めて1段のまま時計回りにゆっくり回し、ぜんまいを巻きます。5回転で約10時間分、最大約72時間まで巻けます。反時計回りでは巻けません。止まっていた時計は巻いたあと秒針が動き出すまで約30秒待ってください（9R65公式案内）。パワーリザーブの針が下がるのを確認してください。'
           ],
           snowDate: [
             'ステップ1：リューズを緩めて2段（1つ目のノッチ）へ引き出します。午後9時（21:00）〜午前1時（01:00）の間は日付を変えないでください — 日付が変わらない故障の原因になります。',
@@ -282,7 +282,8 @@
       const HOUR0 = 301.7, MIN0 = 52.5, SEC0 = 256.0;
       const PRX = 466.13, PRY = 805.54;       // 파워리저브 바늘 축 (canvas)
       const PR0 = 264.4;                      // 사진 속 바늘 각도
-      const PR_LOW = 260.0, PR_HIGH = 356.0;  // 0h · 72h 각도
+      // 공식 9R65 취급설명서 p.18: Fully wound(72h)=왼쪽 아래(검은 표시) · Unwound(0h)=맨 위
+      const PR_LOW = 358.1, PR_HIGH = 260.9;  // 0h(위) · 72h(왼쪽 아래 검은 표시) 각도 — 실측 마커 중심
       const MAX_H = 72;
       const st = {
         crownPos: 0,      // 0 잠금 · 1 수동 감기 · 2 날짜 · 3 시각(초침 정지)
