@@ -458,12 +458,12 @@
         stwRunning: false, stwStartAt: 0, stwAccMs: 0, stwSplit: false, stwSplitMs: 0, stwMax: false,
         lume: false, sound: true, hot: null,
         alarmFiredKey: '', sigFiredKey: '', lastToneCheckMs: null,
-        alarmSounding: false, alarmStopAt: 0, alarmKind: '', tmrRestore: false
+        alarmSounding: false, alarmStopAt: 0, alarmKind: '', tmrRestore: false, tmrEndSoundAt: 0
       };
       let els = {}, raf = 0, lcdBuilt = false;
       let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
       let hotTimer = 0, elTimer = 0, flashTimer = 0, manualMode = false, mLogLines = [], audioCtx = null;
-      let alarmTimers = [], alarmNodes = [], alarmCycleTimer = 0;
+      let alarmTimers = [], alarmNodes = [], alarmCycleTimer = 0, tmrRestoreTimer = 0;
       let selElsPrev = [];
 
       function q(id) { return document.getElementById(id); }
@@ -759,7 +759,14 @@
         if (st.tmrRunning && st.tmrEndAt - now <= 0) {
           const endedAt = st.tmrEndAt;
           st.tmrRunning = false; st.tmrLeftMs = 0; st.tmrZero = true;
-          if (!st.tmrAuto) st.tmrRestore = true;   /* v80 M78-02: 자동 반복 OFF — 알림이 끝나면 초기 설정값 자동 복원 예약 */
+          if (!st.tmrAuto) {
+            /* v80 M78-02 · v81 M80-03: 자동 반복 OFF — 알림 종료 후 초기 설정값 자동 복원 예약.
+               상위 알람이 울리는 중이라 타이머 경보가 양보하더라도 10초 복원은 이 타이머가 독립적으로 수행한다 */
+            st.tmrRestore = true;
+            st.tmrEndSoundAt = now + 10000;
+            clearTimeout(tmrRestoreTimer);
+            tmrRestoreTimer = setTimeout(() => { finishTimerRestore(); if (st.active) { paint(); renderAdjust(); } }, 10000);
+          }
           alarmTone('timer'); flashLcd(2000);
           if (st.tmrAuto && st.tmrInitMs > 0) {
             let next = endedAt + st.tmrInitMs, cycles = 0;
@@ -767,8 +774,7 @@
             st.tmrEndAt = next; st.tmrLeftMs = Math.max(0, next - now); st.tmrRunning = true; st.tmrZero = false;
           } else if (!st.alarmSounding && st.tmrRestore) {
             /* v80 M78-02: 소리 OFF 등으로 알림이 시작되지 않았으면 이 시점에 바로 초기 설정값으로 복원 */
-            if (st.tmrInitMs > 0) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
-            st.tmrRestore = false;
+            finishTimerRestore();
           }
         }
         /* v74 M07 · v77 H01: 스톱워치는 LCD에 표시 중인 스플릿 값이 아니라 실제 경과 시간으로 23:59:59 상한 판정 */
@@ -806,8 +812,18 @@
           if (track) alarmNodes.push({ o, g });
         } catch (e) {}
       }
+      /* v81 M80-01: 타이머 초기값 복원은 알림이 '실제로 끝나는' 시점(10초 경과 · 아무 버튼 · 소리 OFF)에만 수행.
+         alarmTone() 내부 정리(stopAlarmSound({ restoreTimer: false }))에서는 절대 복원하지 않는다 */
+      function finishTimerRestore() {
+        clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
+        st.tmrEndSoundAt = 0;
+        if (st.tmrRestore) {
+          if (st.tmrZero && !st.tmrRunning && !st.tmrAuto && st.tmrInitMs > 0) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
+          st.tmrRestore = false;
+        }
+      }
       /* v74 M03: 예약된 알람 타이머와 오디오 노드를 모두 취소·정지 — 스피커 OFF 순간 즉시 무음 */
-      function stopAlarmSound() {
+      function stopAlarmSound(opts) {
         st.alarmSounding = false; st.alarmStopAt = 0; st.alarmKind = '';
         clearTimeout(alarmCycleTimer); alarmCycleTimer = 0;
         if (alarmTimers.length) { alarmTimers.forEach((id) => clearTimeout(id)); alarmTimers = []; }
@@ -815,18 +831,17 @@
           alarmNodes.forEach((n) => { try { n.o.stop(0); } catch (e) {} try { n.o.disconnect(); n.g.disconnect(); } catch (e) {} });
           alarmNodes = [];
         }
-        /* v80 M78-02: 카시오 3229 — 자동 반복 OFF 타이머가 0에 도달한 뒤 알림이 끝나면(10초 경과 또는 아무 버튼) 초기 설정값으로 자동 복원 */
-        if (st.tmrRestore) {
-          if (st.tmrZero && !st.tmrRunning && !st.tmrAuto && st.tmrInitMs > 0) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
-          st.tmrRestore = false;
-        }
+        /* v80 M78-02 · v81 M80-01: 카시오 3229 — 알림이 끝나면(10초 경과 또는 아무 버튼) 초기 설정값 자동 복원.
+           단, 알림 내부 정리 호출(restoreTimer:false)은 복원하지 않는다 */
+        if (!(opts && opts.restoreTimer === false)) finishTimerRestore();
       }
       function alarmTone(kind) {
         if (soundOn === false) return;
-        /* v80 H78-03: 알람·타이머·시보가 겹칠 때 우선순위(알람 > 타이머 > 시보) — 상위 알림이 울리는 중이면 하위 알림은 끊지 않고 양보한다 */
+        /* v80 H78-03 · v81 M80-02: 알람·타이머·시보 우선순위(알람 > 타이머 > 시보) — 상위 알림이 울리는 중이면 하위 알림은 끊지 않고 양보,
+           같은 우선순위(이미 같은 kind 가 울리는 중)면 중복 호출을 무시해 기존 알림을 재시작하지 않는다 */
         const tonePrio = { sig: 1, timer: 2, alarm: 3 };
-        if (st.alarmSounding && (tonePrio[kind] || 0) < (tonePrio[st.alarmKind] || 0)) return;
-        stopAlarmSound();
+        if (st.alarmSounding && (tonePrio[kind] || 0) <= (tonePrio[st.alarmKind] || 0)) return;
+        stopAlarmSound({ restoreTimer: false });
         /* v77 MAN-07: 공식 3229 매뉴얼 — 알람은 최대 20초, 타이머 경보는 최대 10초, 아무 버튼이나 누르면 중단 */
         const maxMs = kind === 'timer' ? 10000 : (kind === 'sig' ? 2000 : 20000);
         const bursts = [];
@@ -1071,7 +1086,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false; st.tmrEndSoundAt = 0; clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.is24 = false; st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         clearTimeout(elTimer); clearTimeout(flashTimer);
@@ -1319,7 +1334,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false; st.tmrEndSoundAt = 0; clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }
@@ -1336,7 +1351,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false; st.tmrEndSoundAt = 0; clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         setLumeVisual(false);
@@ -1388,7 +1403,7 @@
         st.active = true;
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
-        st.tmrRunning = false; st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; st.tmrRestore = false;
+        st.tmrRunning = false; st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; st.tmrRestore = false; st.tmrEndSoundAt = 0; clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
         st.stwRunning = false; st.stwAccMs = 0; st.stwSplit = false;
         initHotspotBind();
         startLoop();
@@ -1397,6 +1412,7 @@
       function deactivate() {
         st.active = false; stopLoop(); stopDemo();
         stopAlarmSound();
+        clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0; st.tmrEndSoundAt = 0;
         clearTimeout(hotTimer); clearTimeout(elTimer); clearTimeout(flashTimer);
         setHot(null);
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }

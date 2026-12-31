@@ -578,9 +578,12 @@
     /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) — 짧게/길게 구분 */
     function bindHotspot(el, onShort, onLong, hw, onRepeat) {
       if (!el) return;
-      let timer = null, longFired = false, pressed = false, repTimer = null;
+      let timer = null, longFired = false, pressed = false, repTimer = null, activePointerId = null;
       const stopRepeat = () => { if (repTimer) { clearInterval(repTimer); repTimer = null; } };
       const down = (e) => {
+        /* v81 M80-04: 멀티터치 — 다른 포인터가 이미 눌린 상태면 두 번째 pointerdown 무시(타이머·반복 참조 덮어쓰기·중복 실행 방지) */
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId;
         e.preventDefault();
         pressed = true;
         longFired = false;
@@ -593,7 +596,10 @@
           if (typeof onRepeat === 'function') { stopRepeat(); repTimer = setInterval(() => { if (pressed) onRepeat(); }, 140); }
         }, 600);
       };
-      const up = () => {
+      const up = (e) => {
+        /* v81 M80-04: 활성 포인터에서 온 pointerup 만 처리 */
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        activePointerId = null;
         if (!pressed) return;
         pressed = false;
         el.classList.remove('lit');
@@ -602,7 +608,10 @@
         clearTimeout(timer); stopRepeat();
         if (!longFired) onShort();
       };
-      const cancel = () => {
+      const cancel = (e) => {
+        /* v81 M80-04: 활성 포인터의 cancel/leave 만 정리 */
+        if (activePointerId === null || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+        activePointerId = null;
         pressed = false;
         el.classList.remove('lit');
         if (hw) pressHardware(null);

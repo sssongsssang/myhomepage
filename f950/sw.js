@@ -1,23 +1,24 @@
-const CACHE_NAME = 'attesa-f950-v80';
+const CACHE_NAME = 'attesa-f950-v81';
+const SW_VERSION = '81';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=80',
-  './js/core.js?v=80',
-  './js/catalog.js?v=80',
-  './js/watches/f950.js?v=80',
-  './js/watches/spb143.js?v=80',
-  './js/watches/submariner.js?v=80',
-  './js/watches/moonwatch.js?v=80',
-  './js/watches/royaloak.js?v=80',
-  './js/watches/carrera.js?v=80',
-  './js/watches/dw5600.js?v=80',
-  './js/watches/gmtpepsi.js?v=80',
-  './js/watches/snowflake.js?v=80',
-  './js/watches/nautilus.js?v=80',
-  './js/watches/tankmust.js?v=80',
-  './js/watches/markxx.js?v=80',
-  './js/app.js?v=80',
+  './css/watchbox.css?v=81',
+  './js/core.js?v=81',
+  './js/catalog.js?v=81',
+  './js/watches/f950.js?v=81',
+  './js/watches/spb143.js?v=81',
+  './js/watches/submariner.js?v=81',
+  './js/watches/moonwatch.js?v=81',
+  './js/watches/royaloak.js?v=81',
+  './js/watches/carrera.js?v=81',
+  './js/watches/dw5600.js?v=81',
+  './js/watches/gmtpepsi.js?v=81',
+  './js/watches/snowflake.js?v=81',
+  './js/watches/nautilus.js?v=81',
+  './js/watches/tankmust.js?v=81',
+  './js/watches/markxx.js?v=81',
+  './js/app.js?v=81',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -131,7 +132,7 @@ const ASSETS = [
   './thumbs/nautilus.webp',
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
-  './manifest.webmanifest?v=80'
+  './manifest.webmanifest?v=81'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -141,22 +142,22 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=80',
-  './js/core.js?v=80',
-  './js/catalog.js?v=80',
-  './js/watches/f950.js?v=80',
-  './js/watches/spb143.js?v=80',
-  './js/watches/submariner.js?v=80',
-  './js/watches/moonwatch.js?v=80',
-  './js/watches/royaloak.js?v=80',
-  './js/watches/carrera.js?v=80',
-  './js/watches/dw5600.js?v=80',
-  './js/watches/gmtpepsi.js?v=80',
-  './js/watches/snowflake.js?v=80',
-  './js/watches/nautilus.js?v=80',
-  './js/watches/tankmust.js?v=80',
-  './js/watches/markxx.js?v=80',
-  './js/app.js?v=80'
+  './css/watchbox.css?v=81',
+  './js/core.js?v=81',
+  './js/catalog.js?v=81',
+  './js/watches/f950.js?v=81',
+  './js/watches/spb143.js?v=81',
+  './js/watches/submariner.js?v=81',
+  './js/watches/moonwatch.js?v=81',
+  './js/watches/royaloak.js?v=81',
+  './js/watches/carrera.js?v=81',
+  './js/watches/dw5600.js?v=81',
+  './js/watches/gmtpepsi.js?v=81',
+  './js/watches/snowflake.js?v=81',
+  './js/watches/nautilus.js?v=81',
+  './js/watches/tankmust.js?v=81',
+  './js/watches/markxx.js?v=81',
+  './js/app.js?v=81'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -276,6 +277,11 @@ self.addEventListener('install', (e) => {
         try {
           const res = await cache.match(u);
           if (!res || !res.ok || res.status < 200 || res.status >= 300) { failed = { url: u, kind: kindOf(i) }; break; }
+          /* v81 M80-05: 필수 이미지는 content-type 이 image/* 여야 한다 — 200 이어도 HTML 오류 페이지가 이미지로 통과하지 않게 거부 */
+          if (kindOf(i) === 'image') {
+            const ct = (res.headers.get('content-type') || '').trim();
+            if (!/^image\//i.test(ct)) { failed = { url: u, kind: 'image' }; break; }
+          }
         } catch (err) { failed = { url: u, kind: kindOf(i) }; break; }
       }
     }
@@ -343,14 +349,21 @@ self.addEventListener('fetch', (e) => {
   const isHtml = req.mode === 'navigate' || /\/f950\/(index\.html)?$/.test(path);
 
   if (isHtml) {
-    /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백 */
+    /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=81)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match('./index.html');
       try {
         const res = await fetchWithTimeout(req, { cache: 'no-store' });
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
-          cache.put('./index.html', res.clone()).catch(() => {});
+          let sameVersion = false;
+          try {
+            const body = await res.clone().text();
+            sameVersion = body.indexOf('?v=' + SW_VERSION) !== -1;
+          } catch (err) { sameVersion = false; }
+          if (sameVersion) cache.put('./index.html', res.clone()).catch(() => {});
           return res;
         }
         if (cached) return cached;      /* 5xx 등 비정상 응답 → 직전 정상본 */
@@ -367,10 +380,14 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     /* v77 H04: JS/CSS는 버전(?v=)이 일치하는 캐시만 허용 — ignoreSearch로 이전 버전 자산이 섞이는 것을 막는다.
-       이미지·아이콘 등 정적 에셋만 쿼리를 무시한 폴백 허용 */
+       이미지·아이콘 등 정적 에셋만 쿼리를 무시한 폴백 허용
+       v81 H80-02: ?v= 쿼리가 붙은 JS/CSS 캐시는 불변(immutable) — 캐시 히트 시 백그라운드로 다시 받아 덮어쓰지 않고
+       캐시된 버전을 그대로 반환한다(네트워크 미스 시에만 받아 저장) */
     const isCode = /\.(?:js|css)$/i.test(path);
+    const isVersionedCode = isCode && /[?&]v=/.test(url.search);
     let cached = await cache.match(req, { ignoreSearch: false });
     if (!cached && !isCode) cached = await cache.match(req, { ignoreSearch: true });
+    if (cached && isVersionedCode) return cached;
 
     const network = fetchWithTimeout(req).then((res) => {
       if (res && res.ok && res.status < 500 && res.type === 'basic') {
