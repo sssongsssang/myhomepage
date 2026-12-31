@@ -760,12 +760,13 @@
           const endedAt = st.tmrEndAt;
           st.tmrRunning = false; st.tmrLeftMs = 0; st.tmrZero = true;
           if (!st.tmrAuto) {
-            /* v80 M78-02 · v81 M80-03: 자동 반복 OFF — 알림 종료 후 초기 설정값 자동 복원 예약.
-               상위 알람이 울리는 중이라 타이머 경보가 양보하더라도 10초 복원은 이 타이머가 독립적으로 수행한다 */
+            /* v80 M78-02 · v81 M80-03 · v83 M82-01: 자동 반복 OFF — 알림 종료 후 초기 설정값 자동 복원 예약.
+               상위 알람이 울리는 중이라 타이머 경보가 양보하더라도 10초 복원은 이 타이머가 독립적으로 수행한다.
+               tmrRestoreTimer 만료는 force 복원 — 상위 알람 자연 종료(가드 적용)가 아니라 이 타이머의 10초가 끝난 것 */
             st.tmrRestore = true;
             st.tmrEndSoundAt = now + 10000;
             clearTimeout(tmrRestoreTimer);
-            tmrRestoreTimer = setTimeout(() => { finishTimerRestore(); if (st.active) { paint(); renderAdjust(); } }, 10000);
+            tmrRestoreTimer = setTimeout(() => { finishTimerRestore(true); if (st.active) { paint(); renderAdjust(); } }, 10000);
           }
           alarmTone('timer'); flashLcd(2000);
           if (st.tmrAuto && st.tmrInitMs > 0) {
@@ -773,8 +774,8 @@
             while (next <= now && cycles < 100000) { next += st.tmrInitMs; cycles += 1; }
             st.tmrEndAt = next; st.tmrLeftMs = Math.max(0, next - now); st.tmrRunning = true; st.tmrZero = false;
           } else if (!st.alarmSounding && st.tmrRestore) {
-            /* v80 M78-02: 소리 OFF 등으로 알림이 시작되지 않았으면 이 시점에 바로 초기 설정값으로 복원 */
-            finishTimerRestore();
+            /* v80 M78-02 · v83 M82-01: 소리 OFF 등으로 알림이 시작되지 않았으면 이 시점에 바로 초기 설정값으로 복원(시간 가드 무시) */
+            finishTimerRestore(true);
           }
         }
         /* v74 M07 · v77 H01: 스톱워치는 LCD에 표시 중인 스플릿 값이 아니라 실제 경과 시간으로 23:59:59 상한 판정 */
@@ -812,9 +813,13 @@
           if (track) alarmNodes.push({ o, g });
         } catch (e) {}
       }
-      /* v81 M80-01: 타이머 초기값 복원은 알림이 '실제로 끝나는' 시점(10초 경과 · 아무 버튼 · 소리 OFF)에만 수행.
-         alarmTone() 내부 정리(stopAlarmSound({ restoreTimer: false }))에서는 절대 복원하지 않는다 */
-      function finishTimerRestore() {
+      /* v81 M80-01 · v83 M82-01: 타이머 초기값 복원은 알림이 '실제로 끝나는' 시점(10초 경과 · 아무 버튼 · 소리 OFF)에만 수행.
+         alarmTone() 내부 정리(stopAlarmSound({ restoreTimer: false }))에서는 절대 복원하지 않는다.
+         v83 M82-01: force 가 아니면 시간 가드 — 상위 알람이 자연 종료돼 stopAlarmSound() 가 불려도
+         타이머의 독립 복원 시각(st.tmrEndSoundAt) 전이면 절대 조기 복원하지 않는다.
+         사용자가 아무 버튼으로 중단 · 소리 OFF 음소거 · tmrRestoreTimer 10초 만료 · 리셋/deactivate 는 force=true 로 즉시 복원 */
+      function finishTimerRestore(force) {
+        if (!force && st.tmrEndSoundAt > 0 && Date.now() < st.tmrEndSoundAt) return;
         clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0;
         st.tmrEndSoundAt = 0;
         if (st.tmrRestore) {
@@ -831,9 +836,10 @@
           alarmNodes.forEach((n) => { try { n.o.stop(0); } catch (e) {} try { n.o.disconnect(); n.g.disconnect(); } catch (e) {} });
           alarmNodes = [];
         }
-        /* v80 M78-02 · v81 M80-01: 카시오 3229 — 알림이 끝나면(10초 경과 또는 아무 버튼) 초기 설정값 자동 복원.
-           단, 알림 내부 정리 호출(restoreTimer:false)은 복원하지 않는다 */
-        if (!(opts && opts.restoreTimer === false)) finishTimerRestore();
+        /* v80 M78-02 · v81 M80-01 · v83 M82-01: 카시오 3229 — 알림이 끝나면(10초 경과 또는 아무 버튼) 초기 설정값 자동 복원.
+           단, 알림 내부 정리 호출(restoreTimer:false)은 복원하지 않고, 자연 종료(force 없음)는 시간 가드에 막힌다.
+           사용자 버튼·소리 OFF·리셋은 forceTimerRestore:true 로 즉시 복원한다 */
+        if (!(opts && opts.restoreTimer === false)) finishTimerRestore(!!(opts && opts.forceTimerRestore));
       }
       function alarmTone(kind) {
         if (soundOn === false) return;
@@ -984,7 +990,7 @@
       }
       function pickMode(mode) {
         if (!st.active || ['TIME', 'ALM', 'TMR', 'STW'].indexOf(mode) === -1) return;
-        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07 */
+        if (st.alarmSounding) stopAlarmSound({ forceTimerRestore: true });   /* v77 MAN-07 · v83 M82-01: 버튼으로 중단하면 즉시 복원 */
         if (st.mode === mode && st.setting === null) return;
         st.setting = null; st.set = null; st.mode = mode;
         clickFeedback();   /* v74 M01: 모드 버튼도 클릭음 1회만 */
@@ -995,7 +1001,7 @@
       /* ── 버튼 4개 동작 ── */
       function press(key, opts) {
         if (!st.active) return;
-        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 */
+        if (st.alarmSounding) stopAlarmSound({ forceTimerRestore: true });   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 (v83 M82-01: 즉시 복원) */
         const silent = !!(opts && opts.silent);   /* v74 M02: pressLong 내부 호출은 효과음 중복 금지 */
         if (!silent) clickFeedback();
         flashHot(key);
@@ -1055,7 +1061,7 @@
       }
       function pressLong(key) {
         if (!st.active) return;
-        if (st.alarmSounding) stopAlarmSound();   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 */
+        if (st.alarmSounding) stopAlarmSound({ forceTimerRestore: true });   /* v77 MAN-07: 경보 중 아무 버튼이나 누르면 중단 (v83 M82-01: 즉시 복원) */
         clickFeedback();
         flashHot(key);
         const inSet = st.setting !== null;
@@ -1082,7 +1088,7 @@
 
       function resetNow() {
         if (!st.active) return;
-        stopAlarmSound();
+        stopAlarmSound({ forceTimerRestore: true });   /* v83 M82-01: 리셋 경로는 즉시 복원 */
         st.mode = 'TIME'; st.setting = null; st.set = null; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
@@ -1166,7 +1172,7 @@
       }
 
       /* ── 소리/야광 전역 연동 ── */
-      function setSound(v) { st.sound = !!v; if (!v) stopAlarmSound(); renderAdjust(); }
+      function setSound(v) { st.sound = !!v; if (!v) stopAlarmSound({ forceTimerRestore: true }); renderAdjust(); }   /* v83 M82-01: 소리 OFF 음소거는 즉시 복원 */
       function toggleSound() { if (typeof toggleSoundUI === 'function') toggleSoundUI(); }
       function syncLume(on) { st.lume = !!on; renderAdjust(); }
       function setLumeVisual(on) {
@@ -1271,7 +1277,7 @@
       function startDemo(id) {
         const f = findFeat(id); if (!f) return;
         clearTimeout(demoT); clearTimeout(demoDoneT); demoGen += 1;
-        stopAlarmSound();
+        stopAlarmSound({ forceTimerRestore: true });   /* v83 M82-01: 새 시연은 즉시 정리·복원 */
         resetStateCore();   /* v74 M10: 새 시연은 깨끗한 초기 상태에서 독립 실행 */
         demoId = id; demoSteps = f.steps; demoIdx = 0; demoPaused = false;
         setPlayIcon(false);
@@ -1328,7 +1334,7 @@
 
       /* v74 M10: 시연·수동 진입 전에 이전 설정/임시 상태를 깨끗한 기본값으로 리셋 */
       function resetStateCore() {
-        stopAlarmSound();
+        stopAlarmSound({ forceTimerRestore: true });   /* v83 M82-01: 리셋 경로는 즉시 복원 */
         clearTimeout(demoDoneT); demoGen += 1;
         clearTimeout(elTimer); clearTimeout(flashTimer); clearTimeout(hotTimer);
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
@@ -1347,7 +1353,7 @@
         demoId = null; demoSteps = []; demoIdx = -1; demoPaused = false;
         mLogLines = [];
         setPlayIcon(false);
-        stopAlarmSound();
+        stopAlarmSound({ forceTimerRestore: true });   /* v83 M82-01: 리셋 경로는 즉시 복원 */
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
@@ -1411,7 +1417,7 @@
       }
       function deactivate() {
         st.active = false; stopLoop(); stopDemo();
-        stopAlarmSound();
+        stopAlarmSound({ forceTimerRestore: true });   /* v83 M82-01: deactivate 경로는 즉시 복원 */
         clearTimeout(tmrRestoreTimer); tmrRestoreTimer = 0; st.tmrEndSoundAt = 0;
         clearTimeout(hotTimer); clearTimeout(elTimer); clearTimeout(flashTimer);
         setHot(null);

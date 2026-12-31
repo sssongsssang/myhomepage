@@ -1,24 +1,24 @@
-const CACHE_NAME = 'attesa-f950-v82';
-const SW_VERSION = '82';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v83';
+const SW_VERSION = '83';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=82',
-  './js/core.js?v=82',
-  './js/catalog.js?v=82',
-  './js/watches/f950.js?v=82',
-  './js/watches/spb143.js?v=82',
-  './js/watches/submariner.js?v=82',
-  './js/watches/moonwatch.js?v=82',
-  './js/watches/royaloak.js?v=82',
-  './js/watches/carrera.js?v=82',
-  './js/watches/dw5600.js?v=82',
-  './js/watches/gmtpepsi.js?v=82',
-  './js/watches/snowflake.js?v=82',
-  './js/watches/nautilus.js?v=82',
-  './js/watches/tankmust.js?v=82',
-  './js/watches/markxx.js?v=82',
-  './js/app.js?v=82',
+  './css/watchbox.css?v=83',
+  './js/core.js?v=83',
+  './js/catalog.js?v=83',
+  './js/watches/f950.js?v=83',
+  './js/watches/spb143.js?v=83',
+  './js/watches/submariner.js?v=83',
+  './js/watches/moonwatch.js?v=83',
+  './js/watches/royaloak.js?v=83',
+  './js/watches/carrera.js?v=83',
+  './js/watches/dw5600.js?v=83',
+  './js/watches/gmtpepsi.js?v=83',
+  './js/watches/snowflake.js?v=83',
+  './js/watches/nautilus.js?v=83',
+  './js/watches/tankmust.js?v=83',
+  './js/watches/markxx.js?v=83',
+  './js/app.js?v=83',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -132,7 +132,7 @@ const ASSETS = [
   './thumbs/nautilus.webp',
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
-  './manifest.webmanifest?v=82'
+  './manifest.webmanifest?v=83'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -142,22 +142,22 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=82',
-  './js/core.js?v=82',
-  './js/catalog.js?v=82',
-  './js/watches/f950.js?v=82',
-  './js/watches/spb143.js?v=82',
-  './js/watches/submariner.js?v=82',
-  './js/watches/moonwatch.js?v=82',
-  './js/watches/royaloak.js?v=82',
-  './js/watches/carrera.js?v=82',
-  './js/watches/dw5600.js?v=82',
-  './js/watches/gmtpepsi.js?v=82',
-  './js/watches/snowflake.js?v=82',
-  './js/watches/nautilus.js?v=82',
-  './js/watches/tankmust.js?v=82',
-  './js/watches/markxx.js?v=82',
-  './js/app.js?v=82'
+  './css/watchbox.css?v=83',
+  './js/core.js?v=83',
+  './js/catalog.js?v=83',
+  './js/watches/f950.js?v=83',
+  './js/watches/spb143.js?v=83',
+  './js/watches/submariner.js?v=83',
+  './js/watches/moonwatch.js?v=83',
+  './js/watches/royaloak.js?v=83',
+  './js/watches/carrera.js?v=83',
+  './js/watches/dw5600.js?v=83',
+  './js/watches/gmtpepsi.js?v=83',
+  './js/watches/snowflake.js?v=83',
+  './js/watches/nautilus.js?v=83',
+  './js/watches/tankmust.js?v=83',
+  './js/watches/markxx.js?v=83',
+  './js/app.js?v=83'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -257,6 +257,60 @@ const REQUIRED_IMAGES = [
   './markxx-lume-hand-hour.webp',
   './markxx-lume-hand-minute.webp',
 ];
+/* v83 H82-02 · M82-02 · M82-03: 자산 응답 진위 검증 공통 헬퍼 — install 검증과 런타임 fetch 백그라운드 캐시 갱신 양쪽에 동일 적용.
+   · HTTP 200~299 & type === 'basic'
+   · 이미지(.webp/.png/.jpg/.jpeg/.svg): content-type 이 image/* 이고 + 바이너리 매직 바이트가 맞아야 한다(손상 파일·가짜 헤더 차단)
+     - .webp = RIFF....WEBP / .png = 89 50 4E 47 / .jpg·.jpeg = FF D8 FF / .svg = UTF-8 텍스트 안에 <svg
+   · JS/CSS: 올바른 content-type (javascript|ecmascript / text/css) */
+function assetExt(path) {
+  const clean = String(path || '').split('#')[0].split('?')[0].toLowerCase();
+  const m = /\.([a-z0-9]+)$/.exec(clean);
+  return m ? m[1] : '';
+}
+function bytesAt(buf, sig, at) {
+  if (!buf || buf.length < at + sig.length) return false;
+  for (let i = 0; i < sig.length; i++) { if (buf[at + i] !== sig[i]) return false; }
+  return true;
+}
+async function isValidAssetResponse(res, path) {
+  if (!res) return false;
+  if (!res.ok || res.status < 200 || res.status >= 300) return false;
+  if (res.type !== 'basic') return false;
+  const ext = assetExt(path);
+  const ct = (res.headers.get('content-type') || '').trim();
+  if (ext === 'js') return /(javascript|ecmascript)/i.test(ct);
+  if (ext === 'css') return /text\/css/i.test(ct);
+  if (ext === 'webp' || ext === 'png' || ext === 'jpg' || ext === 'jpeg' || ext === 'svg') {
+    if (!/^image\//i.test(ct)) return false;
+    try {
+      const buf = new Uint8Array(await res.clone().arrayBuffer());
+      if (ext === 'webp') return bytesAt(buf, [0x52, 0x49, 0x46, 0x46], 0) && bytesAt(buf, [0x57, 0x45, 0x42, 0x50], 8);
+      if (ext === 'png') return bytesAt(buf, [0x89, 0x50, 0x4E, 0x47], 0);
+      if (ext === 'jpg' || ext === 'jpeg') return bytesAt(buf, [0xFF, 0xD8, 0xFF], 0);
+      if (ext === 'svg') {
+        let txt = '';
+        try { txt = new TextDecoder('utf-8').decode(buf); } catch (err) { txt = ''; }
+        return txt.toLowerCase().indexOf('<svg') !== -1;
+      }
+    } catch (err) { return false; }
+  }
+  return true;
+}
+/* v83 H82-03: 현재 캐시에 없을 때 activate 가 남겨 둔 직전 버전 캐시에서 같은 URL(같은 ?v=)만 찾는다 —
+   버전이 다른 자산이 섞이지 않으면서 열려 있던 구버전 탭의 자산 요청이 오프라인에서도 이어진다 */
+async function matchPrevVersionCache(req) {
+  try {
+    const keys = await caches.keys();
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k === CACHE_NAME || k.indexOf('attesa-f950-') !== 0) continue;
+      const oldCache = await caches.open(k);
+      const hit = await oldCache.match(req, { ignoreSearch: false });
+      if (hit) return hit;
+    }
+  } catch (err) {}
+  return undefined;
+}
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -276,12 +330,8 @@ self.addEventListener('install', (e) => {
         const u = required[i];
         try {
           const res = await cache.match(u);
-          if (!res || !res.ok || res.status < 200 || res.status >= 300) { failed = { url: u, kind: kindOf(i) }; break; }
-          /* v81 M80-05: 필수 이미지는 content-type 이 image/* 여야 한다 — 200 이어도 HTML 오류 페이지가 이미지로 통과하지 않게 거부 */
-          if (kindOf(i) === 'image') {
-            const ct = (res.headers.get('content-type') || '').trim();
-            if (!/^image\//i.test(ct)) { failed = { url: u, kind: 'image' }; break; }
-          }
+          /* v81 M80-05 · v83 M82-02/M82-03: 필수 자산 전부 공통 진위 검증 — content-type + 이미지 매직 바이트 + JS/CSS MIME */
+          if (!(await isValidAssetResponse(res, u))) { failed = { url: u, kind: kindOf(i) }; break; }
         } catch (err) { failed = { url: u, kind: kindOf(i) }; break; }
       }
     }
@@ -299,10 +349,17 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      /* v53: 같은 origin 의 다른 앱(chinese/·french/·osaka/ 등) 캐시는 건드리지 않는다 — 이 앱 접두사만 정리 */
-      Promise.all(keys.filter((k) => k.startsWith('attesa-f950-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys().then((keys) => {
+      /* v53: 같은 origin 의 다른 앱(chinese/·french/·osaka/ 등) 캐시는 건드리지 않는다 — 이 앱 접두사만 정리
+         v83 H82-03: 전부 지우지 않고 현재 캐시(attesa-f950-v83) + 직전 버전 캐시 1개(숫자 내림차순 상위 2개)만 남긴다 —
+         이미 열려 있던 구버전 탭이 오프라인으로 전환돼도 자기 버전(?v=) 자산을 남은 캐시에서 계속 받는다 */
+      const mine = keys.filter((k) => k.startsWith('attesa-f950-'));
+      const verOf = (k) => { const m = /^attesa-f950-v(\d+)$/.exec(k); return m ? parseInt(m[1], 10) : -1; };
+      const ranked = mine.slice().sort((a, b) => verOf(b) - verOf(a));
+      const keep = new Set([CACHE_NAME]);
+      for (let i = 0; i < ranked.length && keep.size < 2; i++) { if (!keep.has(ranked[i])) keep.add(ranked[i]); }
+      return Promise.all(mine.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
+    }).then(() => self.clients.claim())
   );
 });
 
@@ -350,7 +407,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=82)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=83)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -360,8 +417,13 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            const body = await res.clone().text();
-            sameVersion = body.indexOf('?v=' + SW_VERSION) !== -1;
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=83 과 ?v=830 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=83') 는 ?v=830 도 통과시켰다) */
+            const pageType = (res.headers.get('content-type') || '').toLowerCase();
+            if (pageType.indexOf('text/html') !== -1) {
+              const body = await res.clone().text();
+              sameVersion = new RegExp('[?&]v=' + SW_VERSION + '(?![0-9])').test(body);
+            }
           } catch (err) { sameVersion = false; }
           if (sameVersion) cache.put('./index.html', res.clone()).catch(() => {});
           return res;
@@ -387,11 +449,16 @@ self.addEventListener('fetch', (e) => {
     const isVersionedCode = isCode && /[?&]v=/.test(url.search);
     let cached = await cache.match(req, { ignoreSearch: false });
     if (!cached && !isCode) cached = await cache.match(req, { ignoreSearch: true });
+    /* v83 H82-03: 현재 캐시에 없으면 직전 버전 캐시 1개에서 같은 URL(같은 ?v=)만 폴백 */
+    if (!cached && isCode) cached = await matchPrevVersionCache(req);
     if (cached && isVersionedCode) return cached;
 
-    const network = fetchWithTimeout(req).then((res) => {
+    const network = fetchWithTimeout(req).then(async (res) => {
       if (res && res.ok && res.status < 500 && res.type === 'basic') {
-        cache.put(req, res.clone()).catch(() => {});
+        /* v83 H82-02 · M82-03: 런타임 백그라운드 캐시 갱신도 install 과 같은 isValidAssetResponse 검증을 통과한 응답만 저장 */
+        let good = false;
+        try { good = await isValidAssetResponse(res, path); } catch (err) { good = false; }
+        if (good) cache.put(req, res.clone()).catch(() => {});
         return res;
       }
       if (res && res.status >= 500) return null;   /* 5xx → 정상 캐시로 폴백, 캐시 오염 금지 */

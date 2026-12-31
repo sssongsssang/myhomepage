@@ -7,7 +7,7 @@
     python3 scripts/audit-watchbox.py [myhomepage/f950/index.html]   # 저장소 밖 사본
     python3 scripts/audit-watchbox.py <다른 index.html 경로>  # 릴리즈 전 비교용
   (정적 게이트 1~18·22·23: 파이썬 표준 라이브러리만 사용 · 게이트 19~23 실제 런타임: Playwright Chromium 필요. 실패가 하나라도 있으면 exit 1)
-  최신: Watch Box v82 (12종 실동작 · 152 모델 도감 · 게이트 23 — v82 12종 지시선·라벨 기본색 실버 #a6abb3 통일, 눌림/시연 골드 점등 유지 · 캐시 v82)
+  최신: Watch Box v83 (12종 실동작 · 152 모델 도감 · 게이트 23 — v83 GPT v82 7건(H82-01~03·M82-01~04) 수정: SW 정확 버전 판정·자산 매직바이트 검증·직전 캐시 1개 보존, DW 타이머 복원 시간 가드, 9R65 30초 안내 3국어 정정 · 캐시 v83)
 
 점검 항목 (Watch Box v59 재발 방지 + v60~v63 문구·자동 복원 검사 8종):
   1. 6종 ko 사전에 'Demo' 영문 잔존 0건
@@ -61,6 +61,9 @@
       상위 알람 중에도 10초 독립 복원(M80-03) / 핫스팟 멀티터치 pointerId 추적(M80-04) /
       SW install 필수 이미지 content-type image/* 검사(M80-05) · HTML 버전 확인 후만 캐시 갱신(H80-01) · ?v= JS/CSS 불변 캐시(H80-02)
   23-v82 추가: 12종 지시선(line.hw-leader) 20개 전부 class silver + stroke #a6abb3 · 라벨 배지(.hw-tag) 20개 전부 silver(평소 골드 0) · 골드 점등(.hw-tag.lit) 규칙 유지 (게이트 21 정적 검사에 편입)
+  23-v83 추가: GPT v82 7건 — ?v=830 HTML 비저장·HTML content-type text/html 확인(H82-01) · install/런타임 공통 isValidAssetResponse(content-type + 이미지 매직 바이트 + JS/CSS MIME)(H82-02·M82-02·M82-03) ·
+      activate 가 현재+직전 버전 캐시 1개만 유지하고 fetch 가 직전 캐시에서 같은 ?v= 만 폴백(H82-03) · finishTimerRestore(force) 시간 가드: 상위 알람 자연 종료 시 tmrEndSoundAt 전이면 미복원,
+      버튼·소리 OFF·tmrRestoreTimer 10초 만료는 force 즉시 복원(M82-01) · snowflake.js 9R65 안내 3국어를 '초침이 움직이기 시작한 다음 약 30초' 로 정정(M82-04) — Gate 23 정적+Playwright 런타임
   ▶ 하나라도 실패하면 non-zero exit (1)
 
 의존성: 정적 검사는 파이썬 표준 라이브러리만, 게이트 19는 Playwright(Chromium)를 사용한다. 새 시계 배포 전에 무조건 실행한다.
@@ -1667,7 +1670,7 @@ def run_gate22_runtime(base_dir):
               const keys = await caches.keys();
               return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
             })()""")
-            if swbad['active'] or 'attesa-f950-v82' in swbad['keys']:
+            if swbad['active'] or 'attesa-f950-v83' in swbad['keys']:
                 problems.append('H03/L04 필수 이미지 404인데 SW 설치/캐시 잔존 %s' % (swbad,))
             ctxb.close()
 
@@ -1689,7 +1692,7 @@ def run_gate22_runtime(base_dir):
             ctxc.set_offline(True)
             h04 = pc.evaluate(r"""(async () => {
               const t = async (u) => { try { const r = await fetch(u); return r.status; } catch (e) { return 'ERR'; } };
-              return { js999: await t('./js/core.js?v=999'), css999: await t('./css/watchbox.css?v=999'), imgQ: await t('./hero-watch.webp?foo=1'), js77: await t('./js/core.js?v=82') };
+              return { js999: await t('./js/core.js?v=999'), css999: await t('./css/watchbox.css?v=999'), imgQ: await t('./hero-watch.webp?foo=1'), js77: await t('./js/core.js?v=83') };
             })()""")
             if h04['js999'] != 'ERR' or h04['css999'] != 'ERR':
                 problems.append('H04 버전 불일치 JS/CSS 가 캐시에서 제공됨 %s' % (h04,))
@@ -1715,10 +1718,13 @@ def run_gate22_runtime(base_dir):
 
 
 def run_gate23_runtime(base_dir):
-    """Gate 23 (v81): GPT v80 7건(M80-01~05·H80-01/02) — Playwright 실제 브라우저 검증.
+    """Gate 23 (v81~v83): GPT v80 7건(M80-01~05·H80-01/02) + GPT v82 7건(H82-01~03·M82-01~04) — Playwright 실제 브라우저 검증.
        DW 타이머 복원(M80-01) · 같은 알림 중복 무시(M80-02) · 상위 알람 중 독립 10초 복원(M80-03)
        · 핫스팟 멀티터치 pointerId(M80-04) · 필수 이미지 text/html 설치 거부(M80-05)
-       · HTML 버전 확인 저장(H80-01) · 버전 JS/CSS 불변 캐시(H80-02)"""
+       · HTML 버전 확인 저장(H80-01) · 버전 JS/CSS 불변 캐시(H80-02)
+       · v83: ?v=830 HTML 비저장·HTML content-type 검사(H82-01) · 가짜 image/webp 매직 바이트 install 거부(M82-02)
+       · 런타임 가짜 이미지 비저장(M82-03) · 직전 버전 캐시 1개 보존+구버전 오프라인 폴백(H82-03)
+       · 상위 알람 자연 종료 시 tmrEndSoundAt 미경과면 타이머 미복원(M82-01)"""
     problems = []
     try:
         import os as _os, threading as _threading, functools as _functools, tempfile as _tempfile, shutil as _shutil
@@ -1746,6 +1752,28 @@ def run_gate23_runtime(base_dir):
                 return 'text/html'
             return t
 
+    class _Html830Handler(_Quiet):
+        """H82-01 시험용 — wrong_type=True 이면 index.html 을 text/plain 으로 응답한다."""
+        wrong_type = False
+        def guess_type(self, path):
+            t = super().guess_type(path)
+            if _Html830Handler.wrong_type and str(path).lower().endswith('index.html'):
+                return 'text/plain'
+            return t
+
+    class _RuntimeFakeImageHandler(_Quiet):
+        """M82-03 시험용 — ?rt=1 쿼리가 붙은 이미지 요청에 200 + image/webp 헤더 + 비이미지 본문을 돌려준다."""
+        def do_GET(self):
+            if 'rt=1' in self.path:
+                body = b'<html><body>not a webp (runtime header spoof)</body></html>'
+                self.send_response(200)
+                self.send_header('Content-Type', 'image/webp')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            super().do_GET()
+
     def _serve(directory, handler=_Quiet):
         srv = ThreadingHTTPServer(('127.0.0.1', 0), _functools.partial(handler, directory=str(directory)))
         _threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -1753,8 +1781,8 @@ def run_gate23_runtime(base_dir):
 
     srv_main, port_main = _serve(base_dir.parent)
     url_main = 'http://127.0.0.1:%d/f950/index.html' % port_main
-    tmp_img = None; tmp_imm = None
-    srv_img = None; srv_imm = None
+    tmp_img = None; tmp_imm = None; tmp_830 = None; tmp_mag = None
+    srv_img = None; srv_imm = None; srv_830 = None; srv_mag = None; srv_rt = None
     page_errors = []
     try:
         with sync_playwright() as _p:
@@ -1853,6 +1881,67 @@ def run_gate23_runtime(base_dir):
             if m3b['afterPress']:
                 problems.append('M80-03 버튼으로 알람 중단 안 됨')
 
+            # ── M82-01 (v83): 상위 알람이 이미 14초 울린 뒤 타이머가 끝나면, 알람이 20초에 자연 종료돼도
+            #    tmrEndSoundAt(타이머 종료 +10초) 전이면 타이머를 조기 복원하지 않는다 — 타이머 10초 만료 때 복원 ──
+            m1a = page.evaluate("(() => {" + setup_js + r"""
+              __setFake('2026-12-30T07:29:50+09:00'); switchTab('demo');
+              setSoundOn(true, true); setActiveWatch('dw5600'); DW.stopDemo(); DW.resetNow();
+              setTimerSec(15);
+              DW.press('B');
+              DW.pickMode('ALM');
+              for (let i = 0; i < 3 && !S().almOn; i++) DW.press('B');
+              __advance(10000); window.__oscStart = 0; DW.onSecond();
+              const s = S();
+              return { init: s.tmrInitMs, alarmSounding: s.alarmSounding, alarmKind: s.alarmKind, osc: window.__oscStart, run: s.tmrRunning };
+            })()""")
+            if not (m1a['init'] == 15000 and m1a['alarmSounding'] and m1a['alarmKind'] == 'alarm' and m1a['osc'] >= 1 and m1a['run']):
+                problems.append('M82-01 준비(알람 발화·타이머 주행) 실패 %s' % (m1a,))
+            page.wait_for_timeout(14000)   # 실제 경과 14초(알람 20초 중) — 이제 타이머 0초
+            m1b = page.evaluate("(() => {" + setup_js + r"""
+              __advance(5000); DW.onSecond();
+              const s = S();
+              return { alarmSounding: s.alarmSounding, alarmKind: s.alarmKind, tmrZero: s.tmrZero, tmrLeft: s.tmrLeftMs,
+                       tmrRestore: s.tmrRestore, endIn: s.tmrEndSoundAt - __fakeNow, init: s.tmrInitMs };
+            })()""")
+            if not (m1b['alarmSounding'] and m1b['alarmKind'] == 'alarm' and m1b['tmrZero'] and m1b['tmrLeft'] == 0 and m1b['tmrRestore'] and m1b['endIn'] == 10000):
+                problems.append('M82-01 알람 중 타이머 0초 진입 상태 이상 %s' % (m1b,))
+            page.wait_for_timeout(6400)    # 실제 20초 경과 → 상위 알람 자연 종료, 타이머 10초(tmrEndSoundAt)는 아직 전
+            m1c = page.evaluate(r"""(() => {
+              const s = DW.getState();
+              return { alarmSounding: s.alarmSounding, tmrZero: s.tmrZero, tmrLeft: s.tmrLeftMs, tmrRestore: s.tmrRestore, init: s.tmrInitMs };
+            })()""")
+            if m1c['alarmSounding']:
+                problems.append('M82-01 상위 알람이 20초에 자연 종료되지 않음 %s' % (m1c,))
+            if not (m1c['tmrRestore'] and m1c['tmrZero'] and m1c['tmrLeft'] == 0):
+                problems.append('M82-01 상위 알람 자연 종료 시 tmrEndSoundAt 미경과인데 타이머 조기 복원됨 %s' % (m1c,))
+            page.wait_for_timeout(4400)    # 타이머 독립 복원 타이머(종료 +10초) 만료
+            m1d = page.evaluate(r"""(() => {
+              const s = DW.getState();
+              return { alarmSounding: s.alarmSounding, tmrZero: s.tmrZero, tmrLeft: s.tmrLeftMs, tmrRestore: s.tmrRestore, init: s.tmrInitMs };
+            })()""")
+            if not (not m1d['tmrRestore'] and not m1d['tmrZero'] and m1d['tmrLeft'] == 15000 and not m1d['alarmSounding']):
+                problems.append('M82-01 tmrRestoreTimer 10초 만료 복원 실패 %s' % (m1d,))
+            # 버튼 중단(force)은 tmrEndSoundAt 전이라도 즉시 복원
+            m1e = page.evaluate("(() => {" + setup_js + r"""
+              __setFake('2026-12-30T07:29:58+09:00'); switchTab('demo');
+              setSoundOn(true, true); setActiveWatch('dw5600'); DW.stopDemo(); DW.resetNow();
+              setTimerSec(2);
+              DW.press('B');
+              DW.pickMode('ALM');
+              for (let i = 0; i < 3 && !S().almOn; i++) DW.press('B');
+              __advance(64000); window.__oscStart = 0; DW.onSecond();
+              const before = S();
+              DW.press('C');
+              const after = S();
+              DW.resetNow(); DW.pickMode('TIME');
+              return { beforeRestore: before.tmrRestore, beforeSounding: before.alarmSounding, beforeEndIn: before.tmrEndSoundAt - __fakeNow,
+                       afterRestore: after.tmrRestore, afterSounding: after.alarmSounding, afterLeft: after.tmrLeftMs, afterZero: after.tmrZero, init: after.tmrInitMs };
+            })()""")
+            if not (m1e['beforeRestore'] and m1e['beforeSounding'] and m1e['beforeEndIn'] == 10000):
+                problems.append('M82-01 버튼 중단 준비 상태 이상 %s' % (m1e,))
+            if not (not m1e['afterRestore'] and not m1e['afterSounding'] and m1e['afterLeft'] == m1e['init'] and not m1e['afterZero']):
+                problems.append('M82-01 버튼 중단 시 즉시 복원 실패 %s' % (m1e,))
+
             # M80-04: 핫스팟 멀티터치 pointerId
             mt = page.evaluate(r"""(() => {
               const o = {};
@@ -1917,7 +2006,7 @@ def run_gate23_runtime(base_dir):
               const keys = await caches.keys();
               return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
             })()""")
-            if swbad['active'] or 'attesa-f950-v82' in swbad['keys']:
+            if swbad['active'] or 'attesa-f950-v83' in swbad['keys']:
                 problems.append('M80-05 text/html 가짜 이미지인데 SW 설치/캐시 잔존 %s' % (swbad,))
             ctxb.close()
 
@@ -1948,43 +2037,183 @@ def run_gate23_runtime(base_dir):
             po.wait_for_timeout(600)
             controlled = po.evaluate("!!navigator.serviceWorker.controller")
             if not controlled:
-                problems.append('v82 SW 제어 상태 도달 실패(controller 없음)')
-            # 서버 자산 변조: HTML 은 구버전(?v=81), core.js(?v=82) 는 내용 변조
+                problems.append('v83 SW 제어 상태 도달 실패(controller 없음)')
+            # 서버 자산 변조: HTML 은 구버전(?v=82), core.js(?v=83) 는 내용 변조
             hp = inner_imm / 'index.html'
-            hp.write_text(hp.read_text(encoding='utf-8').replace('?v=82', '?v=81'), encoding='utf-8')
+            hp.write_text(hp.read_text(encoding='utf-8').replace('?v=83', '?v=82'), encoding='utf-8')
             cp = jsdir / 'core.js'
-            cp.write_text(cp.read_text(encoding='utf-8') + '\n/*v82mutated*/\n', encoding='utf-8')
+            cp.write_text(cp.read_text(encoding='utf-8') + '\n/*v83mutated*/\n', encoding='utf-8')
             imm = po.evaluate(r"""(async () => {
-              const cache = await caches.open('attesa-f950-v82');
-              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, v82: tx.indexOf('?v=82') !== -1, v81: tx.indexOf('?v=81') !== -1, mutated: tx.indexOf('v82mutated') !== -1 }; } catch (e) { return { err: String(e) }; } };
+              const cache = await caches.open('attesa-f950-v83');
+              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, v83: tx.indexOf('?v=83') !== -1, v82: tx.indexOf('?v=82') !== -1, mutated: tx.indexOf('v83mutated') !== -1 }; } catch (e) { return { err: String(e) }; } };
               const html = await t('./index.html');
-              const js = await t('./js/core.js?v=82');
+              const js = await t('./js/core.js?v=83');
               await new Promise(r => setTimeout(r, 800));
-              const jsC = await cache.match('./js/core.js?v=82').then(r => r ? r.text() : '');
+              const jsC = await cache.match('./js/core.js?v=83').then(r => r ? r.text() : '');
               const htmlC = await cache.match('./index.html').then(r => r ? r.text() : '');
-              return { html: html, js: js, jsCacheMutated: jsC.indexOf('v82mutated') !== -1, jsCacheLen: jsC.length,
-                       htmlCacheV82: htmlC.indexOf('?v=82') !== -1, htmlCacheV81: htmlC.indexOf('?v=81') !== -1 };
+              return { html: html, js: js, jsCacheMutated: jsC.indexOf('v83mutated') !== -1, jsCacheLen: jsC.length,
+                       htmlCacheV83: htmlC.indexOf('?v=83') !== -1, htmlCacheV82: htmlC.indexOf('?v=82') !== -1 };
             })()""")
-            if not (imm['html'].get('v81') and not imm['html'].get('v82')):
+            if not (imm['html'].get('v82') and not imm['html'].get('v83')):
                 problems.append('H80-01 구버전 HTML 네트워크 응답 확인 실패 %s' % (imm.get('html'),))
-            if not (imm['htmlCacheV82'] and not imm['htmlCacheV81']):
-                problems.append('H80-01 구버전 HTML 이 캐시를 덮어씀 %s' % ({k: imm[k] for k in ('htmlCacheV82', 'htmlCacheV81')},))
+            if not (imm['htmlCacheV83'] and not imm['htmlCacheV82']):
+                problems.append('H80-01 구버전 HTML 이 캐시를 덮어씀 %s' % ({k: imm[k] for k in ('htmlCacheV83', 'htmlCacheV82')},))
             if not (imm['js'].get('status') == 200 and not imm['js'].get('mutated')):
                 problems.append('H80-02 버전 JS 캐시 응답 이상 %s' % (imm.get('js'),))
             if imm['jsCacheMutated'] or imm['jsCacheLen'] < 1000:
                 problems.append('H80-02 버전 JS/CSS 가 백그라운드에서 덮어써짐 %s' % (imm,))
             ctxo.close()
+
+            # ── E) H82-01: ?v=830 은 현재 버전(?v=83)과 구분해 캐시를 덮지 않고, text/html 이 아닌 HTML 응답도 캐시하지 않는다 ──
+            tmp_830 = Path(_tempfile.mkdtemp(prefix='wb_sw23830_'))
+            inner_830 = tmp_830 / 'f950'; inner_830.mkdir()
+            for item in base_dir.iterdir():
+                if item.name in ('tests', 'index.html'):
+                    continue
+                (inner_830 / item.name).symlink_to(item)
+            _shutil.copy(str(base_dir / 'index.html'), str(inner_830 / 'index.html'))
+            _Html830Handler.wrong_type = False
+            srv_830, port_830 = _serve(tmp_830, _Html830Handler)
+            ctxe = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='allow', timezone_id='Asia/Seoul')
+            pe = ctxe.new_page()
+            pe.goto('http://127.0.0.1:%d/f950/index.html' % port_830, wait_until='load', timeout=30000)
+            pe.evaluate("navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => true)")
+            pe.wait_for_timeout(2500)
+            try:
+                pe.reload(wait_until='load', timeout=30000)
+            except Exception:
+                pass
+            pe.wait_for_timeout(600)
+            if not pe.evaluate("!!navigator.serviceWorker.controller"):
+                problems.append('H82-01 SW 제어 상태 도달 실패(controller 없음)')
+            hp8 = inner_830 / 'index.html'
+            orig830 = hp8.read_text(encoding='utf-8')
+            mut830 = orig830.replace('?v=83', '?v=830')
+            hp8.write_text(mut830, encoding='utf-8')
+            e830 = pe.evaluate(r"""(async () => {
+              const cache = await caches.open('attesa-f950-v83');
+              try {
+                const r = await fetch('./index.html');
+                const tx = await r.text();
+                const c = await cache.match('./index.html').then(x => x ? x.text() : '');
+                return { status: r.status, len: tx.length, has830: tx.indexOf('?v=830') !== -1,
+                         cacheLen: c.length, cache830: c.indexOf('?v=830') !== -1 };
+              } catch (e) { return { err: String(e) }; }
+            })()""")
+            if not (e830.get('status') == 200 and e830.get('has830') and e830.get('len') == len(mut830)):
+                problems.append('H82-01 ?v=830 HTML 네트워크 응답 확인 실패 %s' % (e830,))
+            if e830.get('cache830') or e830.get('cacheLen') != len(orig830):
+                problems.append('H82-01 ?v=830 HTML 이 현재 버전 캐시를 덮어씀 %s (기대 캐시 길이 %d)' % (e830, len(orig830)))
+            mutct = orig830.replace('<head>', '<head><!--v83cttest-->', 1)
+            if mutct == orig830:
+                problems.append('H82-01 시험용 <head> 마커 삽입 실패')
+            hp8.write_text(mutct, encoding='utf-8')
+            _Html830Handler.wrong_type = True
+            etype = pe.evaluate(r"""(async () => {
+              const cache = await caches.open('attesa-f950-v83');
+              try {
+                const r = await fetch('./index.html');
+                const tx = await r.text();
+                const c = await cache.match('./index.html').then(x => x ? x.text() : '');
+                return { status: r.status, len: tx.length, respCt: tx.indexOf('v83cttest') !== -1,
+                         cacheCt: c.indexOf('v83cttest') !== -1, cacheLen: c.length };
+              } catch (e) { return { err: String(e) }; }
+            })()""")
+            _Html830Handler.wrong_type = False
+            if not (etype.get('status') == 200 and etype.get('respCt') and etype.get('len') == len(mutct)):
+                problems.append('H82-01 text/html 아닌 HTML 응답 확인 실패 %s' % (etype,))
+            if etype.get('cacheCt') or etype.get('cacheLen') != len(orig830):
+                problems.append('H82-01 text/html 아닌 응답이 캐시를 덮어씀 %s (기대 캐시 길이 %d)' % (etype, len(orig830)))
+            ctxe.close()
+
+            # ── F) M82-02: content-type 은 image/webp 지만 매직 바이트가 틀린 가짜 이미지 → install 거부 ──
+            tmp_mag = Path(_tempfile.mkdtemp(prefix='wb_sw23magic_'))
+            inner_mag = tmp_mag / 'f950'; inner_mag.mkdir()
+            for item in base_dir.iterdir():
+                if item.name in ('tests', 'sub-bezel.webp'):
+                    continue
+                (inner_mag / item.name).symlink_to(item)
+            (inner_mag / 'sub-bezel.webp').write_bytes(b'<!doctype html><html><body>not a webp despite image/webp header</body></html>')
+            srv_mag, port_mag = _serve(tmp_mag)   # _Quiet: .webp → image/webp (매직 바이트만 가짜)
+            ctxm = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='allow', timezone_id='Asia/Seoul')
+            pm = ctxm.new_page()
+            pm.goto('http://127.0.0.1:%d/f950/index.html' % port_mag, wait_until='load', timeout=30000)
+            pm.wait_for_timeout(500)
+            swmag = pm.evaluate(r"""(async () => {
+              let reg = 'ok';
+              try { await navigator.serviceWorker.register('./sw.js'); } catch (e) { reg = String(e); }
+              await new Promise(r => setTimeout(r, 2500));
+              const regs = await navigator.serviceWorker.getRegistrations();
+              const keys = await caches.keys();
+              return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
+            })()""")
+            if swmag['active'] or 'attesa-f950-v83' in swmag['keys']:
+                problems.append('M82-02 가짜 image/webp(매직 바이트 불일치)인데 SW 설치/캐시 잔존 %s' % (swmag,))
+            ctxm.close()
+
+            # ── G) H82-03 + M82-03 런타임: 직전 버전 캐시 1개만 보존(구버전 탭 오프라인 폴백) · 런타임 가짜 이미지는 캐시에 저장하지 않음 ──
+            srv_rt, port_rt = _serve(base_dir.parent, _RuntimeFakeImageHandler)
+            ctxg = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='allow', timezone_id='Asia/Seoul')
+            pg = ctxg.new_page()
+            pg.goto('http://127.0.0.1:%d/f950/index.html' % port_rt, wait_until='load', timeout=30000)
+            pg.evaluate(r"""(async () => {
+              for (const k of ['attesa-f950-v81', 'attesa-f950-v82']) {
+                const c = await caches.open(k);
+                await c.put('./js/core.js?v=' + k.slice(-2), new Response('/*old ' + k + '*/', { headers: { 'content-type': 'application/javascript' } }));
+              }
+              return await caches.keys();
+            })()""")
+            pg.evaluate("navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => true)")
+            pg.wait_for_timeout(2500)
+            try:
+                pg.reload(wait_until='load', timeout=30000)
+            except Exception:
+                pass
+            pg.wait_for_timeout(600)
+            if not pg.evaluate("!!navigator.serviceWorker.controller"):
+                problems.append('H82-03 SW 제어 상태 도달 실패(controller 없음)')
+            keysg = pg.evaluate("caches.keys()")
+            if 'attesa-f950-v83' not in keysg or 'attesa-f950-v82' not in keysg:
+                problems.append('H82-03 직전 버전 캐시(attesa-f950-v82) 보존 실패 %s' % (keysg,))
+            if 'attesa-f950-v81' in keysg:
+                problems.append('H82-03 더 오래된 캐시(attesa-f950-v81)가 정리되지 않음 %s' % (keysg,))
+            ctxg.set_offline(True)
+            offg = pg.evaluate(r"""(async () => {
+              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, old: tx.indexOf('/*old attesa-f950-v82*/') !== -1, len: tx.length }; } catch (e) { return { err: String(e) }; } };
+              return { js82: await t('./js/core.js?v=82'), js83: await t('./js/core.js?v=83'), js999: await t('./js/core.js?v=999') };
+            })()""")
+            if not (offg['js82'].get('status') == 200 and offg['js82'].get('old')):
+                problems.append('H82-03 오프라인 구버전(?v=82) 자산 폴백 실패 %s' % (offg.get('js82'),))
+            if not (offg['js83'].get('status') == 200 and offg['js83'].get('len', 0) > 1000):
+                problems.append('H82-03 오프라인 현재 버전(?v=83) 자산 실패 %s' % (offg.get('js83'),))
+            if 'err' not in offg['js999']:
+                problems.append('H82-03 오프라인 미존재 버전(?v=999)이 응답됨 %s' % (offg.get('js999'),))
+            ctxg.set_offline(False)
+            rtg = pg.evaluate(r"""(async () => {
+              const r = await fetch('./hero-watch.webp?rt=1');
+              const ab = await r.arrayBuffer();
+              await new Promise(x => setTimeout(x, 900));
+              const c = await caches.open('attesa-f950-v83');
+              const hit = await c.match('./hero-watch.webp?rt=1');
+              const valid = await c.match('./hero-watch.webp');
+              return { status: r.status, ct: r.headers.get('content-type') || '', bytes: ab.byteLength, fakeCached: !!hit, validCached: !!valid };
+            })()""")
+            if not (rtg.get('status') == 200 and rtg.get('ct').startswith('image/') and rtg.get('bytes', 0) > 100000):
+                problems.append('M82-03 런타임 가짜 이미지 응답이 정상 캐시본이 아님 %s' % (rtg,))
+            if rtg.get('fakeCached') or not rtg.get('validCached'):
+                problems.append('M82-03 런타임 가짜 image/webp 가 캐시에 저장됨 %s' % (rtg,))
+            ctxg.close()
             browser.close()
     except Exception as _e:
         problems.append('Gate23 런타임 예외: %s' % _e)
     finally:
-        for _s in (srv_main, srv_img, srv_imm):
+        for _s in (srv_main, srv_img, srv_imm, srv_830, srv_mag, srv_rt):
             try:
                 if _s is not None:
                     _s.shutdown()
             except Exception:
                 pass
-        for _d in (tmp_img, tmp_imm):
+        for _d in (tmp_img, tmp_imm, tmp_830, tmp_mag):
             if _d is not None:
                 try:
                     _shutil.rmtree(str(_d), ignore_errors=True)
@@ -2563,7 +2792,7 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v82" not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src:
+    if "attesa-f950-v83" not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src:
         v64c.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
@@ -2679,7 +2908,7 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src:
         v65.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
@@ -2846,7 +3075,7 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v66.append('캐시 v72/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
@@ -2883,7 +3112,7 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src:
         v67.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
@@ -3036,7 +3265,7 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v68.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
@@ -3133,7 +3362,7 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v69.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
@@ -3374,7 +3603,7 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v82' not in sw_txt or 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v83' not in sw_txt or 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v70.append('캐시 v72/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
@@ -3477,7 +3706,7 @@ def main():
         ('data-care-key="dw_water"', 'CARE dw_water'), ('data-care-key="dw_rinse"', 'CARE dw_rinse'), ('data-care-key="dw_battery"', 'CARE dw_battery'), ('data-care-key="dw_clean"', 'CARE dw_clean'),
         ('id="careMeta_dw_water"', 'careMeta dw_water'), ('id="careMeta_dw_battery"', 'careMeta dw_battery'),
         ('data-i18n="dwSpecTitle"', 'DW 스펙 카드'), ('data-i18n="dwSpecShockV"', '스펙 내충격'), ('data-i18n="dwSpecBatV"', '스펙 배터리'), ('data-i18n="dwSpecCalV"', '스펙 달력'),
-        ('<script src="./js/watches/dw5600.js?v=82"></script>', 'dw5600.js 스크립트 태그'),
+        ('<script src="./js/watches/dw5600.js?v=83"></script>', 'dw5600.js 스크립트 태그'),
         ('dw5600-body.webp', 'body 자산 참조'),
     ):
         if _need not in src:
@@ -3571,17 +3800,17 @@ def main():
 
     # 18-7) sw.js v73 프리캐시 · manifest v73 · 목표 LIVE 7종 자산
     for _need, _label in (
-        ("const CACHE_NAME = 'attesa-f950-v82';", 'CACHE_NAME v73'),
-        ("'./js/watches/dw5600.js?v=82'", '프리캐시 dw5600.js'),
+        ("const CACHE_NAME = 'attesa-f950-v83';", 'CACHE_NAME v73'),
+        ("'./js/watches/dw5600.js?v=83'", '프리캐시 dw5600.js'),
         ("'./dw5600-body.webp'", '프리캐시 dw5600-body.webp'),
         ("'./thumbs/dw5600.webp'", '프리캐시 thumbs/dw5600.webp'),
-        ("'./manifest.webmanifest?v=82'", '프리캐시 manifest v73'),
+        ("'./manifest.webmanifest?v=83'", '프리캐시 manifest v73'),
     ):
         if _need not in sw_txt:
             v73.append('sw.js 누락: %s' % _label)
-    if sw_txt.count("'./js/watches/dw5600.js?v=82'") < 2:
+    if sw_txt.count("'./js/watches/dw5600.js?v=83'") < 2:
         v73.append('sw.js REQUIRED_MODULES 에 dw5600.js 없음')
-    if 'manifest.webmanifest?v=82' not in src:
+    if 'manifest.webmanifest?v=83' not in src:
         v73.append('index.html manifest?v=73 아님')
 
     a.add(not v73,
@@ -3593,11 +3822,11 @@ def main():
     _html_path = path
     _html_txt = _html_path.read_text(encoding='utf-8')
     # 19-1) 버전 v74 · INFRA 1 필수 이미지 7종
-    if "const CACHE_NAME = 'attesa-f950-v82';" not in sw_txt:
-        v74.append('CACHE_NAME attesa-f950-v82 아님')
+    if "const CACHE_NAME = 'attesa-f950-v83';" not in sw_txt:
+        v74.append('CACHE_NAME attesa-f950-v83 아님')
     if '?v=74' in sw_txt or '?v=74' in _html_txt:
         v74.append('v74 자산 쿼리 잔존')
-    if _html_txt.count('?v=82') < 14 or 'manifest.webmanifest?v=82' not in _html_txt or 'js/watches/dw5600.js?v=82' not in _html_txt:
+    if _html_txt.count('?v=83') < 14 or 'manifest.webmanifest?v=83' not in _html_txt or 'js/watches/dw5600.js?v=83' not in _html_txt:
         v74.append('index.html ?v=74 갱신 누락')
     _ri = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rimgs = re.findall(r"'(\./[^']+)'", _ri.group(1)) if _ri else []
@@ -3666,12 +3895,12 @@ def main():
     v75 = []
     _h20 = path.read_text(encoding='utf-8')
     # 20-1) 버전 · 캐시 9종 필수 이미지
-    if "const CACHE_NAME = 'attesa-f950-v82';" not in sw_txt:
-        v75.append('CACHE_NAME attesa-f950-v82 아님')
+    if "const CACHE_NAME = 'attesa-f950-v83';" not in sw_txt:
+        v75.append('CACHE_NAME attesa-f950-v83 아님')
     if '?v=74' in sw_txt or '?v=74' in _h20:
         v75.append('v74 자산 쿼리 잔존')
-    if _h20.count('?v=82') < 14 or 'manifest.webmanifest?v=82' not in _h20 or 'js/watches/gmtpepsi.js?v=82' not in _h20 or 'js/watches/snowflake.js?v=82' not in _h20:
-        v75.append('index.html ?v=82 갱신/스크립트 태그 누락')
+    if _h20.count('?v=83') < 14 or 'manifest.webmanifest?v=83' not in _h20 or 'js/watches/gmtpepsi.js?v=83' not in _h20 or 'js/watches/snowflake.js?v=83' not in _h20:
+        v75.append('index.html ?v=83 갱신/스크립트 태그 누락')
     _ri20 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim20 = re.findall(r"'(\.[^']+)'", _ri20.group(1)) if _ri20 else []
     for _img in ('./hero-watch.webp', './spb143-body.webp', './sub-body.webp', './moon-body.webp', './ro-body.webp', './car-body.webp', './dw5600-body.webp', './pepsi-body.webp', './snow-body.webp'):
@@ -3681,12 +3910,12 @@ def main():
             v75.append('본체 이미지 파일 없음/손상: %s' % _img)
     if len(_rim20) < 9:
         v75.append('REQUIRED_IMAGES %d종 (기대 9종 이상)' % len(_rim20))
-    for _mod in ("./js/watches/gmtpepsi.js?v=82", "./js/watches/snowflake.js?v=82"):
+    for _mod in ("./js/watches/gmtpepsi.js?v=83", "./js/watches/snowflake.js?v=83"):
         if _mod not in sw_txt:
             v75.append('sw.js 프리캐시/필수 모듈 누락: %s' % _mod)
     _rm20 = re.search(r'const REQUIRED_MODULES = \[(.*?)\];', sw_txt, re.S)
     _rmtxt = _rm20.group(1) if _rm20 else ''
-    if './js/watches/gmtpepsi.js?v=82' not in _rmtxt or './js/watches/snowflake.js?v=82' not in _rmtxt:
+    if './js/watches/gmtpepsi.js?v=83' not in _rmtxt or './js/watches/snowflake.js?v=83' not in _rmtxt:
         v75.append('REQUIRED_MODULES 에 펩시·눈송이 모듈 없음')
 
     # 20-2) 신규 자산 존재 · 썸네일 규격/중복 금지
@@ -3891,12 +4120,12 @@ def main():
     v76 = []
     _h21 = path.read_text(encoding='utf-8')
     # 21-1) 버전 · 캐시 · 필수 모듈/이미지 12종
-    if "const CACHE_NAME = 'attesa-f950-v82';" not in sw_txt:
-        v76.append('CACHE_NAME attesa-f950-v82 아님')
-    if 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in _h21:
-        v76.append('manifest ?v=82 누락')
-    if _h21.count('?v=82') < 17:
-        v76.append('index.html ?v=82 개수 %d (기대 17 이상)' % _h21.count('?v=82'))
+    if "const CACHE_NAME = 'attesa-f950-v83';" not in sw_txt:
+        v76.append('CACHE_NAME attesa-f950-v83 아님')
+    if 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in _h21:
+        v76.append('manifest ?v=83 누락')
+    if _h21.count('?v=83') < 17:
+        v76.append('index.html ?v=83 개수 %d (기대 17 이상)' % _h21.count('?v=83'))
     _ri21 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim21 = re.findall(r"'(\.[^']+)'", _ri21.group(1)) if _ri21 else []
     if len(_rim21) != 94:
@@ -3908,7 +4137,7 @@ def main():
             v76.append('본체 이미지 없음/손상: %s' % _img)
     _rm21 = re.search(r'const REQUIRED_MODULES = \[(.*?)\];', sw_txt, re.S)
     _rmtxt21 = _rm21.group(1) if _rm21 else ''
-    for _mod in ('./js/watches/nautilus.js?v=82', './js/watches/tankmust.js?v=82', './js/watches/markxx.js?v=82'):
+    for _mod in ('./js/watches/nautilus.js?v=83', './js/watches/tankmust.js?v=83', './js/watches/markxx.js?v=83'):
         if _mod not in _rmtxt21:
             v76.append('REQUIRED_MODULES 누락: %s' % _mod)
         if sw_txt.count("'" + _mod + "'") < 2:
@@ -4036,7 +4265,7 @@ def main():
         ('data-i18n="nautSpecTitle"', '노틸러스 스펙'), ('data-i18n="tankSpecTitle"', '탱크 스펙'), ('data-i18n="markSpecTitle"', '마크 XX 스펙'),
         ('data-i18n="nautWarnTitle"', '노틸러스 주의'), ('data-i18n="tankWarnTitle"', '탱크 주의'), ('data-i18n="markWarnTitle"', '마크 XX 주의'),
         ('data-i18n="nautAdjNote"', '노틸러스 adj-note'), ('data-i18n="tankAdjNote"', '탱크 adj-note'), ('data-i18n="markAdjNote"', '마크 XX adj-note'),
-        ('js/watches/nautilus.js?v=82', '스크립트 nautilus'), ('js/watches/tankmust.js?v=82', '스크립트 tankmust'), ('js/watches/markxx.js?v=82', '스크립트 markxx'),
+        ('js/watches/nautilus.js?v=83', '스크립트 nautilus'), ('js/watches/tankmust.js?v=83', '스크립트 tankmust'), ('js/watches/markxx.js?v=83', '스크립트 markxx'),
     ):
         if _need not in _h21:
             v76.append('index.html 누락: %s' % _label)
@@ -4188,12 +4417,12 @@ def main():
     v77 = []
     _h22 = path.read_text(encoding='utf-8')
     # 22-1) 버전 · 캐시 v77
-    if "const CACHE_NAME = 'attesa-f950-v82';" not in sw_txt:
-        v77.append('CACHE_NAME attesa-f950-v82 아님')
-    if 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in _h22:
-        v77.append('manifest ?v=82 누락')
-    if _h22.count('?v=82') < 17:
-        v77.append('index.html ?v=82 개수 %d (기대 17 이상)' % _h22.count('?v=82'))
+    if "const CACHE_NAME = 'attesa-f950-v83';" not in sw_txt:
+        v77.append('CACHE_NAME attesa-f950-v83 아님')
+    if 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in _h22:
+        v77.append('manifest ?v=83 누락')
+    if _h22.count('?v=83') < 17:
+        v77.append('index.html ?v=83 개수 %d (기대 17 이상)' % _h22.count('?v=83'))
     # 22-2) H03/L04: REQUIRED_IMAGES 94종(12종 실동작 레이어 전체) + 실패 종류/URL 기록
     _ri22 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim22 = re.findall(r"'(\.[^']+)'", _ri22.group(1)) if _ri22 else []
@@ -4329,51 +4558,110 @@ def main():
           '22. v77: GPT v76 검수 18건(H01~H04·M01~M10·L01~L04) + catalog 스펙 10건 + MAN-01~15 + CI — DW 스플릿 상한·알람 구간 통과·시보 플래시·플래시 OFF·자동 반복 100회 오차 0·ALM D·타머 A 짧게/길게·60분+ 로그 / 펩시 24클릭 베젤 / 탱크 1단 해킹 / 노틸러스 칼리버 / 시연 세대 토큰 / SW 404 설치 실패·버전 불일치 캐시 / 설명 복사 허용+버튼 차단 · Playwright 런타임',
           '; '.join(v77))
 
-    # ── 23) v81: GPT v80 7건(M80-01~05·H80-01/02) + 서브마리너 베젤 재작업 ──
+    # ── 23) v81~v83: GPT v80 7건(M80-01~05·H80-01/02) + GPT v82 7건(H82-01~03·M82-01~04) ──
     v81 = []
     _h23 = path.read_text(encoding='utf-8')
-    if "const CACHE_NAME = 'attesa-f950-v82';" not in sw_txt:
-        v81.append('CACHE_NAME attesa-f950-v82 아님')
-    if "const SW_VERSION = '82';" not in sw_txt:
-        v81.append('SW_VERSION v82 상수 없음')
-    if 'manifest.webmanifest?v=82' not in sw_txt or 'manifest.webmanifest?v=82' not in _h23:
-        v81.append('manifest ?v=82 누락')
-    if _h23.count('?v=82') < 17:
-        v81.append('index.html ?v=82 개수 %d (기대 17 이상)' % _h23.count('?v=82'))
+    if "const CACHE_NAME = 'attesa-f950-v83';" not in sw_txt:
+        v81.append('CACHE_NAME attesa-f950-v83 아님')
+    if "const SW_VERSION = '83';" not in sw_txt:
+        v81.append('SW_VERSION v83 상수 없음')
+    if 'manifest.webmanifest?v=83' not in sw_txt or 'manifest.webmanifest?v=83' not in _h23:
+        v81.append('manifest ?v=83 누락')
+    if _h23.count('?v=83') < 17:
+        v81.append('index.html ?v=83 개수 %d (기대 17 이상)' % _h23.count('?v=83'))
     _dw23 = src[src.find('const DW = (function () {'):src.find('function dwCall(')]
     for _need, _lab in [
         ('stopAlarmSound({ restoreTimer: false })', 'M80-01 alarmTone 내부 정리 복원 분리'),
-        ('function finishTimerRestore()', 'M80-01 복원 공통 함수'),
+        ('function finishTimerRestore(force)', 'M82-01 복원 공통 함수 force 인자'),
         ('function stopAlarmSound(opts)', 'M80-01 stopAlarmSound 옵션'),
-        ('if (!(opts && opts.restoreTimer === false)) finishTimerRestore();', 'M80-01 실제 종료 시점만 복원'),
+        ('if (!(opts && opts.restoreTimer === false)) finishTimerRestore(!!(opts && opts.forceTimerRestore));', 'M80-01 실제 종료 시점만 복원'),
+        ('if (!force && st.tmrEndSoundAt > 0 && Date.now() < st.tmrEndSoundAt) return;', 'M82-01 시간 가드'),
         ('tmrEndSoundAt: 0', 'M80-03 독립 복원 상태'),
         ('st.tmrEndSoundAt = now + 10000;', 'M80-03 10초 복원 예약'),
-        ('tmrRestoreTimer = setTimeout(', 'M80-03 독립 복원 타이머'),
+        ('tmrRestoreTimer = setTimeout(() => { finishTimerRestore(true);', 'M82-01 10초 만료 force 복원'),
         ('(tonePrio[kind] || 0) <= (tonePrio[st.alarmKind] || 0)) return;', 'M80-02 같은 kind 중복 무시'),
+        ('if (st.alarmSounding) stopAlarmSound({ forceTimerRestore: true });', 'M82-01 버튼 중단 force 복원'),
+        ('if (!v) stopAlarmSound({ forceTimerRestore: true });', 'M82-01 소리 OFF force 복원'),
     ]:
         if _need not in _dw23:
-            v81.append('DW-5600 v82 누락: %s' % _lab)
-    if 'tmrRestore = true;' not in _dw23 or 'else if (!st.alarmSounding && st.tmrRestore)' not in _dw23:
-        v81.append('M80-01/03 타이머 복원 예약·소리 OFF 즉시 복원 배선 누락')
+            v81.append('DW-5600 v83 누락: %s' % _lab)
+    if 'tmrRestore = true;' not in _dw23 or 'else if (!st.alarmSounding && st.tmrRestore)' not in _dw23 or 'finishTimerRestore(true);' not in _dw23:
+        v81.append('M80-01/03·M82-01 타이머 복원 예약·소리 OFF 즉시 복원 배선 누락')
+    # v83 H82-01: HTML content-type text/html + ?v=830 구분 정확 정규식
+    if "new RegExp('[?&]v=' + SW_VERSION + '(?![0-9])').test(body)" not in sw_txt:
+        v81.append('H82-01 HTML 버전 정확한 정규식 판정 없음')
+    if "pageType.indexOf('text/html') !== -1" not in sw_txt:
+        v81.append('H82-01 HTML content-type text/html 확인 없음')
+    if "body.indexOf('?v=' + SW_VERSION)" in sw_txt:
+        v81.append('H82-01 구 indexOf 버전 판정 잔존')
+    if 'if (sameVersion) cache.put(' not in sw_txt:
+        v81.append('H80-01 HTML 버전 확인 후 캐시 갱신 없음')
+    # v83 H82-02·M82-02/M82-03: 공통 isValidAssetResponse(200~299·basic·매직바이트·JS/CSS MIME) 양쪽 적용
+    for _need, _lab in [
+        ('function isValidAssetResponse(res, path)', 'M82-02 공통 응답 검증 헬퍼'),
+        ("if (res.type !== 'basic') return false;", 'M82-02 basic 타입 검사'),
+        ('bytesAt(buf, [0x52, 0x49, 0x46, 0x46], 0) && bytesAt(buf, [0x57, 0x45, 0x42, 0x50], 8)', 'M82-02 webp RIFF....WEBP 매직바이트'),
+        ('bytesAt(buf, [0x89, 0x50, 0x4E, 0x47], 0)', 'M82-02 png 매직바이트'),
+        ('bytesAt(buf, [0xFF, 0xD8, 0xFF], 0)', 'M82-02 jpg 매직바이트'),
+        ("txt.toLowerCase().indexOf('<svg') !== -1", 'M82-02 svg <svg 텍스트 검사'),
+        ("/(javascript|ecmascript)/i.test(ct)", 'M82-03 JS content-type'),
+        ("/text\\/css/i.test(ct)", 'M82-03 CSS content-type'),
+        ('if (!/^image\\//i.test(ct)) return false;', 'M82-02 이미지 content-type 검사'),
+        ('if (!(await isValidAssetResponse(res, u)))', 'M82-02 install 검증 적용'),
+        ('if (good) cache.put(req, res.clone()).catch(() => {});', 'M82-03 런타임 검증 후 캐시'),
+    ]:
+        if _need not in sw_txt:
+            v81.append('sw.js v83 누락: %s' % _lab)
+    # v83 H82-03: activate 는 현재+직전 버전 캐시 1개만 유지, fetch 는 직전 캐시에서 같은 URL 만 폴백
+    if 'const ranked = mine.slice().sort((a, b) => verOf(b) - verOf(a));' not in sw_txt or 'for (let i = 0; i < ranked.length && keep.size < 2; i++)' not in sw_txt:
+        v81.append('H82-03 activate 직전 버전 캐시 1개 보존 없음')
+    if 'matchPrevVersionCache(req)' not in sw_txt or 'if (hit) return hit;' not in sw_txt:
+        v81.append('H82-03 직전 버전 캐시 폴백 없음')
+    if 'isVersionedCode' not in sw_txt or 'if (cached && isVersionedCode) return cached;' not in sw_txt:
+        v81.append('H80-02 버전 JS/CSS 불변 캐시 없음')
+    # v83 M82-04: snowflake.js 3국어 9R65 안내 — '초침이 움직이기 시작한 다음 약 30초' 취지
+    _sf23 = base_dir / 'js' / 'watches' / 'snowflake.js'
+    if not _sf23.exists():
+        v81.append('snowflake.js 없음')
+    else:
+        _sft = _sf23.read_text(encoding='utf-8')
+        for _need, _lab in [
+            ('초침이 움직이기 시작한 다음 약 30초', 'M82-04 ko 문구'),
+            ('감다가 초침이 움직이기 시작하면 그때부터 약 30초', 'M82-04 ko caps 문구'),
+            ('초침이 움직이기 시작한 뒤 약 30초', 'M82-04 ko adj 문구'),
+            ('초침이 움직이기 시작하고 약 30초 기다렸다가', 'M82-04 ko 점검 문구'),
+            ('after the seconds hand starts moving', 'M82-04 en 문구'),
+            ('once the seconds hand starts moving, wait about 30 seconds', 'M82-04 en feat 문구'),
+            ('秒針が動き始めてから約30秒', 'M82-04 ja 문구'),
+        ]:
+            if _need not in _sft:
+                v81.append('snowflake.js v83 누락: %s' % _lab)
+        for _bad, _lab in [
+            ('움직이기까지 약 30초', '구 ko "움직이기까지 약 30초"'),
+            ('기다리면 초침이 움직', '구 ko "기다리면 초침이 움직"'),
+            ('for the seconds hand to start', '구 en "for the seconds hand to start"'),
+            ('starts its seconds hand about 30 seconds after winding', '구 en "starts its seconds hand about 30 seconds after winding"'),
+            ('秒針が動き出すまで約30秒', '구 ja "秒針が動き出すまで約30秒"'),
+            ('約30秒で秒針が動き出', '구 ja "約30秒で秒針が動き出"'),
+            ('약 30초 대기', '구 ko "약 30초 대기"'),
+            ('약 30초 기다리기', '구 ko "약 30초 기다리기"'),
+            ('巻いてから秒針が動き出すまで', '구 ja "巻いてから…動き出すまで"'),
+        ]:
+            if _bad in _sft:
+                v81.append('snowflake.js 구 문구 잔존: %s' % _lab)
     _bh23i = src.find('function bindHotspot(')
     _core23 = src[_bh23i:_bh23i + 2600]
     for _need, _lab in [('activePointerId', 'M80-04 포인터 추적'), ('if (activePointerId !== null) return;', 'M80-04 두 번째 pointerdown 무시'),
                         ('e.pointerId !== activePointerId', 'M80-04 pointerId 검사')]:
         if _need not in _core23:
-            v81.append('core.js v82 누락: %s' % _lab)
-    if "res.headers.get('content-type')" not in sw_txt or '/^image\\//i.test(ct)' not in sw_txt or "kind: 'image' }" not in sw_txt:
-        v81.append('M80-05 install 이미지 content-type 검사 없음')
-    if "body.indexOf('?v=' + SW_VERSION) !== -1" not in sw_txt or 'if (sameVersion) cache.put(' not in sw_txt:
-        v81.append('H80-01 HTML 버전 확인 후 캐시 갱신 없음')
-    if 'isVersionedCode' not in sw_txt or 'if (cached && isVersionedCode) return cached;' not in sw_txt:
-        v81.append('H80-02 버전 JS/CSS 불변 캐시 없음')
+            v81.append('core.js v83 누락: %s' % _lab)
     _bz23 = base_dir / 'sub-bezel.webp'
     if not _bz23.exists() or _bz23.stat().st_size < 20000:
         v81.append('sub-bezel.webp 없음/손상')
     v81.extend(run_gate23_runtime(base_dir))
 
     a.add(not v81,
-          '23. v81: GPT v80 7건(M80-01~05·H80-01/02) + Submariner 베젤 — DW 타이머 0초 알림 중 00:00 유지·실제 종료 시점만 복원·같은 알림 중복 무시·상위 알람 중 10초 독립 복원 / 핫스팟 멀티터치 pointerId / SW 이미지 text/html 설치 거부·HTML 버전 확인 저장·버전 JS/CSS 불변 캐시 · Playwright 런타임',
+          '23. v81~v83: GPT v80 7건(M80-01~05·H80-01/02) + GPT v82 7건(H82-01~03·M82-01~04) — DW 타이머 0초 알림 중 00:00 유지·실제 종료·같은 kind 무시·10초 독립 복원·상위 알람 자연 종료 시 조기 복원 차단(M82-01) / 핫스팟 멀티터치 pointerId / SW 설치 거부·HTML 버전 정확 판정(?v=830·text/html)(H82-01)·isValidAssetResponse 매직바이트(H82-02·M82-02·M82-03)·직전 캐시 1개 보존+오프라인 폴백(H82-03)·버전 JS/CSS 불변 캐시 / 9R65 3국어 문구(M82-04) · Playwright 런타임',
           '; '.join(v81))
 
     # ── 결과 요약 + non-zero exit
