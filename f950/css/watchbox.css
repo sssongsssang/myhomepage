@@ -1469,6 +1469,14 @@
       left: 10px;
       top: 16%;
       width: 92px;
+      /* v85: 단계 설명이 길어져도 아래 야광·소리 알약(.view-pills, 하단 10px·높이 30px) 위로 절대 침범하지 않게
+         하단 경계를 고정한다 — 16% top + 48px(알약 40 + 여백 8) 예약. 넘치면 패널 안에서만 스크롤(스크롤바 숨김) */
+      max-height: calc(100% - 16% - 48px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       z-index: 5;
       pointer-events: none;
       text-align: left;
@@ -1476,6 +1484,7 @@
       transition: opacity 0.2s ease;
       color: #aab3be;
     }
+    .left-note::-webkit-scrollbar { display: none; }
     body.view-guide .left-note { opacity: 0.62; }
     .hero-section.is-zoomed .left-note { opacity: 0 !important; }
     .hero-section.is-zoomed .hw-tag { opacity: 0; }
@@ -1549,6 +1558,11 @@
     #subStage > img.sub-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
     .sub-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .sub-svg .sub-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    /* v85: 바늘 적층감용 가벼운 마이크로 섀도우 — 낮 화면의 시·분·초침 사진에만(베젤·사이클롭스 제외) */
+    body.watch-sub .hero-section:not(.lume) #subHourHand .sub-photo,
+    body.watch-sub .hero-section:not(.lume) #subMinHand .sub-photo,
+    body.watch-sub .hero-section:not(.lume) #subSecHand .sub-photo,
+    body.watch-sub .hero-section:not(.lume) #subHub { filter: drop-shadow(0 0.7px 0.8px rgba(0, 0, 0, 0.45)) drop-shadow(0 1.4px 1.8px rgba(0, 0, 0, 0.38)); }
     .sub-svg .sub-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
     /* v68 #18: Submariner 도 동일 — 사각 사진 입력 OFF, 실물 베젤 눈금 둘레 원형 링(#subBezelRing, 알파 실측 r 255~334)만 회전 입력 */
     #subBezelG { pointer-events: none; touch-action: none; }
@@ -1557,7 +1571,7 @@
     #subBezelRing:active { cursor: grabbing; }
     #subDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #161616; }
     body.watch-sub .hero-section.lume #subStage > img.sub-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
-    body.watch-sub .hero-section.lume .sub-svg .sub-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-sub .hero-section.lume .sub-svg .sub-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35) drop-shadow(0 0.8px 1px rgba(0, 0, 0, 0.5)); }
     body.watch-sub .hero-section.lume #subStage > img.sub-lume-dial {
       opacity: 1 !important;
       filter: drop-shadow(0 0 3px #6fd8ff) drop-shadow(0 0 9px #2b9fe6) !important;

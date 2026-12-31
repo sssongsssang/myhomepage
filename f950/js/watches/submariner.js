@@ -61,7 +61,7 @@
             '3단계: 날짜를 맞춘 뒤 1단으로 돌려 넣고, 가볍게 누르며 시계 방향으로 잠급니다.'
           ],
           subWind: [
-            '1단계: 용두 나사를 반시계 방향으로 완전히 풀어 1단 상태로 둡니다. 이때 용두를 시계 방향으로 돌리면 태엽이 감기고, 반시계 방향으로는 감기지 않습니다. 처음 착용하거나 멈춘 시계는 최소 25바퀴 이상 감아야 충분히 감립니다. 끝까지 감으면 파워리저브는 약 70시간이고, 감은 뒤 용두를 0단까지 잠그면 300m 방수가 유지됩니다.'
+            '용두를 반시계로 완전히 풀어 1단으로 둡니다. 시계 방향으로 돌리면 태엽이 감기고(반시계는 무효), 최소 25바퀴 감으세요. 파워리저브는 약 70시간이며, 감은 뒤 용두를 0단까지 잠그면 300m 방수가 유지됩니다.'
           ],
           subInitOrder: [
             '1단계: 감기 — 먼저 1단에서 수동으로 태엽을 감습니다(시계 방향, 최소 25바퀴).',
@@ -130,7 +130,7 @@
             'Step 3: Push the crown back to position 1, apply light pressure and screw it down clockwise.'
           ],
           subWind: [
-            'Step 1: Unscrew the crown fully counter-clockwise to position 1. Turning the crown clockwise here winds the mainspring; counter-clockwise does not wind it. A new or stopped watch needs at least 25 turns. Fully wound, the power reserve is about 70 hours — screw the crown back to position 0 to keep 300 m water resistance.'
+            'Step 1: Unscrew the crown fully counter-clockwise to position 1. Turn clockwise to wind (the other way doesn\'t wind), min. 25 turns. About 70 h power reserve — screw to position 0 to keep 300 m water resistance.'
           ],
           subInitOrder: [
             'Step 1: Wind — at position 1, wind the mainspring by hand (clockwise, at least 25 turns).',
@@ -199,7 +199,7 @@
             'ステップ3：日付を合わせたらリューズを1段に戻し、軽く押しながら時計回りに締めます。'
           ],
           subWind: [
-            'ステップ1：リューズのねじを反時計回りに完全に緩めて1段の状態にします。ここで時計回りに回すとぜんまいが巻かれ、反時計回りでは巻かれません。初めて装着するときや止まった時計は最低25回転以上巻いてください。満巻きでパワーリザーブは約70時間、巻いた後はリューズを0段まで締めると300m防水が保たれます。'
+            'ステップ1：リューズを反時計回りに完全に緩めて1段にします。時計回りに回すとぜんまいが巻かれ（反時計回りは無効）、最低25回転。パワーリザーブは約70時間、巻いた後はリューズを0段まで締めると300m防水が保たれます。'
           ],
           subInitOrder: [
             'ステップ1：巻き上げ — まず1段で手巻きでゼンマイを巻きます（時計回り、最低25回転）。',
