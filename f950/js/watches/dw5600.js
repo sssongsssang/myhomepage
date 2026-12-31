@@ -458,7 +458,7 @@
         stwRunning: false, stwStartAt: 0, stwAccMs: 0, stwSplit: false, stwSplitMs: 0, stwMax: false,
         lume: false, sound: true, hot: null,
         alarmFiredKey: '', sigFiredKey: '', lastToneCheckMs: null,
-        alarmSounding: false, alarmStopAt: 0, alarmKind: ''
+        alarmSounding: false, alarmStopAt: 0, alarmKind: '', tmrRestore: false
       };
       let els = {}, raf = 0, lcdBuilt = false;
       let demoT = null, demoDoneT = null, demoGen = 0, demoId = null, demoSteps = [], demoIdx = -1, demoPaused = false;
@@ -759,11 +759,16 @@
         if (st.tmrRunning && st.tmrEndAt - now <= 0) {
           const endedAt = st.tmrEndAt;
           st.tmrRunning = false; st.tmrLeftMs = 0; st.tmrZero = true;
+          if (!st.tmrAuto) st.tmrRestore = true;   /* v80 M78-02: 자동 반복 OFF — 알림이 끝나면 초기 설정값 자동 복원 예약 */
           alarmTone('timer'); flashLcd(2000);
           if (st.tmrAuto && st.tmrInitMs > 0) {
             let next = endedAt + st.tmrInitMs, cycles = 0;
             while (next <= now && cycles < 100000) { next += st.tmrInitMs; cycles += 1; }
             st.tmrEndAt = next; st.tmrLeftMs = Math.max(0, next - now); st.tmrRunning = true; st.tmrZero = false;
+          } else if (!st.alarmSounding && st.tmrRestore) {
+            /* v80 M78-02: 소리 OFF 등으로 알림이 시작되지 않았으면 이 시점에 바로 초기 설정값으로 복원 */
+            if (st.tmrInitMs > 0) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
+            st.tmrRestore = false;
           }
         }
         /* v74 M07 · v77 H01: 스톱워치는 LCD에 표시 중인 스플릿 값이 아니라 실제 경과 시간으로 23:59:59 상한 판정 */
@@ -810,9 +815,17 @@
           alarmNodes.forEach((n) => { try { n.o.stop(0); } catch (e) {} try { n.o.disconnect(); n.g.disconnect(); } catch (e) {} });
           alarmNodes = [];
         }
+        /* v80 M78-02: 카시오 3229 — 자동 반복 OFF 타이머가 0에 도달한 뒤 알림이 끝나면(10초 경과 또는 아무 버튼) 초기 설정값으로 자동 복원 */
+        if (st.tmrRestore) {
+          if (st.tmrZero && !st.tmrRunning && !st.tmrAuto && st.tmrInitMs > 0) { st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; }
+          st.tmrRestore = false;
+        }
       }
       function alarmTone(kind) {
         if (soundOn === false) return;
+        /* v80 H78-03: 알람·타이머·시보가 겹칠 때 우선순위(알람 > 타이머 > 시보) — 상위 알림이 울리는 중이면 하위 알림은 끊지 않고 양보한다 */
+        const tonePrio = { sig: 1, timer: 2, alarm: 3 };
+        if (st.alarmSounding && (tonePrio[kind] || 0) < (tonePrio[st.alarmKind] || 0)) return;
         stopAlarmSound();
         /* v77 MAN-07: 공식 3229 매뉴얼 — 알람은 최대 20초, 타이머 경보는 최대 10초, 아무 버튼이나 누르면 중단 */
         const maxMs = kind === 'timer' ? 10000 : (kind === 'sig' ? 2000 : 20000);
@@ -820,16 +833,19 @@
         if (kind === 'sig') { bursts.push([0, 3200, 0.06, 0.05], [0.12, 3200, 0.06, 0.05]); }
         else { for (let i = 0; i < 6; i++) { bursts.push([i * 0.24, 2400, 0.12, 0.06], [i * 0.24 + 0.12, 3600, 0.1, 0.05]); } }
         const cycleMs = kind === 'sig' ? 300 : 1440;
-        st.alarmSounding = true; st.alarmKind = kind; st.alarmStopAt = Date.now() + maxMs;
+        const startAt = Date.now();   /* v80 M78-01: 최초 알람 시작 시각 — 모든 반복음을 이 시각 기준 절대 오프셋으로 예약 */
+        st.alarmSounding = true; st.alarmKind = kind; st.alarmStopAt = startAt + maxMs;
         let cycle = 0;
         const runCycle = () => {
           if (!st.alarmSounding) return;
-          if (Date.now() >= st.alarmStopAt) { stopAlarmSound(); return; }
+          const elapsed = Date.now() - startAt;
+          if (elapsed >= maxMs) { stopAlarmSound(); return; }
           const base = cycle * cycleMs;
           bursts.forEach(([at, f, d, g]) => {
-            const dt = base + at * 1000;
-            if (dt >= maxMs) return;
-            if (dt === 0) { toneBurst(f, 0, d, g, true); return; }
+            const offAt = base + at * 1000;
+            if (offAt >= maxMs) return;
+            const dt = offAt - elapsed;   /* v80 M78-01: 지연 누적 예약 수정 — 시작 시각 기준 남은 시간만 예약 */
+            if (dt <= 0) { if (dt > -40) toneBurst(f, 0, d, g, true); return; }
             const tid = setTimeout(() => {
               alarmTimers = alarmTimers.filter((id) => id !== tid);
               if (soundOn === false || !st.alarmSounding) return;
@@ -839,8 +855,9 @@
             alarmTimers.push(tid);
           });
           cycle += 1;
-          if (cycle * cycleMs < maxMs) {
-            alarmCycleTimer = setTimeout(runCycle, cycleMs);
+          const nextAt = cycle * cycleMs;
+          if (nextAt < maxMs) {
+            alarmCycleTimer = setTimeout(runCycle, Math.max(0, nextAt - (Date.now() - startAt)));
             alarmTimers.push(alarmCycleTimer);
           }
         };
@@ -1054,7 +1071,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.is24 = false; st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         clearTimeout(elTimer); clearTimeout(flashTimer);
@@ -1100,7 +1117,9 @@
           const el = q('dwHot' + k); if (!el || el.dataset.bound === '1') return;
           el.dataset.bound = '1';
           const fn = hotKey(k);
-          bindHotspot(el, () => fn(false), () => fn(true));
+          /* v80 M78-04: 설정 중 B를 길게 누르면 0.6초 뒤부터 140ms 간격으로 계속 증가 — 공식 3229 'Holding down B changes the number at high speed' */
+          const rep = k === 'B' ? () => { if (st.active && st.setting !== null) { press('B', { silent: true }); if (manualMode) manualRender(); } } : null;
+          bindHotspot(el, () => fn(false), () => fn(true), null, rep);
         });
       }
 
@@ -1300,7 +1319,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         { const stg = q('dwStage'); if (stg) stg.classList.remove('el-flash'); }
@@ -1317,7 +1336,7 @@
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
         st.almH = 7; st.almM = 30; st.almMonth = 0; st.almDay = 0;
-        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false;
+        st.tmrH = 0; st.tmrM = 1; st.tmrS = 0; st.tmrAuto = false; st.tmrInitMs = 60000; st.tmrLeftMs = 60000; st.tmrRunning = false; st.tmrEndAt = 0; st.tmrZero = false; st.tmrRestore = false;
         st.stwRunning = false; st.stwStartAt = 0; st.stwAccMs = 0; st.stwSplit = false; st.stwSplitMs = 0; st.stwMax = false;
         st.alarmFiredKey = ''; st.sigFiredKey = ''; st.lastToneCheckMs = null;
         setLumeVisual(false);
@@ -1369,7 +1388,7 @@
         st.active = true;
         st.mode = 'TIME'; st.setting = null; st.set = null; st.is24 = false; st.clockOffsetMs = 0;
         st.flashOn = false; st.almOn = false; st.sigOn = false;
-        st.tmrRunning = false; st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false;
+        st.tmrRunning = false; st.tmrLeftMs = st.tmrInitMs; st.tmrZero = false; st.tmrRestore = false;
         st.stwRunning = false; st.stwAccMs = 0; st.stwSplit = false;
         initHotspotBind();
         startLoop();

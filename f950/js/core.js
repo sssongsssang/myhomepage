@@ -576,9 +576,10 @@
     }, { passive: false });
 
     /* 직접 시계 위 B(2시) / 용두(3시) / A(4시) — 짧게/길게 구분 */
-    function bindHotspot(el, onShort, onLong, hw) {
+    function bindHotspot(el, onShort, onLong, hw, onRepeat) {
       if (!el) return;
-      let timer = null, longFired = false, pressed = false;
+      let timer = null, longFired = false, pressed = false, repTimer = null;
+      const stopRepeat = () => { if (repTimer) { clearInterval(repTimer); repTimer = null; } };
       const down = (e) => {
         e.preventDefault();
         pressed = true;
@@ -586,7 +587,11 @@
         el.classList.add('lit');
         if (hw) pressHardware(hw); /* v41: 시계 위 핫스팟·시트 버튼 어느 쪽을 눌러도 같은 버튼이 함께 울린다 */
         syncHwTagLit(); /* v56: 누른 핫스팟의 알약 라벨도 함께 점등 */
-        timer = setTimeout(() => { longFired = true; onLong(); }, 600);
+        timer = setTimeout(() => {
+          longFired = true; onLong();
+          /* v80 M78-04: 길게 누르는 동안 반복 동작(카시오 3229 'B를 누르고 있으면 숫자가 빠르게 증가') — onRepeat가 있는 버튼만 */
+          if (typeof onRepeat === 'function') { stopRepeat(); repTimer = setInterval(() => { if (pressed) onRepeat(); }, 140); }
+        }, 600);
       };
       const up = () => {
         if (!pressed) return;
@@ -594,7 +599,7 @@
         el.classList.remove('lit');
         if (hw) pressHardware(null);
         syncHwTagLit();
-        clearTimeout(timer);
+        clearTimeout(timer); stopRepeat();
         if (!longFired) onShort();
       };
       const cancel = () => {
@@ -602,7 +607,7 @@
         el.classList.remove('lit');
         if (hw) pressHardware(null);
         syncHwTagLit();
-        clearTimeout(timer);
+        clearTimeout(timer); stopRepeat();
       };
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);

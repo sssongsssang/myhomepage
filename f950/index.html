@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=79">
+  <link rel="manifest" href="manifest.webmanifest?v=80">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=79">
+  <link rel="stylesheet" href="./css/watchbox.css?v=80">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -183,68 +183,77 @@
               <circle id="hwGlowA" class="hw-glow" cx="940" cy="940" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
             </g>
 
-            <!-- 9시 서브다이얼 (296,690): 실물 비례(길이 ~74)의 가는 실버 펜슬 바늘 -->
-            <circle cx="296" cy="690" r="7.5" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
+            <!-- v80: 실사(CC4000-59E) 비례의 각진 바톤 시침·분침 — 평평하게 깎인 뭉툭한 팁 + 중앙 직사각 야광 띠 + 두툼한 은색 카운터웨이트 -->
+            <!-- 9시 서브다이얼 (296,690): 도톰한 입체 실버 바늘 + 둥근 실버 피벗 캡 -->
+            <circle cx="296" cy="690" r="9.6" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
             <g id="sub9Hand" class="hand-fast" transform="rotate(-30 296 690)" filter="url(#subHandShadow)">
-              <path d="M296 616 L298.7 634 L299.0 690 L298.0 696 L294.0 696 L293.0 690 L293.3 634 Z"
-                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M296 622 L296 688" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
-              <circle cx="296" cy="690" r="5.2" fill="#e8edf3" stroke="#11141a" stroke-width="1.1"/>
+              <path d="M296 612 L301.0 630 L301.4 692 L299.4 701 L292.6 701 L290.6 692 L291.0 630 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M296 617 L298.5 631 L298.7 690 L296 690 Z" fill="#ffffff" opacity="0.42"/>
+              <path d="M296 612 L301.0 630 L301.4 692" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+              <circle cx="296" cy="690" r="7.0" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+              <circle cx="296" cy="690" r="2.3" fill="#2a3038" opacity="0.85"/>
             </g>
 
-            <!-- 6시 서브다이얼 (485,876): 실물 비례(시 ~65·분 ~94)의 가는 실버 바늘 -->
+            <!-- 6시 서브다이얼 (485,876): 도톰한 입체 실버 시·분 바늘 + 둥근 실버 피벗 캡 -->
             <circle cx="485" cy="876" r="20" fill="url(#subHub)" stroke="#12151a" stroke-width="1.6" opacity="0.95"/>
-            <circle cx="485" cy="876" r="7" fill="#2b313a" opacity="0.55"/>
+            <circle cx="485" cy="876" r="7" fill="#2b313a" opacity="0.5"/>
             <g id="sub6HourHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
-              <path d="M485 811 L488.4 831 L488.6 882 L487.0 892 L483.0 892 L481.4 882 L481.6 831 Z"
-                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M485 809 L490.4 829 L490.8 878 L488.6 890 L481.4 890 L479.2 878 L479.6 829 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M485 814 L487.6 830 L487.8 877 L485 877 Z" fill="#ffffff" opacity="0.42"/>
+              <path d="M485 809 L490.4 829 L490.8 878" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
             </g>
             <g id="sub6MinHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
-              <path d="M485 782 L488.6 806 L488.8 886 L487.0 894 L483.0 894 L481.2 886 L481.4 806 Z"
-                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M485 780 L490.2 804 L490.6 879 L488.8 893 L481.2 893 L479.4 879 L479.8 804 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M485 785 L487.4 805 L487.6 878 L485 878 Z" fill="#ffffff" opacity="0.42"/>
+              <path d="M485 780 L490.2 804 L490.6 879" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
             </g>
-            <circle cx="485" cy="876" r="6.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+            <circle cx="485" cy="876" r="7.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+            <circle cx="485" cy="876" r="2.4" fill="#2a3038" opacity="0.85"/>
 
-            <!-- 3시 서브다이얼 (676,683): 실버 화이트 모드 바늘 (실물 길이 ~72·가는 펜슬형) -->
-            <circle cx="676" cy="683" r="8" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.92"/>
+            <!-- 3시 서브다이얼 (676,683): 도톰한 입체 실버 바늘 + 둥근 실버 피벗 캡 -->
+            <circle cx="676" cy="683" r="9.6" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
             <g id="sub3Hand" class="hand-fast" transform="rotate(0 676 683)" filter="url(#subHandShadow)">
-              <path d="M676 611 L679.1 632 L679.1 688 L677.8 694 L674.2 694 L672.9 688 L672.9 632 Z"
-                    fill="#e6ebf1" stroke="#11141a" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M676 620 L677.4 638 L677.4 684 L674.6 684 L674.6 638 Z" fill="#ffffff" opacity="0.55"/>
-              <circle cx="676" cy="683" r="5.4" fill="#f2f5f9" stroke="#11141a" stroke-width="1.1"/>
+              <path d="M676 609 L681.4 630 L681.4 684 L679.6 695 L672.4 695 L670.6 684 L670.6 630 Z"
+                    fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M676 614 L678.6 631 L678.6 683 L676 683 Z" fill="#ffffff" opacity="0.42"/>
+              <path d="M676 609 L681.4 630 L681.4 684" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+              <circle cx="676" cy="683" r="7.0" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+              <circle cx="676" cy="683" r="2.3" fill="#2a3038" opacity="0.85"/>
             </g>
 
-            <!-- 메인 시침 (485,678): v25 실물 비례(길이 ~212·폭 ~40)의 각진 실버 메탈릭 베벨 — 밝은 면 + 어두운 면 -->
+            <!-- 메인 시침 (485,678): 각진 바톤(길이 ~212·폭 ~30) — 뭉툭하게 깎인 팁 · 중앙 직사각 야광 띠 · 두툼한 카운터웨이트 -->
             <g id="mainHourHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 466 L498 496 L505 548 L503 606 L500 652 L500 698 L470 698 L470 652 L467 606 L465 548 L472 496 Z"
-                    fill="url(#handEdge)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M485 474 L496.6 498 L503.2 548 L501.4 606 L498.8 652 L498.8 680 L485 680 Z"
-                    fill="url(#lumeGrad)"/>
-              <path d="M485 474 L473.4 498 L466.8 548 L468.6 606 L471.2 652 L471.2 680 L485 680 Z"
-                    fill="url(#handShade)"/>
-              <path d="M485 476 L485 676" stroke="#ffffff" stroke-width="1" opacity="0.55"/>
-              <path d="M485 466 L498 496 L505 548" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+              <path d="M478 464 L492 464 L500 478 L500 660 L506 668 L506 742 L500 752 L470 752 L464 742 L464 668 L470 660 L470 478 Z"
+                    fill="url(#handBright)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M485 470 L491.6 482 L491.6 660 L478.4 660 L478.4 482 Z"
+                    fill="url(#lumeGrad)" stroke="#8b95a1" stroke-width="0.9" stroke-linejoin="round"/>
+              <path d="M491.6 482 L500 478 L500 660 L506 668 L506 742 L500 752 L491.6 752 Z"
+                    fill="url(#handShade)" opacity="0.9"/>
+              <path d="M485 470 L485 660" stroke="#ffffff" stroke-width="1" opacity="0.55"/>
+              <path d="M478 464 L492 464" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
             </g>
 
-            <!-- 메인 분침 (485,678): v25 실물 비례(길이 ~326·폭 ~38)의 롱 펜슬 실버 메탈릭 베벨 -->
+            <!-- 메인 분침 (485,678): 각진 바톤(길이 ~326·폭 ~30) — 같은 디자인, 더 긴 블레이드 -->
             <g id="mainMinHand" class="hand-anim" transform="rotate(0 485 678)" filter="url(#handShadow)">
-              <path d="M485 352 L497 380 L504 434 L503 520 L501 600 L500 660 L500 698 L470 698 L470 660 L469 600 L467 520 L466 434 L473 380 Z"
-                    fill="url(#handEdge)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M485 362 L495.6 384 L502.2 434 L501.4 520 L499.4 600 L498.4 660 L498.4 682 L485 682 Z"
-                    fill="url(#lumeGrad)"/>
-              <path d="M485 362 L474.4 384 L467.8 434 L468.6 520 L470.6 600 L471.6 660 L471.6 682 L485 682 Z"
-                    fill="url(#handShade)"/>
-              <path d="M485 364 L485 678" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
-              <path d="M485 352 L497 380 L504 434" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+              <path d="M478.5 350 L491.5 350 L500 366 L500 660 L506 668 L506 742 L500 752 L470 752 L464 742 L464 668 L470 660 L470 366 Z"
+                    fill="url(#handBright)" stroke="#06080b" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M485 356 L491.4 368 L491.4 660 L478.6 660 L478.6 368 Z"
+                    fill="url(#lumeGrad)" stroke="#8b95a1" stroke-width="0.9" stroke-linejoin="round"/>
+              <path d="M491.4 368 L500 366 L500 660 L506 668 L506 742 L500 752 L491.4 752 Z"
+                    fill="url(#handShade)" opacity="0.9"/>
+              <path d="M485 356 L485 660" stroke="#ffffff" stroke-width="1" opacity="0.55"/>
+              <path d="M478.5 350 L491.5 350" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
             </g>
 
-            <!-- 메인 초침 (485,678): 가늘고 정교한 실버·화이트 니들 -->
-            <!-- v27: 초침 길이를 분침(끝 y=352)보다 살짝 긴 y=332까지로 축소 · 카운터웨이트 균형 -->
+            <!-- 메인 초침 (485,678): 얇은 은색 막대 + 긴 직선 꼬리 + 작은 카이트 카운터웨이트 -->
             <g id="mainSecHand" class="hand-tick" transform="rotate(0 485 678)" filter="url(#subHandShadow)">
-              <line x1="485" y1="708" x2="485" y2="352" stroke="#0a0d12" stroke-width="4.4" stroke-linecap="round" opacity="0.85"/>
-              <line x1="485" y1="706" x2="485" y2="356" stroke="#eef2f7" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M485 332 L488.4 356 L485 362 L481.6 356 Z" fill="#f8fafc" stroke="#0b0e13" stroke-width="0.6" stroke-linejoin="round"/>
-              <rect x="483" y="688" width="4" height="16" rx="2" fill="#dfe5ec" stroke="#0b0e13" stroke-width="0.5"/>
+              <line x1="485" y1="746" x2="485" y2="334" stroke="#0a0d12" stroke-width="3.6" stroke-linecap="round" opacity="0.8"/>
+              <line x1="485" y1="744" x2="485" y2="336" stroke="#eef2f7" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M485 326 L488.2 342 L485 347 L481.8 342 Z" fill="#f8fafc" stroke="#0b0e13" stroke-width="0.5" stroke-linejoin="round"/>
+              <path d="M485 686 L488.4 698 L485 726 L481.6 698 Z" fill="#dfe5ec" stroke="#0b0e13" stroke-width="0.5"/>
             </g>
 
             <!-- 센터 캡 (v25: 실버 광택 허브) -->
@@ -2200,20 +2209,20 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=79"></script>
-  <script src="./js/catalog.js?v=79"></script>
-  <script src="./js/watches/f950.js?v=79"></script>
-  <script src="./js/watches/spb143.js?v=79"></script>
-  <script src="./js/watches/submariner.js?v=79"></script>
-  <script src="./js/watches/moonwatch.js?v=79"></script>
-  <script src="./js/watches/royaloak.js?v=79"></script>
-  <script src="./js/watches/carrera.js?v=79"></script>
-  <script src="./js/watches/dw5600.js?v=79"></script>
-  <script src="./js/watches/gmtpepsi.js?v=79"></script>
-  <script src="./js/watches/snowflake.js?v=79"></script>
-  <script src="./js/watches/nautilus.js?v=79"></script>
-  <script src="./js/watches/tankmust.js?v=79"></script>
-  <script src="./js/watches/markxx.js?v=79"></script>
-  <script src="./js/app.js?v=79"></script>
+  <script src="./js/core.js?v=80"></script>
+  <script src="./js/catalog.js?v=80"></script>
+  <script src="./js/watches/f950.js?v=80"></script>
+  <script src="./js/watches/spb143.js?v=80"></script>
+  <script src="./js/watches/submariner.js?v=80"></script>
+  <script src="./js/watches/moonwatch.js?v=80"></script>
+  <script src="./js/watches/royaloak.js?v=80"></script>
+  <script src="./js/watches/carrera.js?v=80"></script>
+  <script src="./js/watches/dw5600.js?v=80"></script>
+  <script src="./js/watches/gmtpepsi.js?v=80"></script>
+  <script src="./js/watches/snowflake.js?v=80"></script>
+  <script src="./js/watches/nautilus.js?v=80"></script>
+  <script src="./js/watches/tankmust.js?v=80"></script>
+  <script src="./js/watches/markxx.js?v=80"></script>
+  <script src="./js/app.js?v=80"></script>
 </body>
 </html>
