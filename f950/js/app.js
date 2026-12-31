@@ -354,6 +354,7 @@
       title.textContent = tProName(id, name) + ' — ' + t('proLockTitle');
       text.textContent = t('proLockText');
       btn.textContent = t('close');
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function startProPreview(id) {
       const name = PRO_WATCHES[id] || 'Pro 시계';
@@ -379,6 +380,7 @@
         ring.style.setProperty('--p', Math.round(((5 - left) / 5) * 100) + '%');
       };
       paint();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
       proTimer = setInterval(() => {
         left -= 1;
         if (left <= 0) {
@@ -399,6 +401,7 @@
       if (typeof subPreview !== 'undefined' && subPreview) { endSubPreview(true); }
       /* Pro 모달 종료 후 일시정지 아이콘 aria 상태 정상화 */
       updatePlayAria();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
 
     function refreshV37I18N() {
@@ -415,7 +418,7 @@
       if (typeof renderBrandPicker === 'function') { const bp = document.getElementById('brandPicker'); if (bp && bp.classList.contains('open')) { renderBrandPicker(); if (typeof positionBrandPicker === 'function') positionBrandPicker(); } }
     }
     /* 초기 언어 적용 */
-    document.addEventListener('click', (e) => { const pop = document.getElementById('langPop'); if (pop && pop.classList.contains('open') && !e.target.closest('#langPop') && !e.target.closest('.icon-btn')) pop.classList.remove('open'); });
+    document.addEventListener('click', (e) => { const pop = document.getElementById('langPop'); if (pop && pop.classList.contains('open') && !e.target.closest('#langPop') && !e.target.closest('.icon-btn')) { pop.classList.remove('open'); if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */ } });
     window.__v37Ready = true;
     (function initV37(){
       let st = null;

@@ -348,12 +348,14 @@
       positionBrandPicker();
       requestAnimationFrame(positionBrandPicker);
       document.addEventListener('pointerdown', bpOutsideClose, true);   /* v43: 바깥(딤 영역·페이지) 탭으로 닫힘 */
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function closeBrandPicker() {
       const m = document.getElementById('brandPicker'); if (m) m.classList.remove('open');
       const g = document.getElementById('qsGridBtn'); if (g) g.classList.remove('open');
       document.removeEventListener('pointerdown', bpOutsideClose, true);
       if (typeof swFlushPendingUpdate === 'function') swFlushPendingUpdate();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function toggleBrandPicker() {
       const m = document.getElementById('brandPicker');
@@ -543,11 +545,13 @@
       const el = document.getElementById('catalogSheet');
       if (el) el.classList.add('open');
       logWatchEvent(id, 'view');
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function closeCatalogSheet() {
       const el = document.getElementById('catalogSheet'); if (el) el.classList.remove('open');
       catalogOpenId = null;
       if (typeof swFlushPendingUpdate === 'function') swFlushPendingUpdate();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function renderCatalogSheet() {
       const m = catalogOpenId ? catModelById(catalogOpenId) : null;

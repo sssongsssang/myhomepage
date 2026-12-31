@@ -474,7 +474,7 @@
       position: absolute;
       left: 50%; top: 50%;
       width: 128%; height: auto;
-      transform: translate(-50%, -48%);
+      transform: translate(-50%, -50%);
       display: block;
       pointer-events: none;
     }
@@ -1991,7 +1991,7 @@
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.62);
     }
     .wbc-card.wearing .wbc-thumb { border-color: rgba(233, 207, 164, 0.62); box-shadow: 0 0 16px rgba(233, 207, 164, 0.18), inset 0 0 18px rgba(0, 0, 0, 0.62); }
-    .wbc-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -48%); pointer-events: none; }
+    .wbc-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -50%); pointer-events: none; }
     .wbc-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.1px; line-height: 1.22; color: #f3f5f8; margin-top: 3px; }
     .wbc-meta { font-size: 9px; line-height: 1.35; color: var(--text-dim); font-variant-numeric: tabular-nums; word-break: break-word; }
     .wbc-badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; margin-top: 6px; padding: 0 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.3px; border: 1px solid transparent; white-space: nowrap; }
@@ -2013,7 +2013,7 @@
     .src-row:active { transform: scale(0.99); }
     .src-row.wearing { border-color: rgba(233, 207, 164, 0.62); }
     .src-thumb { position: relative; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2b3138, #0a0c0f 78%); border: 1px solid rgba(140, 149, 159, 0.3); }
-    .src-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -48%); pointer-events: none; }
+    .src-thumb img { position: absolute; left: 50%; top: 50%; width: 138%; height: auto; display: block; transform: translate(-50%, -50%); pointer-events: none; }
     .src-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
     .src-brand { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .src-name { font-size: 13px; font-weight: 800; color: #f3f5f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2135,7 +2135,7 @@
     .qs-ring { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: var(--brushed); opacity: .62; transition: opacity .15s, transform .15s; }
     .qs-model.active .qs-ring { opacity: 1; transform: scale(1.05); background: linear-gradient(135deg, #fbe7b4 0%, #d2a352 34%, #f6d897 56%, #a87a34 82%, #e8c47a 100%); box-shadow: 0 0 0 1.5px rgba(248,222,164,.9), 0 0 14px rgba(232,196,122,.6); }
     .qs-in { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2a2f36, #0b0d10 75%); position: relative; }
-    .qs-in img { position: absolute; left: 50%; top: 50%; width: 132%; height: auto; transform: translate(-50%, -48%); pointer-events: none; }
+    .qs-in img { position: absolute; left: 50%; top: 50%; width: 132%; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
     .qs-in.mono b { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; letter-spacing: .02em; }
     .qs-lab { font-size: 9.5px; font-weight: 600; letter-spacing: -.1px; white-space: nowrap; max-width: 62px; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
     .qs-model.active .qs-lab { color: #f2e7cf; font-weight: 700; }
@@ -2171,7 +2171,7 @@
     .bcard.open .bc-chev { transform: rotate(180deg); stroke: #e9cfa4; }
     .bc-tag { font-size: var(--wbc-tag); line-height: 1.3; color: #98a2b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bc-visual { grid-row: 1; grid-column: 3; width: var(--wbc-vis); height: var(--wbc-vis); border-radius: 50%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(148,160,176,.28); background: radial-gradient(circle at 50% 40%, #2c323b, #0b0d10 78%); }
-    .bc-visual img { position: absolute; left: 50%; top: 50%; width: 134%; height: auto; transform: translate(-50%, -48%); pointer-events: none; }
+    .bc-visual img { position: absolute; left: 50%; top: 50%; width: 134%; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
     .bc-visual.bc-plate { border-color: rgba(233,207,164,.26); background: radial-gradient(circle at 40% 30%, #232a33, #101318 80%); box-shadow: inset 0 0 0 3px rgba(233,207,164,.04); }
     .bc-visual.bc-plate svg { width: var(--wbc-vis-ico); height: var(--wbc-vis-ico); fill: none; stroke: #e6cfa0; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
     .bc-subrow { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
@@ -2197,7 +2197,7 @@
     .bmodel:active { transform: scale(.99); }
     .bmodel.hl { border-color: rgba(233,207,164,.78); background: linear-gradient(90deg, rgba(70,56,32,.62) 0%, rgba(30,29,27,.9) 60%, #1b1e24 100%); box-shadow: 0 0 16px rgba(233,207,164,.16), inset 3px 0 0 #e9cfa4; }
     .bm-thumb { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(148,160,176,.26); background: radial-gradient(circle at 50% 40%, #2b3138, #0a0c0f 78%); }
-    .bm-thumb img { position: absolute; left: 50%; top: 50%; width: 136%; height: auto; transform: translate(-50%, -48%); pointer-events: none; }
+    .bm-thumb img { position: absolute; left: 50%; top: 50%; width: 136%; height: auto; transform: translate(-50%, -50%); pointer-events: none; }
     .bm-thumb.mono b { font-family: Georgia, 'Times New Roman', serif; font-size: 12px; letter-spacing: .02em; }
     .bm-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
     .bm-name { font-size: 12.5px; font-weight: 700; color: #f1f4f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
@@ -2239,7 +2239,7 @@
     .cat-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(148,160,176,.26); background: rgba(255,255,255,.04); color: #b8c0cc; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .cs-top { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
     .cs-visual { flex: 0 0 74px; width: 74px; height: 74px; border-radius: 50%; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(233,207,164,.4); background: radial-gradient(circle at 50% 40%, #2b3138, #0a0c0f 78%); }
-    .cs-visual img { position: absolute; left: 50%; top: 50%; width: 136%; height: auto; transform: translate(-50%, -48%); }
+    .cs-visual img { position: absolute; left: 50%; top: 50%; width: 136%; height: auto; transform: translate(-50%, -50%); }
     .cs-visual.mono b { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; letter-spacing: .02em; }
     .cs-brand { font-size: 9.5px; font-weight: 800; letter-spacing: 1.6px; color: #e9cfa4; }
     .cs-name { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: #f5f7fa; line-height: 1.2; margin-top: 2px; }
@@ -2429,15 +2429,9 @@
     .feat-name, .feat-desc, .mctl-card, .mctl-label, .sec-title, .vault-sec-title,
     .sheet-tabs .st-btn, .hero-pill, .dc-btn, .bp-sub, .set-label, #toast,
     .live-box, .adj-val, .adj-label, .ms-hint { word-break: keep-all; overflow-wrap: break-word; }
-    /* 실사 썸네일 6종 — 원본 320px 기준 다이얼/베젤 중심 실측값. 컨테이너가 left:50%/top:50% 기준이므로
-       translate(-cx/320*100%, -cy/320*100%) 가 곧 "다이얼 중심 = 원 중심". (기존 공통 -48% 는 위로 2% 치우침)
-         f950 (151.5,151.0) · seiko (159.2,161.0) · sub (159.8,160.8) · moon (159.7,160.3) · royal (159.6,147.3) · carrera (159.6,159.5) */
-    img[src*="thumbs/f950.webp"] { transform: translate(-47.34%, -47.19%); }
-    img[src*="thumbs/seiko.webp"] { transform: translate(-49.75%, -50.31%); }
-    img[src*="thumbs/sub.webp"] { transform: translate(-49.94%, -50.25%); }
-    img[src*="thumbs/moon.webp"] { transform: translate(-49.91%, -50.09%); }
-    img[src*="thumbs/royal.webp"] { transform: translate(-49.88%, -46.03%); }
-    img[src*="thumbs/carrera.webp"] { transform: translate(-49.88%, -49.84%); }
+    /* v84: 실사 썸네일 12종 — 원본 320×320 파일 자체의 핸드 핀(다이얼·시분침 중앙 축)을 (160,160) 정중앙에 재정렬했다.
+       그래서 파일별 transform 보정은 제거하고, 모든 원형 썸네일 컨테이너 공통 translate(-50%, -50%) 로 원 중심 = 핀 중심.
+       (.col-thumb-in img 는 100%×100% object-fit:cover · transform:none 으로 같은 정렬을 그대로 쓴다) */
     /* ══ v40 추가 지시(13:34): 설정 모달 크기 언어 무관 완전 고정 — KO/EN/JA 전환에도 가로·세로 0px 흔들림 ══ */
     #settingsModal { padding-left: 4vw; padding-right: 4vw; } /* 92vw = 카드 최대 가용 폭(390px 화면 → 356px 카드가 정확히 들어감) */
     .settings-card { flex: 0 0 auto; width: min(92vw, 356px); max-width: min(92vw, 356px); box-sizing: border-box; }

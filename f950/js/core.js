@@ -269,8 +269,9 @@
       try { localStorage.setItem('wb_lang', l); } catch (e) {}
       const pop = document.getElementById('langPop'); if (pop) pop.classList.remove('open');
       applyLang();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
-    function toggleLangPop() { const pop = document.getElementById('langPop'); if (pop) pop.classList.toggle('open'); }
+    function toggleLangPop() { const pop = document.getElementById('langPop'); if (pop) pop.classList.toggle('open'); if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */ }
     function applyLang() {
       try { document.documentElement.lang = lang; } catch (e) {} /* v40: :lang/스크린리더용 — 언어 전환 시 html lang 동기화 */
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -823,6 +824,7 @@
       if (typeof vcApplyAll === 'function') vcApplyAll();
       if (typeof setNavActive === 'function') setNavActive(4); /* v35: 설정 모달을 여는 동안 하단 설정 탭(5번째) 골드 강조 */
       if (typeof syncClockRunState === 'function') syncClockRunState(); /* v55 (#26): 설정 모달 동안 초침 드로잉 정지 */
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84: 설정 모달도 히스토리 1단계 */
     }
     function closeSettings() {
       const m = document.getElementById('settingsModal');
@@ -830,6 +832,7 @@
       if (typeof syncNavToPane === 'function') syncNavToPane();
       if (typeof syncClockRunState === 'function') syncClockRunState(); /* v55 (#26): 복귀 시 1회 동기화 */
       if (typeof swFlushPendingUpdate === 'function') swFlushPendingUpdate();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     /* v51: ESC로 설정창(또는 열려 있는 브랜드 선택 시트) 닫기 */
     document.addEventListener('keydown', (e) => {
@@ -913,6 +916,7 @@
       document.addEventListener('keydown', wbConfirmKeydown, true);
       /* v68 #08: 열리면 '중단(취소)' 버튼에 초점 이동 */
       if (cc) { try { cc.focus({ preventScroll: true }); } catch (e) { try { cc.focus(); } catch (e2) {} } }
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     function wbConfirmClose(ok) {
       const m = document.getElementById('wbConfirm');
@@ -926,6 +930,7 @@
         try { st.trigger.focus({ preventScroll: true }); } catch (e) { try { st.trigger.focus(); } catch (e2) {} }
       }
       if (ok) { if (st.onOk) st.onOk(); } else if (st.onCancel) st.onCancel();
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84 */
     }
     /* v68 #08: 모달이 열린 동안 시계·모드·단수가 바뀌면 대기 중인 날짜 변경을 취소 */
     function wbConfirmCancelPending() {
@@ -956,7 +961,101 @@
       /* v30: 홈(hero)에는 배율 컨트롤이 없으므로 hero로 돌아올 때는 항상 1x·팬 0으로 되돌린다 */
       if (v === 'hero') resetWatchZoomToDefault(); else applyZoomTransform(); /* v54 (#30): GUIDE·ADJUST 작업 크기로 즉시 반영 */
       if (v === 'guide' || v === 'adjust') fitHwTags(); /* v56: 라벨-핫스팟 겹침 0 보정 */
+      if (typeof wbHistorySync === 'function') wbHistorySync(); /* v84: 화면 전환 → 히스토리 상태 연동 */
     }
+
+    /* ══ v84: 뒤로가기(안드로이드 제스처·브라우저 뒤로가기) → 홈(hero) 복귀 히스토리 연동 ══
+       · 홈(hero·열린 오버레이 없음) = 기본 히스토리 엔트리 { wbView: 'hero' }
+       · 홈이 아닌 화면(목록 탭·adjust/guide/care 시트·설정/도감/브랜드/Pro 모달·팝오버)은
+         항상 홈 위 "1단계" 엔트리 하나만 유지한다: 이미 홈이 아니면 pushState 대신 replaceState 로 이름만 교체
+         → 어느 화면에서든 뒤로가기 한 번이면 항상 홈(hero)으로 돌아온다(스택 중복 누적 없음).
+       · UI 버튼으로 홈에 돌아오면(pop 없이) 쌓인 1단계 엔트리를 history.back() 으로 조용히 치운다
+         → 홈에서 뒤로가기를 한 번 더 누르면 막지 않고 그대로 앱이 닫히거나 이전 페이지로 나간다.
+       · popstate 가 홈 엔트리에 닿으면 앱을 닫지 않고 hero 화면으로 복귀(열린 오버레이·시트 닫기 포함). */
+    const WB_HIST_OVERLAYS = [['settingsModal', 'settings'], ['proModal', 'pro'], ['brandPicker', 'brandPicker'], ['catalogSheet', 'catalog'], ['wbConfirm', 'confirm'], ['langPop', 'lang']];
+    let wbHistHold = false;      /* popstate 처리 중 내부 전환의 재기록 방지 */
+    let wbHistPendingBack = 0;   /* UI 복귀용으로 이미 건 history.back() 대기 수 */
+    function wbHistoryOverlayName() {
+      for (let i = 0; i < WB_HIST_OVERLAYS.length; i++) {
+        const el = document.getElementById(WB_HIST_OVERLAYS[i][0]);
+        if (el && el.classList.contains('open')) return WB_HIST_OVERLAYS[i][1];
+      }
+      return null;
+    }
+    function wbHistoryViewName() {
+      const ov = wbHistoryOverlayName();
+      if (ov) return ov;
+      if (document.body.classList.contains('view-adjust')) return 'adjust';
+      if (document.body.classList.contains('view-guide')) return 'guide';
+      if (document.body.classList.contains('view-care')) return 'care';
+      if (document.body.classList.contains('view-list')) {
+        const p = document.querySelector('.tab-pane.active');
+        return (p && p.id) ? p.id.replace(/^tab-/, '') : 'list';
+      }
+      return 'hero';
+    }
+    function wbHistoryIsHome() {
+      return document.body.classList.contains('view-hero') && !wbHistoryOverlayName();
+    }
+    function wbHistoryStateView() {
+      try {
+        const st = history.state;
+        return (st && typeof st === 'object' && typeof st.wbView === 'string') ? st.wbView : null;
+      } catch (e) { return null; }
+    }
+    function wbHistorySync() {
+      if (wbHistHold) return;
+      try {
+        const cur = wbHistoryStateView();
+        if (wbHistoryIsHome()) {
+          if (cur && cur !== 'hero') {
+            if (!wbHistPendingBack) { wbHistPendingBack = 1; history.back(); }
+          } else if (cur !== 'hero') {
+            history.replaceState({ wbView: 'hero' }, '', location.href);
+          }
+          return;
+        }
+        const name = wbHistoryViewName();
+        if (!cur) {
+          /* 최초 진입: 홈 엔트리를 바닥에 깔고 현재 화면 1단계만 위에 쌓는다 (query/hash 그대로 보존) */
+          history.replaceState({ wbView: 'hero' }, '', location.href);
+          history.pushState({ wbView: name }, '', location.href);
+        } else if (cur === 'hero') {
+          history.pushState({ wbView: name }, '', location.href);
+        } else if (cur !== name) {
+          history.replaceState({ wbView: name }, '', location.href);
+        }
+      } catch (e) {}
+    }
+    /* 뒤로가기로 홈 엔트리에 도달했을 때: 앱을 닫지 않고 hero 복귀 + 열린 오버레이·시트 정리 */
+    function wbHistoryGoHome() {
+      wbHistHold = true;
+      try {
+        const lp = document.getElementById('langPop'); if (lp) lp.classList.remove('open');
+        const sm = document.getElementById('settingsModal'); if (sm && sm.classList.contains('open') && typeof closeSettings === 'function') closeSettings();
+        const bp = document.getElementById('brandPicker'); if (bp && bp.classList.contains('open') && typeof closeBrandPicker === 'function') closeBrandPicker();
+        const pm = document.getElementById('proModal'); if (pm && pm.classList.contains('open') && typeof closeProModal === 'function') closeProModal();
+        const cs = document.getElementById('catalogSheet'); if (cs && cs.classList.contains('open') && typeof closeCatalogSheet === 'function') closeCatalogSheet();
+        if (typeof wbConfirmCancelPending === 'function') wbConfirmCancelPending();
+        if (!wbHistoryIsHome()) {
+          if (typeof cancelSheetMotion === 'function') cancelSheetMotion();
+          isClosing = false;
+          if (typeof switchTab === 'function') switchTab('demo'); /* setView('hero') + 하단 쇼케이스 탭 active + 줌 초기화 */
+        }
+      } finally { wbHistHold = false; }
+      try { if (wbHistoryStateView() !== 'hero') history.replaceState({ wbView: 'hero' }, '', location.href); } catch (e) {}
+    }
+    window.addEventListener('popstate', (e) => {
+      if (wbHistPendingBack) {           /* 우리가 건 history.back() 도착 — 현재 UI 기준으로 히스토리만 정합 */
+        wbHistPendingBack = 0;
+        wbHistorySync();
+        return;
+      }
+      const st = e && e.state;
+      const view = (st && typeof st === 'object' && typeof st.wbView === 'string') ? st.wbView : 'hero';
+      if (view !== 'hero') return;       /* 앞으로가기 등 비-홈 엔트리 도달은 건드리지 않는다 */
+      wbHistoryGoHome();
+    });
 
     /* ── v31: 시계 위치·크기 부드러운 전환(FLIP) — 시트 열기 0.42s / 닫기 0.34s 와 같은 곡선으로 시계가 미끄러지듯 이동 ── */
     let watchMorphTimer = 0;
