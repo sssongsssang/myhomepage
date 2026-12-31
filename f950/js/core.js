@@ -652,14 +652,30 @@
       WATCH_HERO_SCALE[k] = (WATCH_CASE_D.f950 * (WATCH_CASE_MM[k] / WATCH_CASE_MM.f950)) / WATCH_CASE_D[k];
       WATCH_WORK_SCALE[k] = WORK_CASE_TARGET / WATCH_CASE_D[k];
     });
+    /* v90: 탱크 머스트는 GUIDE에서 왼쪽 설명(.left-note)과 왼쪽 브랑카르 사이 여유 간격 16px 이상을 확보한다.
+       GUIDE 화면에서만 기본 배율 10% 축소 + 오른쪽 8px 미세 이동(히어로·ADJUST의 크기·위치는 그대로). */
+    const TANK_GUIDE_SHRINK = 0.90;
+    const TANK_GUIDE_SHIFT_X = 8;
+    function watchGuideScale(id) {
+      return id === 'tankmust' ? WATCH_WORK_SCALE.tankmust * TANK_GUIDE_SHRINK : 0;
+    }
+    function watchGuideShiftX(id) {
+      return id === 'tankmust' ? TANK_GUIDE_SHIFT_X : 0;
+    }
     function watchBaseScale() {
-      const workView = document.body.classList.contains('view-guide') || document.body.classList.contains('view-adjust');
+      const guideView = document.body.classList.contains('view-guide');
+      const workView = guideView || document.body.classList.contains('view-adjust');
+      if (guideView) {
+        const gs = watchGuideScale(activeWatchId);
+        if (gs) return gs; /* v90 */
+      }
       const tbl = workView ? WATCH_WORK_SCALE : WATCH_HERO_SCALE;
       return tbl[activeWatchId] || 1;
     }
     function applyZoomTransform() {
       const k = watchZoom * watchBaseScale();
-      watchZoomWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${k})`;
+      const gx = document.body.classList.contains('view-guide') ? watchGuideShiftX(activeWatchId) : 0; /* v90 */
+      watchZoomWrap.style.transform = `translate(${panX + gx}px, ${panY}px) scale(${k})`;
       /* v56: 모델별 배율(k)을 라벨 알약에 역배율로 보정 → 6종 모두 화면 px 기준 동일 크기 */
       watchZoomWrap.style.setProperty('--tag-inv-scale', (1 / k).toFixed(5));
       watchZoomWrap.classList.toggle('zoomed', watchZoom > 1);

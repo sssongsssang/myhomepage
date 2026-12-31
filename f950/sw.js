@@ -1,24 +1,24 @@
-const CACHE_NAME = 'attesa-f950-v89';
-const SW_VERSION = '89';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v90';
+const SW_VERSION = '90';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=89',
-  './js/core.js?v=89',
-  './js/catalog.js?v=89',
-  './js/watches/f950.js?v=89',
-  './js/watches/spb143.js?v=89',
-  './js/watches/submariner.js?v=89',
-  './js/watches/moonwatch.js?v=89',
-  './js/watches/royaloak.js?v=89',
-  './js/watches/carrera.js?v=89',
-  './js/watches/dw5600.js?v=89',
-  './js/watches/gmtpepsi.js?v=89',
-  './js/watches/snowflake.js?v=89',
-  './js/watches/nautilus.js?v=89',
-  './js/watches/tankmust.js?v=89',
-  './js/watches/markxx.js?v=89',
-  './js/app.js?v=89',
+  './css/watchbox.css?v=90',
+  './js/core.js?v=90',
+  './js/catalog.js?v=90',
+  './js/watches/f950.js?v=90',
+  './js/watches/spb143.js?v=90',
+  './js/watches/submariner.js?v=90',
+  './js/watches/moonwatch.js?v=90',
+  './js/watches/royaloak.js?v=90',
+  './js/watches/carrera.js?v=90',
+  './js/watches/dw5600.js?v=90',
+  './js/watches/gmtpepsi.js?v=90',
+  './js/watches/snowflake.js?v=90',
+  './js/watches/nautilus.js?v=90',
+  './js/watches/tankmust.js?v=90',
+  './js/watches/markxx.js?v=90',
+  './js/app.js?v=90',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -132,7 +132,7 @@ const ASSETS = [
   './thumbs/nautilus.webp',
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
-  './manifest.webmanifest?v=89'
+  './manifest.webmanifest?v=90'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -142,22 +142,22 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=89',
-  './js/core.js?v=89',
-  './js/catalog.js?v=89',
-  './js/watches/f950.js?v=89',
-  './js/watches/spb143.js?v=89',
-  './js/watches/submariner.js?v=89',
-  './js/watches/moonwatch.js?v=89',
-  './js/watches/royaloak.js?v=89',
-  './js/watches/carrera.js?v=89',
-  './js/watches/dw5600.js?v=89',
-  './js/watches/gmtpepsi.js?v=89',
-  './js/watches/snowflake.js?v=89',
-  './js/watches/nautilus.js?v=89',
-  './js/watches/tankmust.js?v=89',
-  './js/watches/markxx.js?v=89',
-  './js/app.js?v=89'
+  './css/watchbox.css?v=90',
+  './js/core.js?v=90',
+  './js/catalog.js?v=90',
+  './js/watches/f950.js?v=90',
+  './js/watches/spb143.js?v=90',
+  './js/watches/submariner.js?v=90',
+  './js/watches/moonwatch.js?v=90',
+  './js/watches/royaloak.js?v=90',
+  './js/watches/carrera.js?v=90',
+  './js/watches/dw5600.js?v=90',
+  './js/watches/gmtpepsi.js?v=90',
+  './js/watches/snowflake.js?v=90',
+  './js/watches/nautilus.js?v=90',
+  './js/watches/tankmust.js?v=90',
+  './js/watches/markxx.js?v=90',
+  './js/app.js?v=90'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -407,7 +407,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=89)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=90)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -417,8 +417,8 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=89 과 ?v=890 을 구분하는 정확한 정규식 판정
-               (단순 indexOf('?v=89') 는 ?v=890 도 통과시켰다) */
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=90 과 ?v=900 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=90') 는 ?v=900 도 통과시켰다) */
             const pageType = (res.headers.get('content-type') || '').toLowerCase();
             if (pageType.indexOf('text/html') !== -1) {
               const body = await res.clone().text();

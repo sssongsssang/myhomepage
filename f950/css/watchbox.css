@@ -3895,3 +3895,17 @@
     body.watch-markxx .f950-only, body.watch-markxx .spb-stage, body.watch-markxx .sub-stage, body.watch-markxx .moon-stage, body.watch-markxx .ro-stage, body.watch-markxx .car-stage, body.watch-markxx .dw-stage, body.watch-markxx .pepsi-stage, body.watch-markxx .snow-stage { display: none !important; }
     /* 기존 시계 활성 시 신규 3종 스테이지도 명시적으로 숨김 */
     body:not(.watch-nautilus) .nautilus-stage, body:not(.watch-tankmust) .tank-stage, body:not(.watch-markxx) .mark-stage { display: none !important; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v90 (2027-01-01): GUIDE/ADJUST 하단 시트 위로 시계(스트랩·브레이슬릿) 침범 원천 차단
+       - 시계 무대(.hero-section)를 독립 스태킹 컨텍스트(z-index:0 + isolation)로 가둔다 →
+         시트가 슬라이드로 올라오는 FLIP 모핑(.watch-morph overflow:visible · .is-morphing z-index:6)이
+         아직 끝나지 않았거나 모핑 클래스가 남아 있어도, 하단 시트(z-index:30)가 항상 그 위에 쌓인다.
+       - 모핑이 끝나면 무대 하단은 overflow:hidden 으로 클리핑되어 스트랩·브레이슬릿이 시트 경계에서 정확히 잘린다.
+       - 12종 공통: 어느 시계도 하단 시트 글자("탱크 머스트 실시간 작동 중" 등) 위로 내려오지 못한다. */
+    body.view-adjust .hero-section, body.view-guide .hero-section, body.view-care .hero-section {
+      isolation: isolate;
+      z-index: 0;
+    }
+    body.view-adjust .hero-section, body.view-guide .hero-section { overflow: hidden; }
+    body.view-adjust .sheet, body.view-guide .sheet, body.view-care .sheet { z-index: 30; }
