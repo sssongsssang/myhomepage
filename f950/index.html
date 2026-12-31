@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=81">
+  <link rel="manifest" href="manifest.webmanifest?v=82">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=81">
+  <link rel="stylesheet" href="./css/watchbox.css?v=82">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -165,9 +165,9 @@
                     style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.4px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;">16</text>
             </g>
 
-            <!-- v31: B·A 핫스팟 지시선 (발광 링 가장자리 → 원형 배지 가장자리). B=샴페인 골드 / A=실버 그레이 -->
+            <!-- v31: B·A 핫스팟 지시선 (발광 링 가장자리 → 원형 배지 가장자리). v82: 12종 전부 실버(#a6abb3) 통일 — 점등은 .lit 골드 -->
             <g id="hwLeaders" class="hw-leader-group">
-              <line id="hwLeaderB" class="hw-leader gold" data-hot="hotB" data-tag="tagB" x1="1011.8" y1="389.6" x2="1088" y2="355.1" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              <line id="hwLeaderB" class="hw-leader silver" data-hot="hotB" data-tag="tagB" x1="1011.8" y1="389.6" x2="1088" y2="355.1" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               <line id="hwLeaderA" class="hw-leader silver" data-hot="hotA" data-tag="tagA" x1="1012.5" y1="970.9" x2="1089" y2="1003.5" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               <line id="hwLeaderCrown" class="hw-leader silver" data-hot="hotCrown" data-tag="tagCrown" x1="1040" y1="680" x2="1270" y2="680" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
             </g>
@@ -301,7 +301,7 @@
               <circle id="spbGlowBezel" class="hw-glow" cx="833" cy="478" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="spbGlowCrown" class="hw-glow" cx="990" cy="698.5" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
               <g id="spbHwLeaders" class="spb-leader-group">
-                <line id="spbLeaderBezel" class="hw-leader gold" data-hot="spbHotBezel" data-tag="spbTagBezel" x1="911" y1="477.8" x2="975" y2="477.8" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="spbLeaderBezel" class="hw-leader silver" data-hot="spbHotBezel" data-tag="spbTagBezel" x1="911" y1="477.8" x2="975" y2="477.8" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
                 <line id="spbLeaderCrown" class="hw-leader silver" data-hot="spbHotCrown" data-tag="spbTagCrown" x1="1020" y1="698.5" x2="1100" y2="698.5" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
@@ -311,7 +311,7 @@
               <button id="spbHotBezel" class="hw-btn" style="left:78.6%; top:32.2%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
               <button id="spbHotCrown" class="hw-btn crown" style="left:93.4%; top:47.1%;" aria-label="용두 (3시): 짧게=1단 날짜 조정, 길게=2단 시각 조정" data-i18n-aria="ariaHotCrownSpb"></button>
             </div>
-            <span class="hw-tag gold wide spb-only" id="spbTagBezel" data-hot="spbHotBezel" style="left:103.63%; top:32.2%;">Bezel</span>
+            <span class="hw-tag silver wide spb-only" id="spbTagBezel" data-hot="spbHotBezel" style="left:103.63%; top:32.2%;">Bezel</span>
             <span class="hw-tag silver crown-label spb-only" id="spbTagCrown" data-hot="spbHotCrown" style="left:120.54%; top:47.1%;">Crown</span>
           </div>
           <div class="watch-stage sub-stage" id="subStage">
@@ -342,7 +342,7 @@
               <circle id="subGlowBezel" class="hw-glow" cx="792" cy="506" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="subGlowCrown" class="hw-glow" cx="909" cy="690" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
               <g id="subHwLeaders" class="spb-leader-group">
-                <line id="subLeaderBezel" class="hw-leader gold" data-hot="subHotBezel" data-tag="subTagBezel" x1="869" y1="506" x2="924" y2="506" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="subLeaderBezel" class="hw-leader silver" data-hot="subHotBezel" data-tag="subTagBezel" x1="869" y1="506" x2="924" y2="506" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
                 <line id="subLeaderCrown" class="hw-leader silver" data-hot="subHotCrown" data-tag="subTagCrown" x1="950" y1="690" x2="1010" y2="690" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
@@ -351,7 +351,7 @@
               <button id="subHotBezel" class="hw-btn" style="left:74.7%; top:34.1%;" aria-label="베젤 (2시 방향): 짧게=경과시간 측정, 길게=12시 핍 정렬" data-i18n-aria="ariaHotBezel"></button>
               <button id="subHotCrown" class="hw-btn crown" style="left:85.8%; top:46.5%;" aria-label="용두 (3시): 짧게=2단 날짜 조정, 길게=3단 시각 조정" data-i18n-aria="ariaHotCrownSub"></button>
             </div>
-            <span class="hw-tag gold wide sub-only" id="subTagBezel" data-hot="subHotBezel" style="left:95.97%; top:34.1%;">Bezel</span>
+            <span class="hw-tag silver wide sub-only" id="subTagBezel" data-hot="subHotBezel" style="left:95.97%; top:34.1%;">Bezel</span>
             <span class="hw-tag silver crown-label sub-only" id="subTagCrown" data-hot="subHotCrown" style="left:108.84%; top:46.5%;">Crown</span>
           </div>
 
@@ -390,7 +390,7 @@
               <g id="moonHwLeaders" class="hw-leader-group">
                 <line id="moonLeaderA" class="hw-leader silver" data-hot="moonHotA" data-tag="moonTagA" x1="895" y1="553" x2="950" y2="553" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
                 <line id="moonLeaderCrown" class="hw-leader silver" data-hot="moonHotCrown" data-tag="moonTagCrown" x1="925" y1="701" x2="995" y2="701" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
-                <line id="moonLeaderB" class="hw-leader gold" data-hot="moonHotB" data-tag="moonTagB" x1="895" y1="852" x2="950" y2="852" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="moonLeaderB" class="hw-leader silver" data-hot="moonHotB" data-tag="moonTagB" x1="895" y1="852" x2="950" y2="852" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
             <div class="moon-wind-glow" aria-hidden="true"></div>
@@ -469,7 +469,7 @@
               <g id="carHwLeaders" class="hw-leader-group">
                 <line id="carLeaderA" class="hw-leader silver" data-hot="carHotA" data-tag="carTagA" x1="945" y1="494.5" x2="1010" y2="494.5" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
                 <line id="carLeaderCrown" class="hw-leader silver" data-hot="carHotCrown" data-tag="carTagC" x1="960" y1="694.5" x2="1060" y2="694.5" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
-                <line id="carLeaderB" class="hw-leader gold" data-hot="carHotB" data-tag="carTagB" x1="945" y1="896" x2="1010" y2="896" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="carLeaderB" class="hw-leader silver" data-hot="carHotB" data-tag="carTagB" x1="945" y1="896" x2="1010" y2="896" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
             <div class="car-wind-glow" aria-hidden="true"></div>
@@ -525,7 +525,7 @@
               <circle id="pepsiGlowBezel" class="hw-glow" cx="757" cy="513" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="pepsiGlowCrown" class="hw-glow" cx="890" cy="690" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
               <g id="pepsiHwLeaders" class="hw-leader-group">
-                <line id="pepsiLeaderBezel" class="hw-leader gold" data-hot="pepsiHotBezel" data-tag="pepsiTagBezel" x1="795" y1="513" x2="960" y2="513" stroke="#e9cfa4" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="pepsiLeaderBezel" class="hw-leader silver" data-hot="pepsiHotBezel" data-tag="pepsiTagBezel" x1="795" y1="513" x2="960" y2="513" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
                 <line id="pepsiLeaderCrown" class="hw-leader silver" data-hot="pepsiHotCrown" data-tag="pepsiTagCrown" x1="930" y1="690" x2="1040" y2="690" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
               </g>
             </svg>
@@ -534,7 +534,7 @@
               <button id="pepsiHotBezel" class="hw-btn" style="left:71.4%; top:34.6%;" aria-label="베젤 (2시 방향): 짧게=24시간 베젤 1클릭, 길게=반대 방향 1클릭" data-i18n-aria="ariaHotBezelPepsi"></button>
               <button id="pepsiHotCrown" class="hw-btn crown" style="left:84.0%; top:46.5%;" aria-label="용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전" data-i18n-aria="ariaHotCrownPepsi"></button>
             </div>
-            <span class="hw-tag gold wide pepsi-only" id="pepsiTagBezel" data-hot="pepsiHotBezel" style="left:94.5%; top:34.6%;">Bezel</span>
+            <span class="hw-tag silver wide pepsi-only" id="pepsiTagBezel" data-hot="pepsiHotBezel" style="left:94.5%; top:34.6%;">Bezel</span>
             <span class="hw-tag silver crown-label pepsi-only" id="pepsiTagCrown" data-hot="pepsiHotCrown" style="left:103.6%; top:46.5%;">Crown</span>
           </div>
 
@@ -2209,20 +2209,20 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=81"></script>
-  <script src="./js/catalog.js?v=81"></script>
-  <script src="./js/watches/f950.js?v=81"></script>
-  <script src="./js/watches/spb143.js?v=81"></script>
-  <script src="./js/watches/submariner.js?v=81"></script>
-  <script src="./js/watches/moonwatch.js?v=81"></script>
-  <script src="./js/watches/royaloak.js?v=81"></script>
-  <script src="./js/watches/carrera.js?v=81"></script>
-  <script src="./js/watches/dw5600.js?v=81"></script>
-  <script src="./js/watches/gmtpepsi.js?v=81"></script>
-  <script src="./js/watches/snowflake.js?v=81"></script>
-  <script src="./js/watches/nautilus.js?v=81"></script>
-  <script src="./js/watches/tankmust.js?v=81"></script>
-  <script src="./js/watches/markxx.js?v=81"></script>
-  <script src="./js/app.js?v=81"></script>
+  <script src="./js/core.js?v=82"></script>
+  <script src="./js/catalog.js?v=82"></script>
+  <script src="./js/watches/f950.js?v=82"></script>
+  <script src="./js/watches/spb143.js?v=82"></script>
+  <script src="./js/watches/submariner.js?v=82"></script>
+  <script src="./js/watches/moonwatch.js?v=82"></script>
+  <script src="./js/watches/royaloak.js?v=82"></script>
+  <script src="./js/watches/carrera.js?v=82"></script>
+  <script src="./js/watches/dw5600.js?v=82"></script>
+  <script src="./js/watches/gmtpepsi.js?v=82"></script>
+  <script src="./js/watches/snowflake.js?v=82"></script>
+  <script src="./js/watches/nautilus.js?v=82"></script>
+  <script src="./js/watches/tankmust.js?v=82"></script>
+  <script src="./js/watches/markxx.js?v=82"></script>
+  <script src="./js/app.js?v=82"></script>
 </body>
 </html>
