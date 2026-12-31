@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=90">
+  <link rel="manifest" href="manifest.webmanifest?v=91">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=90">
+  <link rel="stylesheet" href="./css/watchbox.css?v=91">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -159,7 +159,7 @@
 
             <!-- 4~5시 날짜창 (중심 693,888 · 창 기울기 -46°): 사진의 인쇄 숫자를 지운 자리에 오늘 날짜 -->
             <g transform="translate(693 888) rotate(45)">
-              <text id="dateNum" x="0" y="2" text-anchor="middle" dominant-baseline="central"
+              <text id="dateNum" x="-0.2" y="2.7" text-anchor="middle" dominant-baseline="central"
                     fill="#f6f9fc" font-size="50" font-weight="800" letter-spacing="-2.5"
                     font-family="Helvetica, Arial, sans-serif"
                     style="paint-order:stroke;stroke:rgba(0,0,0,0.55);stroke-width:2.4px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;">16</text>
@@ -296,7 +296,7 @@
                 <image class="spb-lume-el spb-lume-hand" href="spb143-lume-hand-second.webp" x="210" y="370" width="640" height="640"/>
               </g>
               <image class="spb-photo" id="spbHub" href="spb143-hub.webp" x="508.5" y="668.5" width="43" height="43"/>
-              <text id="spbDate" x="763.3" y="697" text-anchor="middle" dominant-baseline="central" fill="#171717" font-size="44" font-weight="700" letter-spacing="-1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">25</text>
+              <text id="spbDate" x="763.25" y="698.05" text-anchor="middle" dominant-baseline="central" fill="#171717" font-size="44" font-weight="700" letter-spacing="-1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">25</text>
               <!-- v33: 우측 조작부(Bezel·Crown) 발광 링 · 리더선 — F950 hwGlow/hwLeader와 동일 토큰 -->
               <circle id="spbGlowBezel" class="hw-glow" cx="833" cy="478" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
               <circle id="spbGlowCrown" class="hw-glow" cx="990" cy="698.5" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
@@ -325,7 +325,7 @@
                 <circle id="subBezelRing" cx="530" cy="690" r="294.5" fill="none" stroke="transparent" stroke-width="79" pointer-events="stroke"/>
               </g>
               <image class="sub-photo" href="sub-cyclops.webp" x="575.9" y="581.4" width="216" height="216"/>
-              <text id="subDate" x="682.5" y="697.2" text-anchor="middle" dominant-baseline="central" font-size="50" textLength="66" lengthAdjust="spacingAndGlyphs">26</text>
+              <text id="subDate" x="682.3" y="696.05" text-anchor="middle" dominant-baseline="central" font-size="50">26</text>
               <g id="subHourHand" transform="rotate(0 530 690)">
                 <image class="sub-photo" href="sub-hand-hour.webp" x="210" y="370" width="640" height="640"/>
                 <image class="sub-lume-el sub-lume-hand" href="sub-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
@@ -408,7 +408,7 @@
             <img class="ro-base" src="ro-body.webp" alt="Audemars Piguet Royal Oak Selfwinding 41mm 15510ST.OO.1320ST.01" fetchpriority="high" decoding="sync">
             <img class="ro-lume-dial" src="ro-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
             <svg class="ro-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <text id="roDate" x="800.5" y="716.5" text-anchor="middle" font-size="56" textLength="31" lengthAdjust="spacingAndGlyphs">28</text>
+              <text id="roDate" x="802.5" y="696.3" text-anchor="middle" dominant-baseline="central" font-size="44">28</text>
               <g id="roHourHand" transform="rotate(0 530 690)">
                 <image class="ro-photo" href="ro-hand-hour.webp" x="210" y="370" width="640" height="640"/>
                 <image class="ro-lume-el" href="ro-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
@@ -441,7 +441,7 @@
               <circle id="carRing30" class="dial-ring" cx="677.7" cy="689.7" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
               <circle id="carRing12" class="dial-ring" cx="384.3" cy="689.7" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
               <circle id="carRingSec6" class="dial-ring" cx="531.2" cy="836.8" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
-              <text id="carDate" x="529.2" y="480.9" text-anchor="middle" dominant-baseline="central" font-size="48" textLength="28" lengthAdjust="spacingAndGlyphs">28</text>
+              <text id="carDate" x="532" y="484.5" text-anchor="middle" dominant-baseline="central" font-size="23" letter-spacing="-0.4">28</text>
               <g id="carC30Hand" transform="rotate(0 677.7 689.7)">
                 <image class="car-photo" href="car-hand-c30.webp" x="357.7" y="369.7" width="640" height="640"/>
               </g>
@@ -504,7 +504,7 @@
                 <image class="pepsi-lume-el pepsi-lume-bezel" href="pepsi-lume-bezel.webp" x="180" y="340" width="700" height="700"/>
                 <circle id="pepsiBezelRing" cx="530" cy="690" r="286" fill="none" stroke="transparent" stroke-width="112" pointer-events="stroke"/>
               </g>
-              <text id="pepsiDate" x="682.2" y="683" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-size="50" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="66" lengthAdjust="spacingAndGlyphs">28</text>
+              <text id="pepsiDate" x="682.6" y="698.75" text-anchor="middle" dominant-baseline="central" fill="#16181c" font-size="50" font-weight="700" font-family="Helvetica, Arial, sans-serif">28</text>
               <g id="pepsiGmtHand">
                 <image class="pepsi-photo" href="pepsi-hand-gmt.webp" x="210" y="370" width="640" height="640"/>
                 <image class="pepsi-lume-el pepsi-lume-hand" href="pepsi-lume-hand-gmt.webp" x="210" y="370" width="640" height="640"/>
@@ -541,7 +541,7 @@
           <div class="watch-stage snow-stage" id="snowStage">
             <img class="snow-base" src="snow-body.webp" alt="Grand Seiko Snowflake SBGA211" fetchpriority="high" decoding="sync">
             <svg class="snow-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <text id="snowDate" x="748.1" y="697" text-anchor="middle" dominant-baseline="central" fill="#1c1f24" font-size="46" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="27" lengthAdjust="spacingAndGlyphs">6</text>
+              <text id="snowDate" x="746.6" y="703.0" text-anchor="middle" dominant-baseline="central" fill="#1c1f24" font-size="42" font-weight="700" font-family="Helvetica, Arial, sans-serif">6</text>
               <g id="snowPrHand">
                 <image class="snow-photo" href="snow-pr-hand.webp" x="146.1" y="485.5" width="640" height="640"/>
               </g>
@@ -572,7 +572,7 @@
             <img class="naut-base" src="nautilus-body.webp" alt="Patek Philippe Nautilus 5711/1A-010" fetchpriority="high" decoding="sync">
             <img class="naut-lume-dial naut-lume-el" src="nautilus-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
             <svg class="naut-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <text id="nautDate" x="777.4" y="699.5" text-anchor="middle" dominant-baseline="central" fill="#14171c" font-size="54" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="56" lengthAdjust="spacingAndGlyphs">28</text>
+              <text id="nautDate" x="776.66" y="702.0" text-anchor="middle" dominant-baseline="central" fill="#14171c" font-size="48" font-weight="700" letter-spacing="-1" font-family="Helvetica, Arial, sans-serif">28</text>
               <g id="nautHourHand">
                 <image class="naut-photo" href="nautilus-hand-hour.webp" x="210" y="370" width="640" height="640"/>
                 <image class="naut-lume-el naut-lume-hand" href="nautilus-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
@@ -625,7 +625,7 @@
             <img class="mark-base" src="markxx-body.webp" alt="IWC Pilot’s Watch Mark XX IW328201" fetchpriority="high" decoding="sync">
             <img class="mark-lume-dial mark-lume-el" src="markxx-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
             <svg class="mark-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <text id="markDate" x="744.5" y="698.4" text-anchor="middle" dominant-baseline="central" fill="#14171c" font-size="46" font-weight="700" font-family="Helvetica, Arial, sans-serif" textLength="47" lengthAdjust="spacingAndGlyphs">28</text>
+              <text id="markDate" x="743.8" y="699.4" text-anchor="middle" dominant-baseline="central" fill="#14171c" font-size="42" font-weight="700" letter-spacing="-1" font-family="Helvetica, Arial, sans-serif">28</text>
               <g id="markHourHand">
                 <image class="mark-photo" href="markxx-hand-hour.webp" x="210" y="370" width="640" height="640"/>
                 <image class="mark-lume-el mark-lume-hand" href="markxx-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
@@ -2209,20 +2209,20 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=90"></script>
-  <script src="./js/catalog.js?v=90"></script>
-  <script src="./js/watches/f950.js?v=90"></script>
-  <script src="./js/watches/spb143.js?v=90"></script>
-  <script src="./js/watches/submariner.js?v=90"></script>
-  <script src="./js/watches/moonwatch.js?v=90"></script>
-  <script src="./js/watches/royaloak.js?v=90"></script>
-  <script src="./js/watches/carrera.js?v=90"></script>
-  <script src="./js/watches/dw5600.js?v=90"></script>
-  <script src="./js/watches/gmtpepsi.js?v=90"></script>
-  <script src="./js/watches/snowflake.js?v=90"></script>
-  <script src="./js/watches/nautilus.js?v=90"></script>
-  <script src="./js/watches/tankmust.js?v=90"></script>
-  <script src="./js/watches/markxx.js?v=90"></script>
-  <script src="./js/app.js?v=90"></script>
+  <script src="./js/core.js?v=91"></script>
+  <script src="./js/catalog.js?v=91"></script>
+  <script src="./js/watches/f950.js?v=91"></script>
+  <script src="./js/watches/spb143.js?v=91"></script>
+  <script src="./js/watches/submariner.js?v=91"></script>
+  <script src="./js/watches/moonwatch.js?v=91"></script>
+  <script src="./js/watches/royaloak.js?v=91"></script>
+  <script src="./js/watches/carrera.js?v=91"></script>
+  <script src="./js/watches/dw5600.js?v=91"></script>
+  <script src="./js/watches/gmtpepsi.js?v=91"></script>
+  <script src="./js/watches/snowflake.js?v=91"></script>
+  <script src="./js/watches/nautilus.js?v=91"></script>
+  <script src="./js/watches/tankmust.js?v=91"></script>
+  <script src="./js/watches/markxx.js?v=91"></script>
+  <script src="./js/app.js?v=91"></script>
 </body>
 </html>

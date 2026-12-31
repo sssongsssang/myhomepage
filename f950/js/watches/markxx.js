@@ -373,8 +373,7 @@
         if (els.date) {
           const txt = String(dd.getDate());
           if (els.date.textContent !== txt) {
-            els.date.textContent = txt;
-            els.date.setAttribute('textLength', txt.length > 1 ? '47' : '24');
+            els.date.textContent = txt;   /* v91: 글자 폭 강제(가로 늘리기) 제거 — 한 자리 1~9 도 자연 폭으로 중앙 정렬 */
           }
         }
       }
