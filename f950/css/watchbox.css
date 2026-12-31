@@ -3735,6 +3735,9 @@
     body.watch-snow #snowStage.glide .snow-sec-g .snow-photo { filter: drop-shadow(0 0 2px rgba(70, 140, 255, 0.95)) drop-shadow(0 0 6px rgba(70, 140, 255, 0.65)); }
     /* 눈송이: 야광 없음(드레스 다이얼) — lume 상태에서도 감광·발광을 하지 않는다 */
     body.watch-snow .hero-section.lume #snowStage > img.snow-base { filter: none; }
+    /* v86: 눈송이·탱크 머스트는 야광이 없는 드레스 다이얼 — 설명("야광 없음")과 버튼이 모순되지 않게 야광 버튼(#lumeBtn)·원형 토글(#lumeFab) 숨김 */
+    body.watch-snow #lumeBtn, body.watch-snow #lumeFab,
+    body.watch-tankmust #lumeBtn, body.watch-tankmust #lumeFab { display: none !important; }
 
     /* ══════════════════════════════════════════════════════════════════════
        v76 — 신규 3종(노틸러스 nautilus · 탱크 머스트 tankmust · 마크 XX markxx)
