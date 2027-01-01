@@ -1,27 +1,27 @@
-const CACHE_NAME = 'attesa-f950-v101';
-const SW_VERSION = '101';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v102';
+const SW_VERSION = '102';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=101',
-  './js/core.js?v=101',
-  './js/catalog.js?v=101',
-  './js/watches/f950.js?v=101',
-  './js/watches/spb143.js?v=101',
-  './js/watches/submariner.js?v=101',
-  './js/watches/moonwatch.js?v=101',
-  './js/watches/royaloak.js?v=101',
-  './js/watches/carrera.js?v=101',
-  './js/watches/dw5600.js?v=101',
-  './js/watches/gmtpepsi.js?v=101',
-  './js/watches/snowflake.js?v=101',
-  './js/watches/nautilus.js?v=101',
-  './js/watches/tankmust.js?v=101',
-  './js/watches/markxx.js?v=101',
-  './js/watches/navitimer.js?v=101',
-  './js/watches/bb58.js?v=101',
-  './js/watches/smp300.js?v=101',
-  './js/app.js?v=101',
+  './css/watchbox.css?v=102',
+  './js/core.js?v=102',
+  './js/catalog.js?v=102',
+  './js/watches/f950.js?v=102',
+  './js/watches/spb143.js?v=102',
+  './js/watches/submariner.js?v=102',
+  './js/watches/moonwatch.js?v=102',
+  './js/watches/royaloak.js?v=102',
+  './js/watches/carrera.js?v=102',
+  './js/watches/dw5600.js?v=102',
+  './js/watches/gmtpepsi.js?v=102',
+  './js/watches/snowflake.js?v=102',
+  './js/watches/nautilus.js?v=102',
+  './js/watches/tankmust.js?v=102',
+  './js/watches/markxx.js?v=102',
+  './js/watches/navitimer.js?v=102',
+  './js/watches/bb58.js?v=102',
+  './js/watches/smp300.js?v=102',
+  './js/app.js?v=102',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -172,7 +172,7 @@ const ASSETS = [
   './smp-lume-hand-minute.webp',
   './smp-lume-hand-second.webp',
   './smp-hub.webp',
-  './manifest.webmanifest?v=101'
+  './manifest.webmanifest?v=102'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -182,24 +182,24 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=101',
-  './js/core.js?v=101',
-  './js/catalog.js?v=101',
-  './js/watches/f950.js?v=101',
-  './js/watches/spb143.js?v=101',
-  './js/watches/submariner.js?v=101',
-  './js/watches/moonwatch.js?v=101',
-  './js/watches/royaloak.js?v=101',
-  './js/watches/carrera.js?v=101',
-  './js/watches/dw5600.js?v=101',
-  './js/watches/gmtpepsi.js?v=101',
-  './js/watches/snowflake.js?v=101',
-  './js/watches/nautilus.js?v=101',
-  './js/watches/tankmust.js?v=101',
-  './js/watches/markxx.js?v=101',
-  './js/watches/navitimer.js?v=101',
-  './js/watches/bb58.js?v=101',
-  './js/app.js?v=101'
+  './css/watchbox.css?v=102',
+  './js/core.js?v=102',
+  './js/catalog.js?v=102',
+  './js/watches/f950.js?v=102',
+  './js/watches/spb143.js?v=102',
+  './js/watches/submariner.js?v=102',
+  './js/watches/moonwatch.js?v=102',
+  './js/watches/royaloak.js?v=102',
+  './js/watches/carrera.js?v=102',
+  './js/watches/dw5600.js?v=102',
+  './js/watches/gmtpepsi.js?v=102',
+  './js/watches/snowflake.js?v=102',
+  './js/watches/nautilus.js?v=102',
+  './js/watches/tankmust.js?v=102',
+  './js/watches/markxx.js?v=102',
+  './js/watches/navitimer.js?v=102',
+  './js/watches/bb58.js?v=102',
+  './js/app.js?v=102'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -483,7 +483,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=101)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=102)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -493,8 +493,8 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=101 과 ?v=1010 을 구분하는 정확한 정규식 판정
-               (단순 indexOf('?v=101') 는 ?v=1010 도 통과시켰다) */
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=102 과 ?v=1020 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=102') 는 ?v=1020 도 통과시켰다) */
             const pageType = (res.headers.get('content-type') || '').toLowerCase();
             if (pageType.indexOf('text/html') !== -1) {
               const body = await res.clone().text();

@@ -2,7 +2,7 @@
 
     /* ══════════════════════════════════════════════════════════
        v100 — 15번째 LIVE 시계: 오메가 씨마스터 다이버 300M 42mm (검정 세라믹 웨이브 다이얼 · Cal. 8800)
-       · 60클릭 단방향(반시계) 세라믹 베젤 · 12시 야광 핍 + 10시 자동 헬륨 배출 밸브(조작 불필요)
+       · 60클릭 단방향(반시계) 세라믹 베젤 · 12시 야광 핍 + 10시 수동(원뿔형) 헬륨 배출 밸브(일반 잠수·수영 시 항상 잠금, 포화잠수 감압 과정에서만 풀기)
        · 스크류다운 용두: 0단(잠금/수동 감기) · 1단 날짜(반시계) · 2단 시각(초침 정지·해킹)
        · 6시 날짜창 · 2색 Super-LumiNova(시침·인덱스·초침 블루 / 분침·베젤 핍 그린)
        · 25,200회/시(7진동/초) · 55시간 · 300m/1000ft · 마스터 크로노미터
@@ -31,7 +31,7 @@
         caps: {
           smpElapsed: [
             '1단계: 용두 0단(잠금) 상태에서 베젤을 반시계 방향으로 돌려 12시 삼각형 안의 야광 핍을 현재 분침 위치에 맞춥니다.',
-            '2단계: 베젤은 반시계 방향으로만 도는 단방향 60클릭입니다(1클릭 6°, 1분 = 1클릭). 시계 방향으로는 돌아가지 않으니 강제로 돌리지 마세요. 10시 방향의 원뿔형 헬륨 배출 밸브는 자동식이라 따로 조작하지 않습니다.',
+            '2단계: 베젤은 반시계 방향으로만 도는 단방향 60클릭입니다(1클릭 6°, 1분 = 1클릭). 시계 방향으로는 돌아가지 않으니 강제로 돌리지 마세요. 10시 방향의 원뿔형 헬륨 배출 밸브는 수동식(스크루인)이라 일반 잠수·수영 때는 항상 잠가 두고, 포화잠수 감압(감압실) 과정에서만 풉니다 — 풀면 빨간 표시가 보입니다.',
             '3단계: 시간이 지나면 분침이 핍을 지나갑니다. 분침이 가리키는 베젤 눈금이 경과 시간입니다 — 다이빙 중에는 잔여 공기 확인용 보조 지침으로만 쓰세요.'
           ],
           smpZero: [
@@ -84,7 +84,7 @@
         caps: {
           smpElapsed: [
             'Step 1: With the crown at 0 (locked), turn the bezel counter-clockwise until the luminous pip inside the 12 o’clock triangle points at the current minute hand.',
-            'Step 2: The bezel is unidirectional, 60 clicks counter-clockwise (1 click = 6°, 1 minute = 1 click). It will not turn clockwise — do not force it. The conical helium escape valve at 10 o’clock is automatic and needs no operation.',
+            'Step 2: The bezel is unidirectional, 60 clicks counter-clockwise (1 click = 6°, 1 minute = 1 click). It will not turn clockwise — do not force it. The conical helium escape valve at 10 o’clock is a manual (screw-in) valve: keep it screwed in for ordinary diving and swimming, and unscrew it only during the decompression phase of a saturation dive in a hyperbaric chamber — a red indicator shows when it is unscrewed.',
             'Step 3: As time passes the minute hand moves past the pip. The bezel graduation the minute hand points to is the elapsed time — use it only as a guide alongside your air gauge when diving.'
           ],
           smpZero: [
@@ -137,7 +137,7 @@
         caps: {
           smpElapsed: [
             'ステップ1：リューズ0段（ロック）のまま、ベゼルを反時計回りに回し、12時の三角形の中の夜光ピップを今の分針の位置に合わせます。',
-            'ステップ2：ベゼルは反時計回りにのみ回る一方向60クリックです（1クリック6°、1分＝1クリック）。時計回りには回らないので無理に回さないでください。10時位置の円錐形ヘリウム排出バルブは自動式のため操作は不要です。',
+            'ステップ2：ベゼルは反時計回りにのみ回る一方向60クリックです（1クリック6°、1分＝1クリック）。時計回りには回らないので無理に回さないでください。10時位置の円錐形ヘリウム排出バルブは手動式（スクリューイン）で、通常のダイビングや水泳では常に締めたままにし、飽和ダイビングの減圧室での減圧過程でのみ緩めます — 緩めると赤い表示が見えます。',
             'ステップ3：時間が経つと分針がピップを越えて進みます。分針が指すベゼルの目盛りが経過時間です — ダイビング中は残量ゲージの補助としてのみお使いください。'
           ],
           smpZero: [
@@ -505,8 +505,8 @@
           return;
         }
         if (st.crownPos === 1) {
-          /* v70 #1·#2: 21:00~01:00 금지 시간대 — 규칙표(dateDanger) 공통 헴퍼가 wbConfirm(계속 변경/중단) 모달 */
-          const delta = (dir < 0 ? 1 : -1);   /* 6R35 공식 설명서: 1단 날짜는 용두를 반시계 방향(dir=-1)으로 돌려 진행한다 */
+          /* v102: 20:00~02:00 금지 시간대(오메가 공식 안내서 Cal. 8800 기준) — 규칙표(ADJUST_RULES.smp300.dateDanger [20, 2]) 공통 헴퍼가 wbConfirm(계속 변경/중단) 모달 */
+          const delta = (dir < 0 ? 1 : -1);   /* 오메가 공식 안내서(Cal. 8800): 1단 날짜는 용두를 뒤로(반시계, dir=-1) 돌려 진행한다 */
           const applyDate = () => { st.dateAdd += delta; clickFeedback(); flashHot('crown'); paint(); renderAdjust(); };
           if (!dateChangeGuard('smp300', nowDate().getHours(), T('dateDanger'), applyDate, () => { paint(); renderAdjust(); })) { flashHot('crown'); return; }
           st.dateAdd += delta;
