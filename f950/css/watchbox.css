@@ -1691,7 +1691,7 @@
     }
     /* 지시선(링 → 배지) */
     .hw-leader { transition: opacity 0.18s ease; }
-    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group { display: none !important; }
+    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group, body.watch-bb .hw-leader-group { display: none !important; }
     .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
     /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
     .hw-tag {
@@ -3276,6 +3276,41 @@
     body.watch-car #carStage.winding .car-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
     .nav-stage { display: none; }
     body.watch-nav .nav-stage { display: block; }
+
+    /* ══ v99: 14번째 LIVE — 튜더 블랙 베이 58 (M79030N-0001 · Cal. MT5402) ══ */
+    .bb-stage { display: none; }
+    body.watch-bb .bb-stage { display: block; }
+    body:not(.watch-bb) .bb-stage, body:not(.watch-bb) .bb-only { display: none !important; }
+    body.watch-bb .watch-hotspots { display: none !important; }
+    body.watch-bb .f950-only, body.watch-bb .spb-stage, body.watch-bb .sub-stage, body.watch-bb .moon-stage, body.watch-bb .ro-stage, body.watch-bb .car-stage, body.watch-bb .dw-stage, body.watch-bb .pepsi-stage, body.watch-bb .snow-stage, body.watch-bb .naut-stage, body.watch-bb .tank-stage, body.watch-bb .nav-stage, body.watch-bb .mark-stage { display: none !important; }
+    body.watch-bb .spb-only, body.watch-bb .spb143-only, body.watch-bb .sub-only, body.watch-bb .moon-only, body.watch-bb .ro-only, body.watch-bb .car-only, body.watch-bb .dw-only, body.watch-bb .pepsi-only, body.watch-bb .snow-only, body.watch-bb .nautilus-only, body.watch-bb .tank-only, body.watch-bb .nav-only, body.watch-bb .markxx-only { display: none !important; }
+    #bbStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #bbStage > img.bb-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .bb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .bb-svg .bb-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .bb-svg .bb-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #bbBezelG { pointer-events: none; touch-action: none; }
+    #bbBezelG image { pointer-events: none; }
+    #bbBezelRing { pointer-events: stroke; cursor: grab; touch-action: none; }
+    #bbBezelRing:active { cursor: grabbing; }
+    .watch-zoom-wrap.zoomed #bbBezelRing { touch-action: none; }
+    body.watch-bb .hero-section.lume #bbStage > img.bb-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-bb .hero-section.lume .bb-svg .bb-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-bb .hero-section.lume #bbStage > img.bb-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #7dffb0) drop-shadow(0 0 9px #2ede7e) !important;
+    }
+    body.watch-bb .hero-section.lume .bb-svg .bb-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #86ffc2) drop-shadow(0 0 7px #2ede7e);
+    }
+    .bb-wind-glow {
+      position: absolute; left: 87.8%; top: 46.7%; width: 10%; aspect-ratio: 1; margin: -5% 0 0 -5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-bb #bbStage.winding .bb-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
     body.watch-nav .watch-hotspots { display: none !important; }
     body:not(.watch-nav) .nav-only { display: none !important; }
     #navStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
@@ -3332,12 +3367,14 @@
        ══════════════════════════════════════════════════════════ */
     body.view-guide .hero-section:not(.lume) #mainSecHand,
     body.view-guide .hero-section:not(.lume) #spbSecHand,
+    body.view-guide .hero-section:not(.lume) #bbSecHand,
     body.view-guide .hero-section:not(.lume) #subSecHand,
     body.view-guide .hero-section:not(.lume) #moonChronoHand,
     body.view-guide .hero-section:not(.lume) #roSecHand,
     body.view-guide .hero-section:not(.lume) #carChronoHand,
     body.view-adjust .hero-section:not(.lume) #mainSecHand,
     body.view-adjust .hero-section:not(.lume) #spbSecHand,
+    body.view-adjust .hero-section:not(.lume) #bbSecHand,
     body.view-adjust .hero-section:not(.lume) #subSecHand,
     body.view-adjust .hero-section:not(.lume) #moonChronoHand,
     body.view-adjust .hero-section:not(.lume) #roSecHand,

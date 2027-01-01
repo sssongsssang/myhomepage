@@ -404,7 +404,7 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera' || s.watchId === 'pepsi' || s.watchId === 'snowflake' || s.watchId === 'nautilus' || s.watchId === 'tankmust' || s.watchId === 'markxx' || s.watchId === 'navitimer')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
+        if (typeof s.watchId === 'string' && (s.watchId === 'f950' || s.watchId === 'seiko' || s.watchId === 'dw5600' || (DEV_UNLOCK_ALL && (s.watchId === 'sub' || s.watchId === 'moon' || s.watchId === 'royal' || s.watchId === 'carrera' || s.watchId === 'pepsi' || s.watchId === 'snowflake' || s.watchId === 'nautilus' || s.watchId === 'tankmust' || s.watchId === 'markxx' || s.watchId === 'navitimer' || s.watchId === 'bb58')))) activeWatchId = s.watchId; /* v36: Pro 미리보기(sub)는 저장하지 않는다 */
       } catch (e) {}
       /* v60: 저장된 과거 시각 상태(homeOffset·dstOn·알람 등)는 복원하지 않는다 — 앱을 열면 항상 기기 현재 시간대 기본값(dstOn=false)으로 시작 */
       applyF950DeviceDefaultTime();
@@ -555,6 +555,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.onSecond(); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.onSecond(); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.onSecond(); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -919,6 +920,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.renderFeatGrid(); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.renderFeatGrid(); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.renderFeatGrid(); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -1073,6 +1075,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.startDemo(id); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.startDemo(id); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.startDemo(id); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -1107,6 +1110,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.togglePlayPause(); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.togglePlayPause(); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.togglePlayPause(); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -1131,6 +1135,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.stepDemo(delta); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.stepDemo(delta); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.stepDemo(delta); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
@@ -1156,6 +1161,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.setSpeed(mul); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.setSpeed(mul); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.setSpeed(mul); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -1192,6 +1198,7 @@
       if (activeWatchId === 'tankmust' && typeof TANK !== 'undefined' && TANK.ready) { TANK.resetLive(); return; }
       if (activeWatchId === 'markxx' && typeof MARK !== 'undefined' && MARK.ready) { MARK.resetLive(); return; }
       if (activeWatchId === 'navitimer' && typeof NAV !== 'undefined' && NAV.ready) { NAV.resetLive(); return; }
+      if (activeWatchId === 'bb58' && typeof BB !== 'undefined' && BB.ready) { BB.resetLive(); return; }
       clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -2024,7 +2031,7 @@
 
     function setInteractMode(mode) {
       wbConfirmCancelPending(); /* v68 #08: 모드가 바뀌면 대기 중인 날짜 경고 취소 */
-      if ((activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'pepsi' || activeWatchId === 'snowflake' || activeWatchId === 'nautilus' || activeWatchId === 'tankmust' || activeWatchId === 'markxx') && mode === 'manual') return;
+      if ((activeWatchId === 'seiko' || activeWatchId === 'sub' || activeWatchId === 'pepsi' || activeWatchId === 'snowflake' || activeWatchId === 'nautilus' || activeWatchId === 'tankmust' || activeWatchId === 'markxx' || activeWatchId === 'bb58') && mode === 'manual') return;
       if ((activeWatchId === 'moon' || activeWatchId === 'royal' || activeWatchId === 'carrera' || activeWatchId === 'dw5600') && typeof liveWatchModule === 'function' && liveWatchModule(activeWatchId)) {
         const MOD = liveWatchModule(activeWatchId);
         interactMode = mode;
@@ -2147,6 +2154,7 @@
       if (typeof RO !== 'undefined' && activeWatchId === 'royal') RO.syncLume(lumeOn);
       if (typeof CAR !== 'undefined' && activeWatchId === 'carrera') CAR.syncLume(lumeOn);
       if (typeof NAV !== 'undefined' && activeWatchId === 'navitimer') NAV.syncLume(lumeOn);
+      if (typeof BB !== 'undefined' && activeWatchId === 'bb58') BB.syncLume(lumeOn);
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);
       if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.syncLume(lumeOn);
       if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.syncLume(lumeOn);
