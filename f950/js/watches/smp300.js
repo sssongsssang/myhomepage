@@ -327,7 +327,7 @@
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ssRaw / 3600) * 30;
         const mAng = mm * 6 + ssRaw * 0.1;
-        const sAng = (Math.floor(ssRaw * 7) * (360 / 7)).toFixed(2); // 25,200회/시: 1초에 7번 스텝
+        const sAng = (Math.floor(ssRaw * 7) * (6 / 7)).toFixed(2); // v103: Cal. 8800 25,200회/시(3.5Hz) = 1초에 7스텝 × 6/7° = 6°/초 (구 360/7° 스텝은 60배속 버그)
         if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
         if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);

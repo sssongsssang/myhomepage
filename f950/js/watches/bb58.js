@@ -298,7 +298,7 @@
         const hh = d.getHours(), mm = d.getMinutes();
         const hAng = ((hh % 12) + mm / 60 + ssRaw / 3600) * 30;
         const mAng = mm * 6 + ssRaw * 0.1;
-        const sAng = Math.floor(ssRaw * 8) * 7.5; // MT5402 28,800회/시: 1초에 8번(7.5°씩) 스텝
+        const sAng = Math.floor(ssRaw * 8) * 0.75; // v103: MT5402 28,800회/시(4Hz) = 1초에 8스텝 × 0.75° = 6°/초 (구 7.5° 스텝은 10배속 버그)
         if (els.h) els.h.setAttribute('transform', `rotate(${hAng.toFixed(2)} ${CX} ${CY})`);
         if (els.m) els.m.setAttribute('transform', `rotate(${mAng.toFixed(2)} ${CX} ${CY})`);
         if (els.s) els.s.setAttribute('transform', `rotate(${sAng} ${CX} ${CY})`);

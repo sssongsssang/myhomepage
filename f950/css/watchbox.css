@@ -1927,6 +1927,10 @@
     body.view-hero .spb-leader-group { display: none !important; }
     .spb-leader-group { transition: opacity 0.18s ease; }
     .hero-section.is-zoomed .spb-leader-group { opacity: 0; }
+    /* v103: BB58·Seamaster 300M 지시선 그룹은 전용 클래스(bb-leader-group·smp-leader-group)라 공통 숨김 규칙에서 빠져 있었다 → hero(라벨 숨김 상태)에 빈 실버 지시선 2줄이 보이던 버그. SPB와 동일하게 hero 숨김·확대 시 페이드아웃 */
+    body.view-hero .bb-leader-group, body.view-hero .smp-leader-group { display: none !important; }
+    .bb-leader-group, .smp-leader-group { transition: opacity 0.18s ease; }
+    .hero-section.is-zoomed .bb-leader-group, .hero-section.is-zoomed .smp-leader-group { opacity: 0; }
     #spbGlowCrown { fill: rgba(226, 233, 240, 0.20); }
 
     /* ══════════════════════════════════════════════════════════════
@@ -3609,7 +3613,9 @@
     @media (orientation: landscape) and (max-height: 520px) {
       body.view-guide .hw-tag, body.view-adjust .hw-tag { display: none !important; }
       body.view-guide .hw-leader-group, body.view-guide .spb-leader-group,
-      body.view-adjust .hw-leader-group, body.view-adjust .spb-leader-group { display: none !important; }
+      body.view-guide .bb-leader-group, body.view-guide .smp-leader-group,
+      body.view-adjust .hw-leader-group, body.view-adjust .spb-leader-group,
+      body.view-adjust .bb-leader-group, body.view-adjust .smp-leader-group { display: none !important; }
     }
 
     /* ══════════════════════════════════════════════════════════════
