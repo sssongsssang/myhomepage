@@ -342,7 +342,11 @@
           els.date.setAttribute('letter-spacing', String(dls));
           /* v100: 창(중심 530.66, 895.33 · 안쪽 40.3×54.8) 안 중앙 — Gate 25 허용(±2) 안에서 시각 보정 */
           els.date.setAttribute('x', dnum.length > 1 ? '531.8' : '531.6');
-          els.date.setAttribute('y', dnum.length > 1 ? '897.3' : '896.9');
+          /* v101: dominant-baseline=central 은 '글자 잉크'가 아니라 em 박스 중앙을 y 에 맞춘다.
+             실측하니 한 자리 '1' 잉크 중심이 창 중심보다 7.3px 위(위 여백 2.3 / 아래 16.9),
+             두 자리(11·28·31)는 3.5px 위였다 → 잉크가 창 정중앙에 오도록 y 를 내려 보정.
+             (v101 실측: 1 → dy +0.3 / 11 → -0.3 / 28·31 → 0.0, 위아래 여백 1 → 9.9·9.3, 두 자리 14.6·14.6) */
+          els.date.setAttribute('y', dnum.length > 1 ? '901.0' : '904.2');
         }
       }
 

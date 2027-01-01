@@ -1129,7 +1129,7 @@
     .ico16{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
     .ico20{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .hdr-watch-ico{width:20px;height:20px;fill:none;stroke:#e9edf2;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-    .hdr-title .t1{display:flex;align-items:center;justify-content:center;gap:7px}
+    .hdr-hero .hdr-title .t1{display:flex;align-items:center;justify-content:center;gap:7px}
     .s-ico{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
     .lang-pop{display:none;position:absolute;left:12px;top:46px;z-index:80;background:linear-gradient(180deg,#23272d,#171a1e);border:1px solid rgba(140,149,159,.5);border-radius:12px;padding:3px;box-shadow:0 10px 26px rgba(0,0,0,.6);gap:2px}
     .lang-pop.open{display:flex}
@@ -4030,3 +4030,44 @@
     }
     body.view-adjust .hero-section, body.view-guide .hero-section { overflow: hidden; }
     body.view-adjust .sheet, body.view-guide .sheet, body.view-care .sheet { z-index: 30; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v101 (2027-01-01): Navitimer ADJUST — 베젤 조작 줄 재구성
+       · 기존: 34px .dc-btn 두 개가 28px 고정 높이 .dc-crown-seg 안에 들어가,
+         세그먼트 버튼 높이(22px) 규칙이 적용되지 않는 상태(구버전 CSS 캐시 등)에서
+         버튼이 위(용두 반시계 줄)·아래(안내 문단)로 삐져나와 겹쳤다.
+       · 변경: #navBezelRow 를 다른 직접 조작 줄과 같은 독립 flex 줄(라벨 + 34px 버튼 2개)로
+         바꿔 고정 높이 컨테이너 의존을 없앤다. 위아래 여백은 .dc-row 와 동일(5px). */
+    #sheetAdjust #navBezelRow {
+      display: flex; align-items: center; gap: 7px;
+      margin: 5px 0 0; min-height: 34px;
+    }
+    #sheetAdjust #navBezelRow .nav-bezel-label {
+      flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--text-sub);
+    }
+    #sheetAdjust #navBezelRow .nav-bezel-btns {
+      flex: 1 1 auto; display: flex; align-items: stretch; gap: 6px; min-width: 0;
+    }
+    #sheetAdjust #navBezelRow .dc-btn {
+      flex: 1 1 0; height: 34px; min-height: 34px; border-radius: 9px;
+      font-size: 11px; padding: 0 5px; line-height: 1.12;
+      white-space: normal; word-break: keep-all; text-align: center;
+    }
+    @media (orientation: portrait) and (max-height: 600px) {
+      #sheetAdjust #navBezelRow { margin-top: 3px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       v101 (2027-01-01): 헤더 긴 모델명 양쪽 잘림 수정
+       · 원인: .hdr-title .t1 이 display:flex + justify-content:center 라서
+         white-space:nowrap 초과분이 좌우로 동시에 잘렸다(예: "ega Seamaster Diver 3(").
+       · 조치: 아이콘이 들어가는 .hdr-hero .t1 에만 flex 를 남기고,
+         텍스트 전용(.hdr-show/.hdr-sheet) t1 은 블록 + 한 줄 말줄임으로 정리.
+       · 390px에서 긴 이름이 더 보이도록 420px 이하에서 글자 크기만 살짝 줄인다(380px 이하 14px 규칙 유지). */
+    .hdr-show .hdr-title .t1, .hdr-sheet .hdr-title .t1 {
+      display: block; min-width: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (min-width: 381px) and (max-width: 420px) {
+      .hdr-sheet .hdr-title .t1 { font-size: 15.5px; letter-spacing: -0.3px; }
+    }
