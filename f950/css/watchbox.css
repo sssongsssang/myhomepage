@@ -235,8 +235,8 @@
     .watch-zoom-wrap.zoomed .watch-hotspots { pointer-events: none; touch-action: none; }
     .watch-zoom-wrap.zoomed .watch-hotspots .hw-btn { pointer-events: auto; touch-action: none; }
     .watch-zoom-wrap.zoomed .spb-hotspots { touch-action: none; }
-    .watch-zoom-wrap.zoomed .spb-hotspots .hw-btn, .watch-zoom-wrap.zoomed #spbBezelG, .watch-zoom-wrap.zoomed #subBezelG, .watch-zoom-wrap.zoomed #pepsiBezelG { touch-action: none; }
-    .watch-zoom-wrap.zoomed #spbBezelRing, .watch-zoom-wrap.zoomed #subBezelRing { touch-action: none; }
+    .watch-zoom-wrap.zoomed .spb-hotspots .hw-btn, .watch-zoom-wrap.zoomed #spbBezelG, .watch-zoom-wrap.zoomed #subBezelG, .watch-zoom-wrap.zoomed #pepsiBezelG, .watch-zoom-wrap.zoomed #bbBezelG, .watch-zoom-wrap.zoomed #smpBezelG { touch-action: none; }
+    .watch-zoom-wrap.zoomed #spbBezelRing, .watch-zoom-wrap.zoomed #subBezelRing, .watch-zoom-wrap.zoomed #smpBezelRing { touch-action: none; }
     .watch-stage {
       position: absolute;
       inset: 0;
@@ -1691,7 +1691,7 @@
     }
     /* 지시선(링 → 배지) */
     .hw-leader { transition: opacity 0.18s ease; }
-    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group, body.watch-bb .hw-leader-group { display: none !important; }
+    body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group, body.watch-bb .hw-leader-group, body.watch-smp .hw-leader-group { display: none !important; }
     .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
     /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
     .hw-tag {
@@ -3277,6 +3277,51 @@
     .nav-stage { display: none; }
     body.watch-nav .nav-stage { display: block; }
 
+    /* ══ v100: 15번째 LIVE — 오메가 씨마스터 다이버 300M (210.30.42.20.01.001 · Cal. 8800) ══ */
+    .smp-stage { display: none; }
+    body.watch-smp .smp-stage { display: block; }
+    body:not(.watch-smp) .smp-stage, body:not(.watch-smp) .smp-only { display: none !important; }
+    body.watch-smp .watch-hotspots { display: none !important; }
+    body.watch-smp .f950-only, body.watch-smp .spb-stage, body.watch-smp .sub-stage, body.watch-smp .moon-stage, body.watch-smp .ro-stage, body.watch-smp .car-stage, body.watch-smp .dw-stage, body.watch-smp .pepsi-stage, body.watch-smp .snow-stage, body.watch-smp .naut-stage, body.watch-smp .tank-stage, body.watch-smp .nav-stage, body.watch-smp .mark-stage, body.watch-smp .bb-stage { display: none !important; }
+    body.watch-smp .spb-only, body.watch-smp .spb143-only, body.watch-smp .sub-only, body.watch-smp .moon-only, body.watch-smp .ro-only, body.watch-smp .car-only, body.watch-smp .dw-only, body.watch-smp .pepsi-only, body.watch-smp .snow-only, body.watch-smp .nautilus-only, body.watch-smp .tank-only, body.watch-smp .nav-only, body.watch-smp .markxx-only, body.watch-smp .bb-only, body.watch-smp .bb58-only { display: none !important; }
+    #smpStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #smpStage > img.smp-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .smp-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .smp-svg .smp-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .smp-svg .smp-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #smpBezelG { pointer-events: none; touch-action: none; }
+    #smpBezelG image { pointer-events: none; }
+    #smpBezelRing { pointer-events: stroke; cursor: grab; touch-action: none; }
+    #smpBezelRing:active { cursor: grabbing; }
+    .watch-zoom-wrap.zoomed #smpBezelRing { touch-action: none; }
+    #smpGlowBezel { fill: rgba(240, 214, 166, 0.10); }
+    #smpGlowCrown { fill: rgba(226, 233, 240, 0.20); }
+    body.watch-smp .hero-section.lume #smpStage > img.smp-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-smp .hero-section.lume .smp-svg .smp-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-smp .hero-section.lume #smpStage > img.smp-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #6fc6ff) drop-shadow(0 0 9px #2f8fee) !important;
+    }
+    body.watch-smp .hero-section.lume .smp-svg .smp-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #8fe0ff) drop-shadow(0 0 7px #2f8fee);
+    }
+    body.watch-smp .hero-section.lume .smp-svg .smp-lume-minute {
+      filter: drop-shadow(0 0 2.4px #8dffbe) drop-shadow(0 0 7px #26dc84);
+    }
+    body.watch-smp .hero-section.lume .smp-svg #smpDate { fill: #3c3f41; }   /* 야광 모드에서 야광 없는 날짜 인쇄는 어둡게 */
+    body.watch-smp .hero-section.lume #smpStage > img.smp-lume-bezel {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #8dffbe) drop-shadow(0 0 9px #26dc84) !important;
+    }
+    .smp-wind-glow {
+      position: absolute; left: 93.4%; top: 46.5%; width: 10%; aspect-ratio: 1; margin: -5% 0 0 -5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-smp #smpStage.winding .smp-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+
     /* ══ v99: 14번째 LIVE — 튜더 블랙 베이 58 (M79030N-0001 · Cal. MT5402) ══ */
     .bb-stage { display: none; }
     body.watch-bb .bb-stage { display: block; }
@@ -3368,6 +3413,7 @@
     body.view-guide .hero-section:not(.lume) #mainSecHand,
     body.view-guide .hero-section:not(.lume) #spbSecHand,
     body.view-guide .hero-section:not(.lume) #bbSecHand,
+    body.view-guide .hero-section:not(.lume) #smpSecHand,
     body.view-guide .hero-section:not(.lume) #subSecHand,
     body.view-guide .hero-section:not(.lume) #moonChronoHand,
     body.view-guide .hero-section:not(.lume) #roSecHand,
@@ -3375,6 +3421,7 @@
     body.view-adjust .hero-section:not(.lume) #mainSecHand,
     body.view-adjust .hero-section:not(.lume) #spbSecHand,
     body.view-adjust .hero-section:not(.lume) #bbSecHand,
+    body.view-adjust .hero-section:not(.lume) #smpSecHand,
     body.view-adjust .hero-section:not(.lume) #subSecHand,
     body.view-adjust .hero-section:not(.lume) #moonChronoHand,
     body.view-adjust .hero-section:not(.lume) #roSecHand,
