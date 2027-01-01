@@ -7,7 +7,7 @@
     python3 scripts/audit-watchbox.py [myhomepage/f950/index.html]   # 저장소 밖 사본
     python3 scripts/audit-watchbox.py <다른 index.html 경로>  # 릴리즈 전 비교용
   (정적 게이트 1~18·22~24: 파이썬 표준 라이브러리만 사용 · 게이트 19~24 실제 런타임: Playwright Chromium 필요. 실패가 하나라도 있으면 exit 1)
-  최신: Watch Box v96 (12종 실동작 · 152 모델 도감 · 게이트 25 — v96 IWC 마크 XX(markxx-body.webp) 다이얼 가운데 잔흔 완전 복원: 옛 허브 뚜껑 테두리 아크·7시 대각선 초침 그림자·7 숫자 윗면 회색 얼룩 제거, 무바늘 배경 전체를 클린 배경 모델+합성 매트 그레인으로 균일 복원(인쇄 픽셀 0변경), 눈송이 파워리저브 팬 안쪽 면 공식 사진 대조 결과 아주라주 없음 → 무변경 · 캐시 v96)
+  최신: Watch Box v97 (12종 실동작 · 152 모델 도감 · 게이트 25 — v97 IWC 마크 XX(markxx-body.webp) 다이얼 가운데 잔흔 완전 복원: 옛 허브 뚜껑 테두리 아크·7시 대각선 초침 그림자·7 숫자 윗면 회색 얼룩 제거, 무바늘 배경 전체를 클린 배경 모델+합성 매트 그레인으로 균일 복원(인쇄 픽셀 0변경), 눈송이 파워리저브 팬 안쪽 면 공식 사진 대조 결과 아주라주 없음 → 무변경 · 캐시 v97)
 
 점검 항목 (Watch Box v59 재발 방지 + v60~v63 문구·자동 복원 검사 8종):
   1. 6종 ko 사전에 'Demo' 영문 잔존 0건
@@ -67,7 +67,7 @@
   24. v84: 뒤로가기 → 홈(hero) 복귀 — core.js `wbHistorySync`(홈 기본 엔트리 {wbView:'hero'} + 비-홈 화면 1단계만 pushState/replaceState · URL 불변) · `popstate` → `wbHistoryGoHome`(hero 복귀 · 쇼케이스 하단 탭 active · resetWatchZoomToDefault · 열린 시트/모달 닫기) ·
       UI 로 홈 복귀 시 history.back() 으로 스택 정리 · hero 에서 뒤로가기는 자연 이탈 · 설정/도감/브랜드/Pro/확인/언어 오버레이 연동 · 하단 원형 썸네일 12종 파일 자체 핀(160,160) 재정렬(CSS 공통 translate(-50%,-50%)·col-thumb-in 100%×100% object-fit:cover)
       — Gate 24 정적 + Playwright 런타임(A~F 뒤로가기 시나리오 · G SW 직전 캐시 v83 보존+오프라인 폴백)
-  25. v94: 날짜창 전수 — 9종 날짜 <text> 의 `textLength`/`lengthAdjust` 강제를 완전히 제거해 한 자리 날짜(1~9)가
+  25. v95: 날짜창 전수 — 9종 날짜 <text> 의 `textLength`/`lengthAdjust` 강제를 완전히 제거해 한 자리 날짜(1~9)가
       가로로 늘어나지 않고(자연 세로 비율), 날짜창 흰/검 개구부 픽셀 실측 중심에 맞춰 x·y·font-size 재조정
       (펩시 y 683→698.75 등) — Gate 25 정적(번들 전체 textLength/lengthAdjust 0건 + 9종 태그 중앙 정렬) +
       Playwright 런타임(날짜 1·11·28·31 · 잉크 상자 ↔ 개구부 여백 > 0 · 중심 오차 ≤ 2 · 1/28 잉크 폭비 < 0.55)
@@ -1677,7 +1677,7 @@ def run_gate22_runtime(base_dir):
               const keys = await caches.keys();
               return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
             })()""")
-            if swbad['active'] or 'attesa-f950-v96' in swbad['keys']:
+            if swbad['active'] or 'attesa-f950-v97' in swbad['keys']:
                 problems.append('H03/L04 필수 이미지 404인데 SW 설치/캐시 잔존 %s' % (swbad,))
             ctxb.close()
 
@@ -1699,7 +1699,7 @@ def run_gate22_runtime(base_dir):
             ctxc.set_offline(True)
             h04 = pc.evaluate(r"""(async () => {
               const t = async (u) => { try { const r = await fetch(u); return r.status; } catch (e) { return 'ERR'; } };
-              return { js999: await t('./js/core.js?v=999'), css999: await t('./css/watchbox.css?v=999'), imgQ: await t('./hero-watch.webp?foo=1'), js77: await t('./js/core.js?v=96') };
+              return { js999: await t('./js/core.js?v=999'), css999: await t('./css/watchbox.css?v=999'), imgQ: await t('./hero-watch.webp?foo=1'), js77: await t('./js/core.js?v=97') };
             })()""")
             if h04['js999'] != 'ERR' or h04['css999'] != 'ERR':
                 problems.append('H04 버전 불일치 JS/CSS 가 캐시에서 제공됨 %s' % (h04,))
@@ -2013,7 +2013,7 @@ def run_gate23_runtime(base_dir):
               const keys = await caches.keys();
               return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
             })()""")
-            if swbad['active'] or 'attesa-f950-v96' in swbad['keys']:
+            if swbad['active'] or 'attesa-f950-v97' in swbad['keys']:
                 problems.append('M80-05 text/html 가짜 이미지인데 SW 설치/캐시 잔존 %s' % (swbad,))
             ctxb.close()
 
@@ -2045,23 +2045,23 @@ def run_gate23_runtime(base_dir):
             controlled = po.evaluate("!!navigator.serviceWorker.controller")
             if not controlled:
                 problems.append('v83 SW 제어 상태 도달 실패(controller 없음)')
-            # 서버 자산 변조: HTML 은 구버전(?v=82), core.js(?v=96) 는 내용 변조
+            # 서버 자산 변조: HTML 은 구버전(?v=82), core.js(?v=97) 는 내용 변조
             hp = inner_imm / 'index.html'
-            hp.write_text(hp.read_text(encoding='utf-8').replace('?v=96', '?v=82'), encoding='utf-8')
+            hp.write_text(hp.read_text(encoding='utf-8').replace('?v=97', '?v=82'), encoding='utf-8')
             cp = jsdir / 'core.js'
-            cp.write_text(cp.read_text(encoding='utf-8') + '\n/*v96mutated*/\n', encoding='utf-8')
+            cp.write_text(cp.read_text(encoding='utf-8') + '\n/*v97mutated*/\n', encoding='utf-8')
             imm = po.evaluate(r"""(async () => {
-              const cache = await caches.open('attesa-f950-v96');
-              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, v96: tx.indexOf('?v=96') !== -1, v82: tx.indexOf('?v=82') !== -1, mutated: tx.indexOf('v96mutated') !== -1 }; } catch (e) { return { err: String(e) }; } };
+              const cache = await caches.open('attesa-f950-v97');
+              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, v97: tx.indexOf('?v=97') !== -1, v82: tx.indexOf('?v=82') !== -1, mutated: tx.indexOf('v97mutated') !== -1 }; } catch (e) { return { err: String(e) }; } };
               const html = await t('./index.html');
-              const js = await t('./js/core.js?v=96');
+              const js = await t('./js/core.js?v=97');
               await new Promise(r => setTimeout(r, 800));
-              const jsC = await cache.match('./js/core.js?v=96').then(r => r ? r.text() : '');
+              const jsC = await cache.match('./js/core.js?v=97').then(r => r ? r.text() : '');
               const htmlC = await cache.match('./index.html').then(r => r ? r.text() : '');
-              return { html: html, js: js, jsCacheMutated: jsC.indexOf('v96mutated') !== -1, jsCacheLen: jsC.length,
-                       htmlCacheV93: htmlC.indexOf('?v=96') !== -1, htmlCacheV82: htmlC.indexOf('?v=82') !== -1 };
+              return { html: html, js: js, jsCacheMutated: jsC.indexOf('v97mutated') !== -1, jsCacheLen: jsC.length,
+                       htmlCacheV93: htmlC.indexOf('?v=97') !== -1, htmlCacheV82: htmlC.indexOf('?v=82') !== -1 };
             })()""")
-            if not (imm['html'].get('v82') and not imm['html'].get('v96')):
+            if not (imm['html'].get('v82') and not imm['html'].get('v97')):
                 problems.append('H80-01 구버전 HTML 네트워크 응답 확인 실패 %s' % (imm.get('html'),))
             if not (imm['htmlCacheV93'] and not imm['htmlCacheV82']):
                 problems.append('H80-01 구버전 HTML 이 캐시를 덮어씀 %s' % ({k: imm[k] for k in ('htmlCacheV93', 'htmlCacheV82')},))
@@ -2071,7 +2071,7 @@ def run_gate23_runtime(base_dir):
                 problems.append('H80-02 버전 JS/CSS 가 백그라운드에서 덮어써짐 %s' % (imm,))
             ctxo.close()
 
-            # ── E) H82-01: ?v=900 은 현재 버전(?v=96)과 구분해 캐시를 덮지 않고, text/html 이 아닌 HTML 응답도 캐시하지 않는다 ──
+            # ── E) H82-01: ?v=900 은 현재 버전(?v=97)과 구분해 캐시를 덮지 않고, text/html 이 아닌 HTML 응답도 캐시하지 않는다 ──
             tmp_830 = Path(_tempfile.mkdtemp(prefix='wb_sw23830_'))
             inner_830 = tmp_830 / 'f950'; inner_830.mkdir()
             for item in base_dir.iterdir():
@@ -2095,10 +2095,10 @@ def run_gate23_runtime(base_dir):
                 problems.append('H82-01 SW 제어 상태 도달 실패(controller 없음)')
             hp8 = inner_830 / 'index.html'
             orig830 = hp8.read_text(encoding='utf-8')
-            mut830 = orig830.replace('?v=96', '?v=900')
+            mut830 = orig830.replace('?v=97', '?v=900')
             hp8.write_text(mut830, encoding='utf-8')
             e830 = pe.evaluate(r"""(async () => {
-              const cache = await caches.open('attesa-f950-v96');
+              const cache = await caches.open('attesa-f950-v97');
               try {
                 const r = await fetch('./index.html');
                 const tx = await r.text();
@@ -2111,19 +2111,19 @@ def run_gate23_runtime(base_dir):
                 problems.append('H82-01 ?v=900 HTML 네트워크 응답 확인 실패 %s' % (e830,))
             if e830.get('cache830') or e830.get('cacheLen') != len(orig830):
                 problems.append('H82-01 ?v=900 HTML 이 현재 버전 캐시를 덮어씀 %s (기대 캐시 길이 %d)' % (e830, len(orig830)))
-            mutct = orig830.replace('<head>', '<head><!--v96cttest-->', 1)
+            mutct = orig830.replace('<head>', '<head><!--v97cttest-->', 1)
             if mutct == orig830:
                 problems.append('H82-01 시험용 <head> 마커 삽입 실패')
             hp8.write_text(mutct, encoding='utf-8')
             _Html830Handler.wrong_type = True
             etype = pe.evaluate(r"""(async () => {
-              const cache = await caches.open('attesa-f950-v96');
+              const cache = await caches.open('attesa-f950-v97');
               try {
                 const r = await fetch('./index.html');
                 const tx = await r.text();
                 const c = await cache.match('./index.html').then(x => x ? x.text() : '');
-                return { status: r.status, len: tx.length, respCt: tx.indexOf('v96cttest') !== -1,
-                         cacheCt: c.indexOf('v96cttest') !== -1, cacheLen: c.length };
+                return { status: r.status, len: tx.length, respCt: tx.indexOf('v97cttest') !== -1,
+                         cacheCt: c.indexOf('v97cttest') !== -1, cacheLen: c.length };
               } catch (e) { return { err: String(e) }; }
             })()""")
             _Html830Handler.wrong_type = False
@@ -2154,7 +2154,7 @@ def run_gate23_runtime(base_dir):
               const keys = await caches.keys();
               return { reg: reg, active: regs.some(r => !!r.active), keys: keys };
             })()""")
-            if swmag['active'] or 'attesa-f950-v96' in swmag['keys']:
+            if swmag['active'] or 'attesa-f950-v97' in swmag['keys']:
                 problems.append('M82-02 가짜 image/webp(매직 바이트 불일치)인데 SW 설치/캐시 잔존 %s' % (swmag,))
             ctxm.close()
 
@@ -2164,7 +2164,7 @@ def run_gate23_runtime(base_dir):
             pg = ctxg.new_page()
             pg.goto('http://127.0.0.1:%d/f950/index.html' % port_rt, wait_until='load', timeout=30000)
             pg.evaluate(r"""(async () => {
-              for (const k of ['attesa-f950-v93', 'attesa-f950-v94']) {
+              for (const k of ['attesa-f950-v94', 'attesa-f950-v95']) {
                 const c = await caches.open(k);
                 await c.put('./js/core.js?v=' + k.slice(-2), new Response('/*old ' + k + '*/', { headers: { 'content-type': 'application/javascript' } }));
               }
@@ -2180,19 +2180,19 @@ def run_gate23_runtime(base_dir):
             if not pg.evaluate("!!navigator.serviceWorker.controller"):
                 problems.append('H82-03 SW 제어 상태 도달 실패(controller 없음)')
             keysg = pg.evaluate("caches.keys()")
-            if 'attesa-f950-v96' not in keysg or 'attesa-f950-v94' not in keysg:
-                problems.append('H82-03 직전 버전 캐시(attesa-f950-v94) 보존 실패 %s' % (keysg,))
-            if 'attesa-f950-v93' in keysg:
-                problems.append('H82-03 더 오래된 캐시(attesa-f950-v93)가 정리되지 않음 %s' % (keysg,))
+            if 'attesa-f950-v97' not in keysg or 'attesa-f950-v95' not in keysg:
+                problems.append('H82-03 직전 버전 캐시(attesa-f950-v95) 보존 실패 %s' % (keysg,))
+            if 'attesa-f950-v94' in keysg:
+                problems.append('H82-03 더 오래된 캐시(attesa-f950-v94)가 정리되지 않음 %s' % (keysg,))
             ctxg.set_offline(True)
             offg = pg.evaluate(r"""(async () => {
-              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, old: tx.indexOf('/*old attesa-f950-v94*/') !== -1, len: tx.length }; } catch (e) { return { err: String(e) }; } };
-              return { js94: await t('./js/core.js?v=94'), js96: await t('./js/core.js?v=96'), js999: await t('./js/core.js?v=999') };
+              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, old: tx.indexOf('/*old attesa-f950-v95*/') !== -1, len: tx.length }; } catch (e) { return { err: String(e) }; } };
+              return { js95: await t('./js/core.js?v=95'), js97: await t('./js/core.js?v=97'), js999: await t('./js/core.js?v=999') };
             })()""")
-            if not (offg['js94'].get('status') == 200 and offg['js94'].get('old')):
-                problems.append('H82-03 오프라인 구버전(?v=94) 자산 폴백 실패 %s' % (offg.get('js93'),))
-            if not (offg['js96'].get('status') == 200 and offg['js96'].get('len', 0) > 1000):
-                problems.append('H82-03 오프라인 현재 버전(?v=96) 자산 실패 %s' % (offg.get('js96'),))
+            if not (offg['js95'].get('status') == 200 and offg['js95'].get('old')):
+                problems.append('H82-03 오프라인 구버전(?v=95) 자산 폴백 실패 %s' % (offg.get('js94'),))
+            if not (offg['js97'].get('status') == 200 and offg['js97'].get('len', 0) > 1000):
+                problems.append('H82-03 오프라인 현재 버전(?v=97) 자산 실패 %s' % (offg.get('js97'),))
             if 'err' not in offg['js999']:
                 problems.append('H82-03 오프라인 미존재 버전(?v=999)이 응답됨 %s' % (offg.get('js999'),))
             ctxg.set_offline(False)
@@ -2200,7 +2200,7 @@ def run_gate23_runtime(base_dir):
               const r = await fetch('./hero-watch.webp?rt=1');
               const ab = await r.arrayBuffer();
               await new Promise(x => setTimeout(x, 900));
-              const c = await caches.open('attesa-f950-v96');
+              const c = await caches.open('attesa-f950-v97');
               const hit = await c.match('./hero-watch.webp?rt=1');
               const valid = await c.match('./hero-watch.webp');
               return { status: r.status, ct: r.headers.get('content-type') || '', bytes: ab.byteLength, fakeCached: !!hit, validCached: !!valid };
@@ -2370,7 +2370,7 @@ def run_gate24_runtime(base_dir):
             p3.on('pageerror', lambda e: page_errors.append(str(e)))
             p3.goto(url, wait_until='load', timeout=30000)
             p3.evaluate(r"""(async () => {
-              for (const k of ['attesa-f950-v94', 'attesa-f950-v95']) {
+              for (const k of ['attesa-f950-v95', 'attesa-f950-v96']) {
                 const c = await caches.open(k);
                 await c.put('./js/core.js?v=' + k.slice(-2), new Response('/*old ' + k + '*/', { headers: { 'content-type': 'application/javascript' } }));
               }
@@ -2386,27 +2386,27 @@ def run_gate24_runtime(base_dir):
             if not p3.evaluate("!!navigator.serviceWorker.controller"):
                 problems.append('v84 G1 SW 제어 상태 도달 실패(controller 없음)')
             keys = p3.evaluate("caches.keys()")
+            if 'attesa-f950-v97' not in keys:
+                problems.append('v84 G2 현재 캐시 attesa-f950-v97 없음 %s' % (keys,))
             if 'attesa-f950-v96' not in keys:
-                problems.append('v84 G2 현재 캐시 attesa-f950-v96 없음 %s' % (keys,))
-            if 'attesa-f950-v95' not in keys:
-                problems.append('v84 G2 직전 버전 캐시 attesa-f950-v95 보존 실패 %s' % (keys,))
-            if 'attesa-f950-v94' in keys:
-                problems.append('v84 G2 더 오래된 캐시 attesa-f950-v94 정리 실패 %s' % (keys,))
+                problems.append('v84 G2 직전 버전 캐시 attesa-f950-v96 보존 실패 %s' % (keys,))
+            if 'attesa-f950-v95' in keys:
+                problems.append('v84 G2 더 오래된 캐시 attesa-f950-v95 정리 실패 %s' % (keys,))
             ctx3.set_offline(True)
             off = p3.evaluate(r"""(async () => {
-              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, old: tx.indexOf('/*old attesa-f950-v95*/') !== -1, len: tx.length }; } catch (e) { return { err: String(e) }; } };
-              return { js95: await t('./js/core.js?v=95'), js96: await t('./js/core.js?v=96'), js999: await t('./js/core.js?v=999') };
+              const t = async (u) => { try { const r = await fetch(u); const tx = await r.text(); return { status: r.status, old: tx.indexOf('/*old attesa-f950-v96*/') !== -1, len: tx.length }; } catch (e) { return { err: String(e) }; } };
+              return { js96: await t('./js/core.js?v=96'), js97: await t('./js/core.js?v=97'), js999: await t('./js/core.js?v=999') };
             })()""")
             ctx3.set_offline(False)
-            if not (off['js95'].get('status') == 200 and off['js95'].get('old')):
-                problems.append('v84 G3 오프라인 직전 버전(?v=95) 자산 폴백 실패 %s' % (off.get('js94'),))
-            if not (off['js96'].get('status') == 200 and off['js96'].get('len', 0) > 1000):
-                problems.append('v84 G3 오프라인 현재 버전(?v=96) 자산 실패 %s' % (off.get('js96'),))
+            if not (off['js96'].get('status') == 200 and off['js96'].get('old')):
+                problems.append('v84 G3 오프라인 직전 버전(?v=96) 자산 폴백 실패 %s' % (off.get('js95'),))
+            if not (off['js97'].get('status') == 200 and off['js97'].get('len', 0) > 1000):
+                problems.append('v84 G3 오프라인 현재 버전(?v=97) 자산 실패 %s' % (off.get('js97'),))
             if 'err' not in off['js999']:
                 problems.append('v84 G3 오프라인 미존재 버전(?v=999)이 응답됨 %s' % (off.get('js999'),))
             ctx3.close()
 
-            # ══ H) v93: GUIDE 화면 시계 무대 하단 클리핑 + 시트 z-index 계층 + 탱크 머스트 좌측 여유 간격 ══
+            # ══ H) v94: GUIDE 화면 시계 무대 하단 클리핑 + 시트 z-index 계층 + 탱크 머스트 좌측 여유 간격 ══
             for _vw, _vh in ((390, 844), (412, 915)):
                 ctxg90 = browser.new_context(viewport={'width': _vw, 'height': _vh}, service_workers='block', timezone_id='Asia/Seoul')
                 pg90 = ctxg90.new_page()
@@ -2423,7 +2423,7 @@ def run_gate24_runtime(base_dir):
                   return { iso: cs.isolation, hz: cs.zIndex, sz: ss.zIndex, morph: hs.classList.contains('watch-morph') };
                 })()""")
                 if not (mid['iso'] == 'isolate' and str(mid['hz']) == '0' and str(mid['sz']) == '30'):
-                    problems.append('v93 모핑 중 스태킹 계층 이상 %s %s' % ((_vw, _vh), mid))
+                    problems.append('v94 모핑 중 스태킹 계층 이상 %s %s' % ((_vw, _vh), mid))
                 pg90.wait_for_timeout(900)
                 g = pg90.evaluate(r"""(() => {
                   const r = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, right: b.right, bottom: b.bottom }; };
@@ -2437,11 +2437,11 @@ def run_gate24_runtime(base_dir):
                            stageVisible: !!st && getComputedStyle(st).display !== 'none', wrapTransform: getComputedStyle(wrap).transform };
                 })()""")
                 if not (g['stageVisible'] and g['sheetZ'] == '30'):
-                    problems.append('v93 GUIDE 레이어/스테이지 이상 %s %s' % ((_vw, _vh), g))
+                    problems.append('v94 GUIDE 레이어/스테이지 이상 %s %s' % ((_vw, _vh), g))
                 if not (abs(g['sheetTop'] - g['hsBottom']) < 1.5 and g['hsOverflow'] == 'hidden'):
-                    problems.append('v93 GUIDE 무대 하단 경계·클리핑 이상 %s %s' % ((_vw, _vh), g))
+                    problems.append('v94 GUIDE 무대 하단 경계·클리핑 이상 %s %s' % ((_vw, _vh), g))
                 if g['gap'] < 16.0:
-                    problems.append('v93 탱크 GUIDE 좌측 여유 간격 %.1fpx < 16px %s' % (g['gap'], (_vw, _vh)))
+                    problems.append('v94 탱크 GUIDE 좌측 여유 간격 %.1fpx < 16px %s' % (g['gap'], (_vw, _vh)))
                 ctxg90.close()
 
             browser.close()
@@ -2479,7 +2479,7 @@ def _webp_size(path):
 
 
 def run_gate25_runtime(base_dir):
-    """Gate 25 (v94): 9종 날짜창 전수 — 한 자리(1~9) 가로 늘어짐 0 + 개구부 정중앙 + 창 밖 넘침 0.
+    """Gate 25 (v95): 9종 날짜창 전수 — 한 자리(1~9) 가로 늘어짐 0 + 개구부 정중앙 + 창 밖 넘침 0.
        A) 9종 날짜 <text> 에 textLength / lengthAdjust 속성이 남아 있지 않다(엔진 paint 후 실시간 확인)
        B) 날짜 1 · 11 · 28 · 31 각각: 글자 잉크 폭/높이가 날짜창 개구부 안에 들어오고(여백 > 0) 중심이 개구부 중심과 2단위 이내
        C) 잉크 폭비로 강제 늘어남 0 확인 — 1 vs 28 잉크 폭비 < 0.55 (강제 textLength 였다면 0.9 이상), 높이는 동일
@@ -2560,13 +2560,13 @@ def run_gate25_runtime(base_dir):
                     pg.wait_for_timeout(500)
                     m = pg.evaluate(MEASURE, did)
                     if m.get('missing'):
-                        problems.append('v94 %s 날짜 텍스트(%s) 없음' % (wid, did)); continue
+                        problems.append('v95 %s 날짜 텍스트(%s) 없음' % (wid, did)); continue
                     if m['tl'] is not None or m['la'] is not None:
-                        problems.append('v94 %s textLength/lengthAdjust 잔존 (%s/%s)' % (wid, m['tl'], m['la']))
+                        problems.append('v95 %s textLength/lengthAdjust 잔존 (%s/%s)' % (wid, m['tl'], m['la']))
                     if m['db'] != 'central' or m['anchor'] != 'middle':
-                        problems.append('v94 %s 중앙 정렬 아님 (dominant-baseline=%s anchor=%s)' % (wid, m['db'], m['anchor']))
+                        problems.append('v95 %s 중앙 정렬 아님 (dominant-baseline=%s anchor=%s)' % (wid, m['db'], m['anchor']))
                     if str(m['txt']) != str(day):
-                        problems.append('v94 %s 날짜 표시 %r (기대 %d)' % (wid, m['txt'], day))
+                        problems.append('v95 %s 날짜 표시 %r (기대 %d)' % (wid, m['txt'], day))
                     ap = APERTURE[wid]
                     w = m['inkNow']['w']; h = m['inkNow']['h']
                     ink_cx = m['x'] + m['inkNow']['cx']
@@ -2575,18 +2575,18 @@ def run_gate25_runtime(base_dir):
                     mt = (m['y'] - h / 2) - (ap['cy'] - ap['h'] / 2)
                     mb = (ap['cy'] + ap['h'] / 2) - (m['y'] + h / 2)
                     if min(ml, mr, mt, mb) < 0.5:
-                        problems.append('v94 %s %d일 날짜가 창 밖으로 넘침 여백 L%.1f R%.1f T%.1f B%.1f' % (wid, day, ml, mr, mt, mb))
+                        problems.append('v95 %s %d일 날짜가 창 밖으로 넘침 여백 L%.1f R%.1f T%.1f B%.1f' % (wid, day, ml, mr, mt, mb))
                     if abs(ink_cx - ap['cx']) > 2.0:
-                        problems.append('v94 %s %d일 가로 중심 %.2f (창 중심 %.2f)' % (wid, day, ink_cx, ap['cx']))
+                        problems.append('v95 %s %d일 가로 중심 %.2f (창 중심 %.2f)' % (wid, day, ink_cx, ap['cx']))
                     if abs(m['y'] - ap['cy']) > 2.0:
-                        problems.append('v94 %s %d일 세로 중심 %.2f (창 중심 %.2f)' % (wid, day, m['y'], ap['cy']))
+                        problems.append('v95 %s %d일 세로 중심 %.2f (창 중심 %.2f)' % (wid, day, m['y'], ap['cy']))
                     r_w = m['ink1']['w'] / max(m['ink28']['w'], 0.01)
                     if r_w > 0.55:
-                        problems.append('v94 %s 한 자리 가로 늘어남 의심 (잉크 폭비 %.2f)' % (wid, r_w))
+                        problems.append('v95 %s 한 자리 가로 늘어남 의심 (잉크 폭비 %.2f)' % (wid, r_w))
                     if abs(m['ink1']['h'] - m['ink28']['h']) > max(2.0, m['ink28']['h'] * 0.08):
-                        problems.append('v94 %s 한 자리/두 자리 높이 불일치 (%.1f vs %.1f)' % (wid, m['ink1']['h'], m['ink28']['h']))
+                        problems.append('v95 %s 한 자리/두 자리 높이 불일치 (%.1f vs %.1f)' % (wid, m['ink1']['h'], m['ink28']['h']))
                     if w > ap['w'] * 0.97 or h > ap['h'] * 0.90:
-                        problems.append('v94 %s %d일 글자가 창에 너무 꽉 참 (%.1f×%.1f / 창 %.1f×%.1f)' % (wid, day, w, h, ap['w'], ap['h']))
+                        problems.append('v95 %s %d일 글자가 창에 너무 꽉 참 (%.1f×%.1f / 창 %.1f×%.1f)' % (wid, day, w, h, ap['w'], ap['h']))
                 ctx.close()
             browser.close()
     except Exception as _e:
@@ -3059,11 +3059,11 @@ def main():
     if 'hwApply()' not in (_fn_body(src, 'setCrownVisual') or ''):
         v64a.append('S1: setCrownVisual 이 hwApply 를 부르지 않음')
     hold = src.count("String(which).toLowerCase() === 'crown' && st.crownPos > 0")
-    if hold != 10:
-        v64a.append('S2: flashHot 용두 상시 유지 가드 10종 아님(%d)' % hold)
+    if hold != 11:
+        v64a.append('S2: flashHot 용두 상시 유지 가드 11종 아님(%d)' % hold)
     hold2 = src.count('if (next > 0) { clearTimeout(hotTimer); setHot(')
-    if hold2 != 10:
-        v64a.append('S2: setCrown 상시 유지 분기 10종 아님(%d)' % hold2)
+    if hold2 != 11:
+        v64a.append('S2: setCrown 상시 유지 분기 11종 아님(%d)' % hold2)
     for hid in ('f950DcCrownSeg', 'moonDcCrownSeg', 'roDcCrownSeg', 'carDcCrownSeg', 'diverCrownSeg'):
         if ('id="%s"' % hid) not in src:
             v64a.append('M1: %s 없음' % hid)
@@ -3092,12 +3092,12 @@ def main():
     for need, label in (('let soundOn = true;', '전역 soundOn'), ("localStorage.getItem('wb_sound')", 'wb_sound 읽기'), ("localStorage.setItem('wb_sound'", 'wb_sound 저장'), ('function toggleSoundUI()', 'toggleSoundUI'), ('function applySoundUI()', 'applySoundUI'), ('function f950Click(kind)', 'F950 효과음 엔진')):
         if need not in src:
             v64b.append('M2: %s 없음' % label)
-    if src.count('if (!soundOn) return;') != 12:
-        v64b.append('M2: 11종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
-    if src.count('function setSound(v)') != 11:
-        v64b.append('M2: 엔진 setSound 11종 아님(%d)' % src.count('function setSound(v)'))
-    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 11:
-        v64b.append('M2: 엔진 toggleSound 위임 11종 아님')
+    if src.count('if (!soundOn) return;') != 13:
+        v64b.append('M2: 12종 clickFeedback + F950 click 전역 soundOn 가드 아님(%d)' % src.count('if (!soundOn) return;'))
+    if src.count('function setSound(v)') != 12:
+        v64b.append('M2: 엔진 setSound 12종 아님(%d)' % src.count('function setSound(v)'))
+    if src.count("if (typeof toggleSoundUI === 'function') toggleSoundUI();") != 12:
+        v64b.append('M2: 엔진 toggleSound 위임 12종 아님')
     if 'id="soundBtn"' not in src or 'sp-on' not in src or 'sp-off' not in src or 'id="setSoundSw"' not in src:
         v64b.append('M2: 스피커 알약/설정 스위치 마크업 없음')
     if '.sound-pill' not in src or '.sw-toggle' not in src:
@@ -3169,7 +3169,7 @@ def main():
     if "data-i18n=\"spbReset\">실시간 복귀" in src or 'LA UTC-8' in src:
         v64c.append('L5/L7: 실시간 복귀 또는 LA UTC-8 잔존')
     sw_txt = (path.parent / 'sw.js').read_text(encoding='utf-8') if (path.parent / 'sw.js').exists() else ''
-    if "attesa-f950-v96" not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src:
+    if "attesa-f950-v97" not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src:
         v64c.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if '@media (max-width: 380px)' not in src or '.hdr-sheet .hdr-title .t1 { font-size: 14px;' not in src:
         v64c.append('M7: 380px 이하 시트 헤더 축소 규칙 없음')
@@ -3233,13 +3233,13 @@ def main():
             if n_btn_fixed == 0 or n_btn_fixed != n_btn_all:
                 v65.append('조작 버튼(dc-btn)이 전부 #adjFixed 에 있지 않음(%d/%d)' % (n_btn_fixed, n_btn_all))
             # 독립 스크롤 영역: 안내 문단 6종만, 버튼 없음
-            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote', 'dwAdjNote', 'pepsiAdjNote', 'snowAdjNote', 'nautAdjNote', 'tankAdjNote', 'markAdjNote'):
+            for note in ('adjNote', 'spbAdjNote', 'subAdjNote', 'moonAdjNote', 'roAdjNote', 'carAdjNote', 'dwAdjNote', 'pepsiAdjNote', 'snowAdjNote', 'nautAdjNote', 'tankAdjNote', 'markAdjNote', 'navAdjNote'):
                 if ('data-i18n="%s"' % note) not in scroll_inner:
                     v65.append('#adjScroll 에 %s 없음' % note)
             n_note_scroll = scroll_inner.count('class="adj-note')
             n_note_all = adj_html.count('class="adj-note')
-            if n_note_scroll != 12 or n_note_scroll != n_note_all:
-                v65.append('안내 문단(adj-note) 12종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
+            if n_note_scroll != 13 or n_note_scroll != n_note_all:
+                v65.append('안내 문단(adj-note) 13종이 전부 #adjScroll 에만 있지 않음(%d/%d)' % (n_note_scroll, n_note_all))
             if '<button' in scroll_inner:
                 v65.append('#adjScroll 에 버튼이 들어 있음')
             # HTML 순서: #adjFixed 다음 #adjScroll
@@ -3285,7 +3285,7 @@ def main():
     if 'id="soundBtn"' not in src or 'id="setSoundSw"' not in src:
         v65.append('상단 슬림 스피커(#soundBtn)/설정 스위치(#setSoundSw) 없음')
     # v70 캐시 (v65 게이트의 캐시 문자열만 최신 버전으로 갱신)
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src:
         v65.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     a.add(not v65,
           '12. v65: ADJUST 6종 공통 위쪽 고정(#adjFixed: 시각·그리드·용두·1줄 설명·모든 버튼) / 맨 아래 안내 글자만 독립 스크롤(#adjScroll: note 6종) + 콤팩트 CSS + SPB 중복 소리 버튼 제거',
@@ -3391,8 +3391,8 @@ def main():
         v66.append('#13 bindHotspot 키보드 click 처리 없음')
 
     # #15 기계식 3종 시작 잔량
-    if src.count('function practiceStart()') != 3 or 'pm.practiceStart()' not in src:
-        v66.append('#15 practiceStart 3종/ADJUST 진입 호출 없음')
+    if src.count('function practiceStart()') != 4 or 'pm.practiceStart()' not in src:
+        v66.append('#15 practiceStart 4종/ADJUST 진입 호출 없음')
     if 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
         v66.append('#15 시작 잔량(18/28/30h) 없음')
 
@@ -3452,7 +3452,7 @@ def main():
         v66.append('#14 보류: 배율 버튼 구조가 바뀜')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v66.append('캐시 v72/manifest/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v66,
@@ -3489,7 +3489,7 @@ def main():
         if any(r < 0 for r in _ranks) or _ranks != sorted(_ranks):
             v67.append('%s.%s 논리 순위 비단조 %s' % (_name, _key, _ranks))
     # v67 캐시 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src:
         v67.append('캐시 v72: sw.js/index.html manifest?v=69 아님')
     if 'const DEV_UNLOCK_ALL = true;' not in src:
         v67.append('DEV_UNLOCK_ALL = true 아님')
@@ -3557,8 +3557,8 @@ def main():
     for _ctx_fn in ('setActiveWatch', 'setInteractMode', 'resetWatchToLive'):
         if 'wbConfirmCancelPending()' not in _fn(_ctx_fn):
             v68.append('#08 %s 에 시계·모드 변경 시 대기 취소 없음' % _ctx_fn)
-    if len(re.findall(r'function setCrown\(pos, silent\) \{[^}]*wbConfirmCancelPending\(\)', src)) != 6:
-        v68.append('#08 RO/Carrera/펩시/눈송이/노틸러스/마크XX setCrown 단수 변경 시 대기 취소 6종 아님')
+    if len(re.findall(r'function setCrown\(pos, silent\) \{[^}]*wbConfirmCancelPending\(\)', src)) != 7:
+        v68.append('#08 RO/Carrera/펩시/눈송이/노틸러스/마크XX/내비타이머 setCrown 단수 변경 시 대기 취소 7종 아님')
 
     # #15 기계식 3종 현재 시각 복귀(resetOffsets) → 최초 진입과 같은 연습 잔량 18/28/30h (실시간 resetLive 는 50/70/80h 유지)
     _ro_bodies = []
@@ -3569,8 +3569,8 @@ def main():
     for _m in re.finditer(r'function resetLive\(\)\s*\{', src):
         _b = src.index('{', _m.end() - 1)
         _rl_bodies.append(src[_b:match_object(src, _b)])
-    if len(_ro_bodies) != 10:
-        v68.append('#15 resetOffsets 10종 아님(%d)' % len(_ro_bodies))
+    if len(_ro_bodies) != 11:
+        v68.append('#15 resetOffsets 11종 아님(%d)' % len(_ro_bodies))
     else:
         for _idx, _eng, _pval, _full in ((2, 'Moonwatch', '18', '50'), (3, 'Royal Oak', '28', '70'), (4, 'Carrera', '30', '80')):
             _b = _ro_bodies[_idx]
@@ -3578,8 +3578,8 @@ def main():
                 v68.append('#15 %s resetOffsets 잔량 %sh 복귀 아님' % (_eng, _pval))
             if ('st.powerHours = ' + _full + ';') in _b:
                 v68.append('#15 %s resetOffsets 가 아직 완충 %sh' % (_eng, _full))
-    if len(_rl_bodies) != 11:
-        v68.append('#15 resetLive 11종 아님(%d)' % len(_rl_bodies))
+    if len(_rl_bodies) != 12:
+        v68.append('#15 resetLive 12종 아님(%d)' % len(_rl_bodies))
     else:
         for _idx, _eng, _full in ((2, 'Moonwatch', '50'), (3, 'Royal Oak', '70'), (4, 'Carrera', '80')):
             if ('st.powerHours = ' + _full + ';') not in _rl_bodies[_idx]:
@@ -3587,8 +3587,8 @@ def main():
         for _need in ("st.mode = 'TIME'", 'st.setting = null', 'st.tmrRunning = false', 'st.stwRunning = false', 'setLumeVisual(false)', 'demoId = null'):
             if _need not in _rl_bodies[5]:
                 v68.append('#15 DW5600 resetLive 기본값 복원(%s) 없음' % _need)
-    if src.count('function practiceStart()') != 3 or 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
-        v68.append('#15 practiceStart 3종(18/28/30h) 없음')
+    if src.count('function practiceStart()') != 4 or 'st.powerHours = 18' not in src or 'st.powerHours = 28' not in src or 'st.powerHours = 30' not in src:
+        v68.append('#15 practiceStart 4종(18/28/30h) 없음')
 
     # v65jp 320px 일본어 ADJUST 복귀 버튼: min-width:0 + 패딩 축소 + 두 줄 허용 + 짧은 일본어 표시(전체 문구는 aria-label 유지)
     _dcbtn_rule = re.search(r'#sheetAdjust \.dc-btn \{[^}]*\}', src)
@@ -3605,16 +3605,16 @@ def main():
     if "spbReset:'現在時刻に戻す'" not in _ja_g or "spbCrownCCW:'リューズ反時計回り'" not in _ja_g or "spbCrownCW:'リューズ時計回り'" not in _ja_g:
         v68.append('v65jp 일본어 전체 문구(aria-label 원문) 유실')
     # v70: F950 ADJUST 에도 같은 복귀(현재 시각 복귀)·용두 회전 버튼이 추가돼 4종 → 5종 (F950 복귀는 f950Reset, 회전은 spbCrownCCW/CW 키 재사용)
-    if src.count('data-i18n-aria="spbReset"') != 9 or src.count('data-i18n="spbResetShort"') != 9:
-        v68.append('v65jp 복귀 버튼 9종 aria-label 전체 문구/짧은 표시 스팬 아님')
-    if src.count('data-i18n-aria="spbCrownCCW"') != 10 or src.count('data-i18n="spbCrownCCWShort"') != 10 or src.count('data-i18n-aria="spbCrownCW"') != 10 or src.count('data-i18n="spbCrownCWShort"') != 10:
-        v68.append('v65jp 용두 회전 버튼 10종(기계식 4 + F950 + 펩시 + 눈송이 + v76 3종) aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbReset"') != 10 or src.count('data-i18n="spbResetShort"') != 10:
+        v68.append('v65jp 복귀 버튼 10종 aria-label 전체 문구/짧은 표시 스팬 아님')
+    if src.count('data-i18n-aria="spbCrownCCW"') != 11 or src.count('data-i18n="spbCrownCCWShort"') != 11 or src.count('data-i18n-aria="spbCrownCW"') != 11 or src.count('data-i18n="spbCrownCWShort"') != 11:
+        v68.append('v65jp 용두 회전 버튼 11종(기계식 4 + F950 + 펩시 + 눈송이 + v76 3종 + v97 1종) aria-label 전체 문구/짧은 표시 스팬 아님')
 
     # #22 ADJUST_RULES 실행 직결 — 선언뿐인 필드 0, 모든 필드를 실제 분기가 읽는다
     if "hotspotInAdjust: '" in src:
         v68.append('#22 hotspotInAdjust 가 아직 설명 문자열')
-    if src.count('hotspotInAdjust: (') != 12:
-        v68.append('#22 hotspotInAdjust 실행 함수 12종 아님')
+    if src.count('hotspotInAdjust: (') != 13:
+        v68.append('#22 hotspotInAdjust 실행 함수 13종 아님')
     _after_rules = src[src.find('const F950_ADJUST_RULES'):]
     for _fn_name in ('adjustRuleFor(', 'adjustDemoAllowed(', 'runAdjustHotspot('):
         if _fn_name not in _after_rules:
@@ -3642,7 +3642,7 @@ def main():
         v68.append('#22 tests/audit-watchbox.py 와 scripts/audit-watchbox.py 내용 불일치')
 
     # 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v68.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v68,
@@ -3739,7 +3739,7 @@ def main():
         v69.append('F950 직접 조작 알람 톤 테스트(f950Click alarm) 호출 누락')
 
     # 16-5) 캐시 v70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v69.append('캐시 v72/manifest v69/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v69,
@@ -3980,7 +3980,7 @@ def main():
         v70.append('#11 F950 카드 총수 %d (기대 21)' % sum(len(v) for v in _f950_cats.values()))
 
     # 17-10) 캐시 v70 · manifest ?v=70 · DEV_UNLOCK_ALL
-    if 'attesa-f950-v96' not in sw_txt or 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
+    if 'attesa-f950-v97' not in sw_txt or 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in src or 'const DEV_UNLOCK_ALL = true;' not in src:
         v70.append('캐시 v72/manifest v70/DEV_UNLOCK_ALL 확인 실패')
 
     a.add(not v70,
@@ -4013,8 +4013,8 @@ def main():
 
     # 18-2) 카탈로그 7 LIVE · gs-dw5600e 무료 live · 브랜드 썸네일
     _cat_line = src[src.find('const CATALOG = ['):src.find('const CAT_ORDER = [')]
-    if _cat_line.count('"live": "') != 12:
-        v73.append('CATALOG live 모델 수 %d (기대 12)' % _cat_line.count('"live": "'))
+    if _cat_line.count('"live": "') != 13:
+        v73.append('CATALOG live 모델 수 %d (기대 13)' % _cat_line.count('"live": "'))
     _dw_cat = '{"id": "gs-dw5600e"'
     _ci = _cat_line.find(_dw_cat)
     if _ci < 0:
@@ -4043,17 +4043,17 @@ def main():
         ("dw5600: 828", 'WATCH_CASE_D dw5600'),
         ("dw5600: 42.8", 'WATCH_CASE_MM dw5600'),
         ("st.watch === 'dw5600'", 'PTR 복원 dw5600'),
-        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK];", 'syncClockRunState DW'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK, NAV];", 'syncClockRunState DW'),
     ):
         if _need not in src:
             v73.append('코어 배선 누락: %s' % _label)
     for _need, _label in (
         ("document.body.classList.toggle('watch-dw', dw);", 'body watch-dw'),
-        ("document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark);", 'watch-f950 제외'),
+        ("document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark && !nav);", 'watch-f950 제외'),
         ("if (typeof DW !== 'undefined') DW.stopDemo();", 'setActiveWatch DW.stopDemo'),
         ("else { if (typeof DW !== 'undefined') DW.activate(); }", 'applyWatchUI DW.activate'),
         ("if (typeof DW !== 'undefined' && DW.deactivate && !dw) DW.deactivate();", 'applyWatchUI DW.deactivate'),
-        ("id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx') return;", 'setActiveWatch dw5600 허용'),
+        ("id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer') return;", 'setActiveWatch dw5600 허용'),
         ("toastDw", 'toastDw'),
     ):
         if _need not in src:
@@ -4083,7 +4083,7 @@ def main():
         ('data-care-key="dw_water"', 'CARE dw_water'), ('data-care-key="dw_rinse"', 'CARE dw_rinse'), ('data-care-key="dw_battery"', 'CARE dw_battery'), ('data-care-key="dw_clean"', 'CARE dw_clean'),
         ('id="careMeta_dw_water"', 'careMeta dw_water'), ('id="careMeta_dw_battery"', 'careMeta dw_battery'),
         ('data-i18n="dwSpecTitle"', 'DW 스펙 카드'), ('data-i18n="dwSpecShockV"', '스펙 내충격'), ('data-i18n="dwSpecBatV"', '스펙 배터리'), ('data-i18n="dwSpecCalV"', '스펙 달력'),
-        ('<script src="./js/watches/dw5600.js?v=96"></script>', 'dw5600.js 스크립트 태그'),
+        ('<script src="./js/watches/dw5600.js?v=97"></script>', 'dw5600.js 스크립트 태그'),
         ('dw5600-body.webp', 'body 자산 참조'),
     ):
         if _need not in src:
@@ -4177,17 +4177,17 @@ def main():
 
     # 18-7) sw.js v73 프리캐시 · manifest v73 · 목표 LIVE 7종 자산
     for _need, _label in (
-        ("const CACHE_NAME = 'attesa-f950-v96';", 'CACHE_NAME v73'),
-        ("'./js/watches/dw5600.js?v=96'", '프리캐시 dw5600.js'),
+        ("const CACHE_NAME = 'attesa-f950-v97';", 'CACHE_NAME v73'),
+        ("'./js/watches/dw5600.js?v=97'", '프리캐시 dw5600.js'),
         ("'./dw5600-body.webp'", '프리캐시 dw5600-body.webp'),
         ("'./thumbs/dw5600.webp'", '프리캐시 thumbs/dw5600.webp'),
-        ("'./manifest.webmanifest?v=96'", '프리캐시 manifest v73'),
+        ("'./manifest.webmanifest?v=97'", '프리캐시 manifest v73'),
     ):
         if _need not in sw_txt:
             v73.append('sw.js 누락: %s' % _label)
-    if sw_txt.count("'./js/watches/dw5600.js?v=96'") < 2:
+    if sw_txt.count("'./js/watches/dw5600.js?v=97'") < 2:
         v73.append('sw.js REQUIRED_MODULES 에 dw5600.js 없음')
-    if 'manifest.webmanifest?v=96' not in src:
+    if 'manifest.webmanifest?v=97' not in src:
         v73.append('index.html manifest?v=73 아님')
 
     a.add(not v73,
@@ -4199,11 +4199,11 @@ def main():
     _html_path = path
     _html_txt = _html_path.read_text(encoding='utf-8')
     # 19-1) 버전 v74 · INFRA 1 필수 이미지 7종
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v74.append('CACHE_NAME attesa-f950-v96 아님')
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v74.append('CACHE_NAME attesa-f950-v97 아님')
     if '?v=74' in sw_txt or '?v=74' in _html_txt:
         v74.append('v74 자산 쿼리 잔존')
-    if _html_txt.count('?v=96') < 14 or 'manifest.webmanifest?v=96' not in _html_txt or 'js/watches/dw5600.js?v=96' not in _html_txt:
+    if _html_txt.count('?v=97') < 14 or 'manifest.webmanifest?v=97' not in _html_txt or 'js/watches/dw5600.js?v=97' not in _html_txt:
         v74.append('index.html ?v=74 갱신 누락')
     _ri = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rimgs = re.findall(r"'(\./[^']+)'", _ri.group(1)) if _ri else []
@@ -4272,12 +4272,12 @@ def main():
     v75 = []
     _h20 = path.read_text(encoding='utf-8')
     # 20-1) 버전 · 캐시 9종 필수 이미지
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v75.append('CACHE_NAME attesa-f950-v96 아님')
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v75.append('CACHE_NAME attesa-f950-v97 아님')
     if '?v=74' in sw_txt or '?v=74' in _h20:
         v75.append('v74 자산 쿼리 잔존')
-    if _h20.count('?v=96') < 14 or 'manifest.webmanifest?v=96' not in _h20 or 'js/watches/gmtpepsi.js?v=96' not in _h20 or 'js/watches/snowflake.js?v=96' not in _h20:
-        v75.append('index.html ?v=96 갱신/스크립트 태그 누락')
+    if _h20.count('?v=97') < 14 or 'manifest.webmanifest?v=97' not in _h20 or 'js/watches/gmtpepsi.js?v=97' not in _h20 or 'js/watches/snowflake.js?v=97' not in _h20:
+        v75.append('index.html ?v=97 갱신/스크립트 태그 누락')
     _ri20 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim20 = re.findall(r"'(\.[^']+)'", _ri20.group(1)) if _ri20 else []
     for _img in ('./hero-watch.webp', './spb143-body.webp', './sub-body.webp', './moon-body.webp', './ro-body.webp', './car-body.webp', './dw5600-body.webp', './pepsi-body.webp', './snow-body.webp'):
@@ -4287,12 +4287,12 @@ def main():
             v75.append('본체 이미지 파일 없음/손상: %s' % _img)
     if len(_rim20) < 9:
         v75.append('REQUIRED_IMAGES %d종 (기대 9종 이상)' % len(_rim20))
-    for _mod in ("./js/watches/gmtpepsi.js?v=96", "./js/watches/snowflake.js?v=96"):
+    for _mod in ("./js/watches/gmtpepsi.js?v=97", "./js/watches/snowflake.js?v=97"):
         if _mod not in sw_txt:
             v75.append('sw.js 프리캐시/필수 모듈 누락: %s' % _mod)
     _rm20 = re.search(r'const REQUIRED_MODULES = \[(.*?)\];', sw_txt, re.S)
     _rmtxt = _rm20.group(1) if _rm20 else ''
-    if './js/watches/gmtpepsi.js?v=96' not in _rmtxt or './js/watches/snowflake.js?v=96' not in _rmtxt:
+    if './js/watches/gmtpepsi.js?v=97' not in _rmtxt or './js/watches/snowflake.js?v=97' not in _rmtxt:
         v75.append('REQUIRED_MODULES 에 펩시·눈송이 모듈 없음')
 
     # 20-2) 신규 자산 존재 · 썸네일 규격/중복 금지
@@ -4367,7 +4367,7 @@ def main():
         ("snowflake: 770", 'WATCH_CASE_D snowflake'),
         ("pepsi: 40.0", 'WATCH_CASE_MM pepsi'),
         ("snowflake: 41.0", 'WATCH_CASE_MM snowflake'),
-        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK];", 'syncClockRunState PEPSI·SNOW·v76'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK, NAV];", 'syncClockRunState PEPSI·SNOW·v76'),
         ("document.body.classList.toggle('watch-pepsi', pepsi);", 'body watch-pepsi'),
         ("document.body.classList.toggle('watch-snow', snow);", 'body watch-snow'),
         ("if (typeof PEPSI !== 'undefined') PEPSI.stopDemo();", 'setActiveWatch PEPSI.stopDemo'),
@@ -4497,16 +4497,16 @@ def main():
     v76 = []
     _h21 = path.read_text(encoding='utf-8')
     # 21-1) 버전 · 캐시 · 필수 모듈/이미지 12종
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v76.append('CACHE_NAME attesa-f950-v96 아님')
-    if 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in _h21:
-        v76.append('manifest ?v=96 누락')
-    if _h21.count('?v=96') < 17:
-        v76.append('index.html ?v=96 개수 %d (기대 17 이상)' % _h21.count('?v=96'))
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v76.append('CACHE_NAME attesa-f950-v97 아님')
+    if 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in _h21:
+        v76.append('manifest ?v=97 누락')
+    if _h21.count('?v=97') < 17:
+        v76.append('index.html ?v=97 개수 %d (기대 17 이상)' % _h21.count('?v=97'))
     _ri21 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim21 = re.findall(r"'(\.[^']+)'", _ri21.group(1)) if _ri21 else []
-    if len(_rim21) != 94:
-        v76.append('REQUIRED_IMAGES %d종 (기대 94종 — 12종 실동작 레이어 전체, v77 H03)' % len(_rim21))
+    if len(_rim21) != 106:
+        v76.append('REQUIRED_IMAGES %d종 (기대 106종 — 13종 실동작 레이어 전체, v97)' % len(_rim21))
     for _img in ('./hero-watch.webp', './spb143-body.webp', './sub-body.webp', './moon-body.webp', './ro-body.webp', './car-body.webp', './dw5600-body.webp', './pepsi-body.webp', './snow-body.webp', './nautilus-body.webp', './tank-body.webp', './markxx-body.webp'):
         if _img not in _rim21:
             v76.append('REQUIRED_IMAGES 누락: %s' % _img)
@@ -4514,7 +4514,7 @@ def main():
             v76.append('본체 이미지 없음/손상: %s' % _img)
     _rm21 = re.search(r'const REQUIRED_MODULES = \[(.*?)\];', sw_txt, re.S)
     _rmtxt21 = _rm21.group(1) if _rm21 else ''
-    for _mod in ('./js/watches/nautilus.js?v=96', './js/watches/tankmust.js?v=96', './js/watches/markxx.js?v=96'):
+    for _mod in ('./js/watches/nautilus.js?v=97', './js/watches/tankmust.js?v=97', './js/watches/markxx.js?v=97'):
         if _mod not in _rmtxt21:
             v76.append('REQUIRED_MODULES 누락: %s' % _mod)
         if sw_txt.count("'" + _mod + "'") < 2:
@@ -4592,7 +4592,7 @@ def main():
         ("if (typeof MARK !== 'undefined' && activeWatchId === 'markxx') MARK.onLang();", 'applyLang MARK.onLang'),
         ("nautilus: 900", 'WATCH_CASE_D nautilus'), ("tankmust: 527", 'WATCH_CASE_D tankmust'), ("markxx: 810", 'WATCH_CASE_D markxx'),
         ("nautilus: 40.0", 'WATCH_CASE_MM nautilus'), ("tankmust: 25.5", 'WATCH_CASE_MM tankmust'), ("markxx: 40.0", 'WATCH_CASE_MM markxx'),
-        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK];", 'syncClockRunState v76 3종'),
+        ("const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK, NAV];", 'syncClockRunState v76 3종'),
         ("document.body.classList.toggle('watch-nautilus', naut);", 'body watch-nautilus'),
         ("document.body.classList.toggle('watch-tankmust', tank);", 'body watch-tankmust'),
         ("document.body.classList.toggle('watch-markxx', mark);", 'body watch-markxx'),
@@ -4642,7 +4642,7 @@ def main():
         ('data-i18n="nautSpecTitle"', '노틸러스 스펙'), ('data-i18n="tankSpecTitle"', '탱크 스펙'), ('data-i18n="markSpecTitle"', '마크 XX 스펙'),
         ('data-i18n="nautWarnTitle"', '노틸러스 주의'), ('data-i18n="tankWarnTitle"', '탱크 주의'), ('data-i18n="markWarnTitle"', '마크 XX 주의'),
         ('data-i18n="nautAdjNote"', '노틸러스 adj-note'), ('data-i18n="tankAdjNote"', '탱크 adj-note'), ('data-i18n="markAdjNote"', '마크 XX adj-note'),
-        ('js/watches/nautilus.js?v=96', '스크립트 nautilus'), ('js/watches/tankmust.js?v=96', '스크립트 tankmust'), ('js/watches/markxx.js?v=96', '스크립트 markxx'),
+        ('js/watches/nautilus.js?v=97', '스크립트 nautilus'), ('js/watches/tankmust.js?v=97', '스크립트 tankmust'), ('js/watches/markxx.js?v=97', '스크립트 markxx'),
     ):
         if _need not in _h21:
             v76.append('index.html 누락: %s' % _label)
@@ -4731,10 +4731,10 @@ def main():
     # 21-7) 12종 지시선(작대기) 정적 검증 — 모든 hw-tag 에 line.hw-leader 존재, DW-5600은 지시선/바깥 라벨 없음
     _tags21 = re.findall(r'<span[^>]*class="[^"]*hw-tag[^"]*"[^>]*id="([^"]+)"', _h21)
     _lines21 = re.findall(r'<line[^>]*class="[^"]*hw-leader[^"]*"[^>]*data-tag="([^"]+)"', _h21)
-    if len(_tags21) != 20:
-        v76.append('hw-tag 라벨 %d개 (기대 20 — DW-5600 제외 11종)' % len(_tags21))
-    if len(_lines21) != 20:
-        v76.append('지시선 line.hw-leader %d개 (기대 20)' % len(_lines21))
+    if len(_tags21) != 23:
+        v76.append('hw-tag 라벨 %d개 (기대 23 — DW-5600 제외 12종)' % len(_tags21))
+    if len(_lines21) != 23:
+        v76.append('지시선 line.hw-leader %d개 (기대 23)' % len(_lines21))
     for _tg in _tags21:
         if _tg not in _lines21:
             v76.append('지시선 누락: %s 라벨에 맞는 line.hw-leader[data-tag] 없음' % _tg)
@@ -4749,12 +4749,12 @@ def main():
     # 21-7b) v82: 12종 지시선·라벨 배지 기본색 실버(#a6abb3) 통일 — 평소 골드 0, 눌림/시연 골드 점등(.hw-tag.lit)은 유지
     _all_lines21 = re.findall(r'<line[^>]*class="[^"]*hw-leader[^"]*"[^>]*>', _h21)
     _gold_lines21 = [l for l in _all_lines21 if 'hw-leader silver' not in l or 'stroke="#a6abb3"' not in l]
-    if len(_all_lines21) != 20 or _gold_lines21:
-        v76.append('v82 지시선 실버 통일 위반: 전체 %d개(기대 20) / 실버 아님 %d개' % (len(_all_lines21), len(_gold_lines21)))
+    if len(_all_lines21) != 23 or _gold_lines21:
+        v76.append('v82 지시선 실버 통일 위반: 전체 %d개(기대 23) / 실버 아님 %d개' % (len(_all_lines21), len(_gold_lines21)))
     _all_tags21 = re.findall(r'<span[^>]*class="[^"]*hw-tag[^"]*"[^>]*>', _h21)
     _gold_tags21 = [t for t in _all_tags21 if 'hw-tag silver' not in t or re.search(r'hw-tag[^"]*\bgold\b', t)]
-    if len(_all_tags21) != 20 or _gold_tags21:
-        v76.append('v82 라벨 배지 실버 통일 위반: 전체 %d개(기대 20) / 실버 아님 %d개' % (len(_all_tags21), len(_gold_tags21)))
+    if len(_all_tags21) != 23 or _gold_tags21:
+        v76.append('v82 라벨 배지 실버 통일 위반: 전체 %d개(기대 23) / 실버 아님 %d개' % (len(_all_tags21), len(_gold_tags21)))
     if '.hw-tag.lit {' not in src or 'border: 1px solid rgba(244, 218, 168, 0.95) !important;' not in src:
         v76.append('v82 골드 점등(.hw-tag.lit) 규칙 누락')
     _dw_stage = _h21[_h21.find('id="dwStage"'):_h21.find('id="pepsiStage"')]
@@ -4794,17 +4794,17 @@ def main():
     v77 = []
     _h22 = path.read_text(encoding='utf-8')
     # 22-1) 버전 · 캐시 v77
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v77.append('CACHE_NAME attesa-f950-v96 아님')
-    if 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in _h22:
-        v77.append('manifest ?v=96 누락')
-    if _h22.count('?v=96') < 17:
-        v77.append('index.html ?v=96 개수 %d (기대 17 이상)' % _h22.count('?v=96'))
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v77.append('CACHE_NAME attesa-f950-v97 아님')
+    if 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in _h22:
+        v77.append('manifest ?v=97 누락')
+    if _h22.count('?v=97') < 17:
+        v77.append('index.html ?v=97 개수 %d (기대 17 이상)' % _h22.count('?v=97'))
     # 22-2) H03/L04: REQUIRED_IMAGES 94종(12종 실동작 레이어 전체) + 실패 종류/URL 기록
     _ri22 = re.search(r'const REQUIRED_IMAGES = \[(.*?)\];', sw_txt, re.S)
     _rim22 = re.findall(r"'(\.[^']+)'", _ri22.group(1)) if _ri22 else []
-    if len(_rim22) != 94:
-        v77.append('H03 REQUIRED_IMAGES %d종 (기대 94)' % len(_rim22))
+    if len(_rim22) != 106:
+        v77.append('H03 REQUIRED_IMAGES %d종 (기대 106)' % len(_rim22))
     for _img in _rim22:
         if not (base_dir / _img[2:]).exists() or (base_dir / _img[2:]).stat().st_size < 500:
             v77.append('H03 필수 이미지 파일 없음/손상: %s' % _img)
@@ -4938,14 +4938,14 @@ def main():
     # ── 23) v81~v84: GPT v80 7건(M80-01~05·H80-01/02) + GPT v82 7건(H82-01~03·M82-01~04) ──
     v81 = []
     _h23 = path.read_text(encoding='utf-8')
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v81.append('CACHE_NAME attesa-f950-v96 아님')
-    if "const SW_VERSION = '96';" not in sw_txt:
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v81.append('CACHE_NAME attesa-f950-v97 아님')
+    if "const SW_VERSION = '97';" not in sw_txt:
         v81.append('SW_VERSION v83 상수 없음')
-    if 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in _h23:
-        v81.append('manifest ?v=96 누락')
-    if _h23.count('?v=96') < 17:
-        v81.append('index.html ?v=96 개수 %d (기대 17 이상)' % _h23.count('?v=96'))
+    if 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in _h23:
+        v81.append('manifest ?v=97 누락')
+    if _h23.count('?v=97') < 17:
+        v81.append('index.html ?v=97 개수 %d (기대 17 이상)' % _h23.count('?v=97'))
     _dw23 = src[src.find('const DW = (function () {'):src.find('function dwCall(')]
     for _need, _lab in [
         ('stopAlarmSound({ restoreTimer: false })', 'M80-01 alarmTone 내부 정리 복원 분리'),
@@ -5048,14 +5048,14 @@ def main():
     _core24 = (base_dir / 'js' / 'core.js').read_text(encoding='utf-8') if (base_dir / 'js' / 'core.js').exists() else ''
     _app24 = (base_dir / 'js' / 'app.js').read_text(encoding='utf-8') if (base_dir / 'js' / 'app.js').exists() else ''
     _cat24 = (base_dir / 'js' / 'catalog.js').read_text(encoding='utf-8') if (base_dir / 'js' / 'catalog.js').exists() else ''
-    if "const CACHE_NAME = 'attesa-f950-v96';" not in sw_txt:
-        v84.append('CACHE_NAME attesa-f950-v96 아님')
-    if "const SW_VERSION = '96';" not in sw_txt:
+    if "const CACHE_NAME = 'attesa-f950-v97';" not in sw_txt:
+        v84.append('CACHE_NAME attesa-f950-v97 아님')
+    if "const SW_VERSION = '97';" not in sw_txt:
         v84.append('SW_VERSION v84 상수 없음')
-    if 'manifest.webmanifest?v=96' not in sw_txt or 'manifest.webmanifest?v=96' not in _h24:
-        v84.append('manifest ?v=96 누락')
-    if _h24.count('?v=96') < 17:
-        v84.append('index.html ?v=96 개수 %d (기대 17 이상)' % _h24.count('?v=96'))
+    if 'manifest.webmanifest?v=97' not in sw_txt or 'manifest.webmanifest?v=97' not in _h24:
+        v84.append('manifest ?v=97 누락')
+    if _h24.count('?v=97') < 17:
+        v84.append('index.html ?v=97 개수 %d (기대 17 이상)' % _h24.count('?v=97'))
     # 24-1) core.js: 히스토리 연동 코어 (wbHistorySync · pushState/replaceState/location.href 보존 · popstate → hero)
     for _need, _lab in [
         ('function wbHistorySync()', 'wbHistorySync 정의'),
@@ -5128,23 +5128,23 @@ def main():
             v84.append('v85 바늘 자산 없음/손상: %s' % _hn)
         elif _webp_size(_hp) != ((140, 140) if _hn == 'sub-hub.webp' else (1280, 1280)):
             v84.append('v85 바늘 자산 크기 이상: %s %s' % (_hn, _webp_size(_hp)))
-    # 24-5) v93: GUIDE 시트 위로 시계 스트랩 침범 원천 차단 + 탱크 머스트 GUIDE 배율·위치 보정 + Carrera car-body 얼룩 복원
+    # 24-5) v94: GUIDE 시트 위로 시계 스트랩 침범 원천 차단 + 탱크 머스트 GUIDE 배율·위치 보정 + Carrera car-body 얼룩 복원
     for _need, _lab in [
-        ('body.view-adjust .hero-section, body.view-guide .hero-section, body.view-care .hero-section {', 'v93 시계 무대 스태킹 컨텍스트 선택자'),
-        ('isolation: isolate;', 'v93 무대 isolation'),
-        ('body.view-adjust .sheet, body.view-guide .sheet, body.view-care .sheet { z-index: 30; }', 'v93 시트 z-index 30'),
+        ('body.view-adjust .hero-section, body.view-guide .hero-section, body.view-care .hero-section {', 'v94 시계 무대 스태킹 컨텍스트 선택자'),
+        ('isolation: isolate;', 'v94 무대 isolation'),
+        ('body.view-adjust .sheet, body.view-guide .sheet, body.view-care .sheet { z-index: 30; }', 'v94 시트 z-index 30'),
     ]:
         if _need not in _css24:
-            v84.append('watchbox.css v93 누락: %s' % _lab)
+            v84.append('watchbox.css v94 누락: %s' % _lab)
     for _need, _lab in [
-        ('const TANK_GUIDE_SHRINK = 0.90;', 'v93 TANK_GUIDE_SHRINK'),
-        ('const TANK_GUIDE_SHIFT_X = 8;', 'v93 TANK_GUIDE_SHIFT_X'),
-        ('function watchGuideScale(id)', 'v93 watchGuideScale'),
-        ('function watchGuideShiftX(id)', 'v93 watchGuideShiftX'),
-        ('watchZoomWrap.style.transform = `translate(${panX + gx}px, ${panY}px) scale(${k})`;', 'v93 applyZoomTransform gx'),
+        ('const TANK_GUIDE_SHRINK = 0.90;', 'v94 TANK_GUIDE_SHRINK'),
+        ('const TANK_GUIDE_SHIFT_X = 8;', 'v94 TANK_GUIDE_SHIFT_X'),
+        ('function watchGuideScale(id)', 'v94 watchGuideScale'),
+        ('function watchGuideShiftX(id)', 'v94 watchGuideShiftX'),
+        ('watchZoomWrap.style.transform = `translate(${panX + gx}px, ${panY}px) scale(${k})`;', 'v94 applyZoomTransform gx'),
     ]:
         if _need not in _core24:
-            v84.append('core.js v93 누락: %s' % _lab)
+            v84.append('core.js v94 누락: %s' % _lab)
     _carbody = base_dir / 'car-body.webp'
     if not _carbody.exists() or _carbody.stat().st_size < 150000:
         v84.append('car-body.webp 없음/손상')
@@ -5155,33 +5155,33 @@ def main():
           '24. v84~v85: 뒤로가기(안드로이드·브라우저) → 홈(hero) 복귀 히스토리 연동(홈 기본 엔트리 + 비-홈 1단계 push/replace + popstate → hero·하단 쇼케이스 탭 active·시트/모달 닫기·확대 1x, 중복 스택 0, UI 홈 복귀 시 스택 정리, hero 에서 뒤로가기는 자연 이탈) + 하단 원형 썸네일 12종 핀(160,160) 재정렬(파일별 transform 제거·공통 -50%·col-thumb 100% cover) + SW 직전 캐시(v84+v83) 보존 + v85 서브마리너 바늘 4곳 실사화·GUIDE 좌측 설명 겹침 방지 CSS · Playwright 런타임',
           '; '.join(v84))
 
-    # ── 25) v94: 날짜창 전수 — 9종 한 자리 숫자 가로 늘어짐 0 · 개구부 정중앙 · 창 밖 넘침 0 ──
-    v94 = []
+    # ── 25) v95: 날짜창 전수 — 9종 한 자리 숫자 가로 늘어짐 0 · 개구부 정중앙 · 창 밖 넘침 0 ──
+    v95 = []
     _bundle91 = load_bundle(path)
     for _tok, _lab in (('textLength', 'textLength'), ('lengthAdjust', 'lengthAdjust')):
         if _tok in _bundle91:
             _n = _bundle91.count(_tok)
-            v94.append('%s 잔존 %d건 (날짜 글자 폭 강제 → 한 자리 가로 늘어짐 원인)' % (_lab, _n))
+            v95.append('%s 잔존 %d건 (날짜 글자 폭 강제 → 한 자리 가로 늘어짐 원인)' % (_lab, _n))
     for _wid, _did in (('f950', 'dateNum'), ('seiko', 'spbDate'), ('sub', 'subDate'), ('royal', 'roDate'), ('carrera', 'carDate'),
                        ('pepsi', 'pepsiDate'), ('snowflake', 'snowDate'), ('nautilus', 'nautDate'), ('markxx', 'markDate')):
         _m = re.search(r'<text id="%s"[^>]*>' % _did, _bundle91)
         if not _m:
-            v94.append('날짜 텍스트 %s 없음' % _did); continue
+            v95.append('날짜 텍스트 %s 없음' % _did); continue
         _tag = _m.group(0)
         if 'textLength' in _tag or 'lengthAdjust' in _tag:
-            v94.append('%s 태그에 글자 폭 강제 속성 잔존' % _did)
+            v95.append('%s 태그에 글자 폭 강제 속성 잔존' % _did)
         if 'text-anchor="middle"' not in _tag:
-            v94.append('%s text-anchor="middle" 아님' % _did)
+            v95.append('%s text-anchor="middle" 아님' % _did)
         if 'dominant-baseline="central"' not in _tag:
-            v94.append('%s dominant-baseline="central" 아님' % _did)
+            v95.append('%s dominant-baseline="central" 아님' % _did)
     for _js in ('gmtpepsi.js', 'carrera.js', 'royaloak.js', 'snowflake.js', 'submariner.js', 'nautilus.js', 'markxx.js'):
         _p = base_dir / 'js' / 'watches' / _js
         if _p.exists() and 'textLength' in _p.read_text(encoding='utf-8'):
-            v94.append('%s 날짜 paint 에 글자 폭 강제 잔존' % _js)
-    v94.extend(run_gate25_runtime(base_dir))
-    a.add(not v94,
-          '25. v94: 날짜창 전수 — 9종 날짜 <text> 의 textLength/lengthAdjust 강제 제거(한 자리 1~9 가로 늘어짐 0 · 날짜 1·11·28·31 모두 자연 세로 비율) + 날짜창 개구부 픽셀 실측 중심에 x·y·font-size 재조정(9종 전부 상/하/좌/우 여백 확보·창 밖 넘침 0) · Playwright 런타임',
-          '; '.join(v94))
+            v95.append('%s 날짜 paint 에 글자 폭 강제 잔존' % _js)
+    v95.extend(run_gate25_runtime(base_dir))
+    a.add(not v95,
+          '25. v95: 날짜창 전수 — 9종 날짜 <text> 의 textLength/lengthAdjust 강제 제거(한 자리 1~9 가로 늘어짐 0 · 날짜 1·11·28·31 모두 자연 세로 비율) + 날짜창 개구부 픽셀 실측 중심에 x·y·font-size 재조정(9종 전부 상/하/좌/우 여백 확보·창 밖 넘침 0) · Playwright 런타임',
+          '; '.join(v95))
 
     # ── 결과 요약 + non-zero exit
     ok = a.report()

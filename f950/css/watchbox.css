@@ -3274,6 +3274,42 @@
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     body.watch-car #carStage.winding .car-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    .nav-stage { display: none; }
+    body.watch-nav .nav-stage { display: block; }
+    body.watch-nav .watch-hotspots { display: none !important; }
+    body:not(.watch-nav) .nav-only { display: none !important; }
+    #navStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #navStage > img.nav-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .nav-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .nav-svg .nav-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .nav-svg .nav-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    .nav-svg #navDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; fill: #f3f3ec; }
+    body.watch-nav .hero-section.lume #navStage > img.nav-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-nav .hero-section.lume .nav-svg .nav-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-nav .hero-section.lume #navStage > img.nav-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #9dffa8) drop-shadow(0 0 9px #35d05a) !important;
+    }
+    body.watch-nav .hero-section.lume .nav-svg .nav-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #a8ffb2) drop-shadow(0 0 7px #35d05a);
+    }
+    .nav-wind-glow {
+      position: absolute; left: 87.7%; top: 46.4%; width: 10%; aspect-ratio: 1; margin: -5% 0 0 -5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-nav #navStage.winding .nav-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    #navBezelG { pointer-events: none; touch-action: none; }
+    #navBezelG image { pointer-events: none; }
+    #navBezelRing { pointer-events: stroke; cursor: grab; touch-action: none; }
+    #navBezelRing:active { cursor: grabbing; }
+    .watch-zoom-wrap.zoomed #navBezelRing { touch-action: none; }
+    body.watch-nav .f950-only, body.watch-nav .spb-stage, body.watch-nav .sub-stage, body.watch-nav .moon-stage, body.watch-nav .ro-stage, body.watch-nav .car-stage, body.watch-nav .dw-stage, body.watch-nav .pepsi-stage, body.watch-nav .snow-stage, body.watch-nav .naut-stage, body.watch-nav .tank-stage, body.watch-nav .mark-stage { display: none !important; }
+    body.watch-nav .spb-only, body.watch-nav .spb143-only, body.watch-nav .sub-only, body.watch-nav .moon-only, body.watch-nav .ro-only, body.watch-nav .car-only, body.watch-nav .dw-only, body.watch-nav .pepsi-only, body.watch-nav .snow-only, body.watch-nav .nautilus-only, body.watch-nav .tank-only, body.watch-nav .markxx-only { display: none !important; }
+    body:not(.watch-nav) .nav-stage, body:not(.watch-nav) .nav-only { display: none !important; }
+    body.watch-nav .nav-stage { display: block; }
     body.watch-car .mode-switch { display: flex !important; }
     #sheetGuide.manual-mode #manualPanel #carCrownSeg button.active {
       background: rgba(233,207,164,.14) !important; border-color: rgba(233,207,164,.42) !important; color: #e9cfa4 !important;

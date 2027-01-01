@@ -1,24 +1,25 @@
-const CACHE_NAME = 'attesa-f950-v96';
-const SW_VERSION = '96';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v97';
+const SW_VERSION = '97';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=96',
-  './js/core.js?v=96',
-  './js/catalog.js?v=96',
-  './js/watches/f950.js?v=96',
-  './js/watches/spb143.js?v=96',
-  './js/watches/submariner.js?v=96',
-  './js/watches/moonwatch.js?v=96',
-  './js/watches/royaloak.js?v=96',
-  './js/watches/carrera.js?v=96',
-  './js/watches/dw5600.js?v=96',
-  './js/watches/gmtpepsi.js?v=96',
-  './js/watches/snowflake.js?v=96',
-  './js/watches/nautilus.js?v=96',
-  './js/watches/tankmust.js?v=96',
-  './js/watches/markxx.js?v=96',
-  './js/app.js?v=96',
+  './css/watchbox.css?v=97',
+  './js/core.js?v=97',
+  './js/catalog.js?v=97',
+  './js/watches/f950.js?v=97',
+  './js/watches/spb143.js?v=97',
+  './js/watches/submariner.js?v=97',
+  './js/watches/moonwatch.js?v=97',
+  './js/watches/royaloak.js?v=97',
+  './js/watches/carrera.js?v=97',
+  './js/watches/dw5600.js?v=97',
+  './js/watches/gmtpepsi.js?v=97',
+  './js/watches/snowflake.js?v=97',
+  './js/watches/nautilus.js?v=97',
+  './js/watches/tankmust.js?v=97',
+  './js/watches/markxx.js?v=97',
+  './js/watches/navitimer.js?v=97',
+  './js/app.js?v=97',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -127,12 +128,25 @@ const ASSETS = [
   './markxx-lume-dial.webp',
   './markxx-lume-hand-hour.webp',
   './markxx-lume-hand-minute.webp',
+  './nav-body.webp',
+  './nav-bezel.webp',
+  './nav-lume-dial.webp',
+  './nav-hand-hour.webp',
+  './nav-hand-minute.webp',
+  './nav-hand-chrono.webp',
+  './nav-hand-c30.webp',
+  './nav-hand-c12.webp',
+  './nav-hand-sec6.webp',
+  './nav-lume-hand-hour.webp',
+  './nav-lume-hand-minute.webp',
+  './nav-hub.webp',
   './thumbs/pepsi.webp',
   './thumbs/snowflake.webp',
   './thumbs/nautilus.webp',
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
-  './manifest.webmanifest?v=96'
+  './thumbs/navi.webp',
+  './manifest.webmanifest?v=97'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -142,22 +156,23 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=96',
-  './js/core.js?v=96',
-  './js/catalog.js?v=96',
-  './js/watches/f950.js?v=96',
-  './js/watches/spb143.js?v=96',
-  './js/watches/submariner.js?v=96',
-  './js/watches/moonwatch.js?v=96',
-  './js/watches/royaloak.js?v=96',
-  './js/watches/carrera.js?v=96',
-  './js/watches/dw5600.js?v=96',
-  './js/watches/gmtpepsi.js?v=96',
-  './js/watches/snowflake.js?v=96',
-  './js/watches/nautilus.js?v=96',
-  './js/watches/tankmust.js?v=96',
-  './js/watches/markxx.js?v=96',
-  './js/app.js?v=96'
+  './css/watchbox.css?v=97',
+  './js/core.js?v=97',
+  './js/catalog.js?v=97',
+  './js/watches/f950.js?v=97',
+  './js/watches/spb143.js?v=97',
+  './js/watches/submariner.js?v=97',
+  './js/watches/moonwatch.js?v=97',
+  './js/watches/royaloak.js?v=97',
+  './js/watches/carrera.js?v=97',
+  './js/watches/dw5600.js?v=97',
+  './js/watches/gmtpepsi.js?v=97',
+  './js/watches/snowflake.js?v=97',
+  './js/watches/nautilus.js?v=97',
+  './js/watches/tankmust.js?v=97',
+  './js/watches/markxx.js?v=97',
+  './js/watches/navitimer.js?v=97',
+  './js/app.js?v=97'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -256,6 +271,18 @@ const REQUIRED_IMAGES = [
   './markxx-lume-dial.webp',
   './markxx-lume-hand-hour.webp',
   './markxx-lume-hand-minute.webp',
+  './nav-body.webp',
+  './nav-bezel.webp',
+  './nav-lume-dial.webp',
+  './nav-hand-hour.webp',
+  './nav-hand-minute.webp',
+  './nav-hand-chrono.webp',
+  './nav-hand-c30.webp',
+  './nav-hand-c12.webp',
+  './nav-hand-sec6.webp',
+  './nav-lume-hand-hour.webp',
+  './nav-lume-hand-minute.webp',
+  './nav-hub.webp',
 ];
 /* v83 H82-02 · M82-02 · M82-03: 자산 응답 진위 검증 공통 헬퍼 — install 검증과 런타임 fetch 백그라운드 캐시 갱신 양쪽에 동일 적용.
    · HTTP 200~299 & type === 'basic'
@@ -407,7 +434,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=96)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=97)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -417,8 +444,8 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=96 과 ?v=960 을 구분하는 정확한 정규식 판정
-               (단순 indexOf('?v=96') 는 ?v=960 도 통과시켰다) */
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=97 과 ?v=970 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=97') 는 ?v=970 도 통과시켰다) */
             const pageType = (res.headers.get('content-type') || '').toLowerCase();
             if (pageType.indexOf('text/html') !== -1) {
               const body = await res.clone().text();

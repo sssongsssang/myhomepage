@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=96">
+  <link rel="manifest" href="manifest.webmanifest?v=97">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=96">
+  <link rel="stylesheet" href="./css/watchbox.css?v=97">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -483,6 +483,59 @@
             <span class="hw-tag silver car-only tag-single" id="carTagB" data-hot="carHotB" style="left:101.95%; top:60.4%;">B</span>
           </div>
 
+          <div class="watch-stage nav-stage" id="navStage">
+            <img class="nav-base" src="nav-body.webp" alt="Breitling Navitimer B01 Chronograph 43 AB0138241C1A1" fetchpriority="high" decoding="sync">
+            <img class="nav-lume-dial" src="nav-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
+            <svg class="nav-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g id="navBezelG" transform="rotate(0 530 690)">
+                <image class="nav-photo" href="nav-bezel.webp" x="150" y="310" width="760" height="760"/>
+                <circle id="navBezelRing" cx="530" cy="690" r="314" fill="none" stroke="transparent" stroke-width="70" pointer-events="stroke"/>
+              </g>
+              <circle id="navRing30" class="dial-ring" cx="659.6" cy="689.4" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
+              <circle id="navRing12" class="dial-ring" cx="529.5" cy="819.5" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
+              <circle id="navRingSec6" class="dial-ring" cx="400.1" cy="688.7" r="82" fill="none" stroke="#eed2a0" stroke-width="4.5"/>
+              <text id="navDate" x="0" y="0" transform="translate(530.4,874.7) scale(0.88,1)" text-anchor="middle" dominant-baseline="central" font-size="46">28</text>
+              <g id="navC30Hand" transform="rotate(0 659.6 689.4)">
+                <image class="nav-photo" href="nav-hand-c30.webp" x="339.6" y="369.4" width="640" height="640"/>
+              </g>
+              <g id="navC12Hand" transform="rotate(0 529.5 819.5)">
+                <image class="nav-photo" href="nav-hand-c12.webp" x="209.5" y="499.5" width="640" height="640"/>
+              </g>
+              <g id="navSec6Hand" transform="rotate(0 400.1 688.7)">
+                <image class="nav-photo" href="nav-hand-sec6.webp" x="80.1" y="368.7" width="640" height="640"/>
+              </g>
+              <g id="navHourHand" transform="rotate(0 530 690)">
+                <image class="nav-photo" href="nav-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+                <image class="nav-lume-el" href="nav-lume-hand-hour.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="navMinHand" transform="rotate(0 530 690)">
+                <image class="nav-photo" href="nav-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+                <image class="nav-lume-el" href="nav-lume-hand-minute.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <g id="navChronoHand" transform="rotate(0 530 690)">
+                <image class="nav-photo" href="nav-hand-chrono.webp" x="210" y="370" width="640" height="640"/>
+              </g>
+              <image class="nav-photo" id="navHub" href="nav-hub.webp" x="510" y="670" width="40" height="40"/>
+              <circle id="navGlowA" class="hw-glow" cx="888" cy="503" r="30" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <circle id="navGlowCrown" class="hw-glow" cx="929" cy="689" r="34" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+              <circle id="navGlowB" class="hw-glow" cx="896" cy="876" r="30" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <g id="navHwLeaders" class="hw-leader-group">
+                <line id="navLeaderA" class="hw-leader silver" data-hot="navHotA" data-tag="navTagA" x1="928" y1="503" x2="1004" y2="503" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="navLeaderCrown" class="hw-leader silver" data-hot="navHotCrown" data-tag="navTagC" x1="970" y1="689" x2="1058" y2="689" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="navLeaderB" class="hw-leader silver" data-hot="navHotB" data-tag="navTagB" x1="936" y1="876" x2="1004" y2="876" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              </g>
+            </svg>
+            <div class="nav-wind-glow" aria-hidden="true"></div>
+            <div class="spb-hotspots">
+              <button id="navHotA" class="hw-btn" style="left:83.8%; top:33.9%;" aria-label="A 푸셔 (2시): 크로노그래프 시작·정지" data-i18n-aria="ariaHotNavA"></button>
+              <button id="navHotCrown" class="hw-btn crown" style="left:87.7%; top:46.4%;" aria-label="용두 (3시): 0단 와인딩 · 1단 날짜 · 2단 시각" data-i18n-aria="ariaHotNavCrown"></button>
+              <button id="navHotB" class="hw-btn" style="left:84.5%; top:59.0%;" aria-label="B 푸셔 (4시): 크로노그래프 리셋" data-i18n-aria="ariaHotNavB"></button>
+            </div>
+            <span class="hw-tag silver nav-only tag-single" id="navTagA" data-hot="navHotA" style="left:94.7%; top:33.9%;">A</span>
+            <span class="hw-tag silver crown-label nav-only" id="navTagC" data-hot="navHotCrown" style="left:99.8%; top:46.4%;">Crown</span>
+            <span class="hw-tag silver nav-only tag-single" id="navTagB" data-hot="navHotB" style="left:94.7%; top:59.0%;">B</span>
+          </div>
+
           <div class="watch-stage dw-stage" id="dwStage">
             <img class="dw-base" src="dw5600-body.webp" alt="Casio G-SHOCK DW-5600E-1" fetchpriority="high" decoding="sync">
             <div class="dw-lcd" id="dwLcd" aria-hidden="true"><svg id="dwLcdSvg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -806,6 +859,24 @@
                 <div class="adj-val"><span data-i18n="carAdjWaterV">10 bar (100m) · 사파이어 글래스박스</span></div>
               </div>
             </div>
+<div class="adj-grid nav-only" id="navAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjDate">날짜</div>
+                <div class="adj-val" id="navAdjDate">12월 28일</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="spbAdjCrown">용두</div>
+                <div class="adj-val" id="navAdjCrownV">0단 · 와인딩</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="roAdjPowerL">파워리저브</div>
+                <div class="adj-val" id="navAdjPower">70h / 70h</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="navSpecWRL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="navAdjWaterV">10 bar (100m) · 사파이어 글래스박스</span></div>
+              </div>
+            </div>
             <div class="adj-grid dw-only" id="dwAdjGrid">
               <div class="adj-cell">
                 <div class="adj-label" data-i18n="dwAdjModeL">모드</div>
@@ -1001,6 +1072,31 @@
               <button class="dc-btn" id="carCrownCW" onclick="carCall('crownBy',1)" aria-label="용두 시계" data-i18n-aria="spbCrownCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCWShort">용두 시계</span></button>
               <button class="dc-btn" id="carResetBtn" onclick="carCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="spbReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbResetShort">현재 시각 복귀</span></button>
             </div>
+<div class="dc-crown-row nav-only" id="navDcCrownRow">
+              <span class="dc-crown-label" data-i18n="spbAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="navDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="navCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="navCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="navCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc nav-only" id="navDcCrownDesc">0단 · 와인딩</div>
+            <div class="dc-row nav-only">
+              <button class="dc-btn" id="navDcA" onclick="navCall('pusherA')"><span class="dc-key">A</span><span data-i18n="navDCA">시작/정지</span></button>
+              <button class="dc-btn" id="navDcB" onclick="navCall('pusherB')"><span class="dc-key">B</span><span data-i18n="navDCB">리셋</span></button>
+            </div>
+            <div class="dc-row nav-only spb-dc-row">
+              <button class="dc-btn" id="navCrownCCW" onclick="navCall('crownBy',-1)" aria-label="용두 반시계" data-i18n-aria="spbCrownCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="spbCrownCCWShort">용두 반시계</span></button>
+              <button class="dc-btn" id="navCrownCW" onclick="navCall('crownBy',1)" aria-label="용두 시계" data-i18n-aria="spbCrownCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="spbCrownCWShort">용두 시계</span></button>
+              <button class="dc-btn" id="navResetBtn" onclick="navCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="spbReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="spbResetShort">현재 시각 복귀</span></button>
+            </div>
+            <div class="dc-crown-row nav-only" id="navBezelRow">
+              <span class="dc-crown-label" data-i18n="navBezelL">베젤</span>
+              <div class="dc-crown-seg" id="navBezelSeg" role="group" aria-label="슬라이드 룰 베젤 회전">
+                <button type="button" class="dc-btn" id="navBezelCCW" onclick="navCall('bezelBy',-1)" data-i18n="navBezelCCWShort">베젤 ◀ (반시계)</button>
+                <button type="button" class="dc-btn" id="navBezelCW" onclick="navCall('bezelBy',1)" data-i18n="navBezelCWShort">베젤 ▶ (시계)</button>
+              </div>
+            </div>
             <div class="dc-crown-row dw-only" id="dwDcModeRow">
               <span class="dc-crown-label" data-i18n="dwDcModeL">모드 (C)</span>
               <div class="dc-crown-seg" id="dwDcModeSeg" role="group" aria-label="모드 선택" data-i18n-aria="dwDcModeAria">
@@ -1109,6 +1205,7 @@
             <div class="adj-note moon-only" data-i18n="moonAdjNote">A(2시) 푸셔는 누를 때마다 크로노그래프를 시작·정지합니다. B(4시) 푸셔는 정지 상태에서만 0으로 리셋됩니다(작동 중에는 누르지 마세요). 용두는 0단(위치1)에서 시계 방향으로 수동 와인딩, 1단(위치2)에서 시각 조정이며 1단에서는 스몰 세컨즈가 멈춥니다.</div>
             <div class="adj-note ro-only" data-i18n="roAdjNote">공식 안내서 순서: 용두 나사를 풀어 1단에서 시계 방향으로 30번 감습니다 → 3단까지 뽑아 초침을 멈추고, 시계 방향으로 날짜가 바뀌는 순간(자정)을 찾아 시각을 맞춥니다 → 2단으로 밀어 넣고 시계 방향으로 날짜를 맞춥니다(밤 6시~새벽 1시, 18:00~01:00에는 날짜를 바꾸지 마세요) → 0단으로 누르며 시계 방향으로 잠급니다.</div>
             <div class="adj-note car-only" data-i18n="carAdjNote">공식 안내서(Cal. TH20-00) 순서: 0단에서 시계 방향으로 여러 번 돌려 태엽을 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 원하는 방향으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다.</div>
+            <div class="adj-note nav-only" data-i18n="navAdjNote">브라이틀링 공식 안내서(Cal. B01) 순서: 0단에서 용두를 시계 방향으로 약 40회 감습니다 → 1단으로 뽑아 시계 방향으로 돌려 날짜를 맞춥니다 → 2단으로 뽑아 앞으로 돌려 자정에 날짜가 넘어가는 기준으로 시각을 맞춥니다 → 용두를 0단까지 꼭 눌러 넣습니다. A(2시) 푸셔는 시작·정지, B(4시) 푸셔는 정지 상태에서만 리셋입니다. 베젤 ◀ ▶ 버튼이나 시계의 베젤을 끌어 슬라이드 룰 베젤을 양방향으로 돌려 보세요.</div>
             <div class="adj-note dw-only" data-i18n="dwAdjNote">G-SHOCK에는 용두가 없습니다. 왼쪽 위 ADJUST(A)로 설정을 시작·종료하고, 왼쪽 아래 MODE(C)로 모드를 바꾸거나 설정 항목을 옮깁니다. 오른쪽 위 START/STOP(B)은 시작·정지·값 올리기(2초 길게=알람 시 화면도 깜빡이기), 오른쪽 아래 LIGHT(D)는 화면 조명(EL 백라이트)(2초)이며 시각 설정 중에는 12/24시간을 바꿉니다.</div>
             <div class="adj-note pepsi-only" data-i18n="pepsiAdjNote">베젤은 양방향 24시간 눈금입니다(1클릭 = 5°, 3클릭 = 1시간). 용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기 · 2단 로컬 시침 ±1시간(양방향 · 날짜 연동) · 3단 기준 시각(초침 정지)에서 회전 버튼으로 조작합니다. 날짜 퀵셋이 없어 금지 시간대가 없습니다.</div>
             <div class="adj-note snow-only" data-i18n="snowAdjNote">용두는 위 0~3단 버튼으로 단수를 고르고, 1단 수동 감기(시계 방향 · 5바퀴 ≈ 10시간 · 최대 72시간) · 2단 날짜 퀵셋(반시계, 21:00~01:00 금지) · 3단 초침 정지+시각 맞추기(반시계로 전진, 30분 이상 정지 금지)에서 회전 버튼으로 조작합니다. 눈송이는 드레스 다이얼로 야광이 없습니다.</div>
@@ -1273,6 +1370,36 @@
                 <div class="mctl-label mctl-log-title" data-i18n="mLogTitle">조작 기록</div>
                 <div class="mlog" id="carMLog"></div>
               </div>
+<div class="mctl-card mctl-crown-card nav-only">
+                <div class="mctl-row mctl-crown-row">
+                  <span class="mctl-label" data-i18n="navMctlCrown">용두</span>
+                  <div class="seg" id="navCrownSeg">
+                    <button data-ccrown="0" class="active" onclick="navManualSetCrown(0)" data-i18n="navBtn0">0단</button>
+                    <button data-ccrown="1" onclick="navManualSetCrown(1)" data-i18n="navBtn1">1단</button>
+                    <button data-ccrown="2" onclick="navManualSetCrown(2)" data-i18n="navBtn2">2단</button>
+                  </div>
+                  <div class="seg" id="navCrownRotSeg" role="group" aria-label="용두 회전" data-i18n-aria="navCrownRot" title="용두 회전" data-i18n-title="navCrownRot">
+                    <button onclick="navManualRot(-1)" aria-label="용두 반시계 회전" data-i18n-aria="mRotateCCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg></button>
+                    <span id="navModeLabel" style="min-width:34px;text-align:center;font-size:11px;font-weight:700;color:#e9cfa4;">와인딩</span>
+                    <button onclick="navManualRot(1)" aria-label="용두 시계 회전" data-i18n-aria="mRotateCW"><svg class="ico12" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg></button>
+                  </div>
+                </div>
+                <div class="mctl-crown-desc" id="navCrownDesc">0단 · 와인딩</div>
+              </div>
+              <div class="mctl-card mctl-btns-card nav-only">
+                <div class="mctl-btns2">
+                  <button class="mbtn-m a nav-abtn" data-cmact="A" onclick="navManualTap('A', this)" data-i18n="navMA">A · 시작/정지</button>
+                  <button class="mbtn-m b nav-abtn" data-cmact="B" onclick="navManualTap('B', this)" data-i18n="navMB">B · 리셋</button>
+                </div>
+                <div class="mctl-row mctl-state-row" style="margin-top:8px; align-items:flex-start;">
+                  <span class="mctl-label" data-i18n="mCurLabel">현재</span>
+                  <span id="navMStateLine" class="mctl-stateline">—</span>
+                </div>
+              </div>
+              <div class="mctl-card mctl-log nav-only">
+                <div class="mctl-label mctl-log-title" data-i18n="mLogTitle">조작 기록</div>
+                <div class="mlog" id="navMLog"></div>
+              </div>
               <div class="mctl-card mctl-crown-card dw-only">
                 <div class="mctl-row mctl-crown-row">
                   <span class="mctl-label" data-i18n="dwMctlMode">모드</span>
@@ -1338,6 +1465,10 @@
         <div class="warn-box car-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="carWarnTitle">푸셔·용두는 물속에서 조작 금지 (10 bar · 100m)</span></strong><br>
           <span data-i18n="carWarnBody">방수 10 bar(100m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 크로노그래프 푸셔와 용두는 물속에서 조작하지 말고, 젖은 상태나 물속에서는 용두를 뽑지 마세요. 바닷물·염소 물에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으며, 가죽 스트랩은 물·화장품·땀에 약하니 젖으면 통풍시켜 말리고 열로 건조하지 마세요. 온천·사우나의 뜨거운 김과 화학용품, 강한 자기장(스마트폰·스피커 등)과 큰 충격을 피하고, 오버홀은 5~6년마다, 방수 점검은 2년마다 타그호이어 공식 서비스센터에서 받으세요.</span>
+        </div>
+<div class="warn-box nav-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="navWarnTitle">푸셔·용두는 물속에서 조작 금지 (10 bar · 100m)</span></strong><br>
+          <span data-i18n="navWarnBody">방수 10 bar(100m)는 용두가 0단에 완전히 눌린 상태에서만 보장됩니다. 크로노그래프 푸셔와 용두는 물속에서 조작하지 말고, 젖은 상태나 물속에서는 용두를 뽑지 마세요. 바닷물·염소 물에 닿은 뒤에는 민물로 헹구고 마른 천으로 닦으며, 가죽 스트랩은 물·화장품·땀에 약하니 젖으면 통풍시켜 말리고 열로 건조하지 마세요. 온천·사우나의 뜨거운 김과 화학용품, 강한 자기장(스마트폰·스피커 등)과 큰 충격을 피하고, 오버홀은 5~6년마다, 방수 점검은 2년마다 타그호이어 공식 서비스센터에서 받으세요.</span>
         </div>
         <div class="warn-box dw-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="dwWarnTitle">충격 방지 구조(쇼크 레지스트) · 20기압(200m) 방수</span></strong><br>
@@ -1594,6 +1725,45 @@
           </div>
         </div>
 
+        <div class="panel-card nav-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+          <div class="check-row" data-care-key="nav_crown" onclick="toggleCareCheck(this, 'nav_crown')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="navChk1T">용두 0단 완전히 눌림 확인 (100m)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk1D">입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효</div>
+              <div class="care-meta" id="careMeta_nav_crown"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="nav_rinse" onclick="toggleCareCheck(this, 'nav_rinse')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="navChk2T">가죽 스트랩 관리 (물·땀·화장품)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk2D">퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제</div>
+              <div class="care-meta" id="careMeta_nav_rinse"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="nav_water" onclick="toggleCareCheck(this, 'nav_water')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="navChk3T">방수 점검 (2년마다 · 공식 서비스센터)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk3D">개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)</div>
+              <div class="care-meta" id="careMeta_nav_water"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="nav_service" onclick="toggleCareCheck(this, 'nav_service')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="navChk4T">오버홀 · 정기 서비스 (5~6년 주기)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk4D">분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검</div>
+              <div class="care-meta" id="careMeta_nav_service"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+
         <div class="panel-card f950-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
@@ -1674,6 +1844,20 @@
             <tr><td data-i18n="carSpecDialL">다이얼</td><td data-i18n="carSpecDialV">블랙 서큘러 브러시드 · 블랙 플랜지(60초·분 눈금 + 타키미터) · 실버 아주라주 3 카운터 · 베이지 Super-LumiNova</td></tr>
             <tr><td data-i18n="carSpecStrapL">스트랩</td><td data-i18n="carSpecStrapV">블랙 퍼포레이티드 송아지 가죽 · 폴리시드 스틸 폴딩 클래스프(더블 푸시)</td></tr>
             <tr><td data-i18n="carSpecFuncL">기능</td><td data-i18n="carSpecFuncV">시·분·스몰 세컨즈(6시) · 날짜(12시) · 크로노그래프(중앙 초·30분 카운터 3시·12시간 카운터 9시) · 보증 5년</td></tr>
+          </table>
+        </div>
+
+        <div class="panel-card nav-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="navSpecTitle">Carrera Chronograph 39mm (CBS2210.FC6534 · Cal. TH20-00) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="navSpecMoveV">Cal. TH20-00 오토매틱 인하우스 크로노그래프 · 컬럼 휠 + 버티컬 클러치 · 양방향 로터</td></tr>
+            <tr><td data-i18n="navSpecPRL">파워리저브</td><td data-i18n="navSpecPRV">80시간</td></tr>
+            <tr><td data-i18n="navSpecVibL">진동수 · 보석</td><td data-i18n="navSpecVibV">28,800회/시 (4 Hz) · 33석 · 크로노그래프 1/4초</td></tr>
+            <tr><td data-i18n="navSpecCaseL">케이스</td><td data-i18n="navSpecCaseV">스테인리스 스틸 39mm · 두께 13.9mm · 러그 간격 20.7mm · 스크루다운 사파이어 케이스백</td></tr>
+            <tr><td data-i18n="navSpecWRL">방수 / 유리</td><td data-i18n="navSpecWRV">100m (10 bar) / 돔형 사파이어 크리스털(이중 반사 방지 코팅) · 베젤 없는 글래스박스</td></tr>
+            <tr><td data-i18n="navSpecDialL">다이얼</td><td data-i18n="navSpecDialV">블랙 서큘러 브러시드 · 블랙 플랜지(60초·분 눈금 + 타키미터) · 실버 아주라주 3 카운터 · 베이지 Super-LumiNova</td></tr>
+            <tr><td data-i18n="navSpecStrapL">스트랩</td><td data-i18n="navSpecStrapV">블랙 퍼포레이티드 송아지 가죽 · 폴리시드 스틸 폴딩 클래스프(더블 푸시)</td></tr>
+            <tr><td data-i18n="navSpecFuncL">기능</td><td data-i18n="navSpecFuncV">시·분·스몰 세컨즈(6시) · 날짜(12시) · 크로노그래프(중앙 초·30분 카운터 3시·12시간 카운터 9시) · 보증 5년</td></tr>
           </table>
         </div>
 
@@ -2209,20 +2393,21 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=96"></script>
-  <script src="./js/catalog.js?v=96"></script>
-  <script src="./js/watches/f950.js?v=96"></script>
-  <script src="./js/watches/spb143.js?v=96"></script>
-  <script src="./js/watches/submariner.js?v=96"></script>
-  <script src="./js/watches/moonwatch.js?v=96"></script>
-  <script src="./js/watches/royaloak.js?v=96"></script>
-  <script src="./js/watches/carrera.js?v=96"></script>
-  <script src="./js/watches/dw5600.js?v=96"></script>
-  <script src="./js/watches/gmtpepsi.js?v=96"></script>
-  <script src="./js/watches/snowflake.js?v=96"></script>
-  <script src="./js/watches/nautilus.js?v=96"></script>
-  <script src="./js/watches/tankmust.js?v=96"></script>
-  <script src="./js/watches/markxx.js?v=96"></script>
-  <script src="./js/app.js?v=96"></script>
+  <script src="./js/core.js?v=97"></script>
+  <script src="./js/catalog.js?v=97"></script>
+  <script src="./js/watches/f950.js?v=97"></script>
+  <script src="./js/watches/spb143.js?v=97"></script>
+  <script src="./js/watches/submariner.js?v=97"></script>
+  <script src="./js/watches/moonwatch.js?v=97"></script>
+  <script src="./js/watches/royaloak.js?v=97"></script>
+  <script src="./js/watches/carrera.js?v=97"></script>
+  <script src="./js/watches/dw5600.js?v=97"></script>
+  <script src="./js/watches/gmtpepsi.js?v=97"></script>
+  <script src="./js/watches/snowflake.js?v=97"></script>
+  <script src="./js/watches/nautilus.js?v=97"></script>
+  <script src="./js/watches/tankmust.js?v=97"></script>
+  <script src="./js/watches/markxx.js?v=97"></script>
+  <script src="./js/watches/navitimer.js?v=97"></script>
+  <script src="./js/app.js?v=97"></script>
 </body>
 </html>
