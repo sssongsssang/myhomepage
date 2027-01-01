@@ -1,25 +1,25 @@
-const CACHE_NAME = 'attesa-f950-v97';
-const SW_VERSION = '97';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v98';
+const SW_VERSION = '98';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=97',
-  './js/core.js?v=97',
-  './js/catalog.js?v=97',
-  './js/watches/f950.js?v=97',
-  './js/watches/spb143.js?v=97',
-  './js/watches/submariner.js?v=97',
-  './js/watches/moonwatch.js?v=97',
-  './js/watches/royaloak.js?v=97',
-  './js/watches/carrera.js?v=97',
-  './js/watches/dw5600.js?v=97',
-  './js/watches/gmtpepsi.js?v=97',
-  './js/watches/snowflake.js?v=97',
-  './js/watches/nautilus.js?v=97',
-  './js/watches/tankmust.js?v=97',
-  './js/watches/markxx.js?v=97',
-  './js/watches/navitimer.js?v=97',
-  './js/app.js?v=97',
+  './css/watchbox.css?v=98',
+  './js/core.js?v=98',
+  './js/catalog.js?v=98',
+  './js/watches/f950.js?v=98',
+  './js/watches/spb143.js?v=98',
+  './js/watches/submariner.js?v=98',
+  './js/watches/moonwatch.js?v=98',
+  './js/watches/royaloak.js?v=98',
+  './js/watches/carrera.js?v=98',
+  './js/watches/dw5600.js?v=98',
+  './js/watches/gmtpepsi.js?v=98',
+  './js/watches/snowflake.js?v=98',
+  './js/watches/nautilus.js?v=98',
+  './js/watches/tankmust.js?v=98',
+  './js/watches/markxx.js?v=98',
+  './js/watches/navitimer.js?v=98',
+  './js/app.js?v=98',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -146,7 +146,7 @@ const ASSETS = [
   './thumbs/tank.webp',
   './thumbs/markxx.webp',
   './thumbs/navi.webp',
-  './manifest.webmanifest?v=97'
+  './manifest.webmanifest?v=98'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -156,23 +156,23 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=97',
-  './js/core.js?v=97',
-  './js/catalog.js?v=97',
-  './js/watches/f950.js?v=97',
-  './js/watches/spb143.js?v=97',
-  './js/watches/submariner.js?v=97',
-  './js/watches/moonwatch.js?v=97',
-  './js/watches/royaloak.js?v=97',
-  './js/watches/carrera.js?v=97',
-  './js/watches/dw5600.js?v=97',
-  './js/watches/gmtpepsi.js?v=97',
-  './js/watches/snowflake.js?v=97',
-  './js/watches/nautilus.js?v=97',
-  './js/watches/tankmust.js?v=97',
-  './js/watches/markxx.js?v=97',
-  './js/watches/navitimer.js?v=97',
-  './js/app.js?v=97'
+  './css/watchbox.css?v=98',
+  './js/core.js?v=98',
+  './js/catalog.js?v=98',
+  './js/watches/f950.js?v=98',
+  './js/watches/spb143.js?v=98',
+  './js/watches/submariner.js?v=98',
+  './js/watches/moonwatch.js?v=98',
+  './js/watches/royaloak.js?v=98',
+  './js/watches/carrera.js?v=98',
+  './js/watches/dw5600.js?v=98',
+  './js/watches/gmtpepsi.js?v=98',
+  './js/watches/snowflake.js?v=98',
+  './js/watches/nautilus.js?v=98',
+  './js/watches/tankmust.js?v=98',
+  './js/watches/markxx.js?v=98',
+  './js/watches/navitimer.js?v=98',
+  './js/app.js?v=98'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -434,7 +434,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=97)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=98)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -444,8 +444,8 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=97 과 ?v=970 을 구분하는 정확한 정규식 판정
-               (단순 indexOf('?v=97') 는 ?v=970 도 통과시켰다) */
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=98 과 ?v=980 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=98') 는 ?v=980 도 통과시켰다) */
             const pageType = (res.headers.get('content-type') || '').toLowerCase();
             if (pageType.indexOf('text/html') !== -1) {
               const body = await res.clone().text();

@@ -3284,6 +3284,7 @@
     .nav-svg .nav-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
     .nav-svg .nav-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
     .nav-svg #navDate { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; fill: #f3f3ec; }
+    body.watch-nav .hero-section.lume .nav-svg #navDate { fill: #474b47; }   /* v98: 야광 모드에서 야광 없는 날짜 인쇄는 어둡게(빛나지 않게) */
     body.watch-nav .hero-section.lume #navStage > img.nav-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
     body.watch-nav .hero-section.lume .nav-svg .nav-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
     body.watch-nav .hero-section.lume #navStage > img.nav-lume-dial {
