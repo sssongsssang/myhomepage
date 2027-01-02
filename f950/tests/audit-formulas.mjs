@@ -197,6 +197,9 @@ const WATCH_SPECS = [
   { wid: 'smp300', label: 'Seamaster Diver 300M', file: 'watches/smp300.js', obj: 'SMP',
     el: { sec: 'smpSecHand', min: 'smpMinHand', hr: 'smpHourHand' },
     second: { mode: 'stepped', hz: 7, note: 'Cal. 8800 25,200vph 7Hz × 6/7° (v103 재발 방지)' } },
+  { wid: 'overseas', label: 'Overseas 4500V/110A-B128', file: 'watches/overseas.js', obj: 'OVS',
+    el: { sec: 'ovsSecHand', min: 'ovsMinHand', hr: 'ovsHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 5100 28,800vph 8Hz × 0.75°' } },
   { wid: 'dw5600', label: 'G-SHOCK DW-5600E-1', file: 'watches/dw5600.js', obj: 'DW',
     el: { sec: null, min: null, hr: null },
     second: { mode: 'digital', hz: null, note: '디지털 LCD — 아날로그 초침 없음' } },
@@ -520,7 +523,7 @@ function gate28(coreSrc) {
       while ((m = re.exec(b.text))) if (m[1] !== 'add') watchIds.push(m[1]);
     }
   }
-  check(G, 'watches.list', watchIds.length === 15, `WATCHES ${watchIds.length}종: ${watchIds.join(',')}`);
+  check(G, 'watches.list', watchIds.length === 16, `WATCHES ${watchIds.length}종: ${watchIds.join(',')}`);
 
   /* 4) 모든 시계가 ADJUST_RULES 에 등록 */
   const missingRule = watchIds.filter((id) => !ADJUST_RULES[id]);
@@ -538,7 +541,7 @@ function gate28(coreSrc) {
     }
   }
   const unregistered = callers.filter((id) => !ADJUST_RULES[id] || !Array.isArray(ADJUST_RULES[id].dateDanger));
-  check(G, 'dateDanger.callers_registered', unregistered.length === 0 && callers.length === 9,
+  check(G, 'dateDanger.callers_registered', unregistered.length === 0 && callers.length === 10,
     unregistered.length ? `dateChangeGuard 호출자에 dateDanger 누락: ${unregistered.join(',')}` : `날짜 퀵셋 ${callers.length}종 전부 dateDanger 등록(${callers.join(',')})`);
 
   /* 6) dateDanger 형식·경계값: [start, end) 숫자, 0<=start<24, 0<=end<=24, start!=end */
@@ -556,6 +559,10 @@ function gate28(coreSrc) {
   const smpRule = ADJUST_RULES.smp300 && ADJUST_RULES.smp300.dateDanger;
   check(G, 'dateDanger.smp300', Array.isArray(smpRule) && smpRule[0] === 20 && smpRule[1] === 2,
     `ADJUST_RULES.smp300.dateDanger = ${JSON.stringify(smpRule)} (기대 [20, 2])`);
+  /* 7-2) overseas = [20, 2] 고정 (바쉐론 Cal. 5100 · v108) */
+  const ovsRule = ADJUST_RULES.overseas && ADJUST_RULES.overseas.dateDanger;
+  check(G, 'dateDanger.overseas', Array.isArray(ovsRule) && ovsRule[0] === 20 && ovsRule[1] === 2,
+    `ADJUST_RULES.overseas.dateDanger = ${JSON.stringify(ovsRule)} (기대 [20, 2])`);
 
   /* 8) dateHourInDanger 경계 동작(시작 포함·종료 제외·자정 통과) */
   if (typeof hourInDanger === 'function') {
@@ -593,7 +600,7 @@ function gate28(coreSrc) {
 }
 
 function specFileFor(id) {
-  const map = { f950: 'watches/f950.js', seiko: 'watches/spb143.js', sub: 'watches/submariner.js', moon: 'watches/moonwatch.js', royal: 'watches/royaloak.js', carrera: 'watches/carrera.js', dw5600: 'watches/dw5600.js', pepsi: 'watches/gmtpepsi.js', snowflake: 'watches/snowflake.js', nautilus: 'watches/nautilus.js', tankmust: 'watches/tankmust.js', markxx: 'watches/markxx.js', navitimer: 'watches/navitimer.js', bb58: 'watches/bb58.js', smp300: 'watches/smp300.js' };
+  const map = { f950: 'watches/f950.js', seiko: 'watches/spb143.js', sub: 'watches/submariner.js', moon: 'watches/moonwatch.js', royal: 'watches/royaloak.js', carrera: 'watches/carrera.js', dw5600: 'watches/dw5600.js', pepsi: 'watches/gmtpepsi.js', snowflake: 'watches/snowflake.js', nautilus: 'watches/nautilus.js', tankmust: 'watches/tankmust.js', markxx: 'watches/markxx.js', navitimer: 'watches/navitimer.js', bb58: 'watches/bb58.js', smp300: 'watches/smp300.js', overseas: 'watches/overseas.js' };
   return map[id] || '';
 }
 
@@ -614,6 +621,7 @@ const OWN_BRAND = {
   navitimer: ['Breitling', 'BREITLING', '브라이틀링', 'ブライトリング'],
   bb58: ['Tudor', 'TUDOR', '튜더', 'チューダー'],
   smp300: ['Omega', 'OMEGA', '오메가', 'オメガ'],
+  overseas: ['Vacheron Constantin', 'VACHERON CONSTANTIN', 'Vacheron', '바쉐론 콘스탄틴', 'ヴァシュロン・コンスタンタン'],
 };
 const FOREIGN_BRAND = {
   Rolex: ['Rolex', 'ROLEX', '롤렉스', 'ロレックス'],
@@ -629,8 +637,9 @@ const FOREIGN_BRAND = {
   IWC: ['IWC'],
   Breitling: ['Breitling', 'BREITLING', '브라이틀링', 'ブライトリング'],
   Citizen: ['Citizen', 'CITIZEN', '시티즌', 'シチズン'],
+  VacheronConstantin: ['Vacheron Constantin', 'VACHERON CONSTANTIN', 'Vacheron', '바쉐론 콘스탄틴', 'ヴァシュロン・コンスタンタン'],
 };
-const OWN_KEY = { f950: 'Citizen', seiko: 'Seiko', sub: 'Rolex', moon: 'Omega', royal: 'AP', carrera: 'TAGHeuer', dw5600: 'Casio', pepsi: 'Rolex', snowflake: 'GrandSeiko', nautilus: 'Patek', tankmust: 'Cartier', markxx: 'IWC', navitimer: 'Breitling', bb58: 'Tudor', smp300: 'Omega' };
+const OWN_KEY = { f950: 'Citizen', seiko: 'Seiko', sub: 'Rolex', moon: 'Omega', royal: 'AP', carrera: 'TAGHeuer', dw5600: 'Casio', pepsi: 'Rolex', snowflake: 'GrandSeiko', nautilus: 'Patek', tankmust: 'Cartier', markxx: 'IWC', navitimer: 'Breitling', bb58: 'Tudor', smp300: 'Omega', overseas: 'VacheronConstantin' };
 /* 공식 매뉴얼·칼리버 문맥 단어(제조사가 틀리면 즉시 오기) */
 const MANUAL_CTX = /(공식\s*매뉴얼|공식\s*안내서|공식\s*설명서|official\s+[A-Za-z]*\s*manual|official\s+[A-Za-z]*\s*guide|公式マニュアル|公式説明書|説明書|매뉴얼|manual|칼리버|calibre|caliber)/i;
 /* 알려진 정당한 비교·설명 예외(타 브랜드 언급이 오기가 아닌 문맥) */
@@ -715,7 +724,7 @@ function loadModuleQuiet(spec) {
 /* ───────────────────────── Gate 30: 다국어 키 완전성 ───────────────────────── */
 function gate30() {
   const G = 'Gate30';
-  const I18N_OBJ = { bb58: 'BB_I18N', carrera: 'CAR_I18N', moonwatch: 'MOON_I18N', gmtpepsi: 'PEPSI_I18N', markxx: 'MARK_I18N', nautilus: 'NAUT_I18N', navitimer: 'NAV_I18N', royaloak: 'RO_I18N', smp300: 'SMP_I18N', snowflake: 'SNOW_I18N', spb143: 'SPB_I18N', submariner: 'SUB_I18N', tankmust: 'TANK_I18N', dw5600: 'DW_I18N' };
+  const I18N_OBJ = { bb58: 'BB_I18N', carrera: 'CAR_I18N', moonwatch: 'MOON_I18N', gmtpepsi: 'PEPSI_I18N', markxx: 'MARK_I18N', nautilus: 'NAUT_I18N', navitimer: 'NAV_I18N', royaloak: 'RO_I18N', smp300: 'SMP_I18N', overseas: 'OVS_I18N', snowflake: 'SNOW_I18N', spb143: 'SPB_I18N', submariner: 'SUB_I18N', tankmust: 'TANK_I18N', dw5600: 'DW_I18N' };
   const specByFile = Object.fromEntries(WATCH_SPECS.filter((s) => s.obj).map((s) => [path.basename(s.file, '.js'), s]));
   const EMPTY_ALLOW = new Set(['dateDanger']);   // bb58(노데이트)는 dateDanger:'' 가 정상
   const EMPTY_ALLOW_SPECIFIC = new Set(['moonwatch/en/posUnit']);
@@ -1117,6 +1126,7 @@ function gate32() {
     navitimer: ['nav-only'],
     bb58: ['bb-only', 'bb58-only'],
     smp300: ['smp-only'],
+    overseas: ['ovs-only'],
     dw5600: ['dw-only'],
   };
   const visibleFor = (classes, wid) => {

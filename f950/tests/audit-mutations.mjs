@@ -62,7 +62,7 @@ const MUTATIONS = [
     id: 'M05-smp300-dateDanger-deleted',
     title: 'core.js ADJUST_RULES.smp300.dateDanger 규칙 삭제 — v100 실제 결함',
     file: 'js/core.js',
-    edits: [{ find: ', dateDanger: [20, 2]', replace: '' }],
+    edits: [{ find: "else if (kind === 'crown') { if (long) SMP.crownBy(-1); else SMP.crownNext(); } }, demoOnlyInGuide: true, dateDanger: [20, 2] },", replace: "else if (kind === 'crown') { if (long) SMP.crownBy(-1); else SMP.crownNext(); } }, demoOnlyInGuide: true }," }],
     expectFailIds: ['dateDanger.callers_registered', 'dateDanger.smp300'],
   },
   {
@@ -153,7 +153,7 @@ const MUTATIONS = [
     id: 'M18-v107-live-pill-stale-12',
     title: 'Gate 33 · v107 헤더 배지 "15 LIVE" → "12 LIVE" 하드코딩 회귀 (index.html)',
     file: 'index.html',
-    edits: [{ find: '<span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">15 LIVE</span></span>', replace: '<span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">12 LIVE</span></span>' }],
+    edits: [{ find: '<span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">16 LIVE</span></span>', replace: '<span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">12 LIVE</span></span>' }],
     expectFailIds: ['pill.static_text', 'pill.no_stale_static'],
   },
   {
@@ -162,6 +162,35 @@ const MUTATIONS = [
     file: 'js/catalog.js',
     edits: [{ find: "el.textContent = catLiveTotal() + ' LIVE';", replace: "el.textContent = '15 LIVE';" }],
     expectFailIds: ['pill.no_hardcoded_literal', 'pill.dynamic_follows_catalog'],
+  },
+  {
+    id: 'M20-v108-overseas-second-10x',
+    title: 'Gate 27 · v108 오버시즈 Cal. 5100 초침 10배속 (0.75 → 7.5) 회귀',
+    file: 'js/watches/overseas.js',
+    edits: [{ find: 'Math.floor(ssRaw * 8) * 0.75', replace: 'Math.floor(ssRaw * 8) * 7.5' }],
+    expectFailIds: ['overseas.sec.avg60', 'overseas.sec.maxstep'],
+  },
+  {
+    id: 'M21-v108-overseas-dateDanger-deleted',
+    title: 'Gate 28 · v108 core.js ADJUST_RULES.overseas.dateDanger [20,2] 삭제 회귀',
+    file: 'js/core.js',
+    edits: [{ find: "      overseas: { hotspotInAdjust: (kind, long) => { if (long) OVS.crownBy(-1); else OVS.crownNext(); }, demoOnlyInGuide: true, dateDanger: [20, 2] },",
+              replace: "      overseas: { hotspotInAdjust: (kind, long) => { if (long) OVS.crownBy(-1); else OVS.crownNext(); }, demoOnlyInGuide: true }," }],
+    expectFailIds: ['dateDanger.callers_registered', 'dateDanger.overseas'],
+  },
+  {
+    id: 'M22-v108-overseas-brand-copypaste',
+    title: 'Gate 29 · v108 overseas.js 설명서 인용 문맥에 타 브랜드(오메가 설명서) 복붙 회귀',
+    file: 'js/watches/overseas.js',
+    edits: [{ find: '바쉐론 콘스탄틴 설명서는 밤 10시(22:00)', replace: '오메가 공식 매뉴얼은 밤 10시(22:00)' }],
+    expectFailIds: ['overseas.foreign_brand_in_manual'],
+  },
+  {
+    id: 'M23-v108-vc-thumb-missing',
+    title: 'Gate 33 · v108 CAT_BRANDS vc 실동작 thumb 누락 회귀 (catalog.js)',
+    file: 'js/catalog.js',
+    edits: [{ find: '"emblem": "star4", "thumb": "thumbs/overseas.webp", "since": 1755', replace: '"emblem": "star4", "since": 1755' }],
+    expectFailIds: ['brand.thumb_all_live_brands', 'home.render_thumb_img'],
   },
 ];
 

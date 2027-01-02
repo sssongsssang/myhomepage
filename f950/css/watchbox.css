@@ -1692,6 +1692,7 @@
     /* 지시선(링 → 배지) */
     .hw-leader { transition: opacity 0.18s ease; }
     body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group, body.watch-bb .hw-leader-group, body.watch-smp .hw-leader-group { display: none !important; }
+    body.watch-ovs .hw-leader-group { display: none !important; }
     .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
     /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
     .hw-tag {
@@ -1929,8 +1930,11 @@
     .hero-section.is-zoomed .spb-leader-group { opacity: 0; }
     /* v103: BB58·Seamaster 300M 지시선 그룹은 전용 클래스(bb-leader-group·smp-leader-group)라 공통 숨김 규칙에서 빠져 있었다 → hero(라벨 숨김 상태)에 빈 실버 지시선 2줄이 보이던 버그. SPB와 동일하게 hero 숨김·확대 시 페이드아웃 */
     body.view-hero .bb-leader-group, body.view-hero .smp-leader-group { display: none !important; }
+    body.view-hero .ovs-leader-group { display: none !important; }
     .bb-leader-group, .smp-leader-group { transition: opacity 0.18s ease; }
+    .ovs-leader-group { transition: opacity 0.18s ease; }
     .hero-section.is-zoomed .bb-leader-group, .hero-section.is-zoomed .smp-leader-group { opacity: 0; }
+    .hero-section.is-zoomed .ovs-leader-group { opacity: 0; }
     #spbGlowCrown { fill: rgba(226, 233, 240, 0.20); }
 
     /* ══════════════════════════════════════════════════════════════
@@ -3281,6 +3285,38 @@
     .nav-stage { display: none; }
     body.watch-nav .nav-stage { display: block; }
 
+    /* ══ v108: 16번째 LIVE — 바쉐론 콘스탄틴 오버시즈 4500V/110A-B128 (Cal. 5100 · 래커 블루 선버스트) ══ */
+    .ovs-stage { display: none; }
+    body.watch-ovs .ovs-stage { display: block; }
+    body:not(.watch-ovs) .ovs-stage, body:not(.watch-ovs) .ovs-only { display: none !important; }
+    body.watch-ovs .watch-hotspots { display: none !important; }
+    body.watch-ovs .f950-only, body.watch-ovs .spb-stage, body.watch-ovs .sub-stage, body.watch-ovs .moon-stage, body.watch-ovs .ro-stage, body.watch-ovs .car-stage, body.watch-ovs .dw-stage, body.watch-ovs .pepsi-stage, body.watch-ovs .snow-stage, body.watch-ovs .naut-stage, body.watch-ovs .tank-stage, body.watch-ovs .nav-stage, body.watch-ovs .mark-stage, body.watch-ovs .bb-stage, body.watch-ovs .smp-stage { display: none !important; }
+    body.watch-ovs .spb-only, body.watch-ovs .spb143-only, body.watch-ovs .sub-only, body.watch-ovs .moon-only, body.watch-ovs .ro-only, body.watch-ovs .car-only, body.watch-ovs .dw-only, body.watch-ovs .pepsi-only, body.watch-ovs .snow-only, body.watch-ovs .nautilus-only, body.watch-ovs .tank-only, body.watch-ovs .nav-only, body.watch-ovs .markxx-only, body.watch-ovs .bb-only, body.watch-ovs .bb58-only, body.watch-ovs .smp-only { display: none !important; }
+    #ovsStage > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #ovsStage > img.ovs-lume-dial { opacity: 0; transition: opacity 0.28s ease; }
+    .ovs-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .ovs-svg .ovs-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    .ovs-svg .ovs-lume-el { opacity: 0; transition: opacity 0.28s ease; pointer-events: none; }
+    #ovsGlowCrown { fill: rgba(226, 233, 240, 0.20); }
+    body.watch-ovs .hero-section.lume #ovsStage > img.ovs-base { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-ovs .hero-section.lume .ovs-svg .ovs-photo { filter: brightness(0.2) contrast(1.12) saturate(0.35); }
+    body.watch-ovs .hero-section.lume #ovsStage > img.ovs-lume-dial {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 3px #6fc6ff) drop-shadow(0 0 9px #2f8fee) !important;
+    }
+    body.watch-ovs .hero-section.lume .ovs-svg .ovs-lume-el {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 2.4px #8fe0ff) drop-shadow(0 0 7px #2f8fee);
+    }
+    body.watch-ovs .hero-section.lume .ovs-svg #ovsDate { fill: #23262a; }   /* 야광 모드에서 야광 없는 날짜 인쇄는 어둡게 */
+    .ovs-wind-glow {
+      position: absolute; left: 90.4%; top: 47.0%; width: 10%; aspect-ratio: 1; margin: -5% 0 0 -5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 214, 166, 0.30) 0%, rgba(240, 214, 166, 0.10) 48%, rgba(240, 214, 166, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-ovs #ovsStage.winding .ovs-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+
     /* ══ v100: 15번째 LIVE — 오메가 씨마스터 다이버 300M (210.30.42.20.01.001 · Cal. 8800) ══ */
     .smp-stage { display: none; }
     body.watch-smp .smp-stage { display: block; }
@@ -3418,6 +3454,7 @@
     body.view-guide .hero-section:not(.lume) #spbSecHand,
     body.view-guide .hero-section:not(.lume) #bbSecHand,
     body.view-guide .hero-section:not(.lume) #smpSecHand,
+    body.view-guide .hero-section:not(.lume) #ovsSecHand,
     body.view-guide .hero-section:not(.lume) #subSecHand,
     body.view-guide .hero-section:not(.lume) #moonChronoHand,
     body.view-guide .hero-section:not(.lume) #roSecHand,
@@ -3426,6 +3463,7 @@
     body.view-adjust .hero-section:not(.lume) #spbSecHand,
     body.view-adjust .hero-section:not(.lume) #bbSecHand,
     body.view-adjust .hero-section:not(.lume) #smpSecHand,
+    body.view-adjust .hero-section:not(.lume) #ovsSecHand,
     body.view-adjust .hero-section:not(.lume) #subSecHand,
     body.view-adjust .hero-section:not(.lume) #moonChronoHand,
     body.view-adjust .hero-section:not(.lume) #roSecHand,
@@ -3613,9 +3651,9 @@
     @media (orientation: landscape) and (max-height: 520px) {
       body.view-guide .hw-tag, body.view-adjust .hw-tag { display: none !important; }
       body.view-guide .hw-leader-group, body.view-guide .spb-leader-group,
-      body.view-guide .bb-leader-group, body.view-guide .smp-leader-group,
+      body.view-guide .bb-leader-group, body.view-guide .smp-leader-group, body.view-guide .ovs-leader-group,
       body.view-adjust .hw-leader-group, body.view-adjust .spb-leader-group,
-      body.view-adjust .bb-leader-group, body.view-adjust .smp-leader-group { display: none !important; }
+      body.view-adjust .bb-leader-group, body.view-adjust .smp-leader-group, body.view-adjust .ovs-leader-group { display: none !important; }
     }
 
     /* ══════════════════════════════════════════════════════════════
