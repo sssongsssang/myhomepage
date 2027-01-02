@@ -32,10 +32,14 @@
     --done-fg:#8b8b86;
     --done-solid:#8b8b86;
     --done-solid-fg:#ffffff;
-    /* 연습 완료 버튼 활성 상태 = 차분한 초록 */
-    --done-btn-bg:#e6f5ee;
-    --done-btn-border:#2d8a64;
-    --done-btn-fg:#166544;
+    /* 연습 완료 버튼 활성 상태 = 딥 네이비 (고급) */
+    --done-btn-bg:#1d2e4d;
+    --done-btn-border:#1d2e4d;
+    --done-btn-fg:#ffffff;
+    --done-btn-hover-bg:#273c63;
+    --done-btn-hover-border:#273c63;
+    --done-btn-active-bg:#16243d;
+    --done-btn-active-border:#16243d;
     /* 완료 날짜 표시: 칩은 회색 글자, 달력 칸은 회색 바탕 */
     --chip-done-fg:#7c7a74;
     --chip-done-on-fg:#666560;
@@ -93,9 +97,13 @@
       --done-fg:#8d9098;
       --done-solid:#575a61;
       --done-solid-fg:#f0f2f5;
-      --done-btn-bg:#1f7a56;
-      --done-btn-border:#2d8a64;
-      --done-btn-fg:#ffffff;
+      --done-btn-bg:#17233a;
+      --done-btn-border:#4768a3;
+      --done-btn-fg:#a8c1f0;
+      --done-btn-hover-bg:#1d2c48;
+      --done-btn-hover-border:#5a7dbb;
+      --done-btn-active-bg:#111a2c;
+      --done-btn-active-border:#48699f;
       --chip-done-fg:#8a8882;
       --chip-done-on-fg:#b5b3ad;
       --cal-done-bg:#4a4946;
@@ -208,6 +216,8 @@
   }
   .tool-btn:active{transform:scale(.97)}
   .done-btn.on{background:var(--done-btn-bg);border-color:var(--done-btn-border);color:var(--done-btn-fg)}
+  @media (hover:hover){ .done-btn.on:hover{background:var(--done-btn-hover-bg);border-color:var(--done-btn-hover-border)} }
+  .done-btn.on:active{background:var(--done-btn-active-bg);border-color:var(--done-btn-active-border)}
 
   .view-row{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding-bottom:2px;flex-wrap:wrap;row-gap:4px}
   .lvl-row{display:flex;align-items:center;gap:8px;padding:0;flex:0 1 auto;min-width:0}
