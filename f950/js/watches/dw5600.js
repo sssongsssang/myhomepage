@@ -1150,6 +1150,25 @@
         const list = (L().fieldNames && L().fieldNames[st.mode]) || [];
         return list[st.setting] || '';
       }
+      /* v110 #06: B 길게 버튼 안내를 현재 모드·설정 상태에 맞춘다
+         · TIME = 알람 시 화면 깜빡이기(플래시 알림) · ALM = 알람·시보 ON/OFF 전환
+         · TMR/STW = 시작·정지 · 설정 중 = 값 올리기(길게 누르면 빠른 증가) */
+      function bLongSuffix() {
+        if (st.setting !== null) return 'Set';
+        if (st.mode === 'ALM') return 'Alm';
+        if (st.mode === 'TMR') return 'Tmr';
+        if (st.mode === 'STW') return 'Stw';
+        return '';
+      }
+      function syncBLongLabels() {
+        const suf = bLongSuffix();
+        const dc = q('dwDcBLongTx');
+        if (dc) { const k = 'dwBtnBLong' + suf; dc.dataset.i18n = k; dc.textContent = t(k); }
+        const mb = q('dwManualBLong');
+        if (mb) { const k = 'dwMBtnBLong' + suf; mb.dataset.i18n = k; mb.textContent = t(k); }
+        const hb = q('dwHotB');
+        if (hb) { const k = 'ariaHotDwB' + suf; hb.dataset.i18nAria = k; hb.setAttribute('aria-label', t(k)); hb.setAttribute('title', t('ariaHotDwB' + suf)); }
+      }
       function renderAdjust() {
         if (!lcdBuilt) buildLcd();
         if (!els.digHM) cache();
@@ -1169,6 +1188,7 @@
         const md = q('dwModeDesc'); if (md) md.textContent = `${modeLbl} · ${st.setting !== null ? fieldNameNow() + ' ' + T('setWord') : T('basicWord')}`;
         document.querySelectorAll('#dwDcModeSeg button, #dwModeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.dmode === st.mode));
         if (els.heroStatus) els.heroStatus.innerHTML = T('heroStatus');
+        syncBLongLabels();
       }
 
       /* ── 소리/야광 전역 연동 ── */
@@ -1310,6 +1330,7 @@
         if (sl) sl.textContent = L().mState(T('mode' + st.mode), st.setting, fieldNameNow(), st.almOn, st.sigOn, st.flashOn, st.is24);
         document.querySelectorAll('#dwModeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.dmode === st.mode));
         const md = q('dwModeDesc'); if (md) md.textContent = `${T('mode' + st.mode)} · ${st.setting !== null ? fieldNameNow() + ' ' + T('setWord') : T('basicWord')}`;
+        syncBLongLabels();
       }
       function manualEnter() {
         manualMode = true; mLogLines = [];

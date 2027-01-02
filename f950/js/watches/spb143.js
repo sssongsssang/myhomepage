@@ -14,7 +14,7 @@
         turnUnit: '바퀴', crownUnlocked: '잠금을 풀었습니다 — 0단에서 시계 방향으로 돌리면 수동 감기, 한 번 더 누르면 1단 날짜입니다.', crownLocked: '용두를 0단까지 잠갔습니다 (200m 방수 유지).',
         dateDanger: '지금은 밤 9시~새벽 1시(21:00~01:00) 사이입니다 — 이 시간에 날짜를 바꾸면 날짜가 넘어가지 않을 수 있어요. 2단으로 시각을 안전한 시간대로 먼저 옮긴 뒤 날짜를 맞추세요.',
         elapsedWord: '경과', minUnit: '분', clickUnit: '클릭', bezelZero: '0분 · 12시 핍 정렬',
-        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', crown0Locked: '용두 0단에서는 회전해도 시각·날짜가 바뀌지 않습니다. 1·2단으로 뽑거나, 0단에서 태엽을 감을 수 있습니다.', noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 0단에서 시계 방향으로 돌리세요.',
+        soundOn: '소리 켜짐', soundOff: '소리 꺼짐', crown0Locked: '용두 0단에서는 회전해도 시각·날짜가 바뀌지 않습니다. 1·2단으로 뽑거나, 0단에서 태엽을 감을 수 있습니다.', noWind: '반시계 방향으로는 태엽이 감기지 않습니다. 0단에서 시계 방향으로 돌리세요.', dateCCWOnly: '날짜는 반시계 방향으로 돌릴 때만 다음 날로 넘어갑니다. 시계 방향으로는 날짜가 바뀌지 않습니다.',
         demoWord: '시연', modeAuto: '6R35 · 오토', modeBadgeSet: '용두 · 시각', modeBadgeDate: '용두 · 날짜', modeBadgeWind: '용두 · 감기', livePill: '실시간',
         monthFmt: (m, d) => `${m}월 ${d}일`,
         featN: { spbElapsed: '경과시간 측정', spbZero: '베젤 12시 정렬', spbDate: '용두 1단 · 날짜 조정', spbTime: '용두 2단 · 시각 조정', spbWind: '0단 · 수동 태엽 감기', spbLume: 'LumiBrite 야광', spbCrown0: '스크류다운 용두 잠금' },
@@ -67,7 +67,7 @@
         turnUnit: ' turns', crownUnlocked: 'Crown unlocked — turn clockwise at position 0 to wind by hand, or tap again for position 1 date.', crownLocked: 'Crown screwed down to position 0 (200 m water resistance kept).',
         dateDanger: 'It is between 9 p.m. and 1 a.m. (21:00–01:00) — setting the date now may stop the date from changing on the next day. Move the time to a safe hour at position 2 first, then set the date.',
         elapsedWord: 'Elapsed', minUnit: ' min', clickUnit: ' clicks', bezelZero: '0 min · pip at 12',
-        soundOn: 'Sound ON', soundOff: 'Sound OFF', crown0Locked: 'Turning the crown at position 0 changes neither the time nor the date. Pull it to position 1 or 2, or wind the mainspring at position 0.', noWind: 'Turning counter-clockwise does not wind the mainspring. At position 0 turn the crown clockwise.',
+        soundOn: 'Sound ON', soundOff: 'Sound OFF', crown0Locked: 'Turning the crown at position 0 changes neither the time nor the date. Pull it to position 1 or 2, or wind the mainspring at position 0.', noWind: 'Turning counter-clockwise does not wind the mainspring. At position 0 turn the crown clockwise.', dateCCWOnly: 'The date advances only when the crown is turned counter-clockwise. Turning it clockwise does not change the date.',
         demoWord: 'Demo', modeAuto: '6R35 · AUTO', modeBadgeSet: 'CROWN · SET', modeBadgeDate: 'CROWN · DATE', modeBadgeWind: 'CROWN · WIND', livePill: 'LIVE',
         monthFmt: (m, d) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${d}`,
         featN: { spbElapsed: 'Elapsed-time measurement', spbZero: 'Align bezel to 12', spbDate: 'Crown 1 · Date setting', spbTime: 'Crown 2 · Time setting', spbWind: 'Position 0 · Manual winding', spbLume: 'LumiBrite lume', spbCrown0: 'Screw-down crown lock' },
@@ -120,7 +120,7 @@
         turnUnit: '回転', crownUnlocked: 'ロックを解除しました — 0段で時計回りに回すと手巻き、もう一度押すと1段の日付です。', crownLocked: 'リューズを0段まで締めました（200m防水を維持）。',
         dateDanger: '今は午後9時〜午前1時（21:00〜01:00）の間です — この時間に日付を変えると、翌日に日付が変わらないことがあります。2段で時刻を安全な時間帯に移してから日付を合わせてください。',
         elapsedWord: '経過', minUnit: '分', clickUnit: 'クリック', bezelZero: '0分・12時ピップ一致',
-        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', crown0Locked: 'リューズ0段では回しても時刻・日付は変わりません。1・2段に引くか、0段で手巻きができます。', noWind: '反時計回りではぜんまいは巻けません。0段で時計回りに回してください。',
+        soundOn: 'サウンド オン', soundOff: 'サウンド オフ', crown0Locked: 'リューズ0段では回しても時刻・日付は変わりません。1・2段に引くか、0段で手巻きができます。', noWind: '反時計回りではぜんまいは巻けません。0段で時計回りに回してください。', dateCCWOnly: '日付はリューズを反時計回りに回したときだけ翌日に進みます。時計回りに回しても日付は変わりません。',
         demoWord: 'デモ', modeAuto: '6R35 · オート', modeBadgeSet: 'リューズ・時刻', modeBadgeDate: 'リューズ・日付', modeBadgeWind: 'リューズ・手巻き', livePill: 'ライブ',
         monthFmt: (m, d) => `${m}月${d}日`,
         featN: { spbElapsed: '経過時間の計測', spbZero: 'ベゼル12時合わせ', spbDate: 'リューズ1段・日付合わせ', spbTime: 'リューズ2段・時刻合わせ', spbWind: '0段・手巻き', spbLume: 'ルミブライト夜光', spbCrown0: 'スクリューダウンリューズのロック' },
@@ -487,11 +487,13 @@
           return;
         }
         if (st.crownPos === 1) {
+          /* v110 #01: 6R35 공식 날짜 조정 — 1단에서는 반시계 방향(dir<0) 남짐 없이 날짜 전진(+1일)만 허용한다.
+             시계 방향(dir>0)은 공식 절차에 없는 역방향 변경이라 날짜를 줄이지 않고 무효 안내 토스트만 띄운다. */
+          if (dir > 0) { toast(T('dateCCWOnly')); flashHot('crown'); return; }
           /* v70 #1·#2: 21:00~01:00 금지 시간대 — 규칙표(dateDanger) 공통 헴퍼가 wbConfirm(계속 변경/중단) 모달 */
-          const delta = (dir < 0 ? 1 : -1);   /* 6R35 공식 설명서: 1단 날짜는 용두를 반시계 방향(dir=-1)으로 돌려 진행한다 */
-          const applyDate = () => { st.dateAdd += delta; clickFeedback(); flashHot('crown'); paint(); renderAdjust(); };
+          const applyDate = () => { st.dateAdd += 1; clickFeedback(); flashHot('crown'); paint(); renderAdjust(); };
           if (!dateChangeGuard('seiko', nowDate().getHours(), T('dateDanger'), applyDate, () => { paint(); renderAdjust(); })) { flashHot('crown'); return; }
-          st.dateAdd += delta;
+          st.dateAdd += 1;
         } else {
           /* 2단: 해킹 중 고정 시각에서 용두로 바꾼 만큼만 이동 */
           if (st.hackBaseMs != null) st.hackBaseMs += dir * 60000; else st.timeAddMin += dir;

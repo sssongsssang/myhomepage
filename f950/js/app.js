@@ -145,6 +145,7 @@
     function setActiveWatch(id) {
       if (id !== 'f950' && id !== 'seiko' && id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer' && id !== 'bb58' && id !== 'smp300' && id !== 'overseas' && id !== 'reverso') return;
       wbConfirmCancelPending(); /* v68 #08: 시계가 바뀌면 대기 중인 날짜 경고 취소 */
+      resetToast(); /* v110 #07: 이전 시계의 토스트 텍스트·타이머·aria-live 즉시 초기화 */
       /* v36: 다른 시계로 전환하면 진행 중인 실동작 미리보기는 정리 */
       if (id !== 'sub' && typeof subPreview !== 'undefined' && subPreview) {
         clearInterval(subPreview.timer); subPreview = null;

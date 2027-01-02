@@ -234,6 +234,48 @@ const MUTATIONS = [
     edits: [{ find: '"emblem": "reverso", "thumb": "thumbs/reverso.webp", "since": 1833', replace: '"emblem": "reverso", "since": 1833' }],
     expectFailIds: ['brand.thumb_all_live_brands', 'home.render_thumb_img'],
   },
+  {
+    id: 'M30-v110-spb143-date-reverse',
+    title: 'Gate 34 · v110 SPB143 날짜 시계 방향 역방향 감소 회귀 (spb143.js)',
+    file: 'js/watches/spb143.js',
+    edits: [{ find: "if (dir > 0) { toast(T('dateCCWOnly')); flashHot('crown'); return; }", replace: "if (dir > 0) { st.dateAdd -= 1; flashHot('crown'); return; }" }],
+    expectFailIds: ['spb.cw_guard_toast', 'spb.single_direction_runtime'],
+  },
+  {
+    id: 'M31-v110-dw-alm-blong-label',
+    title: 'Gate 34 · v110 G-SHOCK ALM 모드 B 길게 라벨 미분리(화면 깜빡임 고정) 회귀 (dw5600.js)',
+    file: 'js/watches/dw5600.js',
+    edits: [{ find: "if (st.mode === 'ALM') return 'Alm';", replace: "if (st.mode === 'ALM') return '';" }],
+    expectFailIds: ['dw.alm_bLong_label_sync'],
+  },
+  {
+    id: 'M32-v110-toast-reset-missing',
+    title: 'Gate 34 · v110 모델 전환 시 토스트 초기화(resetToast) 누락 회귀 (app.js)',
+    file: 'js/app.js',
+    edits: [{ find: "      resetToast(); /* v110 #07: 이전 시계의 토스트 텍스트·타이머·aria-live 즉시 초기화 */\n", replace: "\n" }],
+    expectFailIds: ['toast.reset_on_watch_switch'],
+  },
+  {
+    id: 'M33-v110-spec-snow-label-key',
+    title: 'Gate 34 · v110 Snowflake 방수·항자성 라벨을 공통 specWRL(방수/무게)로 되돌림 회귀 (index.html)',
+    file: 'index.html',
+    edits: [{ find: 'data-i18n="specWRLMag">방수 · 항자성', replace: 'data-i18n="specWRL">방수 · 항자성' }],
+    expectFailIds: ['spec.label_value_all17'],
+  },
+  {
+    id: 'M34-v110-bb58-caremeta-missing',
+    title: 'Gate 34 · v110 BB58 CARE careMeta 정의(bb_bezel) 삭제 회귀 (f950.js)',
+    file: 'js/watches/f950.js',
+    edits: [{ find: "{ key: 'bb_bezel', interval: 30 }, ", replace: '' }],
+    expectFailIds: ['care.careMeta_all_rows'],
+  },
+  {
+    id: 'M35-v110-spec-wrl-glass-key-missing',
+    title: 'Gate 34 · v110 공통 번역 키 specWRLGlass 삭제 회귀 (core.js)',
+    file: 'js/core.js',
+    edits: [{ find: "specWRLGlass:'방수 · 유리', specWRLMag:'방수 · 항자성',", replace: "specWRLMag:'방수 · 항자성'," }],
+    expectFailIds: ['spec.label_value_all17'],
+  },
 ];
 
 function copyTree(dst) {

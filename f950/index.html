@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=109">
+  <link rel="manifest" href="manifest.webmanifest?v=110">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=109">
+  <link rel="stylesheet" href="./css/watchbox.css?v=110">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -1399,7 +1399,7 @@
             </div>
             <div class="dc-row dw-only spb-dc-row">
               <button class="dc-btn" id="dwDcALong" onclick="dwCall('pressLong','A')"><span class="dc-key">A</span><span data-i18n="dwBtnALong">길게 · 설정</span></button>
-              <button class="dc-btn" id="dwDcBLong" onclick="dwCall('pressLong','B')"><span class="dc-key">B</span><span data-i18n="dwBtnBLong">길게 · 화면 깜빡임</span></button>
+              <button class="dc-btn" id="dwDcBLong" onclick="dwCall('pressLong','B')"><span class="dc-key">B</span><span id="dwDcBLongTx" data-i18n="dwBtnBLong">길게 · 화면 깜빡임</span></button>
               <button class="dc-btn reset-live" id="dwResetBtn" onclick="dwCall('resetNow')" aria-label="현재 시각 복귀" data-i18n-aria="dwReset" title="현재 시각 복귀" data-i18n-title="dwReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="dwReset">현재 시각 복귀</span></button>
             </div>
             <div class="dc-crown-row pepsi-only" id="pepsiCrownRow">
@@ -1705,7 +1705,7 @@
                   <button class="mbtn-m" onclick="dwCall('manualTap','C',0)" data-i18n="dwMBtnC">C · 모드/이동</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','D',0)" data-i18n="dwMBtnD">D · 화면 조명</button>
                   <button class="mbtn-m" onclick="dwCall('manualTap','A',1)" data-i18n="dwMBtnALong">A 길게 · 알람 설정/타이머 리셋</button>
-                  <button class="mbtn-m" onclick="dwCall('manualTap','B',1)" data-i18n="dwMBtnBLong">B 길게 · 화면 깜빡임</button>
+                  <button class="mbtn-m" id="dwManualBLong" onclick="dwCall('manualTap','B',1)" data-i18n="dwMBtnBLong">B 길게 · 화면 깜빡임</button>
                 </div>
                 <div class="mctl-row mctl-state-row" style="margin-top:8px; align-items:flex-start;">
                   <span class="mctl-label" data-i18n="mCurLabel">현재</span>
@@ -2256,7 +2256,7 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="ovsSpecMoveV">Cal. 5100 인하우스 오토매틱 · 22K 골드 윈드로즈 로터 · 4 Hz (28,800 vph) · 172부품 · 37석 · 제네바 씰(Hallmark of Geneva)</td></tr>
             <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="ovsSpecPRV">약 60시간 (트윈 배럴)</td></tr>
             <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="ovsSpecCaseV">스테인리스 스틸 41mm × 11.0mm · 사파이어 크리스털(양면 무반사) · 사파이어 케이스백 · 스크류다운 용두 · 연철 내자성 케이지</td></tr>
-            <tr><td data-i18n="specWRL">방수 · 유리</td><td data-i18n="ovsSpecWRV">150m (15 bar) / 사파이어 크리스털</td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="ovsSpecWRV">150m (15 bar) / 사파이어 크리스털</td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="ovsSpecDialV">래커 블루 선버스트 다이얼 · 미닛 트랙 2열(원형 새틴 내부·벨벳 외부) · 18K 골드 아플리케 바톤 인덱스(12시 더블·3시 날짜창) · 블루 Super-LumiNova</td></tr>
             <tr><td data-i18n="ovsSpecBraceL">브레이슬릿</td><td data-i18n="ovsSpecBraceV">스테인리스 스틸 하프 몰티즈 크로스 링크(폴리시드/새틴) · 트리플 블레이드 폴딩 클래스프 · 퀵체인지(스틸·레더·러버, 도구 없이) · 이지핏 2mm</td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="ovsSpecFuncV">시·분·센트럴 스윕 초침(4 Hz) · 3시 날짜 · 초침 정지 · 150m · 제네바 씰</td></tr>
@@ -2269,7 +2269,7 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="revSpecMoveV">예거 르쿨트르 Cal. 822/2 수동 와인딩 · 21,600 vph (3 Hz) · 108부품 · 19석 · 배럴 1 · 두께 2.94mm · 1000시간 컨트롤</td></tr>
             <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="revSpecPRV">약 42시간</td></tr>
             <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="revSpecCaseV">스테인리스 스틸 45.6 × 27.4mm (L×W, 러그 포함 길이) · 두께 8.51mm · 사파이어 크리스털 · 솔리드 스틸 케이스백(각인면) · 플립(회전) 케이스</td></tr>
-            <tr><td data-i18n="roSpecWRL">방수 · 유리</td><td data-i18n="revSpecWRV">3 bar (약 30m) / 사파이어 크리스털</td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="revSpecWRV">3 bar (약 30m) / 사파이어 크리스털</td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="revSpecDialV">선레이 브러시드 블루 다이얼 · 아플리케 트래피즈 인덱스(12시 더블) · 도핀 시·분침 · 6시 스몰 세컨드 · 레일로드 미닛 트랙 · 야광 없음</td></tr>
             <tr><td data-i18n="revSpecStrapL">스트랩</td><td data-i18n="revSpecStrapV">파글리아노 컬렉션 블루 카프스킨(퀵 릴리스, 러그 20mm) · 스틸 더블 폴딩 버클(18mm)</td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="revSpecFuncV">시·분·6시 스몰 세컨드(3 Hz) · 수동 와인딩 · 날짜 없음 · 야광 없음 · 리베르소 플립 케이스</td></tr>
@@ -2521,8 +2521,8 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="snowSpecMoveV">Cal. 9R65 스프링 드라이브 자동권 (수동 감기 겸용)</td></tr>
             <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="snowSpecPRV">약 72시간 (3일)</td></tr>
             <tr><td data-i18n="spbSpecAccL">정확도</td><td data-i18n="snowSpecAccV">월차 ±15초 (일차 ±1초)</td></tr>
-            <tr><td data-i18n="specMatL">케이스</td><td data-i18n="snowSpecCaseV">고강도 티타늄 41.0mm × 러그 투 러그 49.0mm × 두께 12.5mm · 100g · 밴드 폭 20mm</td></tr>
-            <tr><td data-i18n="specWRL">방수 · 항자성</td><td data-i18n="snowSpecWRV">10 bar (100m) · 항자성 4,800 A/m</td></tr>
+            <tr><td data-i18n="snowSpecCaseL">케이스</td><td data-i18n="snowSpecCaseV">고강도 티타늄 41.0mm × 러그 투 러그 49.0mm × 두께 12.5mm · 100g · 밴드 폭 20mm</td></tr>
+            <tr><td data-i18n="specWRLMag">방수 · 항자성</td><td data-i18n="snowSpecWRV">10 bar (100m) · 항자성 4,800 A/m</td></tr>
             <tr><td data-i18n="snowSpecGlassL">유리</td><td data-i18n="snowSpecGlassV">듀얼 커브드 사파이어 크리스털 (내면 반사 방지 코팅) · 시스루 케이스백</td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="snowSpecDialV">스노우플레이크 패턴 (특수 은도금) · 블루 템퍼드 스틸 초침 · 7~8시 파워리저브 인디케이터</td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="snowSpecOtherV">30석 · 글라이드 모션 초침 · 야광 없음(드레스 다이얼) · 푸시 버튼 3단 접이식 클래스프</td></tr>
@@ -2573,7 +2573,7 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="nautSpecMoveV"></td></tr>
             <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="nautSpecPRV"></td></tr>
             <tr><td data-i18n="specMatL">케이스</td><td data-i18n="nautSpecCaseV"></td></tr>
-            <tr><td data-i18n="specWRL">방수 · 유리</td><td data-i18n="nautSpecWRV"></td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="nautSpecWRV"></td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="nautSpecDialV"></td></tr>
             <tr><td data-i18n="nautSpecBraceL">브레이슬릿</td><td data-i18n="nautSpecBraceV"></td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="nautSpecFuncV"></td></tr>
@@ -2622,7 +2622,7 @@
           <table class="spec-table">
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="tankSpecMoveV"></td></tr>
             <tr><td data-i18n="specMatL">케이스</td><td data-i18n="tankSpecCaseV"></td></tr>
-            <tr><td data-i18n="specWRL">방수 · 유리</td><td data-i18n="tankSpecWRV"></td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="tankSpecWRV"></td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="tankSpecDialV"></td></tr>
             <tr><td data-i18n="nautSpecBraceL">스트랩</td><td data-i18n="tankSpecStrapV"></td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="tankSpecFuncV"></td></tr>
@@ -2672,7 +2672,7 @@
             <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="markSpecMoveV"></td></tr>
             <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="markSpecPRV"></td></tr>
             <tr><td data-i18n="specMatL">케이스</td><td data-i18n="markSpecCaseV"></td></tr>
-            <tr><td data-i18n="specWRL">방수 · 유리</td><td data-i18n="markSpecWRV"></td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="markSpecWRV"></td></tr>
             <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="markSpecDialV"></td></tr>
             <tr><td data-i18n="nautSpecBraceL">스트랩</td><td data-i18n="markSpecStrapV"></td></tr>
             <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="markSpecFuncV"></td></tr>
@@ -2888,7 +2888,7 @@
     </div>
   </div>
 
-  <div id="toast" role="status"></div>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- v66 #08: 날짜 변경 금지 시간대 사전 경고 — 중단/계속 선택 -->
   <div class="modal-backdrop wb-confirm" id="wbConfirm" role="dialog" aria-modal="true" onclick="if(event.target===this)wbConfirmClose(false)">
@@ -2902,25 +2902,25 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=109"></script>
-  <script src="./js/catalog.js?v=109"></script>
-  <script src="./js/watches/f950.js?v=109"></script>
-  <script src="./js/watches/spb143.js?v=109"></script>
-  <script src="./js/watches/submariner.js?v=109"></script>
-  <script src="./js/watches/moonwatch.js?v=109"></script>
-  <script src="./js/watches/royaloak.js?v=109"></script>
-  <script src="./js/watches/carrera.js?v=109"></script>
-  <script src="./js/watches/dw5600.js?v=109"></script>
-  <script src="./js/watches/gmtpepsi.js?v=109"></script>
-  <script src="./js/watches/snowflake.js?v=109"></script>
-  <script src="./js/watches/nautilus.js?v=109"></script>
-  <script src="./js/watches/tankmust.js?v=109"></script>
-  <script src="./js/watches/markxx.js?v=109"></script>
-  <script src="./js/watches/navitimer.js?v=109"></script>
-  <script src="./js/watches/bb58.js?v=109"></script>
-  <script src="./js/watches/smp300.js?v=109"></script>
-  <script src="./js/watches/overseas.js?v=109"></script>
-  <script src="./js/watches/reverso.js?v=109"></script>
-  <script src="./js/app.js?v=109"></script>
+  <script src="./js/core.js?v=110"></script>
+  <script src="./js/catalog.js?v=110"></script>
+  <script src="./js/watches/f950.js?v=110"></script>
+  <script src="./js/watches/spb143.js?v=110"></script>
+  <script src="./js/watches/submariner.js?v=110"></script>
+  <script src="./js/watches/moonwatch.js?v=110"></script>
+  <script src="./js/watches/royaloak.js?v=110"></script>
+  <script src="./js/watches/carrera.js?v=110"></script>
+  <script src="./js/watches/dw5600.js?v=110"></script>
+  <script src="./js/watches/gmtpepsi.js?v=110"></script>
+  <script src="./js/watches/snowflake.js?v=110"></script>
+  <script src="./js/watches/nautilus.js?v=110"></script>
+  <script src="./js/watches/tankmust.js?v=110"></script>
+  <script src="./js/watches/markxx.js?v=110"></script>
+  <script src="./js/watches/navitimer.js?v=110"></script>
+  <script src="./js/watches/bb58.js?v=110"></script>
+  <script src="./js/watches/smp300.js?v=110"></script>
+  <script src="./js/watches/overseas.js?v=110"></script>
+  <script src="./js/watches/reverso.js?v=110"></script>
+  <script src="./js/app.js?v=110"></script>
 </body>
 </html>

@@ -1328,6 +1328,18 @@
       { key: 'spb_water', interval: 90 },
       { key: 'spb_overhaul', interval: 730 }, /* v40: HTML에만 있고 정의가 빠져 메타 줄이 비던 오버홀(2~3년) 항목 */
       { key: 'spb_clean', interval: 30 },
+      { key: 'bb_bezel', interval: 30 }, /* v110 #09: BB58 CARE 메타 누락분 — 다른 모델과 동일 주기/최근 완료일 표시 */
+      { key: 'bb_water', interval: 30 },
+      { key: 'bb_overhaul', interval: 1825 },
+      { key: 'bb_clean', interval: 30 },
+      { key: 'smp_bezel', interval: 30 }, /* v110 #09: SMP300 CARE 메타 누락분 — 전수 점검에서 함께 발견 */
+      { key: 'smp_water', interval: 30 },
+      { key: 'smp_overhaul', interval: 1825 },
+      { key: 'smp_clean', interval: 30 },
+      { key: 'nav_crown', interval: 30 }, /* v110 #09: Navitimer CARE 메타 누락분 */
+      { key: 'nav_rinse', interval: 30 },
+      { key: 'nav_water', interval: 365 },
+      { key: 'nav_service', interval: 30 },
       { key: 'sub_crown', interval: 30 },
       { key: 'sub_rinse', interval: 30 },
       { key: 'sub_clean', interval: 30 },

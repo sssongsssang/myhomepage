@@ -13,6 +13,7 @@
  *     Gate 30 다국어(ko/en/ja) 키 완전성 · Gate 31 매뉴얼 수치 회귀 방지(v105) ·
  *     Gate 32 중복 DOM id·중복 블록 전수 0(v106 — ADJUST 15종·CARE 15종·url(#…) 참조).
  *     Gate 33 홈 브랜드 실물 썸네일·헤더 LIVE 카운트 동적 일치(v107 — 실동작 13개 브랜드 thumb 파일, 'N LIVE' 하드코딩 0).
+ *     Gate 34 GPT @Browser 검수 5건 전수(v110 — SPB143 단방향 날짜 · DW ALM B 길게 라벨 · 모델 전환 토스트 초기화 · 17종 스펙 라벨/값 정합 · BB58·SMP300·Navitimer careMeta 누락 0 · 홈 썸네일 파일/프리캐시).
  *   · PASS/FAIL/SKIP/BLOCKED/UNVERIFIED 를 분리 집계하며 SKIP 을 PASS 로 합산하지 않는다.
  *   · 하나라도 FAIL 이면 exit code 1.
  */
@@ -1411,6 +1412,178 @@ function gate33() {
     dynErr ? `예외: ${dynErr}` : `실동작 +1 → "${plus}" (기대 "${liveN + 1} LIVE") · 되돌림 → "${after}" (기대 "${expected}")`);
 }
 
+
+/* ───────────────────────── Gate 34: GPT @Browser 검수 5건 + 홈 썸네일 자산 회귀 방지 (v110) ─────────────────────────
+ * 데스크탑 GPT @Browser 전수 검수(v105)에서 미해결로 남은 5건을 실제 앱 코드 기준으로 재발 방지한다:
+ *  ① SPB143 날짜 역방향 변경 제거 — 6R35 공식 순서대로 1단 반시계(dir<0)만 +1일, 시계 방향(dir>0)은 무효 토스트
+ *  ② G-SHOCK DW-5600 — ALM(알람) 모드 B 길게 라벨/동작 분리(모드별 라벨·aria + 실제 동작 일치)
+ *  ③ 모델 전환 시 이전 시계 토스트 텍스트·타이머·aria-live 즉시 초기화(resetToast → setActiveWatch)
+ *  ④ 17종 스펙 항목명 ↔ 값 정합성 — 방수/무게/항자성/유리 라벨과 값이 1:1 일치(공통 specWRL 오용 0)
+ *  ⑤ BB58(+SMP300·Navitimer) CARE 체크리스트 careMeta_* 누락 0 — 모든 careMeta_* id 가 CARE_DEFS 에 존재
+ *  + 홈 브랜드 썸네일 17종: 카탈로그 thumb 경로·실제 파일 존재·sw 프리캐시 등록(투명 alpha 픽셀 검사는 audit-watchbox.py)
+ */
+function gate34() {
+  const G = 'Gate34';
+  const core = fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8');
+  const html = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(F950_DIR, 'sw.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(JS_DIR, 'app.js'), 'utf8');
+  const spbSrc = fs.readFileSync(path.join(WATCH_DIR, 'spb143.js'), 'utf8');
+  const dwSrc = fs.readFileSync(path.join(WATCH_DIR, 'dw5600.js'), 'utf8');
+  const f950Src = fs.readFileSync(path.join(WATCH_DIR, 'f950.js'), 'utf8');
+
+  /* ── ① SPB143: 반시계 방향 날짜 전진만 — 정적 + 실제 SPB 모듈 VM 실행 ── */
+  check(G, 'spb.no_reverse_formula', !/\(\s*dir\s*<\s*0\s*\?\s*1\s*:\s*-1\s*\)/.test(spbSrc),
+    /\(\s*dir\s*<\s*0\s*\?\s*1\s*:\s*-1\s*\)/.test(spbSrc) ? 'spb143.js 에 역방향 날짜 공식 (dir<0?1:-1) 재등장' : '역방향 날짜 공식 (dir<0?1:-1) 0건');
+  check(G, 'spb.cw_guard_toast', /if \(dir > 0\) \{ toast\(T\('dateCCWOnly'\)\);/.test(spbSrc) && spbSrc.includes("dateChangeGuard('seiko'"),
+    /if \(dir > 0\) \{ toast\(T\('dateCCWOnly'\)\);/.test(spbSrc) ? '시계 방향(dir>0) 무효 토스트 + dateChangeGuard(21:00~01:00) 유지' : '시계 방향 무효 처리/금지 시간대 가드 누락');
+  let sim = null, simErr = '';
+  try {
+    const srcUse = spbSrc.replace('getState: () => Object.assign({}, st)', 'getState: () => Object.assign({}, st), __paint: paint, __cache: cache, __activate: activate');
+    const sb = createSandbox('seiko');
+    const toasts = []; const guards = [];
+    sb.toast = (m) => { toasts.push(String(m)); };
+    sb.dateChangeGuard = (wid, hour, body, apply, cancel) => { guards.push({ wid, hour, body, apply }); return true; };
+    const ctx = vm.createContext(sb);
+    vm.runInContext(srcUse, ctx, { filename: 'spb143.js#Gate34' });
+    const M = vm.runInContext('SPB', ctx);
+    M.__cache(); M.paint = () => M.__paint(); if (typeof M.__activate === 'function') M.__activate();
+    const ccwTxt = vm.runInContext('SPB_I18N.ko.dateCCWOnly', ctx);
+    sb.__setNow(new RealDate(2027, 0, 2, 10, 8, 10, 62).getTime());
+    M.resetLive(); M.crownPick(1);
+    const d0 = M.getState().dateAdd;
+    M.crownBy(-1); const dCCW = M.getState().dateAdd; const gCCW = guards.length;
+    M.crownBy(1);  const dCW = M.getState().dateAdd; const gCW = guards.length; const tCW = toasts[toasts.length - 1] || '';
+    M.crownBy(1);  const dCW2 = M.getState().dateAdd;
+    sim = { d0, dCCW, dCW, dCW2, gCCW, gCW, tCW, ccwTxt, toasts };
+  } catch (e) { simErr = e.message; }
+  const spbOk = !!sim && sim.dCCW === sim.d0 + 1 && sim.dCW === sim.dCCW && sim.dCW2 === sim.dCW
+    && sim.gCCW === 1 && sim.gCW === 1 && sim.tCW === sim.ccwTxt && !!sim.tCW;
+  check(G, 'spb.single_direction_runtime', spbOk,
+    simErr ? `SPB 실행 예외: ${simErr}`
+      : spbOk ? `VM 실측: 반시계 ${sim.d0}→${sim.dCCW} (+1) · 시계 방향 ${sim.dCCW}→${sim.dCW} 유지(2회째 ${sim.dCW2}) · 무효 토스트 일치 · 가드 호출 반시계 1회/시계 0회`
+        : `VM 실측 실패: ${JSON.stringify(sim || {})}`);
+  let spbKeyParity = false;
+  try {
+    const bal = sliceBalanced(spbSrc, spbSrc.indexOf('{', spbSrc.indexOf('const SPB_I18N = {')));
+    const o = vm.runInContext('(' + bal.text + ')', vm.createContext({ console }));
+    spbKeyParity = ['ko', 'en', 'ja'].every((l) => o[l] && typeof o[l].dateCCWOnly === 'string' && o[l].dateCCWOnly.length > 0);
+  } catch (e) { spbKeyParity = false; }
+  check(G, 'spb.dateCCWOnly_i18n', spbKeyParity, spbKeyParity ? 'dateCCWOnly ko/en/ja 3언어 존재' : 'dateCCWOnly 번역 키 누락');
+
+  /* ── ② G-SHOCK ALM 모드 B 길게: 모드별 라벨/aria가 실제 동작과 1:1 ── */
+  const dwCoreKo = (core.match(/dwMBtnBLongAlm:'([^']*)'/) || [])[1] || '';
+  const dwOk = /function syncBLongLabels\(\)/.test(dwSrc)
+    && /if \(st\.mode === 'ALM'\) return 'Alm';/.test(dwSrc)
+    && /if \(st\.mode === 'TMR'\) return 'Tmr';/.test(dwSrc)
+    && /if \(st\.mode === 'STW'\) return 'Stw';/.test(dwSrc)
+    && /if \(st\.setting !== null\) return 'Set';/.test(dwSrc)
+    && (dwSrc.match(/syncBLongLabels\(\);/g) || []).length >= 2
+    && html.includes('id="dwDcBLongTx"') && html.includes('id="dwManualBLong"')
+    && ['dwBtnBLongAlm', 'dwBtnBLongTmr', 'dwBtnBLongStw', 'dwBtnBLongSet', 'dwMBtnBLongAlm', 'dwMBtnBLongTmr', 'dwMBtnBLongStw', 'dwMBtnBLongSet', 'ariaHotDwBAlm', 'ariaHotDwBTmr', 'ariaHotDwBStw', 'ariaHotDwBSet'].every((k) => core.includes(k + ':'))
+    && !!dwCoreKo && /알람|시보/.test(dwCoreKo);
+  check(G, 'dw.alm_bLong_label_sync', dwOk,
+    dwOk ? `모드별 B 길게 라벨 동기화 점검: syncBLongLabels + ALM/TMR/STW/Set 키 12개(3언어) + 양쪽 버튼/aria 배선 (ALM=${dwCoreKo})`
+      : 'ALM 모드 B 길게 라벨/동작 분리 배선 누락');
+
+  /* ── ③ 모델 전환 시 토스트 텍스트·타이머·aria-live 초기화 ── */
+  const rtIdx = core.indexOf('function resetToast()');
+  const rtBody = rtIdx >= 0 ? sliceBalanced(core, core.indexOf('{', rtIdx)).text : '';
+  const toastOk = rtIdx >= 0 && /clearTimeout\(toastTimer\)/.test(rtBody) && /toastTimer\s*=\s*null/.test(rtBody)
+    && /textContent\s*=\s*''/.test(rtBody) && /classList\.remove\('show'\)/.test(rtBody) && /setAttribute\('aria-live',\s*'off'\)/.test(rtBody) && /setAttribute\('aria-live',\s*'polite'\)/.test(rtBody)
+    && /resetToast\(\);/.test(appSrc) && /resetToast\(\);/.test(appSrc.slice(appSrc.indexOf('function setActiveWatch('), appSrc.indexOf('function applyWatchUI(')))
+    && /<div id="toast"[^>]*aria-live="polite"/.test(html);
+  check(G, 'toast.reset_on_watch_switch', toastOk,
+    toastOk ? 'resetToast(): 타이머 해제·텍스트 비움·show 제거·aria-live off→polite + setActiveWatch 호출 + #toast aria-live' : '모델 전환 토스트 초기화 배선 누락');
+
+  /* ── ④ 17종 스펙 항목명 ↔ 값 정합성 (ko/en/ja) ── */
+  const dict = { ko: {}, en: {}, ja: {} };
+  try {
+    const bi = core.indexOf('const I18N = {');
+    const cI = vm.runInContext('(' + sliceBalanced(core, core.indexOf('{', bi)).text + ')', vm.createContext({ console }));
+    for (const l of ['ko', 'en', 'ja']) Object.assign(dict[l], cI[l] || {});
+  } catch (e) { record(G, 'spec.core_i18n_parse', 'FAIL', 'core I18N 추출 실패: ' + e.message); }
+  for (const f of fs.readdirSync(WATCH_DIR).filter((x) => x.endsWith('.js'))) {
+    const src = fs.readFileSync(path.join(WATCH_DIR, f), 'utf8');
+    const re = /Object\.assign\(I18N\.(ko|en|ja)\s*,\s*\{/g; let m;
+    while ((m = re.exec(src))) {
+      try {
+        const o = vm.runInContext('(' + sliceBalanced(src, src.indexOf('{', m.index + m[0].length - 1)).text + ')', vm.createContext({ console }));
+        Object.assign(dict[m[1]], o);
+      } catch (e) { /* 함수형 값 등은 스펙 라벨과 무관 */ }
+    }
+  }
+  const specProblems = [];
+  const specRows = [];
+  const tblRe = /<table class="spec-table">([\s\S]*?)<\/table>/g; let tm;
+  while ((tm = tblRe.exec(html))) {
+    const before = html.slice(0, tm.index);
+    const cardM = [...before.matchAll(/<div class="panel-card ([^"]+)">/g)];
+    const card = cardM.length ? cardM[cardM.length - 1][1] : '?';
+    const rows = tm[1].split(/<tr[^>]*>/).slice(1);
+    for (const row of rows) {
+      const tds = [...row.matchAll(/<td[^>]*data-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/td>/g)];
+      if (tds.length < 2) continue;
+      specRows.push({ card, labelKey: tds[0][1], valKey: tds[1][1] });
+    }
+  }
+  const hasGlass = (s) => /(사파이어|sapphire|サファイア|글라스|ガラス|glass|크리스털|crystal|クリスタル)/i.test(s);
+  const hasMag = (s) => /(항자성|anti-magnetic|耐磁)/i.test(s);
+  const hasWeight = (s) => /(\d+(\.\d+)?\s*(g|ｇ|グラム|grams?))(?![a-z])/i.test(s);
+  const hasWater = (s) => /(\d+\s*(m|bar|atm|기압)\b|water|방수|防水)/i.test(s);
+  const hasLume = (s) => /(lumi|super-lumi|lume|야광|夜光|크로마라이트|クロマライト|chromalight|ルミノバ|ルミブライト)/i.test(s);
+  for (const r of specRows) {
+    for (const l of ['ko', 'en', 'ja']) {
+      const lab = dict[l][r.labelKey], val = dict[l][r.valKey];
+      if (lab === undefined) { specProblems.push(`${r.card} ${l} 라벨키 ${r.labelKey} 사전 없음`); continue; }
+      if (val === undefined) { specProblems.push(`${r.card} ${l} 값키 ${r.valKey} 사전 없음`); continue; }
+      if (/무게|Weight|重量/i.test(lab) && !hasWeight(val)) specProblems.push(`${r.card} ${l} '${lab}' 값에 무게 없음: ${val.slice(0, 24)}`);
+      if (/유리|Glass|ガラス|風防|Crystal|クリスタル/i.test(lab) && !hasGlass(val)) specProblems.push(`${r.card} ${l} '${lab}' 값에 유리 정보 없음: ${val.slice(0, 24)}`);
+      if (/항자성|Anti-magnetic|耐磁/i.test(lab) && !hasMag(val)) specProblems.push(`${r.card} ${l} '${lab}' 값에 항자성 정보 없음: ${val.slice(0, 24)}`);
+      if (/방수|Water resistance|防水/i.test(lab) && !hasWater(val)) specProblems.push(`${r.card} ${l} '${lab}' 값에 방수 정보 없음: ${val.slice(0, 24)}`);
+      if (/야광|Lume|夜光/i.test(lab) && !hasLume(val)) specProblems.push(`${r.card} ${l} '${lab}' 값에 야광 정보 없음: ${val.slice(0, 24)}`);
+      if (r.labelKey === 'specWRL' && !hasWeight(val)) specProblems.push(`${r.card} ${l} 공통 specWRL(방수/무게) 행 값에 무게 없음: ${val.slice(0, 24)}`);
+    }
+  }
+  // 핵심 행이 전용 키를 쓰는지
+  const rowKey = (valKey) => (specRows.find((r) => r.valKey === valKey) || {}).labelKey;
+  for (const [vk, want] of [['snowSpecWRV', 'specWRLMag'], ['nautSpecWRV', 'specWRLGlass'], ['tankSpecWRV', 'specWRLGlass'], ['markSpecWRV', 'specWRLGlass'], ['ovsSpecWRV', 'specWRLGlass'], ['revSpecWRV', 'specWRLGlass']]) {
+    if (rowKey(vk) !== want) specProblems.push(`${vk}: 라벨 키 ${rowKey(vk) || '없음'} (기대 ${want})`);
+  }
+  const glassKo = dict.ko.specWRLGlass || '', magKo = dict.ko.specWRLMag || '';
+  if (!/유리/.test(glassKo)) specProblems.push(`specWRLGlass ko='${glassKo}'`);
+  if (!/항자성/.test(magKo)) specProblems.push(`specWRLMag ko='${magKo}'`);
+  check(G, 'spec.label_value_all17', specRows.length >= 100 && specProblems.length === 0,
+    specProblems.length ? specProblems.slice(0, 8).join('; ') : `17종 스펙 표 ${specRows.length}행 × ko/en/ja 라벨↔값 1:1 일치 (specWRLGlass='${glassKo}' · specWRLMag='${magKo}')`);
+
+  /* ── ⑤ CARE careMeta_* 누락 0 (BB58·SMP300·Navitimer 포함 전수) ── */
+  const metaIds = [...html.matchAll(/id="careMeta_([a-z0-9_]+)"/g)].map((m) => m[1]);
+  const defs = [...f950Src.matchAll(/\{\s*key:\s*'([a-z0-9_]+)'\s*,\s*interval:\s*(\d+)\s*\}/g)].map((m) => ({ key: m[1], interval: Number(m[2]) }));
+  const defMap = Object.fromEntries(defs.map((d) => [d.key, d.interval]));
+  const missingMeta = [...new Set(metaIds)].filter((k) => !(k in defMap));
+  const orphanDefs = defs.map((d) => d.key).filter((k) => !metaIds.includes(k));
+  const careRows = [...html.matchAll(/data-care-key="([a-z0-9_]+)"/g)].map((m) => m[1]);
+  const rowsNoMeta = careRows.filter((k) => !metaIds.includes(k));
+  const bbNeed = ['bb_bezel', 'bb_water', 'bb_overhaul', 'bb_clean', 'smp_bezel', 'smp_water', 'smp_overhaul', 'smp_clean', 'nav_crown', 'nav_rinse', 'nav_water', 'nav_service'];
+  const bbMissing = bbNeed.filter((k) => !(k in defMap));
+  check(G, 'care.careMeta_all_rows', missingMeta.length === 0 && orphanDefs.length === 0 && rowsNoMeta.length === 0 && bbMissing.length === 0,
+    (missingMeta.length || orphanDefs.length || rowsNoMeta.length || bbMissing.length)
+      ? `CARE_DEFS 누락 ${missingMeta.join(',') || '0'} · 고아 정의 ${orphanDefs.join(',') || '0'} · 메타div 없는 행 ${rowsNoMeta.join(',') || '0'} · BB/SMP/Nav 누락 ${bbMissing.join(',') || '0'}`
+      : `careMeta_* id ${metaIds.length}개 ↔ CARE_DEFS ${defs.length}개 1:1 (BB58·SMP300·Navitimer 12항목 포함)`);
+
+  /* ── 홈 브랜드 썸네일 파일·프리캐시(픽셀 alpha 검사는 audit-watchbox.py Gate 34) ── */
+  const thumbs = [...new Set([...html.matchAll(/id="bcThumb[^"]*"[^>]*/g)].map((m) => m[0]))];
+  const catThumbHits = [...core.matchAll(/thumbs\/[a-z0-9_-]+\.webp/g)].map((m) => m[0]);
+  const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
+  const thumbPaths = [...new Set([...catSrc.matchAll(/thumbs\/[a-z0-9_-]+\.webp/g)].map((m) => m[0]))];
+  const missingThumbFiles = thumbPaths.filter((th) => !fs.existsSync(path.join(F950_DIR, th)));
+  const missingThumbPre = thumbPaths.filter((th) => !swSrc.includes("'./" + th + "'"));
+  check(G, 'thumbs.catalog_files_precache', thumbPaths.length >= 17 && missingThumbFiles.length === 0 && missingThumbPre.length === 0,
+    (thumbPaths.length < 17 || missingThumbFiles.length || missingThumbPre.length)
+      ? `thumb 경로 ${thumbPaths.length}개 · 파일 누락 ${missingThumbFiles.join(',') || '0'} · 프리캐시 누락 ${missingThumbPre.join(',') || '0'}`
+      : `카탈로그 thumb ${thumbPaths.length}개 파일·sw 프리캐시 등록 확인(alpha 투명 검사는 audit-watchbox.py)`);
+}
+
 /* ───────────────────────── 실행 ───────────────────────── */
 function jsonArg() {
   const i = process.argv.indexOf('--json');
@@ -1459,6 +1632,10 @@ function main() {
   try { gate33(); }
   catch (e) { record('Gate33', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 34 */
+  try { gate34(); }
+  catch (e) { record('Gate34', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -1467,7 +1644,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v107',
+      app_version: 'v110',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,
