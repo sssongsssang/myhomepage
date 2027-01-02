@@ -228,6 +228,14 @@ try{
   .wbox .p{margin-top:1px}
   .wbox .m{display:block;color:var(--fg);font-size:calc(13.5px * var(--fs));line-height:var(--lh-py)}
   .wbox .n{display:block;margin-top:2px;font-size:calc(11.5px * var(--fs));line-height:1.45;color:var(--fg3);word-break:keep-all;overflow-wrap:anywhere}
+  .wbox .wbfoot{padding-top:4px;text-align:right}
+  .wbox .wb-toggle{
+    display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--fg2);
+    font:inherit;font-size:calc(11.5px * var(--fs));font-weight:600;line-height:1.35;cursor:pointer;white-space:nowrap
+  }
+  .wbox .wb-toggle:active{transform:scale(.97)}
+  .wbox .wb-toggle.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   .pb{
     flex:none;width:30px;height:30px;align-self:flex-start;margin-top:1px;border-radius:50%;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
@@ -719,12 +727,16 @@ try{
     if (b) b.textContent = '★ 단어장 (' + wbList.length + ')';
   }
   function refreshStars(){
-    var host = $('vocab');
-    if (!host) return;
-    Array.prototype.forEach.call(host.querySelectorAll('.star'), function(b){
+    /* 주요 어휘의 별표와 문장 속 단어 설명칸(.wbox)의 단어장 버튼을 함께 맞춘다. */
+    Array.prototype.forEach.call(document.querySelectorAll('#vocab .star, #dialogue .wbox .wb-toggle'), function(b){
       var on = wbHas(b.getAttribute('data-wkey'));
       b.classList.toggle('on', on);
-      b.textContent = on ? '★' : '☆';
+      if (b.classList.contains('wb-toggle')){
+        b.textContent = on ? '★ 저장됨' : '☆ 단어장';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      } else {
+        b.textContent = on ? '★' : '☆';
+      }
       b.setAttribute('aria-label', on ? '단어장에서 빼기' : '단어장에 저장');
     });
   }
@@ -1048,12 +1060,20 @@ try{
     if (!txt) return;
     var box = document.createElement('div');
     box.className = 'wbox';
+    var wkey = wbKeyOf(cur, info.w);
+    var won = wbHas(wkey);
     box.innerHTML = '<table><colgroup><col class="wc"><col></colgroup><tbody><tr>'
       + '<td class="term"><span class="w">' + esc(info.w) + '</span>'
       + (info.p ? '<span class="p">' + esc(info.p) + '</span>' : '')
       + '</td><td class="desc"><span class="m">' + esc(info.m) + '</span>'
       + (info.n ? '<span class="n">' + esc(info.n) + '</span>' : '')
-      + '</td></tr></tbody></table>';
+      + '</td></tr><tr><td class="wbfoot" colspan="2">'
+      + '<button class="wb-toggle' + (won ? ' on' : '') + '" type="button"'
+      + ' data-wkey="' + esc(wkey) + '" data-word="' + esc(info.w) + '"'
+      + ' data-py="' + esc(info.p || '') + '" data-m="' + esc(info.m || '') + '"'
+      + ' aria-pressed="' + (won ? 'true' : 'false') + '"'
+      + ' aria-label="' + (won ? '단어장에서 빼기' : '단어장에 저장') + '">'
+      + (won ? '★ 저장됨' : '☆ 단어장') + '</button></td></tr></tbody></table>';
     /* 설명칸은 원문 문장 바로 아래, 병음·해석 위에 붙인다. */
     var zhEl = txt.querySelector('.zh');
     if (zhEl) txt.insertBefore(box, zhEl.nextSibling); else txt.appendChild(box);
@@ -1480,7 +1500,16 @@ try{
       var w = t && t.closest && t.closest('.zh-w');
       if (w && host && host.contains(w)){ toggleWord(w); return; }
       if (t && t.closest && t.closest('.wbox')) return;
+      /* 주요 어휘 별표는 열려 있는 설명칸의 단어장 버튼과 즉시 함께 바뀌어야 하므로 설명칸을 닫지 않는다. */
+      if (t && t.closest && t.closest('#vocab .star')) return;
       if (openWord) closeWordBox();
+    });
+    /* 설명칸(.wbox)의 단어장 버튼: 주요 어휘 별표와 같은 저장 로직을 쓴다. */
+    if ($('dialogue')) $('dialogue').addEventListener('click', function(ev){
+      var b = ev.target.closest && ev.target.closest('.wbox .wb-toggle');
+      if (!b) return;
+      ev.stopPropagation();
+      toggleBookmark(cur, b.getAttribute('data-word'), b.getAttribute('data-py'), b.getAttribute('data-m'));
     });
     if ($('togglePy')) $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); saveView(); };
     if ($('toggleKoDlg')) $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); saveView(); };
