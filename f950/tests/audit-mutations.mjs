@@ -86,10 +86,47 @@ const MUTATIONS = [
     edits: [{ find: 'const hAng = ((hh % 12) + mm / 60 + ss / 3600) * 30;', replace: 'const hAng = ((hh % 24) + mm / 60 + ss / 3600) * 15;' }],
     expectFailIds: ['royal.hr.rate'],
   },
+  {
+    id: 'M09-v105-navitimer-bracelet-5row',
+    title: 'Gate 31 · F-01 내비타이머 브레이슬릿 7열 → 5열 회귀 (core.js ko)',
+    file: 'js/core.js',
+    edits: [{ find: "navSpecStrapV:'스테인리스 스틸 브레이슬릿 (7열 링크) · 더블 폴딩(버터플라이) 클래스프'", replace: "navSpecStrapV:'스테인리스 스틸 브레이슬릿 (5열 링크) · 폴딩 클래스프'" }],
+    expectFailIds: ['F01.ko'],
+  },
+  {
+    id: 'M10-v105-markxx-lume-minutetrack',
+    title: 'Gate 31 · F-02 마크 XX luminous minute track 회귀 (markxx.js en)',
+    file: 'js/watches/markxx.js',
+    edits: [{ find: "'Black dial · 12 o’clock triangle (2 dots) · 3·6·9·12 index bars · printed minute track and Arabic numerals (non-luminous) · central hacking seconds'", replace: "'Black dial · 12 o’clock triangle + dots · 3·6·9·12 index bars · luminous minute track · central hacking seconds'" }],
+    expectFailIds: ['F02.en'],
+  },
+  {
+    id: 'M11-v105-dw5600-hourly-only-beeps',
+    title: 'Gate 31 · F-03 DW-5600 시보는 소리만 회귀 (dw5600.js en)',
+    file: 'js/watches/dw5600.js',
+    edits: [{ find: "'Step 2: With the backlight feature (flash alert) on, the display flashes mint together with the beeper for the alarm, the countdown timer and the hourly time signal. When it is off, only the sound plays; the D button EL light always works.'", replace: "'Step 2: With the flash alert on, the display flashes mint together with the beeper for alarms and the timer (the hourly signal only beeps). When it is off, only the sound plays; the D button EL light always works.'" }],
+    expectFailIds: ['F03.en'],
+  },
+  {
+    id: 'M12-v105-f950-weight-100g',
+    title: 'Gate 31 · F-04 F950 무게 109g → 약 100g 회귀 (core.js ko)',
+    file: 'js/core.js',
+    edits: [{ find: "specWRV:'10기압 (100m) / 약 109g'", replace: "specWRV:'10기압 (100m) / 약 100g'" }],
+    expectFailIds: ['F04.weight.ko'],
+  },
+  {
+    id: 'M13-v105-catalog-324-year',
+    title: 'Gate 31 · F-06 노틸러스 324 S C 연도 2006~2019 → 2010~2018 회귀 (catalog.js)',
+    file: 'js/catalog.js',
+    edits: [{ find: '"cal": "Cal. 26-330 S C (2019~2021) · 324 S C (2006~2019)"', replace: '"cal": "Cal. 26-330 S C (2019~2021) · 324 S C (2010~2018)"' }],
+    expectFailIds: ['F06.catalog_year', 'F06.no_old_year_any'],
+  },
 ];
 
 function copyTree(dst) {
   fs.cpSync(path.join(F950_DIR, 'js'), path.join(dst, 'js'), { recursive: true });
+  /* v105 Gate 31 은 index.html 정적 폴백(data-i18n) 도 실제로 읽는다 — 임시 사본에도 함께 복사 */
+  fs.copyFileSync(path.join(F950_DIR, 'index.html'), path.join(dst, 'index.html'));
   fs.mkdirSync(path.join(dst, 'tests'), { recursive: true });
   fs.copyFileSync(path.join(F950_DIR, 'tests', 'audit-formulas.mjs'), path.join(dst, TEST_REL));
 }

@@ -98,7 +98,7 @@
           carService: [
             '1단계: 공식 안내서는 사용 환경에 따라 5~6년마다 오버홀(정기 정비)을 권장합니다 — 정확도와 방수 성능을 유지하기 위해서입니다.',
             '2단계: 분해 청소·급유·조정과 개스킷 교체, 방수 점검을 타그호이어 공식 서비스센터에서 받으세요.',
-            '3단계: 충격·강한 자기장·극한 온도를 피하고, 가죽 스트랩은 물·화장품·땀을 피해 통풍시키며 보관하세요. 보증 기간은 5년입니다.'
+            '3단계: 충격·강한 자기장·극한 온도를 피하고, 가죽 스트랩은 물·화장품·땀을 피해 통풍시키며 보관하세요. 국제보증은 2년이며, My TAG Heuer 등록 시 3년이 연장되어 총 5년입니다.'
           ]
         }
       },
@@ -193,7 +193,7 @@
           carService: [
             'Step 1: The official guide recommends a full overhaul every 5 to 6 years depending on use — to keep accuracy and water resistance.',
             'Step 2: Dismantling, cleaning, lubrication, adjustment, gasket replacement and a water-resistance test are done at a TAG Heuer service centre.',
-            'Step 3: Avoid shocks, strong magnetic fields and extremes of temperature; keep the leather strap away from water, cosmetics and sweat and let it breathe. The warranty runs 5 years.'
+            'Step 3: Avoid shocks, strong magnetic fields and extremes of temperature; keep the leather strap away from water, cosmetics and sweat and let it breathe. The international warranty runs 2 years, extended by 3 years to 5 years total when registered with My TAG Heuer.'
           ]
         }
       },
@@ -288,7 +288,7 @@
           carService: [
             '1段階：公式説明書は使用環境に応じて5〜6年ごとのオーバーホール（定期整備）を推奨しています — 精度と防水性能を保つためです。',
             '2段階：分解洗浄・給油・調整、パッキン交換、防水点検はタグ・ホイヤー正規サービスセンターで受けます。',
-            '3段階：衝撃・強い磁場・極端な温度を避け、レザーストラップは水・化粧品・汗を避けて風通し良く保管してください。保証期間は5年です。'
+            '3段階：衝撃・強い磁場・極端な温度を避け、レザーストラップは水・化粧品・汗を避けて風通し良く保管してください。国際保証は2年で、My TAG Heuer 登録で3年延長され計5年になります。'
           ]
         }
       }

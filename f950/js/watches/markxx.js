@@ -37,7 +37,7 @@
           markInit: ['1단 → 3단 → 2단', '처음 착용 전: 수동 감기 → 3단 시각(자정 기준) → 2단 날짜 순서로 맞춥니다'],
           markPower: ['120시간 (5일)', '완충하면 5일(120시간) — 1단 감기 1바퀴에 약 6시간씩 올라갑니다 (앱 교육용 추정치 · 공식 수치 아님)'],
           markBeat: ['8스텝 · 4 Hz', '초침이 1초에 8번 똑딱이며 흐릅니다 — 28,800회/시 · 21석 · 163부품'],
-          markLume: ['12시 삼각형·인덱스·바늘', '12시 삼각형과 3·6·9·12 인덱스, 분눈금, 시·분침이 연두빛으로 빛납니다']
+          markLume: ['12시 삼각형·인덱스·바늘', '12시 삼각형(점 2개)과 3·6·9·12 인덱스 바, 시·분침만 연두빛으로 빛납니다 — 분눈금과 아라비아 숫자는 인쇄(비야광)입니다']
         },
         caps: {
           markCrown0: [
@@ -73,7 +73,7 @@
             '2단계: 21석 · 163부품 · IWC 매뉴팩처 무브먼트로, 오토매틱이라 착용 중에는 손목 움직임으로 저절로 태엽이 감깁니다.'
           ],
           markLume: [
-            '1단계: 야광을 켜면 다이얼이 어두워지고 12시 삼각형과 두 점, 3·6·9·12시 인덱스 바, 분눈금, 시·분침의 야광 도료가 연두빛으로 빛납니다.',
+            '1단계: 야광을 켜면 다이얼이 어두워지고 12시 삼각형과 두 점, 3·6·9·12시 인덱스 바, 시·분침의 야광 도료만 연두빛으로 빛납니다. 분눈금과 아라비아 숫자는 인쇄(비야광)입니다.',
             '2단계: 아라비아 숫자와 초침은 야광이 없습니다. 항공 계기처럼 어두운 곳에서도 12시 방향(삼각형)을 바로 읽을 수 있게 만든 배치입니다.'
           ]
         }
@@ -106,7 +106,7 @@
           markInit: ['Pos 1 → Pos 3 → Pos 2', 'Before first wear: wind → set the time at position 3 (midnight reference) → set the date at position 2'],
           markPower: ['120 hours (5 days)', 'Fully wound it runs 5 days (120 hours) — each winding turn at position 1 adds about 6 hours (app educational estimate, not an official figure)'],
           markBeat: ['8 steps · 4 Hz', 'The seconds hand beats eight times a second — 28,800 vph · 21 jewels · 163 components'],
-          markLume: ['12 triangle · indices · hands', 'The 12 o’clock triangle, 3·6·9·12 indices, minute track and hour/minute hands glow green-white']
+          markLume: ['12 triangle · indices · hands', 'Only the 12 o’clock triangle (with two dots), the 3·6·9·12 index bars and the hour/minute hands glow green-white — the minute track and Arabic numerals are printed (non-luminous)']
         },
         caps: {
           markCrown0: [
@@ -142,7 +142,7 @@
             'Step 2: 21 jewels, 163 components, an IWC-manufactured movement — the automatic rotor winds the mainspring as you wear it.'
           ],
           markLume: [
-            'Step 1: Turn Lume on to darken the dial, and the 12 o’clock triangle and two dots, the 3·6·9·12 index bars, the minute track and the hour/minute hands glow green-white.',
+            'Step 1: Turn Lume on to darken the dial, and only the 12 o’clock triangle and two dots, the 3·6·9·12 index bars and the hour/minute hands glow green-white. The minute track and Arabic numerals are printed and non-luminous.',
             'Step 2: The Arabic numerals and seconds hand do not glow. Like an aircraft instrument, the 12 o’clock triangle lets you read the orientation instantly in the dark.'
           ]
         }
@@ -175,7 +175,7 @@
           markInit: ['1段 → 3段 → 2段', '初めて装着する前に：手巻き → 3段で時刻（0時基準）→ 2段で日付の順に合わせます'],
           markPower: ['120時間（5日）', '満巻きで5日（120時間）動きます — 1段の1回転で約6時間ずつ上がります（アプリの教育用推定値・公式数値ではありません）'],
           markBeat: ['8ステップ・4 Hz', '秒針が1秒に8回刻みます — 28,800回/時・21石・163部品'],
-          markLume: ['12時三角・インデックス・針', '12時の三角と3・6・9・12のインデックス、分目盛り、時・分針が緑白に光ります']
+          markLume: ['12時三角・インデックス・針', '12時の三角（ドット2つ）と3・6・9・12のインデックスバー、時・分針だけが緑白に光ります — 分目盛りとアラビア数字は印刷（非夜光）です']
         },
         caps: {
           markCrown0: [
@@ -211,7 +211,7 @@
             'ステップ2：21石・163部品・IWC自社製ムーブメントで、自動巻きのローターが着用中の腕の動きでぜんまいを巻きます。'
           ],
           markLume: [
-            'ステップ1：夜光をオンにすると文字盤が暗くなり、12時の三角と2つの点、3・6・9・12のインデックスバー、分目盛り、時・分針の蓄光塗料が緑白に光ります。',
+            'ステップ1：夜光をオンにすると文字盤が暗くなり、12時の三角と2つの点、3・6・9・12のインデックスバー、時・分針の蓄光塗料だけが緑白に光ります。分目盛りとアラビア数字は印刷（非夜光）です。',
             'ステップ2：アラビア数字と秒針は光りません。航空計器のように、暗所でも12時方向（三角）をすぐ読める配置です。'
           ]
         }
@@ -650,7 +650,7 @@
       markSpecPRV: '120시간 (5일)',
       markSpecCaseV: '스테인리스 스틸 40mm · 두께 10.8mm · 볼록 사파이어 크리스털(양면 반사 방지) · 급격한 기압 저하 방지 글래스',
       markSpecWRV: '10 bar (100m) / 사파이어 크리스털',
-      markSpecDialV: '블랙 다이얼 · 12시 삼각형+점 · 3·6·9·12 인덱스 바 · 분눈금 야광 · 중앙 해킹 초침',
+      markSpecDialV: '블랙 다이얼 · 12시 삼각형(점 2개) · 3·6·9·12 인덱스 바 · 인쇄 분눈금·아라비아 숫자(비야광) · 중앙 해킹 초침',
       markSpecStrapV: '블랙 카프스킨 스트랩 (EasX-CHANGE® 교체형) · 스틸 핀 버클',
       markSpecFuncV: '시·분·중앙 해킹 초침 · 날짜(3시) · 스크류다운 용두 · 10 bar 방수'
     });
@@ -673,7 +673,7 @@
       markSpecPRV: '120 hours (5 days)',
       markSpecCaseV: 'Stainless steel 40 mm · 10.8 mm thick · convex sapphire crystal (AR on both sides) · glass secured against pressure drop',
       markSpecWRV: '10 bar (100 m) / sapphire crystal',
-      markSpecDialV: 'Black dial · 12 o’clock triangle + dots · 3·6·9·12 index bars · luminous minute track · central hacking seconds',
+      markSpecDialV: 'Black dial · 12 o’clock triangle (2 dots) · 3·6·9·12 index bars · printed minute track and Arabic numerals (non-luminous) · central hacking seconds',
       markSpecStrapV: 'Black calfskin strap (EasX-CHANGE® interchangeable) · steel pin buckle',
       markSpecFuncV: 'Hours, minutes, central hacking seconds · date at 3 o’clock · screw-down crown · 10 bar water resistance'
     });
@@ -686,7 +686,7 @@
       markAdjWaterL: '防水・ガラス', markAdjWaterV: '10 bar・サファイア',
       markAdjNote: 'リューズは上の0〜3段ボタンで段を選びます。1段手巻き（時計回り・10〜20回転・最大120時間、反時計回りは無効）・2段日付クイックセット（時計回り、21:00〜03:00は禁止）・3段ハッキング秒針＋時刻合わせ（時計回りで時・分針が進む）で回転ボタンを使って操作します。1回転あたり約6時間はアプリの教育用推定値（公式数値ではありません）です。',
       markWarnTitle: 'スクリューダウン リューズを0段まで必ず締めてください（10 bar・100m）',
-      markWarnBody: '10 bar（100m）防水はスクリューダウン リューズが0段に完全に締まっているときだけ保証されます。濡れた状態や水中でリューズを操作しないでください。ドーム型サファイアクリスタルと耐気圧低下ガラスは強い衝撃や急激な気圧変化を避け、レザーストラップは水・汗・化粧品に弱いため濡れたら風通しの良い場所で乾かしてください。強い磁気（スマホ・スピーカーなど）、温泉・サウナの熱い蒸気、化学薬品を避け、定期点検はIWC正規サービスセンターで受けてください。',
+      markWarnBody: '10 bar（100m）防水はスクリューダウン リューズが0段に完全に締まっているときだけ保証されます。濡れた状態や水中でリューズを操作しないでください。凸型サファイアクリスタルと耐気圧低下ガラスは強い衝撃や急激な気圧変化を避け、レザーストラップは水・汗・化粧品に弱いため濡れたら風通しの良い場所で乾かしてください。強い磁気（スマホ・スピーカーなど）、温泉・サウナの熱い蒸気、化学薬品を避け、定期点検はIWC正規サービスセンターで受けてください。',
       markChk1T: 'スクリューダウン リューズ0段ロック確認（10 bar・100m）', markChk1D: '入水・洗浄の前にリューズをケース側へ押しながら時計回りに最後まで締めたか確認',
       markChk2T: 'レザーストラップのケア（水・汗・化粧品）', markChk2D: 'ブラック カーフスキン — 濡れたら風通し良く自然乾燥、熱・直射日光は禁止。水泳・サウナでは外す',
       markChk3T: '防水点検（2年ごと・正規サービスセンター）', markChk3D: 'パッキンは経年劣化・腐食する — 水を使う時計は2年ごとに防水点検',
@@ -696,7 +696,7 @@
       markSpecPRV: '120時間（5日）',
       markSpecCaseV: 'ステンレススティール 40mm・厚さ10.8mm・凸型サファイアクリスタル（両面反射防止）・耐気圧低下ガラス',
       markSpecWRV: '10 bar（100m）/ サファイアクリスタル',
-      markSpecDialV: 'ブラック文字盤・12時三角＋ドット・3・6・9・12インデックスバー・夜光の分目盛り・センター ハッキング秒針',
+      markSpecDialV: 'ブラック文字盤・12時三角＋ドット2つ・3・6・9・12インデックスバー・印刷の分目盛りとアラビア数字（非夜光）・センター ハッキング秒針',
       markSpecStrapV: 'ブラック カーフスキン ストラップ（EasX-CHANGE® 交換式）・スチール ピンバックル',
       markSpecFuncV: '時・分・センター ハッキング秒針・日付（3時）・スクリューダウン リューズ・10 bar防水'
     });

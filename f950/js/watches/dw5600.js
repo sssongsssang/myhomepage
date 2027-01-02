@@ -44,7 +44,7 @@
         featX: {
           dwTime: ['시각 모드', '현재 시각(시:분:초)과 요일(SU~SA), 월-일, 12/24시간 표시를 한눈에 보여 줍니다'],
           dwLight: ['D 버튼 · 2초', 'D(오른쪽 아래 LIGHT)를 누르면 화면 조명(EL 백라이트)이 켜져 액정 전체가 청록색으로 빛나고 약 2초 뒤에 서서히 꺼집니다'],
-          dwFlash: ['B 길게(2초)', 'B를 2초 이상 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 켜지고 LCD에 ✦ 아이콘이 표시됩니다. 알람·타이머 때 화면이 청록색으로 점멸합니다. 꺼져 있으면 소리만 울리고, D 버튼 화면 조명은 언제든 작동합니다'],
+          dwFlash: ['B 길게(2초)', 'B를 2초 이상 누르면 알람 시 화면도 깜빡이기(플래시 알림 · 백라이트 기능)가 켜지고 LCD에 ✦ 아이콘이 표시됩니다. 알람·타이머·매시 정각 알림(시보)이 울릴 때 화면이 청록색으로 점멸합니다. 꺼져 있으면 소리만 울리고, D 버튼 화면 조명은 언제든 작동합니다'],
           dwSetTime: ['A → C 이동 · B 변경', 'A를 눌러 설정에 들어가 C로 초→시→분→연→월→일을 옮기고 B로 값을 바꿉니다. 초가 30~59초일 때 B를 누르면 분이 1 올라가고 초는 00이 되며, 자정을 넘으면 날짜도 다음 날로 넘어갑니다'],
           dw1224: ['D 버튼 (설정 중)', '시각 설정 중에 D를 누를 때마다 12시간(PM 표시)과 24시간(24H 표시) 형식이 바뀝니다'],
           dwMode: ['C 버튼', 'C(왼쪽 아래 MODE)를 누를 때마다 알람(ALM) → 타이머(TMR) → 스톱워치(STW) → 시각(TIME) 순서로 바뀝니다'],
@@ -65,7 +65,7 @@
           ],
           dwFlash: [
             '1단계: 시각 모드에서 B 버튼을 2초 이상 길게 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 켜지고 LCD 오른쪽에 ✦ 아이콘이 나타납니다.',
-            '2단계: 알람 시 화면도 깜빡이기(플래시 알림)가 켜진 상태에서 알람·타이머가 울리면 소리와 함께 액정이 청록색으로 점멸합니다(매시 정각 알림은 소리만 울립니다). 꺼져 있으면 점멸하지 않고 소리만 울리며, D 버튼 화면 조명은 언제나 작동합니다.',
+            '2단계: 알람 시 화면도 깜빡이기(플래시 알림 · 백라이트 기능)가 켜진 상태에서 알람·타이머·매시 정각 알림(시보)이 울리면 소리와 함께 액정이 청록색으로 점멸합니다. 꺼져 있으면 점멸하지 않고 소리만 울리며, D 버튼 화면 조명은 언제나 작동합니다.',
             '3단계: B 버튼을 다시 2초 이상 길게 누르면 알람 시 화면도 깜빡이기(플래시 알림)가 꺼지고 ✦ 아이콘이 사라집니다.'
           ],
           dwSetTime: [
@@ -165,7 +165,7 @@
         featX: {
           dwTime: ['Time mode', 'Shows the current time (H:MM:SS), day of week (SU–SA), month-day box and 12/24-hour indicator at a glance'],
           dwLight: ['D button · 2 s', 'Press D (LIGHT, lower right) and the whole LCD glows mint-cyan, fading out after about 2 seconds'],
-          dwFlash: ['B long (2 s)', 'Hold B for 2 s to turn on the flash alert — a ✦ icon appears on the LCD and the display flashes mint for alarms and the timer. When off, only the beeper sounds — the D button light works at any time'],
+          dwFlash: ['B long (2 s)', 'Hold B for 2 s to turn on the backlight feature (flash alert) — a ✦ icon appears on the LCD and the display flashes mint for the alarm, the countdown timer and the hourly time signal. When off, only the beeper sounds — the D button light works at any time'],
           dwSetTime: ['A → C moves · B changes', 'Press A to enter setting, C to move seconds→hour→minutes→year→month→day and B to change. Pressing B at 30–59 seconds resets seconds to 00 and adds one minute; crossing midnight rolls the date forward too'],
           dw1224: ['D button (in setting)', 'During time setting, each press of D toggles 12-hour (PM shown) and 24-hour (24H shown) formats'],
           dwMode: ['C button', 'Each press of C (MODE, lower left) cycles Alarm (ALM) → Timer (TMR) → Stopwatch (STW) → Time (TIME)'],
@@ -186,7 +186,7 @@
           ],
           dwFlash: [
             'Step 1: In time mode, hold B for 2 seconds to switch the flash alert on — a ✦ icon appears on the right of the LCD.',
-            'Step 2: With the flash alert on, the display flashes mint together with the beeper for alarms and the timer (the hourly signal only beeps). When it is off, only the sound plays; the D button EL light always works.',
+            'Step 2: With the backlight feature (flash alert) on, the display flashes mint together with the beeper for the alarm, the countdown timer and the hourly time signal. When it is off, only the sound plays; the D button EL light always works.',
             'Step 3: Hold B for 2 seconds again to switch the flash alert off — the ✦ icon disappears.'
           ],
           dwSetTime: [
@@ -286,7 +286,7 @@
         featX: {
           dwTime: ['時刻モード', '現在時刻（時:分:秒）と曜日（SU〜SA）、月-日、12/24時間表示をひと目で表示します'],
           dwLight: ['D ボタン・2秒', 'D（右下 LIGHT）を押すと液晶全体が青緑色に光り、約2秒後にゆっくり消えます'],
-          dwFlash: ['B 長押し（2秒）', 'B を2秒以上押すとフラッシュアラートがオンになり、LCD に ✦ アイコンが出ます。アラーム・タイマー時に画面が青緑で点滅します。オフなら音のみで、D ボタンのライトはいつでも点灯します'],
+          dwFlash: ['B 長押し（2秒）', 'B を2秒以上押すとバックライト機能（フラッシュアラート）がオンになり、LCD に ✦ アイコンが出ます。アラーム・タイマー・時報が鳴るときに画面が青緑で点滅します。オフなら音のみで、D ボタンのライトはいつでも点灯します'],
           dwSetTime: ['A → C 移動・B 変更', 'A で設定に入り、C で秒→時→分→年→月→日、B で値を変えます。秒が30〜59のとき B を押すと分が1つ上がり秒は00になります。日付が変わるときは日付も繰り上がります'],
           dw1224: ['D ボタン（設定中）', '時刻設定中に D を押すたびに12時間（PM表示）と24時間（24H表示）が切り替わります'],
           dwMode: ['C ボタン', 'C（左下 MODE）を押すたびにアラーム（ALM）→タイマー（TMR）→ストップウォッチ（STW）→時刻（TIME）の順に切り替わります'],
@@ -307,7 +307,7 @@
           ],
           dwFlash: [
             '1段階：時刻モードで B ボタンを2秒以上長押しするとフラッシュアラートがオンになり、LCD 右側に ✦ アイコンが現れます。',
-            '2段階：フラッシュアラートがオンのとき、アラーム・タイマーが鳴ると音とともに液晶が青緑色に点滅します（時報は音のみ）。オフなら点滅せず音のみで、D ボタンのライトはいつでも点灯します。',
+            '2段階：バックライト機能（フラッシュアラート）がオンのとき、アラーム・タイマー・時報が鳴ると音とともに液晶が青緑色で点滅します。オフなら点滅せず音のみで、D ボタンのライトはいつでも点灯します。',
             '3段階：B ボタンをもう一度2秒以上長押しするとフラッシュアラートがオフになり、✦ アイコンが消えます。'
           ],
           dwSetTime: [

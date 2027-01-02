@@ -785,6 +785,192 @@ function gate30() {
   }
 }
 
+/* ───────────────────────── Gate 31: 매뉴얼 수치 회귀 방지 (v105 · F-01~F-09) ─────────────────────────
+ * 15종 정밀 감사(report.md · audit-15.json)에서 확정된 매뉴얼 불일치 5건 + 카탈로그/다국어 주의 4건을
+ * 문구·데이터 수준에서 회귀 방지한다. 실제 앱 코드(core.js I18N · 각 시계 모듈 I18N · catalog.js · index.html 폴백)를
+ * 그대로 읽어 검증하므로 테스트 쪽 사본 수식을 검사하지 않는다.
+ */
+function gate31() {
+  const G = 'Gate31';
+  const coreSrc = fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
+
+  /* core.js I18N (ko/en/ja) 추출 */
+  let CI = null;
+  try {
+    const iIdx = coreSrc.indexOf('const I18N = {');
+    const bal = sliceBalanced(coreSrc, coreSrc.indexOf('{', iIdx));
+    CI = vm.runInContext('(' + bal.text + ')', vm.createContext({ console }));
+  } catch (e) { CI = null; }
+  check(G, 'core_i18n.extract', !!(CI && CI.ko && CI.en && CI.ja), CI ? 'core.js I18N ko/en/ja 추출' : 'core.js I18N 추출 실패');
+
+  /* index.html 정적 폴백(data-i18n, ko) 읽기 */
+  const staticText = (key) => {
+    const re = new RegExp('data-i18n="' + key + '"[^>]*>([^<]*)<');
+    const m = re.exec(htmlSrc);
+    return m ? m[1] : null;
+  };
+  /* 시계 모듈의 자체 I18N(own) + 전역 I18N(g) 읽기 */
+  const OWN_I18N_OBJ = { markxx: 'MARK_I18N', dw5600: 'DW_I18N', carrera: 'CAR_I18N', nautilus: 'NAUT_I18N' };
+  const modI18N = (wid) => {
+    const spec = WATCH_SPECS.find((s) => s.wid === wid);
+    const mod = spec ? loadModuleQuiet(spec) : null;
+    if (!mod) return null;
+    try {
+      return { own: vm.runInContext(OWN_I18N_OBJ[wid], mod.ctx), g: vm.runInContext('I18N', mod.ctx) };
+    } catch (e) { return null; }
+  };
+  const allOf = (mod, lang) => (!mod ? [] : [...collectStrings((mod.own && mod.own[lang]) || {}), ...collectStrings((mod.g && mod.g[lang]) || {})]);
+  const clip = (s, n = 64) => String(s == null ? '' : s).replace(/\s+/g, ' ').slice(0, n);
+
+  /* ── F-01 브라이틀링 내비타이머 B01 43 · 스틸 브레이슬릿 행 수 5열 → 7열 ── */
+  if (CI) {
+    const nk = (CI.ko && CI.ko.navSpecStrapV) || '', ne = (CI.en && CI.en.navSpecStrapV) || '', nj = (CI.ja && CI.ja.navSpecStrapV) || '';
+    check(G, 'F01.ko', /7열/.test(nk) && !/5열/.test(nk), `ko: ${clip(nk, 70)}`);
+    check(G, 'F01.en', /(?:seven-row|7-row)/i.test(ne) && !/5-row/i.test(ne), `en: ${clip(ne, 70)}`);
+    check(G, 'F01.ja', /7連/.test(nj) && !/5連/.test(nj), `ja: ${clip(nj, 70)}`);
+    const st = staticText('navSpecStrapV') || '';
+    check(G, 'F01.index_fallback', /7열/.test(st) && !/5열/.test(st) && st === nk, `index 폴백 7열·core ko 일치: ${clip(st, 60)}`);
+  } else {
+    for (const id of ['F01.ko', 'F01.en', 'F01.ja', 'F01.index_fallback']) record(G, id, 'FAIL', 'core.js I18N 추출 실패');
+  }
+
+  /* ── F-02 IWC 마크 XX · 다이얼 야광 범위(분눈금·아라비아 숫자는 인쇄/비야광) ── */
+  const mk = modI18N('markxx');
+  if (mk) {
+    const mko = allOf(mk, 'ko'), mke = allOf(mk, 'en'), mkja = allOf(mk, 'ja');
+    const gk = (mk.g && mk.g.ko) || {}, ge = (mk.g && mk.g.en) || {}, gj = (mk.g && mk.g.ja) || {};
+    const ok = (mk.own && mk.own.ko) || {}, oe = (mk.own && mk.own.en) || {}, oj = (mk.own && mk.own.ja) || {};
+    const kFeat = (ok.featX && ok.featX.markLume && ok.featX.markLume[1]) || '';
+    const kCap = (ok.caps && ok.caps.markLume && ok.caps.markLume[0]) || '';
+    const eFeat = (oe.featX && oe.featX.markLume && oe.featX.markLume[1]) || '';
+    const eCap = (oe.caps && oe.caps.markLume && oe.caps.markLume[0]) || '';
+    const jFeat = (oj.featX && oj.featX.markLume && oj.featX.markLume[1]) || '';
+    const jCap = (oj.caps && oj.caps.markLume && oj.caps.markLume[0]) || '';
+    const kDial = gk.markSpecDialV || '', eDial = ge.markSpecDialV || '', jDial = gj.markSpecDialV || '';
+
+    const badKo = mko.filter((s) => /분눈금\s*야광/.test(s) || /분눈금,\s*시·분침/.test(s));
+    check(G, 'F02.ko', badKo.length === 0 && /12시 삼각형/.test(kDial) && /3·6·9·12/.test(kDial) && /(비야광|인쇄)/.test(kDial) && /시·분침/.test(kFeat) && /(비야광|인쇄)/.test(kCap),
+      badKo.length ? `금지 문구 ${badKo.length}건: ${clip(badKo[0])}` : `ko 야광 범위 정정 · ${clip(kDial, 66)}`);
+
+    const badEn = mke.filter((s) => /luminous\s+minute\s+track/i.test(s));
+    check(G, 'F02.en', badEn.length === 0 && /index bars/i.test(eDial) && /non-luminous/i.test(eDial) && /index bars/i.test(eFeat) && /non-luminous/i.test(eCap),
+      badEn.length ? `금지 문구 ${badEn.length}건: ${clip(badEn[0])}` : `en 야광 범위 정정 · ${clip(eDial, 66)}`);
+
+    const badJa = mkja.filter((s) => /夜光の分目盛/.test(s) || /分目盛り、/.test(s));
+    check(G, 'F02.ja', badJa.length === 0 && /インデックスバー/.test(jDial) && /非夜光/.test(jDial) && /インデックスバー/.test(jFeat) && /非夜光/.test(jCap),
+      badJa.length ? `금지 문구 ${badJa.length}건: ${clip(badJa[0])}` : `ja 야광 범위 정정 · ${clip(jDial, 66)}`);
+  } else {
+    for (const id of ['F02.ko', 'F02.en', 'F02.ja']) record(G, id, 'FAIL', 'markxx.js 로드 실패');
+  }
+
+  /* ── F-03 카시오 G-SHOCK DW-5600E-1 · 백라이트 기능(플래시 알림)은 시보도 점멸 ── */
+  const dw = modI18N('dw5600');
+  if (dw) {
+    const get = (lang) => {
+      const o = (dw.own && dw.own[lang]) || {};
+      return [((o.featX && o.featX.dwFlash) || [])[1] || '', ((o.caps && o.caps.dwFlash) || [])[1] || ''];
+    };
+    const [kf, kc] = get('ko'), [ef, ec] = get('en'), [jf, jc] = get('ja');
+    const k = [kf, kc], e = [ef, ec], j = [jf, jc];
+    const kBad = k.filter((s) => /시보[^.]{0,20}소리만|정각[^.]{0,8}소리만|알림\(시보\)[^.]{0,10}소리만/.test(s));
+    check(G, 'F03.ko', kBad.length === 0 && k.every((s) => /알람·타이머/.test(s) && /시보/.test(s) && /점멸/.test(s) && /백라이트 기능/.test(s) && /플래시 알림/.test(s)),
+      kBad.length ? `금지 문구: ${clip(kBad[0])}` : `ko featX·caps 모두 알람·타이머·시보 점멸`);
+    const eBad = e.filter((s) => /hourly\s+(?:time\s+)?signal[^.]{0,30}only\s+(?:beeps|sounds|rings)/i.test(s) || /\(the hourly signal only beeps\)/i.test(s));
+    check(G, 'F03.en', eBad.length === 0 && e.every((s) => /hourly time signal/i.test(s) && /flashes mint/i.test(s) && /backlight feature \(flash alert\)/i.test(s)),
+      eBad.length ? `금지 문구: ${clip(eBad[0])}` : `en featX·caps 모두 alarm·timer·hourly time signal 점멸`);
+    const jBad = j.filter((s) => /時報[^。]{0,20}(音のみ|音だけ)/.test(s) || s.includes('（時報は音のみ）'));
+    check(G, 'F03.ja', jBad.length === 0 && j.every((s) => /時報/.test(s) && /点滅/.test(s) && /バックライト機能（フラッシュアラート）/.test(s)),
+      jBad.length ? `금지 문구: ${clip(jBad[0])}` : `ja featX·caps 모두 アラーム・タイマー・時報 点滅`);
+    check(G, 'F03.index_no_old', !/시보는 소리만|hourly signal only beeps|時報は音のみ/.test(htmlSrc), 'index.html 옛 시보 소리만 문구 0건');
+  } else {
+    for (const id of ['F03.ko', 'F03.en', 'F03.ja', 'F03.index_no_old']) record(G, id, 'FAIL', 'dw5600.js 로드 실패');
+  }
+
+  /* ── F-04 시티즌 아테사 F950 · 무게 109g · 케이스 44.0×15.1mm ── */
+  if (CI) {
+    for (const lang of ['ko', 'en', 'ja']) {
+      const v = (CI[lang] && CI[lang].specWRV) || '';
+      check(G, `F04.weight.${lang}`, /109\s*g/.test(v) && !/100\s*g/.test(v), `${lang} specWRV: ${clip(v, 44)}`);
+    }
+    const caseOk = ['ko', 'en', 'ja'].every((lang) => {
+      const cv = (CI[lang] && CI[lang].specCaseV) || '';
+      return /44\.0/.test(cv) && /15\.1/.test(cv) && !!(CI[lang] && CI[lang].specCaseL);
+    });
+    check(G, 'F04.case_size', caseOk, `ko: ${clip(CI.ko.specCaseV, 34)} · en: ${clip(CI.en.specCaseV, 34)} · ja: ${clip(CI.ja.specCaseV, 34)}`);
+    const swr = staticText('specWRV') || '', scv = staticText('specCaseV') || '';
+    check(G, 'F04.index_fallback', /109g/.test(swr) && !/100g/.test(swr) && swr === CI.ko.specWRV && /44\.0/.test(scv) && /15\.1/.test(scv) && scv === CI.ko.specCaseV,
+      `index 폴백 무게·케이스 행 core ko 일치`);
+  } else {
+    for (const id of ['F04.weight.ko', 'F04.weight.en', 'F04.weight.ja', 'F04.case_size', 'F04.index_fallback']) record(G, id, 'FAIL', 'core.js I18N 추출 실패');
+  }
+
+  /* ── F-05 태그호이어 까레라 · 국제보증 2년 + My TAG Heuer 등록 시 3년 연장(총 5년) ── */
+  if (CI) {
+    const ck = (CI.ko && CI.ko.carSpecFuncV) || '', ce = (CI.en && CI.en.carSpecFuncV) || '', cj = (CI.ja && CI.ja.carSpecFuncV) || '';
+    check(G, 'F05.ko', ck.includes('국제보증 2년') && ck.includes('My TAG Heuer') && ck.includes('3년') && ck.includes('총 5년') && !/보증 5년\s*$/.test(ck), `ko: ${clip(ck.slice(-60), 60)}`);
+    check(G, 'F05.en', /international warranty/i.test(ce) && /2 years/i.test(ce) && ce.includes('My TAG Heuer') && /3-year/i.test(ce) && /5 years total/i.test(ce), `en: ${clip(ce.slice(-70), 70)}`);
+    check(G, 'F05.ja', cj.includes('国際保証2年') && cj.includes('My TAG Heuer') && cj.includes('3年') && cj.includes('計5年'), `ja: ${clip(cj.slice(-46), 46)}`);
+    const cst = staticText('carSpecFuncV') || '';
+    check(G, 'F05.index_fallback', cst === ck && cst.includes('국제보증 2년') && cst.includes('My TAG Heuer'), 'index 폴백 carSpecFuncV core ko 일치');
+    const car = modI18N('carrera');
+    if (car) {
+      const care = (l) => ((car.own && car.own[l] && car.own[l].caps && car.own[l].caps.carService) || [])[2] || '';
+      const ck2 = care('ko'), ce2 = care('en'), cj2 = care('ja');
+      const careOk = ck2.includes('국제보증') && ck2.includes('2년') && ck2.includes('My TAG Heuer') && ck2.includes('3년') && ck2.includes('총 5년')
+        && /international warranty/i.test(ce2) && /2 years/i.test(ce2) && /3 years/i.test(ce2) && /5 years total/i.test(ce2) && ce2.includes('My TAG Heuer')
+        && cj2.includes('国際保証') && cj2.includes('2年') && cj2.includes('My TAG Heuer') && cj2.includes('3年') && cj2.includes('計5年');
+      check(G, 'F05.care_copy', careOk, `carrera CARE 3언어 보증 조건 문구 일치`);
+    } else record(G, 'F05.care_copy', 'FAIL', 'carrera.js 로드 실패');
+  } else {
+    for (const id of ['F05.ko', 'F05.en', 'F05.ja', 'F05.index_fallback', 'F05.care_copy']) record(G, id, 'FAIL', 'core.js I18N 추출 실패');
+  }
+
+  /* ── F-06/F-07 catalog.js · 노틸러스 324 S C (2006~2019) · F950 case 44mm ── */
+  let CAT = null;
+  try {
+    const ci = catSrc.indexOf('const CATALOG = ');
+    const cb = sliceBalanced(catSrc, catSrc.indexOf('[', ci));
+    CAT = JSON.parse(cb.text);
+  } catch (e) { CAT = null; }
+  check(G, 'catalog.parse', Array.isArray(CAT) && CAT.length === 152, CAT ? `catalog ${CAT.length} 모델 파싱` : 'catalog 파싱 실패');
+  if (Array.isArray(CAT)) {
+    const pp = CAT.find((m) => m.id === 'pp-5711');
+    const cal = (pp && pp.cal) || '';
+    check(G, 'F06.catalog_year', /324 S C \(2006~2019\)/.test(cal) && !/2010~2018/.test(cal) && /26-330 S C/.test(cal), `pp-5711 cal: ${clip(cal, 64)}`);
+    const f9 = CAT.find((m) => m.id === 'f950');
+    check(G, 'F07.catalog_case', !!f9 && f9.case === '44mm', `f950 case: ${clip(f9 && f9.case, 20)}`);
+    check(G, 'F06.no_old_year_any', !CAT.some((m) => /324 S C \(2010~2018\)/.test(m.cal || '')), 'catalog 전체 324 S C (2010~2018) 0건');
+  } else {
+    for (const id of ['F06.catalog_year', 'F07.catalog_case', 'F06.no_old_year_any']) record(G, id, 'FAIL', 'catalog 파싱 실패');
+  }
+
+  /* ── F-08 파텍필립 노틸러스 · ja 스펙 후기형 26-330 S C만 해킹 명시 ── */
+  const nt = modI18N('nautilus');
+  if (nt) {
+    const nk = (nt.g && nt.g.ko && nt.g.ko.nautSpecFuncV) || '';
+    const nen = (nt.g && nt.g.en && nt.g.en.nautSpecFuncV) || '';
+    const nja = (nt.g && nt.g.ja && nt.g.ja.nautSpecFuncV) || '';
+    check(G, 'F08.nautilus_ja_hacking', /秒針停止（後期型 26-330 S C のみ）/.test(nja) && !/秒針停止（ハッキング）/.test(nja), `ja: ${clip(nja, 68)}`);
+    check(G, 'F08.hacking_condition_all_langs', /후기형\s*26-330 S C만/.test(nk) && /later 26-330 S C only/i.test(nen) && /後期型 26-330 S C のみ/.test(nja), 'ko·en·ja 모두 후기형 26-330 S C만 조건 명시');
+  } else {
+    for (const id of ['F08.nautilus_ja_hacking', 'F08.hacking_condition_all_langs']) record(G, id, 'FAIL', 'nautilus.js 로드 실패');
+  }
+
+  /* ── F-09 IWC 마크 XX · ja 글라스 표기 ドーム型 → 凸型 통일 ── */
+  if (mk) {
+    const mja = (mk.g && mk.g.ja) || {};
+    const wb = mja.markWarnBody || '';
+    const caseV = mja.markSpecCaseV || '';
+    const anyDome = allOf(mk, 'ja').filter((s) => /ドーム型/.test(s));
+    check(G, 'F09.markxx_ja_glass', /凸型/.test(wb) && /凸型サファイアクリスタル/.test(wb) && /凸型サファイアクリスタル/.test(caseV) && anyDome.length === 0,
+      anyDome.length ? `ドーム型 잔존 ${anyDome.length}건` : `ja markWarnBody·markSpecCaseV 모두 凸型サファイアクリスタル`);
+  } else {
+    record(G, 'F09.markxx_ja_glass', 'FAIL', 'markxx.js 로드 실패');
+  }
+}
+
 /* ───────────────────────── 실행 ───────────────────────── */
 function jsonArg() {
   const i = process.argv.indexOf('--json');
@@ -821,6 +1007,10 @@ function main() {
   try { gate30(); }
   catch (e) { record('Gate30', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 31 */
+  try { gate31(); }
+  catch (e) { record('Gate31', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -829,7 +1019,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v103',
+      app_version: 'v105',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,
