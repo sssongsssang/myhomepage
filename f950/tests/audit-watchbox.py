@@ -7,7 +7,7 @@
     python3 scripts/audit-watchbox.py [myhomepage/f950/index.html]   # 저장소 밖 사본
     python3 scripts/audit-watchbox.py <다른 index.html 경로>  # 릴리즈 전 비교용
   (정적 게이트 1~18·22~24: 파이썬 표준 라이브러리만 사용 · 게이트 19~24 실제 런타임: Playwright Chromium 필요. 실패가 하나라도 있으면 exit 1)
-  최신: Watch Box v103 (15종 실동작 · 도감 · 게이트 26 — v103 초침 속도 치명 버그 전수 수정: ① BB58 초침 1초 60°(10배속) → 6°/초(`Math.floor(ssRaw*8)*0.75`) ② Seamaster 300M 초침 1초 360°(60배속) → 6°/초(`Math.floor(ssRaw*7)*(6/7)`) ③ BB58·SMP300 지시선 그룹 전용 클래스가 hero 숨김 규칙에서 빠져 빈 실버 지시선 2줄이 보이던 버그 CSS 수정 · Gate 26 신설: 13종 초침 6°/s ±1 실측 + 분침·시침 방향 + 해킹 + 날짜 퀵셋·금지 모달 + 베젤 + 크로노 + 야광 + F950/DW-5600 15종 핵심 동작 런타임 전수 · 캐시 v103) / v102 기록: Watch Box v102 (15종 실동작 · 도감 · 게이트 25 — v102 GPT v100 통합 QA 확정 결함 3건 수정: ① 씨마스터 다이버 300M 헬륨 배출 밸브를 오메가 공식 매뉴얼(210.30.42.20.01.001) 기준 '수동식(원뿔형·스크루인)'으로 정정(한·영·일 GUIDE/ADJUST/CARE/스펙 전수) ② ADJUST_RULES.smp300.dateDanger [20, 2] 정식 등록(오메가 Cal. 8800 안내서 20:00~02:00) + 런타임 경고 검증 ③ 내비타이머 ko 경고문 '태그호이어'→'브라이틀링' 오기 및 ja 'カレラ' 복붙 오기 수정 + 15종 브랜드명 전수 감사 · 캐시 v102)
+  최신: v104 — Gate 26 서브초(125ms·250ms·500ms) 샘플·정규화 이전 누적 회전·방향·최대 스텝·59→00 경계·독립 오라클 교차검증 강화 + 실패 케이스 증거(failure.png·dom.html·trace.zip·events.json·angles.json) WB_ARTIFACT_DIR 저장 + summary.json(커밋·버전·브라우저·Gate별 PASS/FAIL/SKIP/BLOCKED/UNVERIFIED·실행 건수) · v103: Watch Box v103 (15종 실동작 · 도감 · 게이트 26 — v103 초침 속도 치명 버그 전수 수정: ① BB58 초침 1초 60°(10배속) → 6°/초(`Math.floor(ssRaw*8)*0.75`) ② Seamaster 300M 초침 1초 360°(60배속) → 6°/초(`Math.floor(ssRaw*7)*(6/7)`) ③ BB58·SMP300 지시선 그룹 전용 클래스가 hero 숨김 규칙에서 빠져 빈 실버 지시선 2줄이 보이던 버그 CSS 수정 · Gate 26 신설: 13종 초침 6°/s ±1 실측 + 분침·시침 방향 + 해킹 + 날짜 퀵셋·금지 모달 + 베젤 + 크로노 + 야광 + F950/DW-5600 15종 핵심 동작 런타임 전수 · 캐시 v103) / v102 기록: Watch Box v102 (15종 실동작 · 도감 · 게이트 25 — v102 GPT v100 통합 QA 확정 결함 3건 수정: ① 씨마스터 다이버 300M 헬륨 배출 밸브를 오메가 공식 매뉴얼(210.30.42.20.01.001) 기준 '수동식(원뿔형·스크루인)'으로 정정(한·영·일 GUIDE/ADJUST/CARE/스펙 전수) ② ADJUST_RULES.smp300.dateDanger [20, 2] 정식 등록(오메가 Cal. 8800 안내서 20:00~02:00) + 런타임 경고 검증 ③ 내비타이머 ko 경고문 '태그호이어'→'브라이틀링' 오기 및 ja 'カレラ' 복붙 오기 수정 + 15종 브랜드명 전수 감사 · 캐시 v102)
 
 점검 항목 (Watch Box v59 재발 방지 + v60~v63 문구·자동 복원 검사 8종):
   1. 6종 ko 사전에 'Demo' 영문 잔존 0건
@@ -81,14 +81,95 @@
 의존성: 정적 검사는 파이썬 표준 라이브러리만, 게이트 19는 Playwright(Chromium)를 사용한다. 새 시계 배포 전에 무조건 실행한다.
 """
 import json
+import os
 import re
+import subprocess
 import sys
+import traceback
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # 저장소 안 사본(myhomepage/f950/tests/audit-watchbox.py)은 ../index.html, 저장소 밖 사본(scripts/)은 ../myhomepage/f950/index.html
 _CANDIDATES = [Path(__file__).resolve().parent.parent / 'index.html', ROOT / 'myhomepage' / 'f950' / 'index.html']
 DEFAULT_HTML = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[-1])
+
+# ── v104: 실패 증거·기계 판독 요약 (GPT v103 제3자 감사 제안서 §3·§4) ──
+APP_VERSION = 'v103'
+# WB_ARTIFACT_DIR 환경변수(기본 artifacts/runtime) 아래에 케이스별 실패 증거와 angles.json·summary.json 을 저장한다.
+ARTIFACT_DIR = Path(os.environ.get('WB_ARTIFACT_DIR', 'artifacts/runtime'))
+AUDIT_STATE = {'browser': None, 'gate26': None}
+_CURRENT_AUDIT = None
+
+
+def _dt_now():
+    return datetime.now().astimezone().isoformat(timespec='seconds')
+
+
+def _git_sha():
+    try:
+        r = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def _write_summary(audit=None, exit_code=None, error=None):
+    audit = audit if audit is not None else _CURRENT_AUDIT
+    try:
+        ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+    gates = []
+    counts = {'PASS': 0, 'FAIL': 0, 'SKIP': 0, 'BLOCKED': 0, 'UNVERIFIED': 0}
+    if audit is not None:
+        for i, r in enumerate(audit.results, 1):
+            if isinstance(r, dict):
+                st, title, detail = r.get('status', 'FAIL'), r.get('title', ''), r.get('detail', '')
+            else:
+                st, title, detail = ('PASS' if r[0] else 'FAIL'), r[1], r[2]
+            gates.append({'gate': i, 'title': title, 'status': st, 'detail': detail if st != 'PASS' else ''})
+            counts[st] = counts.get(st, 0) + 1
+    sha = _git_sha()
+    g26 = AUDIT_STATE.get('gate26') or {}
+    summary = {
+        'generated_at': _dt_now(),
+        'commit_sha': sha,
+        'commit_short': sha[:7] if sha else None,
+        'app_version': APP_VERSION,
+        'ci': bool(os.environ.get('WB_CI')),
+        'timezone': os.environ.get('TZ'),
+        'browser': AUDIT_STATE.get('browser'),
+        'artifact_dir': str(ARTIFACT_DIR),
+        'exit_code': exit_code,
+        'error': error,
+        'gates': gates,
+        'counts': counts,
+        'executed_gates': counts.get('PASS', 0) + counts.get('FAIL', 0),
+        'gate26_checks': {
+            'counts': g26.get('counts', {}),
+            'executed': g26.get('executed', 0),
+            'skipped': g26.get('skipped', 0),
+            'blocked': g26.get('blocked', 0),
+            'unverified': g26.get('unverified', 0),
+            'models': g26.get('angles_models', []),
+        },
+        'gate26_ledger': g26.get('ledger', []),
+    }
+    try:
+        (ARTIFACT_DIR / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    except Exception:
+        pass
+    return summary
+
+
+def _run_gate_guard(num, fn, base_dir):
+    """개별 런타임 게이트가 예외로 전체 실행을 중단시키지 않도록 보호한다(집계 후 최종 exit code)."""
+    try:
+        return fn(base_dir)
+    except Exception as _e:
+        traceback.print_exc()
+        return ['Gate%d 런타임 예외: %s' % (num, _e)]
 
 
 def load_bundle(path):
@@ -280,22 +361,30 @@ class Audit:
         self.results = []
         self.path = path
 
-    def add(self, ok, title, detail=''):
-        self.results.append((bool(ok), title, detail))
+    def add(self, ok, title, detail='', status=None):
+        if status is None:
+            status = 'PASS' if ok else 'FAIL'
+        ok = (status == 'PASS')
+        self.results.append({'ok': ok, 'status': status, 'title': title, 'detail': detail})
 
     def report(self):
-        passed = sum(1 for ok, _, _ in self.results if ok)
+        counts = {'PASS': 0, 'FAIL': 0, 'SKIP': 0, 'BLOCKED': 0, 'UNVERIFIED': 0}
+        for r in self.results:
+            counts[r['status']] = counts.get(r['status'], 0) + 1
         total = len(self.results)
+        ok_all = counts.get('FAIL', 0) == 0 and counts.get('BLOCKED', 0) == 0 and counts.get('UNVERIFIED', 0) == 0
         print('=' * 66)
         print(' Watch Box 배포 전 자동 점검 — %s' % self.path)
         print('=' * 66)
-        for ok, title, detail in self.results:
-            print(('[PASS] ' if ok else '[FAIL] ') + title)
-            if detail and not ok:
-                print('       → ' + detail)
+        for r in self.results:
+            print(('[%s] ' % r['status']) + r['title'])
+            if r['detail'] and r['status'] != 'PASS':
+                print('       → ' + r['detail'])
         print('-' * 66)
-        print('RESULT: %d/%d PASS — %s' % (passed, total, 'PASS' if passed == total else 'FAIL'))
-        return passed == total
+        print('RESULT: %d/%d PASS — FAIL=%d SKIP=%d BLOCKED=%d UNVERIFIED=%d — %s' % (
+            counts.get('PASS', 0), total, counts.get('FAIL', 0), counts.get('SKIP', 0),
+            counts.get('BLOCKED', 0), counts.get('UNVERIFIED', 0), 'PASS' if ok_all else 'FAIL'))
+        return ok_all
 
 
 GATE19_RUNTIME_INIT = r"""(() => {
@@ -2715,6 +2804,44 @@ def run_gate25_runtime(base_dir):
 G26_T0 = '2027-01-02T10:08:10.062+09:00'
 G26_DANGER = '2027-01-02T22:00:00.000+09:00'
 G26_BASE10 = '2027-01-02T10:08:10.000+09:00'
+G26_B59 = '2027-01-02T10:08:59.000+09:00'
+# v104: 서브초 샘플(125/250/500ms) · 누적 회전 · 최대 스텝 · 59→00 경계 오라클 프로파일 (실제 앱 코드를 실행해 렌더 각도를 읽는다)
+G26_SUBSEC = {
+    'seiko':     dict(sec='spbSecHand',  mode='stepped',    hz=6),
+    'sub':       dict(sec='subSecHand',  mode='stepped',    hz=8),
+    'moon':      dict(sec='moonSecHand', mode='continuous', hz=6),
+    'royal':     dict(sec='roSecHand',   mode='stepped',    hz=8),
+    'carrera':   dict(sec='carSec6Hand', mode='continuous', hz=8),
+    'pepsi':     dict(sec='pepsiSecHand', mode='stepped',   hz=8),
+    'snowflake': dict(sec='snowSecHand', mode='continuous', hz=None, exempt_maxstep=True),
+    'nautilus':  dict(sec='nautSecHand', mode='stepped',    hz=8),
+    'markxx':    dict(sec='markSecHand', mode='stepped',    hz=8),
+    'navitimer': dict(sec='navSec6Hand', mode='continuous', hz=8),
+    'bb58':      dict(sec='bbSecHand',   mode='stepped',    hz=8),
+    'smp300':    dict(sec='smpSecHand',  mode='stepped',    hz=7),
+}
+G26_SKIP_SEC = {
+    'tankmust': '초침 없음(탱크 머스트 라지 WSTA0041 2침) — 아날로그 초침 검사 제외(SKIP)',
+    'dw5600': '디지털 LCD(DW-5600E-1) — 아날로그 초침 검사 제외(SKIP)',
+}
+G26_SEC_CHECKS = ('sec.subsec_samples', 'sec.cum60', 'sec.direction', 'sec.maxstep', 'sec.steps_persec', 'sec.boundary59_00', 'sec.oracle_cross')
+G26_BROWSER = {}
+_G26_LEDGER = []
+
+
+def _g26_log(model, check, status, detail=''):
+    _G26_LEDGER.append({'model': model, 'check': check, 'status': status, 'detail': detail})
+
+
+def _g26_chk(model, check, ok, detail=''):
+    _g26_log(model, check, 'PASS' if ok else 'FAIL', detail)
+    return bool(ok)
+
+
+def _g26_skip(model, check, detail):
+    _g26_log(model, check, 'SKIP', detail)
+
+
 # v103 Gate 26 — 15종 핵심 동작 런타임 실측 정의
 #  · sec: 초침(또는 스몰세컨드) 요소 id (없으면 None)
 #  · hack: 해킹(초침 정지) 용두 단수 · datePos/dateDir: 날짜 퀵셋 단수와 +1일 방향 · bezelId/bezelExp: 베젤 그룹과 클릭당 각도
@@ -2736,8 +2863,15 @@ G26_SPEC = [
 
 
 def run_gate26_runtime(base_dir):
-    """Gate 26 (v103): 15종 핵심 동작 런타임 전수 검사 — 초침 6°/s(±1) · 분침/시침 방향 · 해킹 정지 · 날짜 퀵셋·금지 모달 · 베젤 · 크로노 · 야광 · F950 직접 조작 · DW-5600 LCD/스톱워치/EL."""
+    """Gate 26 (v103 → v104): 15종 핵심 동작 런타임 전수 + 서브초(125/250/500ms) 누적 각도 감사.
+    · 개별 모델 실패 시에도 전체 실행을 중단하지 않고 계속 집계한다(집계 후 최종 exit code).
+    · 실패 케이스는 WB_ARTIFACT_DIR/gate26-<모델>-ko-390/ 에 failure.png · dom.html · trace.zip · events.json · angles.json 저장.
+    · SKIP(tankmust 초침 없음 · dw5600 디지털 · snowflake Spring Drive 스텝 상한 예외)은 PASS 에 합산하지 않는다.
+    """
+    global _G26_LEDGER
     problems = []
+    _G26_LEDGER = []
+    angles_all = []
     try:
         import os as _os, threading as _threading, functools as _functools
         for _lib in ('/workspace/.local/chromium-root/usr/lib/x86_64-linux-gnu', '/workspace/.local/chromelibs/usr/lib/x86_64-linux-gnu'):
@@ -2748,10 +2882,13 @@ def run_gate26_runtime(base_dir):
         from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
         from playwright.sync_api import sync_playwright
     except Exception as _e:
-        return ['Gate26 런타임 검사 환경(Playwright) 없음: %s' % _e]
+        _g26_log('*', 'runtime_env', 'BLOCKED', 'Playwright 환경 없음: %s' % _e)
+        AUDIT_STATE['gate26'] = _g26_state()
+        return ['[BLOCKED] Gate26 런타임 검사 환경(Playwright) 없음: %s' % _e]
 
     class _Quiet(SimpleHTTPRequestHandler):
         extensions_map = dict(SimpleHTTPRequestHandler.extensions_map, **{'.webp': 'image/webp'})
+
         def log_message(self, *a):
             pass
 
@@ -2834,6 +2971,71 @@ def run_gate26_runtime(base_dir):
       return o;
     }"""
 
+    # v104: 서브초 샘플 + 0~360 정규화 이전 누적 회전 + 방향 + 최대 스텝 + 59→00 경계 + 독립 오라클 교차검증
+    JS_SUBSEC = r"""(a) => {""" + H + r"""
+      const [modn, secId, mode, hz, isF950, T0, B59] = a;
+      const M = modn ? eval(modn) : null;
+      const el = document.getElementById(secId);
+      const read = () => { const m = (el.getAttribute('transform') || '').match(/rotate\(\s*(-?[0-9.]+)/); return m ? parseFloat(m[1]) : null; };
+      const sdelta = (p, c) => { let d = wrap(c - p); if (d > 180) d -= 360; return d; };
+      const stepFn = () => { if (isF950) updateLiveClocks(); else M.onSecond(); };
+      const st = M && M.getState ? M.getState() : {};
+      const state = { crown_pos: isF950 ? (typeof mCrown !== 'undefined' ? mCrown : 0) : (st.crownPos || 0),
+                      chrono_run: isF950 ? !!(typeof mChronoRun !== 'undefined' && mChronoRun) : !!st.chronoRun };
+      __setFake(T0);
+      const t0 = Date.now();
+      const expRel = (t) => mode === 'stepped'
+        ? (Math.floor((t / 1000) * hz) - Math.floor((t0 / 1000) * hz)) * (6 / hz)
+        : ((t - t0) / 1000) * 6;
+      const dts = [0];
+      for (let x = 125; x <= 5000; x += 125) dts.push(x);
+      for (let x = 5500; x <= 47500; x += 500) dts.push(x);
+      for (let x = 47500 + 125; x <= 51500; x += 125) dts.push(x);
+      for (let x = 51500 + 500; x <= 60000; x += 500) dts.push(x);
+      const out = { t0_ms: t0, samples: [], firstNeg: null, firstBig: null, firstMis: null, steps1s: 0, finalCum: 0, state, boundary: null };
+      let prev = null, prevDt = 0, cum = 0;
+      for (const dt of dts) {
+        __advance(dt - prevDt);
+        const stepMs = dt - prevDt; prevDt = dt;
+        stepFn();
+        const cur = read();
+        if (cur === null) { out.readNull = dt; break; }
+        let d = null;
+        if (prev !== null) {
+          d = sdelta(prev, cur); cum += d;
+          if (d < -0.011 && out.firstNeg === null) out.firstNeg = { dt, d };
+          if (d > 0.02 && dt <= 1000) out.steps1s++;
+          const ticks = Math.max(1, Math.ceil((stepMs * hz) / 1000 - 1e-9));
+          const bound = mode === 'stepped' ? (6 / hz) * ticks : 6 * (stepMs / 1000);
+          if (d > bound + 0.03 && out.firstBig === null) out.firstBig = { dt, d, bound };
+        }
+        prev = cur;
+        const exp = expRel(Date.now());
+        if (Math.abs(cum - exp) > 0.06 && out.firstMis === null) out.firstMis = { dt, cum, exp };
+        out.samples.push({ dt_ms: dt, t: new Date().toISOString(), expected_deg: Math.round(exp * 1000) / 1000,
+                           actual_deg: cur, step_deg: d === null ? null : Math.round(d * 1000) / 1000, cumulative_deg: Math.round(cum * 1000) / 1000 });
+      }
+      out.finalCum = Math.round(cum * 1000) / 1000;
+      /* 59→00초 경계: 10:08:59.000 → 10:09:00.000 125ms 샘플 */
+      __setFake(B59);
+      let bprev = null, bcum = 0; const b = { cum: 0, neg: null, big: null, expected: 6 };
+      for (let dt = 0; dt <= 1000; dt += 125) {
+        if (dt > 0) __advance(125);
+        stepFn();
+        const cur = read();
+        if (bprev !== null) {
+          const d = sdelta(bprev, cur); bcum += d;
+          if (d < -0.011 && !b.neg) b.neg = { dt, d };
+          const bound = mode === 'stepped' ? 6 / hz : 6 * 0.125;
+          if (d > bound + 0.03 && !b.big) b.big = { dt, d, bound };
+        }
+        bprev = cur;
+      }
+      b.cum = Math.round(bcum * 1000) / 1000;
+      out.boundary = b;
+      return out;
+    }"""
+
     JS_PEPSI_DATE = r"""() => {""" + H + r"""
       const o = {}; const M = PEPSI;
       __setFake('2026-12-30T23:30:00+09:00'); M.resetLive(); M.onSecond(); o.d0 = txt('pepsiDate');
@@ -2898,12 +3100,123 @@ def run_gate26_runtime(base_dir):
     }"""
 
     page_errors = []
+    events = []
+
+    def _write_json(p, obj):
+        try:
+            p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding='utf-8')
+        except Exception:
+            pass
+
+    def _g26_state():
+        gc = {'PASS': 0, 'FAIL': 0, 'SKIP': 0, 'BLOCKED': 0, 'UNVERIFIED': 0}
+        for e in _G26_LEDGER:
+            gc[e['status']] = gc.get(e['status'], 0) + 1
+        return {
+            'counts': gc,
+            'executed': gc['PASS'] + gc['FAIL'],
+            'skipped': gc['SKIP'], 'blocked': gc['BLOCKED'], 'unverified': gc['UNVERIFIED'],
+            'ledger': list(_G26_LEDGER),
+            'angles_models': [m.get('model_id') for m in angles_all],
+        }
+
+    def _angles_entry(wid, prof, sub, label):
+        return {
+            'model_id': wid, 'watch': label, 'mode': 'TIME', 'second_hand': prof['sec'],
+            'profile': {'mode': prof['mode'], 'hz': prof.get('hz'), 'expected_rate_deg_per_s': 6.0, 'exempt_maxstep': bool(prof.get('exempt_maxstep'))},
+            'state': sub.get('state', {}),
+            'label': {'crown_pos': '용두 단수', 'chrono_run': '크로노 작동', 'cumulative_60s_deg': '60초 누적 회전(정규화 이전)'},
+            'cumulative_60s_deg': sub.get('finalCum'),
+            'boundary_59_00': sub.get('boundary'),
+            'samples': sub.get('samples', []),
+        }
+
+    def _check_subsec(wid, label, prof, sub, case_probs):
+        """JS_SUBSEC 결과를 원장(ledger)에 PASS/FAIL/SKIP 으로 분리 기록하고 angles 항목을 만든다."""
+        def cc(ok, cid, msg):
+            _g26_chk(wid, cid, ok, msg)
+            if not ok:
+                case_probs.append('v104 %s %s: %s' % (wid, cid, msg))
+        samples = sub.get('samples') or []
+        by_dt = {s['dt_ms']: s for s in samples}
+        bad = []
+        for tdt in (125, 250, 500):
+            s = by_dt.get(tdt)
+            if not s:
+                bad.append('%dms 샘플 없음' % tdt)
+            elif abs(s['cumulative_deg'] - s['expected_deg']) > 0.05:
+                bad.append('%dms 누적 %.3f° ≠ 오라클 %.3f°' % (tdt, s['cumulative_deg'], s['expected_deg']))
+        s125, s250, s500 = by_dt.get(125, {}), by_dt.get(250, {}), by_dt.get(500, {})
+        cc(not bad and sub.get('readNull') is None, 'sec.subsec_samples',
+           ('125/250/500ms 누적 %s/%s/%s° (오라클 %s/%s/%s°)' % (
+               s125.get('cumulative_deg'), s250.get('cumulative_deg'), s500.get('cumulative_deg'),
+               s125.get('expected_deg'), s250.get('expected_deg'), s500.get('expected_deg'))) if not bad else '; '.join(bad))
+        cum = sub.get('finalCum')
+        cc(cum is not None and abs(cum - 360) <= 0.2, 'sec.cum60', '60초 누적 회전 %.3f° (기대 +360° ±0.2 · 정규화 이전 합산)' % (cum if cum is not None else float('nan')))
+        neg = sub.get('firstNeg')
+        cc(neg is None, 'sec.direction', ('125ms 전 구간 단조 증가(방향 +)') if neg is None else '음의 스텝 %.3f° @%dms' % (neg['d'], neg['dt']))
+        if prof.get('exempt_maxstep'):
+            _g26_skip(wid, 'sec.maxstep', 'Spring Drive 연속 이동 — 기계식 스텝 상한 예외(평균·방향·60초 360°는 검사)')
+        else:
+            big = sub.get('firstBig')
+            bound = ('6/%d°' % prof['hz']) if prof['mode'] == 'stepped' else '연속 6°×샘플간격'
+            cc(big is None, 'sec.maxstep', ('최대 스텝 상한 이하(%s)' % bound) if big is None else '스텝 %.3f° @%dms > 상한 %.3f°' % (big['d'], big['dt'], big['bound']))
+        if prof['mode'] == 'stepped':
+            cc(sub.get('steps1s') == prof['hz'], 'sec.steps_persec', '1초 스텝 %s회 (기대 %dHz)' % (sub.get('steps1s'), prof['hz']))
+        else:
+            _g26_skip(wid, 'sec.steps_persec', '연속(글라이드) 이동 — 스텝 횟수 개념 없음')
+        b = sub.get('boundary') or {}
+        bok = abs(b.get('cum', 999) - 6.0) <= 0.15 and not b.get('neg') and not b.get('big')
+        cc(bok, 'sec.boundary59_00', '10:08:59.000→10:09:00.000 누적 %s° (기대 +6° ±0.15)' % b.get('cum')
+           + ((' · 역방향 %.3f°' % b['neg']['d']) if b.get('neg') else '') + ((' · 큰 스텝 %.3f°' % b['big']['d']) if b.get('big') else ''))
+        mis = sub.get('firstMis')
+        cc(mis is None, 'sec.oracle_cross', ('%d 샘플 전 구간 독립 오라클 일치(±0.06°)' % len(samples)) if mis is None else '@%dms 누적 %.3f° ≠ 오라클 %.3f°' % (mis['dt'], mis['cum'], mis['exp']))
+        return _angles_entry(wid, prof, sub, label)
+
+    def _capture_case(case_dir, page, ctx, ev_start, angles_entry, failed):
+        """실패 케이스 증거: trace.zip · failure.png · dom.html · events.json (+항상 angles.json)."""
+        case_dir.mkdir(parents=True, exist_ok=True)
+        if failed:
+            try:
+                ctx.tracing.stop(path=str(case_dir / 'trace.zip'))
+            except Exception:
+                try:
+                    ctx.tracing.stop()
+                except Exception:
+                    pass
+            try:
+                page.screenshot(path=str(case_dir / 'failure.png'), full_page=True, timeout=5000)
+            except Exception:
+                pass
+            try:
+                (case_dir / 'dom.html').write_text(page.content(), encoding='utf-8')
+            except Exception:
+                pass
+        else:
+            try:
+                ctx.tracing.stop()
+            except Exception:
+                pass
+        _write_json(case_dir / 'events.json', events[ev_start:])
+        if angles_entry is not None:
+            _write_json(case_dir / 'angles.json', angles_entry)
+
     try:
         with sync_playwright() as _p:
             browser = _p.chromium.launch()
+            try:
+                import importlib.metadata as _md
+                _pwv = _md.version('playwright')
+            except Exception:
+                _pwv = None
+            G26_BROWSER.update({'name': 'chromium', 'version': browser.version, 'playwright': _pwv, 'viewport': '390x844'})
+            AUDIT_STATE['browser'] = dict(G26_BROWSER)
             ctx = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='Asia/Seoul')
             page = ctx.new_page()
             page.on('pageerror', lambda e: page_errors.append(str(e)))
+            page.on('console', lambda msg: events.append({'type': 'console:' + msg.type, 'text': msg.text}))
+            page.on('pageerror', lambda e: events.append({'type': 'pageerror', 'text': str(e)}))
+            page.on('requestfailed', lambda req: events.append({'type': 'requestfailed', 'url': req.url, 'failure': (req.failure or '')}))
             page.add_init_script(GATE19_RUNTIME_INIT)
             page.goto(url, wait_until='load', timeout=30000)
             _ready = False
@@ -2916,148 +3229,260 @@ def run_gate26_runtime(base_dir):
                     break
                 page.wait_for_timeout(250)
             if not _ready:
-                return ['Gate26 엔진 로드 실패 (pageerror=%s)' % page_errors[:2]]
+                _g26_log('*', 'engine.load', 'BLOCKED', 'pageerror=%s' % (page_errors[:2],))
+                problems.append('[BLOCKED] Gate26 엔진 로드 실패 (pageerror=%s)' % page_errors[:2])
+                ctx.close()
+                browser.close()
+                return problems
             page.evaluate("switchTab('demo'); setSoundOn(false, true);")
             page.wait_for_timeout(150)
 
             for sp in G26_SPEC:
                 wid = sp['wid']
-                page.evaluate("switchTab('demo'); setActiveWatch(%s);" % json.dumps(wid))
-                page.wait_for_timeout(120)
-                args = [sp['mod'], {k: sp.get(k) for k in ('wid', 'sec', 'min', 'hr', 'hack', 'dateTxt', 'datePos', 'dateDir', 'bezelId', 'chronoId')}, G26_T0, G26_DANGER, G26_BASE10]
+                case_dir = ARTIFACT_DIR / ('gate26-%s-ko-390' % wid)
+                case_probs = []
+                angles_entry = None
+                ev_start = len(events)
+
+                def cc(ok, cid, msg, _wid=wid, _cp=case_probs):
+                    _g26_chk(_wid, cid, ok, msg)
+                    if not ok:
+                        _cp.append('v104 %s %s: %s' % (_wid, cid, msg))
+
                 try:
-                    r = page.evaluate(JS_WATCH, args)
+                    page.evaluate("switchTab('demo'); setActiveWatch(%s);" % json.dumps(wid))
+                    page.wait_for_timeout(120)
+                    ctx.tracing.start(screenshots=True, snapshots=True, sources=True)
                 except Exception as _e:
-                    problems.append('v103 %s 런타임 예외: %s' % (wid, str(_e)[:120])); continue
-                # 1) 초침 속도 — 1초 6°±1, 3초 18°±1 (원시 각도 차이; 모듈로 금지 — SMP 360° 배속이 0 으로 보이는 것 차단)
-                if sp.get('sec'):
-                    if not (5.0 <= r['d1'] <= 7.0):
-                        problems.append('v103 %s 초침 1초 변화 %.2f° (기대 6°±1)' % (wid, r['d1']))
-                    if not (17.0 <= r['d3'] <= 19.0):
-                        problems.append('v103 %s 초침 3초 변화 %.2f° (기대 18°±1)' % (wid, r['d3']))
-                if abs(r['dm'] - 6.0) > 0.2:
-                    problems.append('v103 %s 분침 60초 변화 %.2f° (기대 +6°)' % (wid, r['dm']))
-                if abs(r['dh'] - 0.5) > 0.08:
-                    problems.append('v103 %s 시침 60초 변화 %.2f° (기대 +0.5°)' % (wid, r['dh']))
-                # 2) 해킹
-                if not r['hackOn'] or r['hackPos'] != sp['hack']:
-                    problems.append('v103 %s 해킹 단수(%d) 진입 실패 hackBaseMs=%s pos=%s' % (wid, sp['hack'], r['hackOn'], r['hackPos']))
-                if abs(r['hDmin']) > 0.01 or (sp.get('sec') and abs(r['hDsec']) > 0.01):
-                    problems.append('v103 %s 해킹 중 바늘이 움직임 분침%.2f 초침%s' % (wid, r['hDmin'], r['hDsec']))
-                if not r['hackOff']:
-                    problems.append('v103 %s 0단 복귀 후 hackBaseMs 잔존' % wid)
-                if sp.get('sec') and not (5.0 <= r['hResume'] <= 7.0):
-                    problems.append('v103 %s 해킹 해제 후 초침 재진행 %.2f°/s (기대 6°±1)' % (wid, r['hResume']))
-                # 3) 날짜 퀵셋 + 금지 시간대 모달
-                if sp.get('dateTxt'):
-                    if r.get('rule') is None:
-                        problems.append('v103 %s dateDanger 규칙 없음' % wid)
-                    if r.get('d1txt') != '3' or r.get('add1') != 1 or r.get('modalSafe'):
-                        problems.append('v103 %s 안전시간 날짜 퀵셋 실패 %s→%s add=%s modal=%s' % (wid, r.get('d0'), r.get('d1txt'), r.get('add1'), r.get('modalSafe')))
-                    if not r.get('modal') or ('비' not in (r.get('title') or '') and '금지' not in (r.get('title') or '')):
-                        problems.append('v103 %s 22:00 날짜 금지 경고 모달 미표시 (title=%s)' % (wid, r.get('title')))
-                    if r.get('addD') != 0 or r.get('dd1') != '2':
-                        problems.append('v103 %s 금지시간 모달 중 날짜 변경됨 add=%s date=%s' % (wid, r.get('addD'), r.get('dd1')))
-                    if r.get('modalAfter') or r.get('addAfter') != 0:
-                        problems.append('v103 %s 금지 모달 중단 후 상태 이상 modal=%s add=%s' % (wid, r.get('modalAfter'), r.get('addAfter')))
-                # 4) 베젤
-                if sp.get('bezelId'):
-                    for kk, lab in (('bStep', '1클릭'), ('bStep2', '2클릭')):
-                        if abs(r[kk] - sp['bezelExp']) > 0.05:
-                            problems.append('v103 %s 베젤 %s 회전 %.2f° (기대 %+.1f°)' % (wid, lab, r[kk], sp['bezelExp']))
-                # 5) 크로노
-                if sp.get('chronoId'):
-                    if not r.get('run1') or r.get('runStop'):
-                        problems.append('v103 %s 크로노 Start/Stop 상태 이상 run1=%s runStop=%s' % (wid, r.get('run1'), r.get('runStop')))
-                    if abs(r.get('c1', -1) - 18.0) > 0.3:
-                        problems.append('v103 %s 크로노 3초 후 각도 %.2f° (기대 18°)' % (wid, r.get('c1')))
-                    if abs(r.get('cStop') - r.get('c1', 0)) > 0.01 or abs(r.get('cStop2') - r.get('c1', 0)) > 0.01:
-                        problems.append('v103 %s 크로노 정지 후 각도가 변함 %.2f→%.2f→%.2f' % (wid, r.get('c1'), r.get('cStop'), r.get('cStop2')))
-                    if abs(r.get('c0', 0)) > 0.01 or abs(r.get('cReset', 1)) > 0.01:
-                        problems.append('v103 %s 크로노 리셋 후 0 아님 c0=%.2f cReset=%.2f' % (wid, r.get('c0', 0), r.get('cReset')))
-                # 6) 야광
-                if sp.get('nolume'):
-                    if r.get('l1') or r.get('lHero') or '야광 없음' not in (r.get('lToast') or ''):
-                        problems.append('v103 %s 야광 없음 안내 실패 l1=%s hero=%s toast=%s' % (wid, r.get('l1'), r.get('lHero'), (r.get('lToast') or '')[:30]))
-                else:
-                    if not r.get('l1') or not r.get('lHero') or not r.get('lSt') or r.get('l2'):
-                        problems.append('v103 %s 야광 토글 실패 l1=%s hero=%s st=%s l2=%s' % (wid, r.get('l1'), r.get('lHero'), r.get('lSt'), r.get('l2')))
+                    _g26_log(wid, 'case.start', 'FAIL', str(_e)[:160])
+                    case_probs.append('v104 %s 케이스 시작 예외: %s' % (wid, str(_e)[:160]))
+                    _write_json(case_dir / 'events.json', events[ev_start:])
+                    problems.extend(case_probs)
+                    continue
+
+                try:
+                    args = [sp['mod'], {k: sp.get(k) for k in ('wid', 'sec', 'min', 'hr', 'hack', 'dateTxt', 'datePos', 'dateDir', 'bezelId', 'chronoId')}, G26_T0, G26_DANGER, G26_BASE10]
+                    r = page.evaluate(JS_WATCH, args)
+                    # 1) 기존 v103 초침 속도 — 1초 6°±1, 3초 18°±1 (원시 각도 차이; 모듈로 금지 — SMP 360° 배속이 0 으로 보이는 것 차단)
+                    if sp.get('sec'):
+                        cc(5.0 <= r['d1'] <= 7.0, 'sec.1s_6deg', '초침 1초 변화 %.2f° (기대 6°±1)' % r['d1'])
+                        cc(17.0 <= r['d3'] <= 19.0, 'sec.3s_18deg', '초침 3초 변화 %.2f° (기대 18°±1)' % r['d3'])
+                    cc(abs(r['dm'] - 6.0) <= 0.2, 'min.60s_6deg', '분침 60초 변화 %.2f° (기대 +6°)' % r['dm'])
+                    cc(abs(r['dh'] - 0.5) <= 0.08, 'hr.60s_0.5deg', '시침 60초 변화 %.2f° (기대 +0.5°)' % r['dh'])
+                    # 2) 해킹
+                    cc(r['hackOn'] and r['hackPos'] == sp['hack'], 'hack.enter', '해킹 단수(%d) 진입 hackBaseMs=%s pos=%s' % (sp['hack'], r['hackOn'], r['hackPos']))
+                    cc(abs(r['hDmin']) <= 0.01 and (not sp.get('sec') or abs(r['hDsec']) <= 0.01), 'hack.freeze',
+                       '해킹 중 바늘 정지 분침%.2f 초침%s' % (r['hDmin'], r['hDsec']))
+                    cc(bool(r['hackOff']), 'hack.release', '0단 복귀 후 hackBaseMs=%s' % r['hackOff'])
+                    if sp.get('sec'):
+                        cc(5.0 <= r['hResume'] <= 7.0, 'hack.resume', '해킹 해제 후 초침 재진행 %.2f°/s (기대 6°±1)' % r['hResume'])
+                    # 3) 날짜 퀵셋 + 금지 시간대 모달
+                    if sp.get('dateTxt'):
+                        cc(r.get('rule') is not None, 'date.rule', 'ADJUST_RULES.%s.dateDanger=%s' % (wid, r.get('rule')))
+                        cc(r.get('d1txt') == '3' and r.get('add1') == 1 and not r.get('modalSafe'), 'date.quickset',
+                           '안전시간 날짜 퀵셋 %s→%s add=%s modal=%s' % (r.get('d0'), r.get('d1txt'), r.get('add1'), r.get('modalSafe')))
+                        cc(bool(r.get('modal')) and ('비' in (r.get('title') or '') or '금지' in (r.get('title') or '')), 'date.danger_modal',
+                           '22:00 날짜 금지 경고 모달 title=%s' % r.get('title'))
+                        cc(r.get('addD') == 0 and r.get('dd1') == '2', 'date.danger_block', '금지시간 모달 중 날짜 변경 add=%s date=%s' % (r.get('addD'), r.get('dd1')))
+                        cc((not r.get('modalAfter')) and r.get('addAfter') == 0, 'date.cancel_keeps', '금지 모달 중단 후 modal=%s add=%s' % (r.get('modalAfter'), r.get('addAfter')))
+                    # 4) 베젤
+                    if sp.get('bezelId'):
+                        for kk, lab in (('bStep', '1클릭'), ('bStep2', '2클릭')):
+                            cc(abs(r[kk] - sp['bezelExp']) <= 0.05, 'bezel.' + kk, '베젤 %s 회전 %.2f° (기대 %+.1f°)' % (lab, r[kk], sp['bezelExp']))
+                    # 5) 크로노
+                    if sp.get('chronoId'):
+                        cc(bool(r.get('run1')) and not r.get('runStop'), 'chrono.start_stop', 'Start/Stop run1=%s runStop=%s' % (r.get('run1'), r.get('runStop')))
+                        cc(abs(r.get('c1', -1) - 18.0) <= 0.3, 'chrono.3s_18deg', '크로노 3초 후 각도 %.2f° (기대 18°)' % r.get('c1'))
+                        cc(abs(r.get('cStop') - r.get('c1', 0)) <= 0.01 and abs(r.get('cStop2') - r.get('c1', 0)) <= 0.01, 'chrono.stop_hold',
+                           '크로노 정지 유지 %.2f→%.2f→%.2f' % (r.get('c1'), r.get('cStop'), r.get('cStop2')))
+                        cc(abs(r.get('c0', 0)) <= 0.01 and abs(r.get('cReset', 1)) <= 0.01, 'chrono.reset0', '크로노 리셋 c0=%.2f cReset=%.2f' % (r.get('c0', 0), r.get('cReset', 0)))
+                    # 6) 야광
+                    if sp.get('nolume'):
+                        cc((not r.get('l1')) and (not r.get('lHero')) and ('야광 없음' in (r.get('lToast') or '')), 'lume.none_toast',
+                           '야광 없음 안내 l1=%s hero=%s toast=%s' % (r.get('l1'), r.get('lHero'), (r.get('lToast') or '')[:30]))
+                    else:
+                        cc(bool(r.get('l1')) and bool(r.get('lHero')) and bool(r.get('lSt')) and not r.get('l2'), 'lume.toggle',
+                           '야광 토글 l1=%s hero=%s st=%s l2=%s' % (r.get('l1'), r.get('lHero'), r.get('lSt'), r.get('l2')))
+
+                    # 7) v104 서브초 샘플 & 누적 각도 (초침 있는 12종 + f950 별도 · tankmust/dw5600 SKIP)
+                    prof = G26_SUBSEC.get(wid)
+                    if prof:
+                        sub = page.evaluate(JS_SUBSEC, [sp['mod'], prof['sec'], prof['mode'], prof.get('hz'), False, G26_T0, G26_B59])
+                        angles_entry = _check_subsec(wid, wid, prof, sub, case_probs)
+                    else:
+                        reason = G26_SKIP_SEC.get(wid, '아날로그 초침 없음 — 서브초 검사 제외(SKIP)')
+                        for cid in G26_SEC_CHECKS:
+                            _g26_skip(wid, cid, reason)
+                        angles_entry = {'model_id': wid, 'mode': 'TIME', 'second_hand': None, 'status': 'SKIP', 'reason': reason, 'samples': []}
+                except Exception as _e:
+                    _g26_log(wid, 'case.exception', 'FAIL', str(_e)[:160])
+                    case_probs.append('v104 %s 런타임 예외: %s' % (wid, str(_e)[:160]))
+                finally:
+                    failed = bool(case_probs)
+                    _capture_case(case_dir, page, ctx, ev_start, angles_entry, failed)
+                    if angles_entry is not None:
+                        angles_all.append(angles_entry)
+                    problems.extend(case_probs)
 
             # 펩시 2단 로컬 시침 점핑(날짜 연동 · 금지 모달 없음 · dateDanger 없음)
+            case_dir = ARTIFACT_DIR / 'gate26-pepsi-date-ko-390'
+            ev_start = len(events)
+            case_probs = []
+            angles_entry = None
             try:
                 page.evaluate("switchTab('demo'); setActiveWatch('pepsi');")
                 page.wait_for_timeout(120)
+                ctx.tracing.start(screenshots=True, snapshots=True, sources=True)
                 pd = page.evaluate(JS_PEPSI_DATE)
-                if pd['d0'] != '30' or pd['d1'] != '31' or pd['j1'] != 1 or pd['modal1']:
-                    problems.append('v103 pepsi 2단 로컬 점핑 +1h 날짜 실패 %s→%s jump=%s modal=%s' % (pd['d0'], pd['d1'], pd['j1'], pd['modal1']))
-                if pd['d2'] != '30' or pd['j2'] != 0 or pd['rule']:
-                    problems.append('v103 pepsi 2단 로컬 점핑 -1h 복귀 실패 %s jump=%s rule=%s' % (pd['d2'], pd['j2'], pd['rule']))
+                ok1 = pd['d0'] == '30' and pd['d1'] == '31' and pd['j1'] == 1 and not pd['modal1']
+                _g26_chk('pepsi', 'date.local_jump_plus1', ok1, '30→%s jump=%s modal=%s' % (pd['d1'], pd['j1'], pd['modal1']))
+                if not ok1:
+                    case_probs.append('v104 pepsi 2단 로컬 점핑 +1h 날짜 실패 %s→%s jump=%s modal=%s' % (pd['d0'], pd['d1'], pd['j1'], pd['modal1']))
+                ok2 = pd['d2'] == '30' and pd['j2'] == 0 and not pd['rule']
+                _g26_chk('pepsi', 'date.local_jump_minus1', ok2, '-1h 복귀 %s jump=%s rule=%s' % (pd['d2'], pd['j2'], pd['rule']))
+                if not ok2:
+                    case_probs.append('v104 pepsi 2단 로컬 점핑 -1h 복귀 실패 %s jump=%s rule=%s' % (pd['d2'], pd['j2'], pd['rule']))
             except Exception as _e:
-                problems.append('v103 pepsi 날짜 예외: %s' % str(_e)[:100])
+                _g26_log('pepsi', 'date.exception', 'FAIL', str(_e)[:160])
+                case_probs.append('v104 pepsi 날짜 예외: %s' % str(_e)[:150])
+            finally:
+                _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
+                problems.extend(case_probs)
 
             # DW-5600: LCD 초 변화 + 스톱워치 Start/Stop/Reset + EL + 야광
+            case_dir = ARTIFACT_DIR / 'gate26-dw5600-ko-390'
+            ev_start = len(events)
+            case_probs = []
+            angles_entry = {'model_id': 'dw5600', 'mode': 'DIGITAL', 'second_hand': None, 'status': 'SKIP',
+                            'reason': G26_SKIP_SEC['dw5600'], 'samples': []}
+            for cid in G26_SEC_CHECKS:
+                _g26_skip('dw5600', cid, G26_SKIP_SEC['dw5600'])
             try:
                 page.evaluate("switchTab('demo'); setActiveWatch('dw5600');")
                 page.wait_for_timeout(120)
+                ctx.tracing.start(screenshots=True, snapshots=True, sources=True)
                 dw = page.evaluate(JS_DW)
-                if not dw.get('lcd0') or dw['lcd0']['small'] != '10' or dw['lcd1']['small'] != '11' or dw['lcd3']['small'] != '13':
-                    problems.append('v103 dw5600 LCD 초 표시 변화 실패 %s→%s→%s' % (dw.get('lcd0'), dw.get('lcd1'), dw.get('lcd3')))
-                if dw.get('mode') != 'STW' or not dw.get('run1') or dw.get('runStop'):
-                    problems.append('v103 dw5600 스톱워치 모드/Start/Stop 실패 mode=%s run1=%s stop=%s' % (dw.get('mode'), dw.get('run1'), dw.get('runStop')))
-                if dw.get('accStop') != 3000 or dw.get('accHold') != 3000 or dw.get('accReset') != 0:
-                    problems.append('v103 dw5600 스톱워치 누적/정지/리셋 실패 stop=%s hold=%s reset=%s' % (dw.get('accStop'), dw.get('accHold'), dw.get('accReset')))
-                if dw.get('el0') or not dw.get('el1'):
-                    problems.append('v103 dw5600 EL 백라이트(D) 켜짐 실패 el0=%s el1=%s' % (dw.get('el0'), dw.get('el1')))
-                if not dw.get('l1') or not dw.get('lSt1') or dw.get('l2'):
-                    problems.append('v103 dw5600 야광(EL) 토글 실패 l1=%s st=%s l2=%s' % (dw.get('l1'), dw.get('lSt1'), dw.get('l2')))
+                ok1 = bool(dw.get('lcd0')) and dw['lcd0']['small'] == '10' and dw['lcd1']['small'] == '11' and dw['lcd3']['small'] == '13'
+                _g26_chk('dw5600', 'lcd.seconds', ok1, '%s→%s→%s' % ((dw.get('lcd0') or {}).get('small'), (dw.get('lcd1') or {}).get('small'), (dw.get('lcd3') or {}).get('small')))
+                if not ok1:
+                    case_probs.append('v104 dw5600 LCD 초 표시 변화 실패 %s→%s→%s' % (dw.get('lcd0'), dw.get('lcd1'), dw.get('lcd3')))
+                ok2 = dw.get('mode') == 'STW' and bool(dw.get('run1')) and not dw.get('runStop')
+                _g26_chk('dw5600', 'stw.start_stop', ok2, 'mode=%s run1=%s stop=%s' % (dw.get('mode'), dw.get('run1'), dw.get('runStop')))
+                if not ok2:
+                    case_probs.append('v104 dw5600 스톱워치 모드/Start/Stop 실패 mode=%s run1=%s stop=%s' % (dw.get('mode'), dw.get('run1'), dw.get('runStop')))
+                ok3 = dw.get('accStop') == 3000 and dw.get('accHold') == 3000 and dw.get('accReset') == 0
+                _g26_chk('dw5600', 'stw.accumulate_hold_reset', ok3, 'stop=%s hold=%s reset=%s' % (dw.get('accStop'), dw.get('accHold'), dw.get('accReset')))
+                if not ok3:
+                    case_probs.append('v104 dw5600 스톱워치 누적/정지/리셋 실패 stop=%s hold=%s reset=%s' % (dw.get('accStop'), dw.get('accHold'), dw.get('accReset')))
+                ok4 = (not dw.get('el0')) and bool(dw.get('el1'))
+                _g26_chk('dw5600', 'el.backlight', ok4, 'el0=%s el1=%s' % (dw.get('el0'), dw.get('el1')))
+                if not ok4:
+                    case_probs.append('v104 dw5600 EL 백라이트(D) 켜짐 실패 el0=%s el1=%s' % (dw.get('el0'), dw.get('el1')))
+                ok5 = bool(dw.get('l1')) and bool(dw.get('lSt1')) and not dw.get('l2')
+                _g26_chk('dw5600', 'lume.toggle', ok5, 'l1=%s st=%s l2=%s' % (dw.get('l1'), dw.get('lSt1'), dw.get('l2')))
+                if not ok5:
+                    case_probs.append('v104 dw5600 야광(EL) 토글 실패 l1=%s st=%s l2=%s' % (dw.get('l1'), dw.get('lSt1'), dw.get('l2')))
             except Exception as _e:
-                problems.append('v103 dw5600 예외: %s' % str(_e)[:100])
+                _g26_log('dw5600', 'case.exception', 'FAIL', str(_e)[:160])
+                case_probs.append('v104 dw5600 예외: %s' % str(_e)[:150])
+            finally:
+                _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
+                angles_all.append(angles_entry)
+                problems.extend(case_probs)
 
-            # F950: 초침 속도 + ADJUST 직접 조작(용두 단수·해킹·모드 회전·크로노·야광)
+            # F950: 초침 속도 + 서브초(1Hz 스텝 6°) + ADJUST 직접 조작(용두 단수·해킹·모드 회전·크로노·야광)
+            case_dir = ARTIFACT_DIR / 'gate26-f950-ko-390'
+            ev_start = len(events)
+            case_probs = []
+            angles_entry = None
             try:
                 page.evaluate("switchTab('demo'); setActiveWatch('f950');")
                 page.wait_for_timeout(150)
+                ctx.tracing.start(screenshots=True, snapshots=True, sources=True)
                 f9 = page.evaluate(JS_F950)
-                if not (5.0 <= f9['d1'] <= 7.0) or not (17.0 <= f9['d3'] <= 19.0):
-                    problems.append('v103 f950 초침 속도 1s=%.2f 3s=%.2f (기대 6/18°)' % (f9['d1'], f9['d3']))
-                if abs(f9['dm'] - 6.0) > 0.2 or abs(f9['dh'] - 0.5) > 0.08:
-                    problems.append('v103 f950 분침/시침 60초 %.2f/%.2f (기대 6/0.5°)' % (f9['dm'], f9['dh']))
+                ok1 = (5.0 <= f9['d1'] <= 7.0) and (17.0 <= f9['d3'] <= 19.0)
+                _g26_chk('f950', 'sec.1s_6deg_3s_18deg', ok1, '1s=%.2f 3s=%.2f' % (f9['d1'], f9['d3']))
+                if not ok1:
+                    case_probs.append('v104 f950 초침 속도 1s=%.2f 3s=%.2f (기대 6/18°)' % (f9['d1'], f9['d3']))
+                ok2 = abs(f9['dm'] - 6.0) <= 0.2 and abs(f9['dh'] - 0.5) <= 0.08
+                _g26_chk('f950', 'min_hr.60s', ok2, '분침 %.2f° 시침 %.2f°' % (f9['dm'], f9['dh']))
+                if not ok2:
+                    case_probs.append('v104 f950 분침/시침 60초 %.2f/%.2f (기대 6/0.5°)' % (f9['dm'], f9['dh']))
+                fprof = dict(sec='mainSecHand', mode='stepped', hz=1)
+                fsub = page.evaluate(JS_SUBSEC, [None, fprof['sec'], fprof['mode'], fprof['hz'], True, G26_T0, G26_B59])
+                angles_entry = _check_subsec('f950', 'f950', fprof, fsub, case_probs)
                 page.evaluate("openSheet('adjust')")
                 page.wait_for_timeout(750)
                 fa = page.evaluate(JS_F950_ADJUST)
-                if (fa.get('c1'), fa.get('c2'), fa.get('c3')) != (1, 2, 0):
-                    problems.append('v103 f950 용두 단수 순환 실패 %s' % ((fa.get('c1'), fa.get('c2'), fa.get('c3')),))
-                if fa.get('cHack') != 1 or abs(fa.get('sHack0', -1) - 180) > 0.01 or abs(fa.get('sHack3', -1) - 180) > 0.01:
-                    problems.append('v103 f950 1단 초침 180° 고정 실패 crown=%s s0=%s s3=%s' % (fa.get('cHack'), fa.get('sHack0'), fa.get('sHack3')))
-                if fa.get('modeChr') != 'CHR' or fa.get('modeBack') != 'TME' or fa.get('modeChr2') != 'CHR':
-                    problems.append('v103 f950 1단 용두 회전 모드 순환 실패 %s→%s→%s' % (fa.get('modeChr'), fa.get('modeBack'), fa.get('modeChr2')))
-                if not fa.get('run1') or fa.get('runStop') or abs(fa.get('sChr3', -1) - 18) > 0.3 or abs(fa.get('sChrStop', -2) - fa.get('sChr3', -1)) > 0.01 or abs(fa.get('sChrHold', -2) - fa.get('sChr3', -1)) > 0.01 or abs(fa.get('sChrReset', -1)) > 0.01:
-                    problems.append('v103 f950 크로노 Start/Stop/Reset 실패 run=%s/%s 3s=%s stop=%s hold=%s reset=%s' % (fa.get('run1'), fa.get('runStop'), fa.get('sChr3'), fa.get('sChrStop'), fa.get('sChrHold'), fa.get('sChrReset')))
-                if not fa.get('l1') or not fa.get('lHero') or fa.get('l2'):
-                    problems.append('v103 f950 야광 토글 실패 %s/%s/%s' % (fa.get('l1'), fa.get('lHero'), fa.get('l2')))
+                ok3 = (fa.get('c1'), fa.get('c2'), fa.get('c3')) == (1, 2, 0)
+                _g26_chk('f950', 'adjust.crown_cycle', ok3, '용두 단수 %s' % ((fa.get('c1'), fa.get('c2'), fa.get('c3')),))
+                if not ok3:
+                    case_probs.append('v104 f950 용두 단수 순환 실패 %s' % ((fa.get('c1'), fa.get('c2'), fa.get('c3')),))
+                ok4 = fa.get('cHack') == 1 and abs(fa.get('sHack0', -1) - 180) <= 0.01 and abs(fa.get('sHack3', -1) - 180) <= 0.01
+                _g26_chk('f950', 'adjust.hack_180', ok4, 'crown=%s s0=%s s3=%s' % (fa.get('cHack'), fa.get('sHack0'), fa.get('sHack3')))
+                if not ok4:
+                    case_probs.append('v104 f950 1단 초침 180° 고정 실패 crown=%s s0=%s s3=%s' % (fa.get('cHack'), fa.get('sHack0'), fa.get('sHack3')))
+                ok5 = fa.get('modeChr') == 'CHR' and fa.get('modeBack') == 'TME' and fa.get('modeChr2') == 'CHR'
+                _g26_chk('f950', 'adjust.mode_cycle', ok5, '%s→%s→%s' % (fa.get('modeChr'), fa.get('modeBack'), fa.get('modeChr2')))
+                if not ok5:
+                    case_probs.append('v104 f950 1단 용두 회전 모드 순환 실패 %s→%s→%s' % (fa.get('modeChr'), fa.get('modeBack'), fa.get('modeChr2')))
+                ok6 = bool(fa.get('run1')) and not fa.get('runStop') and abs(fa.get('sChr3', -1) - 18) <= 0.3 and abs(fa.get('sChrStop', -2) - fa.get('sChr3', -1)) <= 0.01 and abs(fa.get('sChrHold', -2) - fa.get('sChr3', -1)) <= 0.01 and abs(fa.get('sChrReset', -1)) <= 0.01
+                _g26_chk('f950', 'adjust.chrono', ok6, 'run=%s/%s 3s=%s stop=%s hold=%s reset=%s' % (fa.get('run1'), fa.get('runStop'), fa.get('sChr3'), fa.get('sChrStop'), fa.get('sChrHold'), fa.get('sChrReset')))
+                if not ok6:
+                    case_probs.append('v104 f950 크로노 Start/Stop/Reset 실패 run=%s/%s 3s=%s stop=%s hold=%s reset=%s' % (fa.get('run1'), fa.get('runStop'), fa.get('sChr3'), fa.get('sChrStop'), fa.get('sChrHold'), fa.get('sChrReset')))
+                ok7 = bool(fa.get('l1')) and bool(fa.get('lHero')) and not fa.get('l2')
+                _g26_chk('f950', 'lume.toggle', ok7, 'l1=%s hero=%s l2=%s' % (fa.get('l1'), fa.get('lHero'), fa.get('l2')))
+                if not ok7:
+                    case_probs.append('v104 f950 야광 토글 실패 %s/%s/%s' % (fa.get('l1'), fa.get('lHero'), fa.get('l2')))
                 page.evaluate("switchTab('demo')")
                 page.wait_for_timeout(350)
             except Exception as _e:
-                problems.append('v103 f950 예외: %s' % str(_e)[:120])
+                _g26_log('f950', 'case.exception', 'FAIL', str(_e)[:160])
+                case_probs.append('v104 f950 예외: %s' % str(_e)[:150])
+            finally:
+                _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
+                if angles_entry is not None:
+                    angles_all.append(angles_entry)
+                problems.extend(case_probs)
 
             if page_errors:
+                _g26_log('*', 'pageerror', 'FAIL', ' | '.join(page_errors[:3])[:300])
                 problems.append('v103 런타임 pageerror: %s' % ' | '.join(page_errors[:3]))
+            else:
+                _g26_log('*', 'pageerror', 'PASS', 'pageerror 0건')
             ctx.close()
             browser.close()
     except Exception as _e:
+        _g26_log('*', 'runtime.exception', 'FAIL', str(_e)[:160])
         problems.append('Gate26 런타임 예외: %s' % _e)
     finally:
         try:
             srv.shutdown()
         except Exception:
             pass
+        try:
+            ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+            _write_json(ARTIFACT_DIR / 'angles.json', {
+                'generated_at': _dt_now(), 'commit_sha': _git_sha(), 'app_version': APP_VERSION,
+                'note': '실제 렌더링 rotate() 각도 · 정규화(0~360) 이전 누적 회전 · 독립 오라클(초침 6°/s) 교차검증 · 125/250/500ms 서브초 샘플',
+                'models': angles_all,
+            })
+        except Exception:
+            pass
+        AUDIT_STATE['gate26'] = _g26_state()
     return problems
 
 
 def main():
+    global _CURRENT_AUDIT
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_HTML
     src = load_bundle(path)  # v72: index.html + css + js 모듈 합본 텍스트
     a = Audit(path)
+    _CURRENT_AUDIT = a
+    try:
+        ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
 
     # ── 1·2) 6종 ko/ja 사전 'Demo' 잔존 0건
     ko_demo = []
@@ -4739,7 +5164,7 @@ def main():
         v74.append('L05/L10 전역 ko DW 라벨 통일 누락')
 
     # 19-4) 실제 런타임 경계값 (Playwright)
-    v74.extend(run_gate19_runtime(base_dir))
+    v74.extend(_run_gate_guard(19, run_gate19_runtime, base_dir))
 
     a.add(not v74,
           '19. v74: DW-5600 24건(심각 4·중간 10·경미 10) + 인프라 2건 — sw.js 필수 이미지 7종 + Playwright 실제 런타임 경계값(H01·H02·H04·M01~M10·L01/L02) + 쉬운 한국어/알람 4종 설명',
@@ -4964,7 +5389,7 @@ def main():
     if 'hackBaseMs' not in _snow_mod or 'dateChangeGuard(' not in _snow_mod:
         v75.append('눈송이 초침 정지/날짜 가드 로직 없음')
     # 20-6) 실제 런타임
-    v75.extend(run_gate20_runtime(base_dir))
+    v75.extend(_run_gate_guard(20, run_gate20_runtime, base_dir))
 
     a.add(not v75,
           '20. v75: 롤렉스 GMT-Master II 126710BLRO(펩시) + 그랜드 세이코 스노우플레이크 SBGA211 — PRO 2종 동시 제작 · 9종 필수 캐시 · EN/JA 한글 0 · 카드 순서 · 소리 1회 · Playwright 런타임(펩시 로컬시침±1h·자정 날짜·3단 기준시각·베젤·1.5x 드래그 분리·퀵셋 경고 없음 / 눈송이 21:00~01:00 금지모달·와인딩 잔량·초침 정지·글라이드·야광 없음)',
@@ -5262,7 +5687,7 @@ def main():
     if 'input, textarea, select, [contenteditable="true"], [data-selectable]' not in src:
         v76.append('입력 필드 user-select:text 예외 규칙 없음')
     # 21-9) 실제 런타임
-    v76.extend(run_gate21_runtime(base_dir))
+    v76.extend(_run_gate_guard(21, run_gate21_runtime, base_dir))
 
     a.add(not v76,
           '21. v76: 노틸러스 5711(4단·21:00~00:30 차단·4Hz) · 탱크 머스트 WSTA0041(2단·초침/날짜/야광 없음) · 마크 XX IW328201(4단·120h·21:00~03:00 차단) — PRO 3종 · 12 LIVE 완성 · 12종 지시선(작대기) 정렬 · 활성 후광(원형 선 제거) · DW-5600 후광+흰 알파벳 대칭/버튼 Y 정렬 · 길게 누르기 선택 방지 · GUIDE 좌측 설명 겹침 0(390/360/320) · EN/JA 한글 0 · 소리 1회/0회 · Playwright 런타임',
@@ -5407,7 +5832,7 @@ def main():
             if _need not in _wft:
                 v77.append('CI 워크플로우 누락: %s' % _lab)
     # 22-12) 실제 런타임
-    v77.extend(run_gate22_runtime(base_dir))
+    v77.extend(_run_gate_guard(22, run_gate22_runtime, base_dir))
 
     a.add(not v77,
           '22. v77: GPT v76 검수 18건(H01~H04·M01~M10·L01~L04) + catalog 스펙 10건 + MAN-01~15 + CI — DW 스플릿 상한·알람 구간 통과·시보 플래시·플래시 OFF·자동 반복 100회 오차 0·ALM D·타머 A 짧게/길게·60분+ 로그 / 펩시 24클릭 베젤 / 탱크 1단 해킹 / 노틸러스 칼리버 / 시연 세대 토큰 / SW 404 설치 실패·버전 불일치 캐시 / 설명 복사 허용+버튼 차단 · Playwright 런타임',
@@ -5513,7 +5938,7 @@ def main():
     _bz23 = base_dir / 'sub-bezel.webp'
     if not _bz23.exists() or _bz23.stat().st_size < 20000:
         v81.append('sub-bezel.webp 없음/손상')
-    v81.extend(run_gate23_runtime(base_dir))
+    v81.extend(_run_gate_guard(23, run_gate23_runtime, base_dir))
 
     a.add(not v81,
           '23. v81~v84: GPT v80 7건(M80-01~05·H80-01/02) + GPT v82 7건(H82-01~03·M82-01~04) — DW 타이머 0초 알림 중 00:00 유지·실제 종료·같은 kind 무시·10초 독립 복원·상위 알람 자연 종료 시 조기 복원 차단(M82-01) / 핫스팟 멀티터치 pointerId / SW 설치 거부·HTML 버전 정확 판정(?v=900·text/html)(H82-01)·isValidAssetResponse 매직바이트(H82-02·M82-02·M82-03)·직전 캐시 1개 보존+오프라인 폴백(H82-03)·버전 JS/CSS 불변 캐시 / 9R65 3국어 문구(M82-04) · Playwright 런타임',
@@ -5628,7 +6053,7 @@ def main():
         v84.append('car-body.webp 없음/손상')
     elif _webp_size(_carbody) != (1060, 1484):
         v84.append('car-body.webp 크기 이상 %s' % (_webp_size(_carbody),))
-    v84.extend(run_gate24_runtime(base_dir))
+    v84.extend(_run_gate_guard(24, run_gate24_runtime, base_dir))
     a.add(not v84,
           '24. v84~v85: 뒤로가기(안드로이드·브라우저) → 홈(hero) 복귀 히스토리 연동(홈 기본 엔트리 + 비-홈 1단계 push/replace + popstate → hero·하단 쇼케이스 탭 active·시트/모달 닫기·확대 1x, 중복 스택 0, UI 홈 복귀 시 스택 정리, hero 에서 뒤로가기는 자연 이탈) + 하단 원형 썸네일 12종 핀(160,160) 재정렬(파일별 transform 제거·공통 -50%·col-thumb 100% cover) + SW 직전 캐시(v84+v83) 보존 + v85 서브마리너 바늘 4곳 실사화·GUIDE 좌측 설명 겹침 방지 CSS · Playwright 런타임',
           '; '.join(v84))
@@ -5656,7 +6081,7 @@ def main():
         _p = base_dir / 'js' / 'watches' / _js
         if _p.exists() and 'textLength' in _p.read_text(encoding='utf-8'):
             v95.append('%s 날짜 paint 에 글자 폭 강제 잔존' % _js)
-    v95.extend(run_gate25_runtime(base_dir))
+    v95.extend(_run_gate_guard(25, run_gate25_runtime, base_dir))
     a.add(not v95,
           '25. v95: 날짜창 전수 — 9종 날짜 <text> 의 textLength/lengthAdjust 강제 제거(한 자리 1~9 가로 늘어짐 0 · 날짜 1·11·28·31 모두 자연 세로 비율) + 날짜창 개구부 픽셀 실측 중심에 x·y·font-size 재조정(9종 전부 상/하/좌/우 여백 확보·창 밖 넘침 0) · Playwright 런타임',
           '; '.join(v95))
@@ -5681,7 +6106,7 @@ def main():
     ):
         if _need not in _css103:
             v103.append('watchbox.css v103 누락: %s' % _lab)
-    v103.extend(run_gate26_runtime(base_dir))
+    v103.extend(_run_gate_guard(26, run_gate26_runtime, base_dir))
     a.add(not v103,
           '26. v103: 초침 속도 버그 전수 수정(BB58 60°/s→6°/s · SMP300 360°/s→6°/s · BB58·SMP300 hero 빈 지시선 숨김) + 15종 핵심 동작 런타임 전수(초침 6°/s±1·분침·시침 방향·해킹·날짜 퀵셋·금지 모달·베젤·크로노·야광·F950·DW-5600)',
           '; '.join(v103))
@@ -5689,8 +6114,23 @@ def main():
     # ── 결과 요약 + non-zero exit
     ok = a.report()
     print('▶ 하나라도 실패하면 non-zero exit → 이번 실행 exit code=%d' % (0 if ok else 1))
+    try:
+        _write_summary(a, 0 if ok else 1)
+        print('▶ summary.json · angles.json 저장 위치: %s' % ARTIFACT_DIR)
+    except Exception:
+        traceback.print_exc()
     return 0 if ok else 1
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception as _e:
+        traceback.print_exc()
+        try:
+            _write_summary(_CURRENT_AUDIT, 2, '%s: %s' % (type(_e).__name__, _e))
+        except Exception:
+            pass
+        sys.exit(2)

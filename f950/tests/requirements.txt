@@ -1,0 +1,6 @@
+# Watch Box audit runtime dependencies — f950/tests/requirements.txt (v104)
+# CI(GitHub Actions runtime-audit)에서 `pip install -r f950/tests/requirements.txt` 로 설치한다.
+# 버전은 검증 실행 환경과 동일하게 고정한다.
+playwright==1.65.3
+numpy==2.5.5
+pillow==13.0.0

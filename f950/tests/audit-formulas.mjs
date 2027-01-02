@@ -1,0 +1,846 @@
+#!/usr/bin/env node
+/* Watch Box — Node.js 독립 수식·규칙 감사 (브라우저 없음 · f950/tests/audit-formulas.mjs)
+ *
+ *   node f950/tests/audit-formulas.mjs [--json <report.json>]
+ *
+ * 원칙 (GPT v103 제3자 감사 제안서 §6·§7·§9·§10·§11):
+ *   · 테스트에 정상 수식을 복사해 두고 그 사본을 검사하지 않는다.
+ *     실제 앱 코드(f950/js/watches/*.js · f950/js/watches/f950.js · f950/js/core.js)를
+ *     Node vm 샌드박스에서 그대로 실행해 SVG 에 찍힌 rotate() 결과를 읽어 검증한다.
+ *   · 수식 오라클(정상 물리값)은 테스트 쪽에 독립적으로 둔다: 초침 6°/s, 분침 0.1°/s,
+ *     시침 1/120°/s, GMT 24h 침 1/240°/s, 초당 n스텝은 6/n° · floor(초*n).
+ *   · Gate 27 수식 불변조건 · Gate 28 dateDanger 규칙 완전성 · Gate 29 제조사 복붙 오류 ·
+ *     Gate 30 다국어(ko/en/ja) 키 완전성.
+ *   · PASS/FAIL/SKIP/BLOCKED/UNVERIFIED 를 분리 집계하며 SKIP 을 PASS 로 합산하지 않는다.
+ *   · 하나라도 FAIL 이면 exit code 1.
+ */
+process.env.TZ = process.env.TZ || 'Asia/Seoul';
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const F950_DIR = path.resolve(HERE, '..');
+const JS_DIR = path.join(F950_DIR, 'js');
+const WATCH_DIR = path.join(JS_DIR, 'watches');
+
+const RealDate = Date;
+
+/* ───────────────────────── 결과 기록 ───────────────────────── */
+const results = [];
+const counts = { PASS: 0, FAIL: 0, SKIP: 0, BLOCKED: 0, UNVERIFIED: 0 };
+
+function record(gate, id, status, detail = '') {
+  counts[status] = (counts[status] || 0) + 1;
+  results.push({ gate, id, status, detail });
+  const tag = `[${status}]`;
+  if (status === 'PASS') process.stdout.write(`${tag} ${gate} ${id}${detail ? ' — ' + detail : ''}\n`);
+  else process.stdout.write(`${tag} ${gate} ${id} — ${detail}\n`);
+}
+function check(gate, id, cond, detail = '') {
+  record(gate, id, cond ? 'PASS' : 'FAIL', detail);
+  return !!cond;
+}
+const fmt = (n, d = 3) => (typeof n === 'number' && Number.isFinite(n) ? n.toFixed(d) : String(n));
+const wrap360 = (x) => ((x % 360) + 360) % 360;
+/* 두 정규화 각도 사이의 부호 있는 최소 회전량 (-180, 180] */
+function signedDelta(prev, cur) {
+  let d = ((cur - prev) % 360 + 360) % 360;
+  if (d > 180) d -= 360;
+  return d;
+}
+
+/* ───────────────────────── 최소 DOM 스텁 ───────────────────────── */
+function makeEl(id) {
+  const attrs = {};
+  const classes = new Set();
+  return {
+    id, style: {}, dataset: {}, textContent: '', innerHTML: '', hidden: false, disabled: false, value: '',
+    scrollTop: 0, scrollLeft: 0, offsetWidth: 100, offsetHeight: 100, clientWidth: 100, clientHeight: 100,
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return attrs[k] !== undefined ? attrs[k] : null; },
+    removeAttribute(k) { delete attrs[k]; },
+    hasAttribute(k) { return attrs[k] !== undefined; },
+    classList: {
+      add(...c) { c.forEach((x) => classes.add(x)); },
+      remove(...c) { c.forEach((x) => classes.delete(x)); },
+      toggle(c, f) { if (f === undefined) { classes.has(c) ? classes.delete(c) : classes.add(c); } else if (f) classes.add(c); else classes.delete(c); },
+      contains(c) { return classes.has(c); },
+    },
+    addEventListener() {}, removeEventListener() {},
+    querySelector() { return makeEl(id + ' q'); },
+    querySelectorAll() { return []; },
+    appendChild() {}, insertBefore() {}, removeChild() {}, remove() {},
+    closest() { return null; },
+    getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100 }; },
+    focus() {}, blur() {}, click() {}, setPointerCapture() {}, releasePointerCapture() {},
+  };
+}
+
+const CORE_ELEMENT_VARS = [
+  'hotA', 'hotCrown', 'hotB', 'hwGlowA', 'hwGlowCrown', 'hwGlowB', 'crownStem', 'hdrDot', 'hdrLiveTime',
+  'digHM', 'digZone', 'localSummary', 'almSummary', 'dstSummary', 'modeBadge', 'crownStatePill',
+  'demoTitle', 'demoStepPill', 'lnStep', 'lnTitle', 'lnBody', 'playPauseBtn',
+];
+
+function createSandbox(watchId, extra = {}) {
+  const els = new Map();
+  const getEl = (id) => { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); };
+  const document = {
+    getElementById: (id) => getEl(id),
+    querySelector: (sel) => getEl('sel:' + sel),
+    querySelectorAll: () => [],
+    addEventListener() {}, removeEventListener() {},
+    body: makeEl('body'), documentElement: makeEl('html'), hidden: false,
+    createElement: (tag) => makeEl('new:' + tag),
+  };
+  let fakeNow = new RealDate(2027, 0, 2, 10, 8, 10, 62).getTime();
+  class FakeDate extends RealDate {
+    constructor(...a) { if (a.length === 0) super(fakeNow); else super(...a); }
+    static now() { return fakeNow; }
+  }
+  FakeDate.parse = RealDate.parse;
+  FakeDate.UTC = RealDate.UTC;
+  const sb = {
+    console, Math, JSON, Object, Array, String, Number, Boolean, Error, Date: FakeDate, document,
+    navigator: { vibrate() {}, userAgent: 'node-formula-audit' },
+    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
+    requestAnimationFrame: () => 0, cancelAnimationFrame() {},
+    performance: { now: () => fakeNow },
+    lang: 'ko', activeWatchId: watchId, soundOn: false, lumeOn: false, interactMode: 'auto',
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    alert() {}, confirm() { return false; }, scrollTo() {}, open() {},
+    __setNow: (ms) => { fakeNow = ms; }, __getNow: () => fakeNow,
+    __els: els, __getEl: getEl,
+    /* core.js 공통 헬퍼 스텁(수식 계산 경로 밖의 UI 보조만 대체) */
+    pad2: (n) => String(n).padStart(2, '0'), demoCaption: { textContent: '' },
+    bindHotspot() {}, syncHwTagLit() {}, setLeftNote() {}, setDemoPillText() {},
+    adjustRuleFor() { return null; }, adjustDemoAllowed() { return true; }, runAdjustHotspot() {},
+    dateChangeGuard() { return true; }, wbConfirm() {}, wbConfirmCancelPending() {}, toast() {}, hapticTap() {},
+    I18N: { ko: {}, en: {}, ja: {} }, t: (k) => k, T: (k) => k,
+    tFeat: (k) => k, tFeatX: (k) => k, fillHomeTokens: (s) => s, stepLabel: () => '', stepStatus: () => '',
+    clockIsVisible: () => true, applyWatchUI() {}, switchTab() {}, setActiveWatch() {}, openSheet() {}, closeSheet() {}, setPlayIcon() {}, syncSpeedCycleUI() {}, setInteractMode() {}, enterManual() {}, leaveManual() {}, manualLeave() {}, setManualUI() {}, updateDcButtons() {},
+    renderFeatGrid() {}, showToast() {}, soundOn: false,
+    F950_ADJUST_RULES: { leapStepDeg: 6, swapModes: ['TME', 'LLI'], almToggleCrown: 2, setEntryLongA: true },
+    handsFrozen: false, clockPausedHidden: false, hdrBadge: makeEl('hdrBadge'),
+    activeCat: 'sat', activeDemoId: null, demoIndex: -1, demoPaused: false, demoSteps: [], activeCatIdx: 0,
+  };
+  for (const n of CORE_ELEMENT_VARS) sb[n] = getEl(n);
+  Object.assign(sb, extra);
+  sb.window = sb;
+  sb.globalThis = sb;
+  return sb;
+}
+
+function parseRotate(attr) {
+  if (!attr) return null;
+  const m = /rotate\(\s*(-?[0-9.]+)/.exec(attr);
+  return m ? parseFloat(m[1]) : null;
+}
+
+/* ───────────────────────── 시계 프로파일 (15종) ─────────────────────────
+ *  second.mode:
+ *    stepped    — 초당 hz 스텝 × 6/hz° (기계식 스텝 상한 6/hz° 검사)
+ *    continuous — 매끄러운 연속 이동(평균 6°/s 만 검사; mechanicalHz 가 있으면 상한 6*dt 검사)
+ *    none       — 초침 없음(tankmust) → SKIP
+ *    digital    — 디지털 LCD(dw5600) → SKIP
+ */
+const WATCH_SPECS = [
+  { wid: 'f950', label: 'Citizen Attesa F950', file: 'watches/f950.js', driver: 'f950', mode: 'TIME',
+    el: { sec: 'mainSecHand', min: 'mainMinHand', hr: 'mainHourHand' },
+    second: { mode: 'stepped', hz: 1, note: '쿼츠/GPS 1Hz 1초 스텝 6°' } },
+  { wid: 'seiko', label: 'Seiko SPB143', file: 'watches/spb143.js', obj: 'SPB',
+    el: { sec: 'spbSecHand', min: 'spbMinHand', hr: 'spbHourHand' },
+    second: { mode: 'stepped', hz: 6, note: '6R35 21,600vph 6Hz × 1°' } },
+  { wid: 'sub', label: 'Submariner 126610LN', file: 'watches/submariner.js', obj: 'SUB',
+    el: { sec: 'subSecHand', min: 'subMinHand', hr: 'subHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 3235 8Hz × 0.75°' } },
+  { wid: 'moon', label: 'Speedmaster Moonwatch', file: 'watches/moonwatch.js', obj: 'MOON',
+    el: { sec: 'moonSecHand', min: 'moonMinHand', hr: 'moonHourHand', chrono: 'moonChronoHand' },
+    second: { mode: 'continuous', hz: 6, mechanicalHz: 6, note: '서브 초침(9시) 글라이드 6°/s · 3861 6Hz 상한 1°' },
+    chrono: { el: 'moonChronoHand', after3s: 18.0 } },
+  { wid: 'royal', label: 'Royal Oak 15510ST', file: 'watches/royaloak.js', obj: 'RO',
+    el: { sec: 'roSecHand', min: 'roMinHand', hr: 'roHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 4302 8Hz × 0.75°' } },
+  { wid: 'carrera', label: 'Carrera CBS2210', file: 'watches/carrera.js', obj: 'CAR',
+    el: { sec: 'carSec6Hand', min: 'carMinHand', hr: 'carHourHand', chrono: 'carChronoHand' },
+    second: { mode: 'continuous', hz: 8, mechanicalHz: 8, note: '서브 초침(6시) 글라이드 6°/s · TH20-00 8Hz 상한 0.75°' },
+    chrono: { el: 'carChronoHand', after3s: 18.0 } },
+  { wid: 'pepsi', label: 'GMT-Master II 126710BLRO', file: 'watches/gmtpepsi.js', obj: 'PEPSI',
+    el: { sec: 'pepsiSecHand', min: 'pepsiMinHand', hr: 'pepsiHourHand', gmt: 'pepsiGmtHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 3285 8Hz × 0.75°' }, gmt: true },
+  { wid: 'snowflake', label: 'Grand Seiko Snowflake SBGA211', file: 'watches/snowflake.js', obj: 'SNOW',
+    el: { sec: 'snowSecHand', min: 'snowMinHand', hr: 'snowHourHand' },
+    second: { mode: 'continuous', hz: null, exemptMaxStep: true, note: '9R65 Spring Drive 연속 글라이드(기계식 스텝 상한 예외)' } },
+  { wid: 'nautilus', label: 'Nautilus 5711/1A-010', file: 'watches/nautilus.js', obj: 'NAUT',
+    el: { sec: 'nautSecHand', min: 'nautMinHand', hr: 'nautHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 26-330 S C 8Hz × 0.75°' } },
+  { wid: 'tankmust', label: 'Tank Must Large WSTA0041', file: 'watches/tankmust.js', obj: 'TANK',
+    el: { sec: null, min: 'tankMinHand', hr: 'tankHourHand' },
+    second: { mode: 'none', hz: null, note: '초침 없음(시침·분침 2침)' }, minStep: 'minute' },
+  { wid: 'markxx', label: 'Pilot’s Watch Mark XX IW328201', file: 'watches/markxx.js', obj: 'MARK',
+    el: { sec: 'markSecHand', min: 'markMinHand', hr: 'markHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'Cal. 32111 8Hz × 0.75°' } },
+  { wid: 'navitimer', label: 'Navitimer B01 Chronograph 43', file: 'watches/navitimer.js', obj: 'NAV',
+    el: { sec: 'navSec6Hand', min: 'navMinHand', hr: 'navHourHand', chrono: 'navChronoHand' },
+    second: { mode: 'continuous', hz: 8, mechanicalHz: 8, note: '서브 초침(9시) 글라이드 6°/s · Cal. B01 8Hz 상한 0.75°' },
+    chrono: { el: 'navChronoHand', after3s: 18.0 } },
+  { wid: 'bb58', label: 'Black Bay 58 M79030N-0001', file: 'watches/bb58.js', obj: 'BB',
+    el: { sec: 'bbSecHand', min: 'bbMinHand', hr: 'bbHourHand' },
+    second: { mode: 'stepped', hz: 8, note: 'MT5402 28,800vph 8Hz × 0.75° (v103 재발 방지)' } },
+  { wid: 'smp300', label: 'Seamaster Diver 300M', file: 'watches/smp300.js', obj: 'SMP',
+    el: { sec: 'smpSecHand', min: 'smpMinHand', hr: 'smpHourHand' },
+    second: { mode: 'stepped', hz: 7, note: 'Cal. 8800 25,200vph 7Hz × 6/7° (v103 재발 방지)' } },
+  { wid: 'dw5600', label: 'G-SHOCK DW-5600E-1', file: 'watches/dw5600.js', obj: 'DW',
+    el: { sec: null, min: null, hr: null },
+    second: { mode: 'digital', hz: null, note: '디지털 LCD — 아날로그 초침 없음' } },
+];
+
+/* ───────────────────────── 모듈 로더 ───────────────────────── */
+function loadModule(spec) {
+  const sb = createSandbox(spec.wid);
+  const ctx = vm.createContext(sb);
+  let src = fs.readFileSync(path.join(JS_DIR, spec.file), 'utf8');
+  const out = { spec, sb, ctx, rawSrc: src };
+  if (spec.driver === 'f950') {
+    vm.runInContext(src, ctx, { filename: spec.file });
+    const upd = vm.runInContext('updateLiveClocks', ctx);
+    out.M = { ready: true, paint: () => upd(), getState: () => ({}) };
+    out.activated = true;
+    return out;
+  }
+  /* 내부 paint()/cache() 노출: 반환 객체 리터럴에 둘을 덧붙인다(앱 코드 실행 경로는 그대로) */
+  const needle = 'getState: () => Object.assign({}, st)';
+  if (!src.includes(needle)) throw new Error(`${spec.file}: getState 반환 지점을 찾지 못함`);
+  src = src.replace(needle, needle + ', __paint: paint, __cache: cache, __activate: activate');
+  vm.runInContext(src, ctx, { filename: spec.file });
+  const M = vm.runInContext(spec.obj, ctx);
+  if (!M || !M.ready) throw new Error(`${spec.file}: ${spec.obj} 모듈 로드 실패`);
+  M.__cache();
+  M.paint = () => M.__paint();
+  try { M.__activate(); out.activated = true; } catch (e) { out.activated = false; out.activateError = e.message; }
+  out.M = M;
+  return out;
+}
+
+/* ───────────────────────── Gate 27: 수식 불변조건 ───────────────────────── */
+const T0 = new RealDate(2027, 0, 2, 10, 8, 10, 62).getTime();       // 10:08:10.062
+const SWEEP_MS = 60000;
+const SWEEP_STEP = 125;
+const EPS = 0.035;        // toFixed(2) 반올림(±0.005) + 여유
+const EPS_SUB = 0.03;
+
+function secOfLocal(ms) {
+  const d = new RealDate(ms);
+  return d.getSeconds() + d.getMilliseconds() / 1000;
+}
+function stepIndexAbs(ms, hz) { return Math.floor((ms / 1000) * hz); }
+
+function expectedSecRel(spec, t0, tNow) {
+  const sec = spec.second;
+  if (sec.mode === 'stepped') {
+    const hz = sec.hz;
+    return (stepIndexAbs(tNow, hz) - stepIndexAbs(t0, hz)) * (6 / hz);
+  }
+  return ((tNow - t0) / 1000) * 6;   // continuous: 6°/s
+}
+
+function readAngles(mod, spec) {
+  const a = {};
+  for (const k of ['sec', 'min', 'hr', 'gmt', 'chrono']) {
+    const id = spec.el[k];
+    if (!id) continue;
+    const raw = mod.sb.__getEl(id).getAttribute('transform');
+    a[k] = parseRotate(raw);
+  }
+  return a;
+}
+
+function paintAt(mod, tMs) {
+  mod.sb.__setNow(tMs);
+  mod.M.paint();
+}
+
+function gate27ForWatch(mod) {
+  const { spec, sb } = mod;
+  const G = 'Gate27';
+  const w = spec.wid;
+
+  /* ── 초침 ── */
+  if (spec.second.mode === 'none' || spec.second.mode === 'digital') {
+    const why = spec.second.mode === 'none' ? '초침 없음(탱크 머스트 2침)' : '디지털 LCD(DW-5600) — 아날로그 초침 없음';
+    for (const id of ['sec.avg60', 'sec.subsec', 'sec.direction', 'sec.maxstep', 'sec.stepsPersec', 'sec.boundary59_00', 'sec.oracle_cross']) {
+      record(G, `${w}.${id}`, 'SKIP', why);
+    }
+  } else if (spec.second.mode === 'stepped' || spec.second.mode === 'continuous') {
+    const sec = spec.second;
+    const hz = sec.hz;
+    const stepped = sec.mode === 'stepped';
+    const maxStep = stepped ? 6 / hz : (sec.mechanicalHz ? 6 / sec.mechanicalHz : null);
+    let prev = null, cum = 0, firstNeg = null, firstBig = null, firstOracle = null, steps = 0;
+    const subTargets = [125, 250, 500];
+    const subGot = {};
+    const samples = [];
+    for (let dt = 0; dt <= SWEEP_MS; dt += SWEEP_STEP) {
+      const t = T0 + dt;
+      paintAt(mod, t);
+      const cur = parseRotate(sb.__getEl(spec.el.sec).getAttribute('transform'));
+      if (cur === null) { record(G, `${w}.sec.read`, 'FAIL', `${spec.el.sec} rotate() 없음 @${dt}ms`); break; }
+      if (prev !== null) {
+        const d = signedDelta(prev, cur);
+        if (d < -0.011 && firstNeg === null) firstNeg = { dt, d };
+        if (d > 0.02) steps += 0;
+        if (maxStep !== null && d > maxStep + 0.03 && firstBig === null) firstBig = { dt, d };
+        cum += d;
+        if (dt > 0 && dt <= 1000 && d > 0.02) steps++;
+      }
+      if (subTargets.includes(dt)) subGot[dt] = { raw: cur, cum };
+      const exp = expectedSecRel(spec, T0, t);
+      if (Math.abs(cum - exp) > EPS && firstOracle === null) firstOracle = { dt, cum, exp };
+      if (dt <= 5000 || dt % 1000 === 0 || dt >= 49500) samples.push({ dtMs: dt, angle: cur, cum });
+      prev = cur;
+    }
+    /* 60초 누적 회전량 */
+    check(G, `${w}.sec.avg60`, Math.abs(cum - 360) <= 0.15, `60초 누적 ${fmt(cum)}° (기대 +360° ±0.15) · ${sec.note}`);
+    /* 125/250/500ms 서브초 샘플 */
+    const subBad = [];
+    for (const dt of subTargets) {
+      if (!subGot[dt]) { subBad.push(`${dt}ms 샘플 없음`); continue; }
+      const exp = expectedSecRel(spec, T0, T0 + dt);
+      if (Math.abs(subGot[dt].cum - exp) > EPS_SUB) subBad.push(`${dt}ms 실제 ${fmt(subGot[dt].cum)}° ≠ 기대 ${fmt(exp)}°`);
+    }
+    check(G, `${w}.sec.subsec`, subBad.length === 0,
+      `125/250/500ms 누적 ${fmt(subGot[125]?.cum)}/${fmt(subGot[250]?.cum)}/${fmt(subGot[500]?.cum)}° (기대 ${fmt(expectedSecRel(spec, T0, T0 + 125))}/${fmt(expectedSecRel(spec, T0, T0 + 250))}/${fmt(expectedSecRel(spec, T0, T0 + 500))}°)` + (subBad.length ? ' · ' + subBad.join('; ') : ''));
+    /* 방향 (+) */
+    check(G, `${w}.sec.direction`, firstNeg === null,
+      firstNeg ? `음의 스텝 ${fmt(firstNeg.d)}° @${firstNeg.dt}ms` : '125ms 전 구간 단조 증가');
+    /* 최대 스텝 */
+    if (sec.exemptMaxStep) {
+      record(G, `${w}.sec.maxstep`, 'SKIP', 'Spring Drive 연속 이동 — 기계식 스텝 상한 예외(평균·방향·60초 360°는 검사)');
+    } else {
+      const bound = stepped ? 6 / hz : 6 * (SWEEP_STEP / 1000);
+      check(G, `${w}.sec.maxstep`, firstBig === null,
+        firstBig ? `스텝 ${fmt(firstBig.d)}° @${firstBig.dt}ms > 상한 ${fmt(bound)}°` : `최대 스텝 ≤ ${fmt(bound)}° (${stepped ? `6/${hz}°` : '연속 6°×0.125s'})`);
+    }
+    /* 초당 스텝 수 (기계식 스텝만) */
+    if (stepped) {
+      check(G, `${w}.sec.stepsPersec`, steps === hz, `1초 [T0,T0+1s] 스텝 ${steps}회 (기대 ${hz}Hz)`);
+    } else {
+      record(G, `${w}.sec.stepsPersec`, 'SKIP', '연속(글라이드) 이동 — 스텝 횟수 개념 없음');
+    }
+    /* 59→00초 경계 */
+    const Tb = new RealDate(2027, 0, 2, 10, 8, 59, 0).getTime();
+    let bPrev = null, bCum = 0, bBig = null, bNeg = null;
+    for (let dt = 0; dt <= 1000; dt += 125) {
+      paintAt(mod, Tb + dt);
+      const cur = parseRotate(sb.__getEl(spec.el.sec).getAttribute('transform'));
+      if (bPrev !== null) {
+        const d = signedDelta(bPrev, cur);
+        if (d < -0.011 && !bNeg) bNeg = { dt, d };
+        if (maxStep !== null && d > maxStep + 0.03 && !bBig) bBig = { dt, d };
+        bCum += d;
+      }
+      bPrev = cur;
+    }
+    check(G, `${w}.sec.boundary59_00`, Math.abs(bCum - 6) <= 0.1 && !bBig && !bNeg,
+      `10:08:59.000→10:09:00.000 누적 ${fmt(bCum)}° (기대 +6° ±0.1)` + (bNeg ? ` · 역방향 ${fmt(bNeg.d)}°@${bNeg.dt}ms` : '') + (bBig ? ` · 큰 스텝 ${fmt(bBig.d)}°@${bBig.dt}ms` : ''));
+    /* 실제 렌더 각도 ↔ 독립 오라클 교차 검증 (전 구간) */
+    check(G, `${w}.sec.oracle_cross`, firstOracle === null,
+      firstOracle ? `@${firstOracle.dt}ms 누적 ${fmt(firstOracle.cum)}° ≠ 오라클 ${fmt(firstOracle.exp)}°` : `${samples.length} 샘플 전 구간 오라클 일치(±${EPS}°)`);
+  }
+
+  /* ── 분침 · 시침 (초침 없는 tankmust 포함 · 디지털 dw5600 제외) ── */
+  if (spec.el.min) {
+    const a0 = (paintAt(mod, T0), readAngles(mod, spec));
+    const at = (dt) => { paintAt(mod, T0 + dt); return readAngles(mod, spec); };
+    const a1 = at(1000), a3 = at(3000), a49 = at(49900), a60 = at(60000);
+    const d1 = signedDelta(a0.min, a1.min), d3 = signedDelta(a0.min, a3.min), d59 = signedDelta(a0.min, a49.min), d60 = signedDelta(a0.min, a60.min);
+    if (spec.minStep === 'minute') {
+      /* Tank Must: 초침 없는 2침 모델 — 분침은 분 경계에서 6° 스텝(분 단위 이동) */
+      check(G, `${w}.min.rate`, Math.abs(d1) <= 0.011 && Math.abs(d3) <= 0.011 && Math.abs(d59) <= 0.011 && Math.abs(d60 - 6) <= 0.05,
+        `분침(분 단위 스텝) 1s=${fmt(d1)}° 3s=${fmt(d3)}° 49.9s=${fmt(d59)}° 60s=${fmt(d60)}° (기대 0/0/0/6.0° — 분 경계 6° 이동)`);
+    } else {
+      check(G, `${w}.min.rate`, Math.abs(d1 - 0.1) <= 0.03 && Math.abs(d3 - 0.3) <= 0.03 && Math.abs(d60 - 6) <= 0.05 && d1 >= -0.011 && d3 >= -0.011 && d60 >= -0.011,
+        `분침 1s=${fmt(d1)}° 3s=${fmt(d3)}° 60s=${fmt(d60)}° (기대 0.1/0.3/6.0°)`);
+    }
+
+    /* 시침: 60초 +0.5° · 1시간 +30° · 12구간 누적 360°(12시간 주기) */
+    const h1m = at(60000), h60m = at(3600000);
+    const dh60 = signedDelta(a0.hr, h1m.hr), dh3600 = signedDelta(a0.hr, h60m.hr);
+    let hp = a0.hr, hCum = 0, hNeg = null;
+    for (let k = 1; k <= 24; k++) {
+      paintAt(mod, T0 + k * 30 * 60000);
+      const cur = parseRotate(sb.__getEl(spec.el.hr).getAttribute('transform'));
+      const d = signedDelta(hp, cur);
+      if (d < -0.011 && !hNeg) hNeg = { k, d };
+      hCum += d; hp = cur;
+    }
+    check(G, `${w}.hr.rate`, Math.abs(dh60 - 0.5) <= 0.03 && Math.abs(dh3600 - 30) <= 0.06 && Math.abs(hCum - 360) <= 0.1 && !hNeg,
+      `시침 60s=${fmt(dh60)}° 1h=${fmt(dh3600)}° 12h누적=${fmt(hCum)}° (기대 0.5/30/360° · 12시간 1회전)`);
+  } else if (spec.second.mode === 'digital') {
+    record(G, `${w}.min.rate`, 'SKIP', '디지털 LCD — 아날로그 분침 없음');
+    record(G, `${w}.hr.rate`, 'SKIP', '디지털 LCD — 아날로그 시침 없음');
+  }
+
+  /* ── GMT 24시간 침 (펩시) ── */
+  if (spec.gmt) {
+    const g = (dt) => { paintAt(mod, T0 + dt); return parseRotate(sb.__getEl(spec.el.gmt).getAttribute('transform')); };
+    const g0 = g(0), g60 = g(60000), g1h = g(3600000);
+    const d60 = signedDelta(g0, g60), d1h = signedDelta(g0, g1h);
+    let gp = g0, gCum = 0, gNeg = null;
+    for (let k = 1; k <= 48; k++) {
+      const cur = g(k * 30 * 60000);
+      const d = signedDelta(gp, cur);
+      if (d < -0.011 && !gNeg) gNeg = { k, d };
+      gCum += d; gp = cur;
+    }
+    check(G, `${w}.gmt.rate`, Math.abs(d60 - 0.25) <= 0.03 && Math.abs(d1h - 15) <= 0.06 && Math.abs(gCum - 360) <= 0.12 && !gNeg,
+      `GMT침 60s=${fmt(d60)}° 1h=${fmt(d1h)}° 24h누적=${fmt(gCum)}° (기대 0.25/15/360° · 24시간 1회전)`);
+  }
+
+  /* ── 크로노그래프 초침 공식 (moon/carrera/navitimer 별도) ── */
+  if (spec.chrono) {
+    if (!mod.activated) {
+      record(G, `${w}.chrono`, 'BLOCKED', `모듈 activate 실패로 크로노 상태 구동 불가: ${mod.activateError}`);
+    } else {
+      const M = mod.M;
+      try {
+        paintAt(mod, T0);
+        const c0 = parseRotate(sb.__getEl(spec.chrono.el).getAttribute('transform'));
+        M.pusherA();                                  // 시작
+        paintAt(mod, T0 + 3000);
+        const c3 = parseRotate(sb.__getEl(spec.chrono.el).getAttribute('transform'));
+        M.pusherA();                                  // 정지
+        paintAt(mod, T0 + 5000);
+        const cStop = parseRotate(sb.__getEl(spec.chrono.el).getAttribute('transform'));
+        M.pusherB();                                  // 리셋
+        paintAt(mod, T0 + 5000);
+        const cRst = parseRotate(sb.__getEl(spec.chrono.el).getAttribute('transform'));
+        check(G, `${w}.chrono`, Math.abs(c0) <= 0.01 && Math.abs(c3 - spec.chrono.after3s) <= 0.05 && Math.abs(cStop - c3) <= 0.01 && Math.abs(cRst) <= 0.01,
+          `크로노 초침 0→3s ${fmt(c3)}°(기대 ${spec.chrono.after3s}°) 정지유지 ${fmt(cStop)}° 리셋 ${fmt(cRst)}°`);
+      } catch (e) {
+        record(G, `${w}.chrono`, 'FAIL', `크로노 수식 실행 예외: ${e.message}`);
+      }
+    }
+  }
+}
+
+/* ───────────────────────── Gate 28: dateDanger 규칙 완전성 ───────────────────────── */
+function stripComments(src) {
+  let out = '';
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const c = src[i], d = src[i + 1];
+    if (c === '/' && d === '*') { const e = src.indexOf('*/', i + 2); i = e < 0 ? n : e + 2; out += ' '; continue; }
+    if (c === '/' && d === '/') { const e = src.indexOf('\n', i + 2); i = e < 0 ? n : e; out += ' '; continue; }
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c; out += c; i++;
+      while (i < n) {
+        const ch = src[i]; out += ch;
+        if (ch === '\\') { out += src[i + 1] || ''; i += 2; continue; }
+        i++;
+        if (ch === q) break;
+      }
+      continue;
+    }
+    out += c; i++;
+  }
+  return out;
+}
+
+/* 중괄호 짝맞춤으로 객체/함수 본문 잘라내기(문자열·주석·템플릿 리터럴 무시) */
+function sliceBalanced(src, openIdx) {
+  const open = src[openIdx];
+  const close = open === '{' ? '}' : (open === '(' ? ')' : ']');
+  let depth = 0, i = openIdx;
+  const n = src.length;
+  while (i < n) {
+    const c = src[i], d = src[i + 1];
+    if (c === '/' && d === '*') { const e = src.indexOf('*/', i + 2); i = e < 0 ? n : e + 2; continue; }
+    if (c === '/' && d === '/') { const e = src.indexOf('\n', i + 2); i = e < 0 ? n : e; continue; }
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c; i++;
+      while (i < n) {
+        if (src[i] === '\\') { i += 2; continue; }
+        if (src[i] === q) { i++; break; }
+        i++;
+      }
+      continue;
+    }
+    if (c === open) depth++;
+    else if (c === close) { depth--; if (depth === 0) return { text: src.slice(openIdx, i + 1), end: i + 1 }; }
+    i++;
+  }
+  return null;
+}
+
+function gate28(coreSrc) {
+  const G = 'Gate28';
+  /* 1) 실제 core.js 의 ADJUST_RULES 객체 소스 추출 후 실행 */
+  const idx = coreSrc.indexOf('const ADJUST_RULES = {');
+  if (idx < 0) { record(G, 'rules.extract', 'FAIL', 'core.js 에서 ADJUST_RULES 를 찾지 못함'); return; }
+  const openIdx = coreSrc.indexOf('{', idx);
+  const bal = sliceBalanced(coreSrc, openIdx);
+  if (!bal) { record(G, 'rules.extract', 'FAIL', 'ADJUST_RULES 객체 본문 균형 실패'); return; }
+  let ADJUST_RULES;
+  try {
+    const ctx = vm.createContext({ console });
+    ADJUST_RULES = vm.runInContext('(' + bal.text + ')', ctx, { filename: 'core.js#ADJUST_RULES' });
+    check(G, 'rules.extract', true, `core.js ADJUST_RULES ${Object.keys(ADJUST_RULES).length}종 실행 추출`);
+  } catch (e) { record(G, 'rules.extract', 'FAIL', `ADJUST_RULES 실행 추출 실패: ${e.message}`); return; }
+
+  /* 2) dateHourInDanger 실제 소스 실행 */
+  let hourInDanger = null;
+  const fnIdx = coreSrc.indexOf('function dateHourInDanger(');
+  if (fnIdx >= 0) {
+    const b = coreSrc.indexOf('{', fnIdx);
+    const fb = sliceBalanced(coreSrc, b);
+    if (fb) {
+      try {
+        hourInDanger = vm.runInContext('(' + coreSrc.slice(fnIdx, fb.end).replace('function dateHourInDanger', 'function') + ')', vm.createContext({ console }));
+      } catch (e) { hourInDanger = null; }
+    }
+  }
+  check(G, 'helper.extract', typeof hourInDanger === 'function', typeof hourInDanger === 'function' ? 'core.js dateHourInDanger 실행 추출' : 'core.js dateHourInDanger 추출 실패');
+
+  /* 3) WATCHES 목록 추출 */
+  const wIdx = coreSrc.indexOf('const WATCHES = [');
+  let watchIds = [];
+  if (wIdx >= 0) {
+    const b = sliceBalanced(coreSrc, coreSrc.indexOf('[', wIdx));
+    if (b) {
+      const re = /id:\s*'([a-z0-9]+)'/g; let m;
+      while ((m = re.exec(b.text))) if (m[1] !== 'add') watchIds.push(m[1]);
+    }
+  }
+  check(G, 'watches.list', watchIds.length === 15, `WATCHES ${watchIds.length}종: ${watchIds.join(',')}`);
+
+  /* 4) 모든 시계가 ADJUST_RULES 에 등록 */
+  const missingRule = watchIds.filter((id) => !ADJUST_RULES[id]);
+  check(G, 'rules.all_watches', missingRule.length === 0, missingRule.length ? `규칙 누락: ${missingRule.join(',')}` : `15종 전부 등록`);
+
+  /* 5) 날짜 퀵셋을 호출하는 시계(dateChangeGuard) 전부에 dateDanger 명시 등록 + 형식·경계값 */
+  const callers = [];
+  for (const id of watchIds) {
+    const fp = path.join(JS_DIR, specFileFor(id));
+    if (!fs.existsSync(fp)) continue;
+    const s = stripComments(fs.readFileSync(fp, 'utf8'));
+    if (/dateChangeGuard\s*\(\s*['"]/.test(s)) {
+      const m = /dateChangeGuard\s*\(\s*['"]([a-z0-9]+)['"]/.exec(s);
+      callers.push(m[1]);
+    }
+  }
+  const unregistered = callers.filter((id) => !ADJUST_RULES[id] || !Array.isArray(ADJUST_RULES[id].dateDanger));
+  check(G, 'dateDanger.callers_registered', unregistered.length === 0 && callers.length === 9,
+    unregistered.length ? `dateChangeGuard 호출자에 dateDanger 누락: ${unregistered.join(',')}` : `날짜 퀵셋 ${callers.length}종 전부 dateDanger 등록(${callers.join(',')})`);
+
+  /* 6) dateDanger 형식·경계값: [start, end) 숫자, 0<=start<24, 0<=end<=24, start!=end */
+  const fmtBad = [];
+  for (const [id, rule] of Object.entries(ADJUST_RULES)) {
+    if (!rule || rule.dateDanger === undefined) continue;
+    const r = rule.dateDanger;
+    if (!Array.isArray(r) || r.length !== 2 || !r.every((v) => typeof v === 'number' && Number.isFinite(v))) { fmtBad.push(`${id}: 형식 ${JSON.stringify(r)}`); continue; }
+    const [a, b] = r;
+    if (a < 0 || a >= 24 || b < 0 || b >= 24 || a === b) fmtBad.push(`${id}: 경계값 [${a}, ${b})`);
+  }
+  check(G, 'dateDanger.format', fmtBad.length === 0, fmtBad.length ? fmtBad.join('; ') : 'dateDanger 9종 [시작, 종료) 숫자 형식 유효');
+
+  /* 7) smp300 = [20, 2] 고정(오메가 Cal. 8800 · v100/v102 회귀) */
+  const smpRule = ADJUST_RULES.smp300 && ADJUST_RULES.smp300.dateDanger;
+  check(G, 'dateDanger.smp300', Array.isArray(smpRule) && smpRule[0] === 20 && smpRule[1] === 2,
+    `ADJUST_RULES.smp300.dateDanger = ${JSON.stringify(smpRule)} (기대 [20, 2])`);
+
+  /* 8) dateHourInDanger 경계 동작(시작 포함·종료 제외·자정 통과) */
+  if (typeof hourInDanger === 'function') {
+    const bad = [];
+    for (const [id, rule] of Object.entries(ADJUST_RULES)) {
+      const r = rule.dateDanger; if (!Array.isArray(r)) continue;
+      const [a, b] = r;
+      const cases = [
+        [(a - 1 / 60 + 24) % 24, false, `${a - 1}분`],
+        [a, true, `시작 ${a}:00`],
+        [a + 1 / 60, true, `${a}:01`],
+        [(b - 1 / 60 + 24) % 24, true, `종료 1분 전`],
+        [b, false, `종료 ${b}:00`],
+        [(b + 1 / 60) % 24, false, `종료 +1분`],
+      ];
+      for (const [h, exp, lab] of cases) {
+        const got = hourInDanger(h, r);
+        if (got !== exp) bad.push(`${id} ${lab}(${fmt(h, 4)}시) → ${got} (기대 ${exp})`);
+      }
+      /* 자정 통과 확인: 구간 길이 */
+      const len = ((b - a + 24) % 24) * 60;
+      if (len <= 0) bad.push(`${id} 구간 길이 ${len}분`);
+    }
+    check(G, 'dateHourInDanger.boundaries', bad.length === 0, bad.length ? bad.join('; ') : '9종 규칙 전부 시작 포함·종료 제외·자정 통과 경계 일치');
+  } else {
+    record(G, 'dateHourInDanger.boundaries', 'BLOCKED', 'dateHourInDanger 추출 실패');
+  }
+
+  /* 9) dateChangeGuard 호출은 있으나 ADJUST_RULES.dateDanger 없는 경우를 '안전'으로 넘기지 않는가:
+        실제 core.js dateChangeGuard 소스가 rule/dateDanger 를 읽는지 확인 */
+  const guardIdx = coreSrc.indexOf('function dateChangeGuard(');
+  const guardText = guardIdx >= 0 ? coreSrc.slice(guardIdx, guardIdx + 600) : '';
+  check(G, 'dateChangeGuard.reads_rule', /ADJUST_RULES\s*\[/.test(guardText) && /dateHourInDanger\s*\(/.test(guardText),
+    'dateChangeGuard 가 ADJUST_RULES[watchId].dateDanger → dateHourInDanger 경로로 읽음');
+}
+
+function specFileFor(id) {
+  const map = { f950: 'watches/f950.js', seiko: 'watches/spb143.js', sub: 'watches/submariner.js', moon: 'watches/moonwatch.js', royal: 'watches/royaloak.js', carrera: 'watches/carrera.js', dw5600: 'watches/dw5600.js', pepsi: 'watches/gmtpepsi.js', snowflake: 'watches/snowflake.js', nautilus: 'watches/nautilus.js', tankmust: 'watches/tankmust.js', markxx: 'watches/markxx.js', navitimer: 'watches/navitimer.js', bb58: 'watches/bb58.js', smp300: 'watches/smp300.js' };
+  return map[id] || '';
+}
+
+/* ───────────────────────── Gate 29: 제조사 복붙 오류 ───────────────────────── */
+const OWN_BRAND = {
+  f950: ['Citizen', 'CITIZEN', '시티즌', 'シチズン', 'Attesa', 'ATTESA', '아테사', 'アテッサ'],
+  seiko: ['Seiko', 'SEIKO', '세이코', 'セイコー', 'Prospex', 'SPB143'],
+  sub: ['Rolex', 'ROLEX', '롤렉스', 'ロレックス'],
+  moon: ['Omega', 'OMEGA', '오메가', 'オメガ'],
+  royal: ['Audemars Piguet', 'AUDEMARS PIGUET', 'Audemars', '오데마 피게', 'オーデマ ピゲ'],
+  carrera: ['TAG Heuer', 'TAG HEUER', '태그호이어', '태그 호이어', 'タグ・ホイヤー'],
+  dw5600: ['Casio', 'CASIO', '카시오', 'カシオ', 'G-SHOCK'],
+  pepsi: ['Rolex', 'ROLEX', '롤렉스', 'ロレックス'],
+  snowflake: ['Grand Seiko', 'GRAND SEIKO', '그랜드 세이코', 'グランドセイコー'],
+  nautilus: ['Patek Philippe', 'PATEK PHILIPPE', 'Patek', '파텍필립', '파텍 필립', 'パテック フィリップ'],
+  tankmust: ['Cartier', 'CARTIER', '까르띠에', 'カルティエ'],
+  markxx: ['IWC', 'IWC SCHAFFHAUSEN', '아이더블유씨'],
+  navitimer: ['Breitling', 'BREITLING', '브라이틀링', 'ブライトリング'],
+  bb58: ['Tudor', 'TUDOR', '튜더', 'チューダー'],
+  smp300: ['Omega', 'OMEGA', '오메가', 'オメガ'],
+};
+const FOREIGN_BRAND = {
+  Rolex: ['Rolex', 'ROLEX', '롤렉스', 'ロレックス'],
+  Tudor: ['Tudor', 'TUDOR', '튜더', 'チューダー'],
+  Omega: ['Omega', 'OMEGA', '오메가', 'オメガ'],
+  Seiko: ['Seiko', 'SEIKO', '세이코', 'セイコー'],
+  GrandSeiko: ['Grand Seiko', 'GRAND SEIKO', '그랜드 세이코', 'グランドセイコー'],
+  AP: ['Audemars Piguet', 'AUDEMARS PIGUET', '오데마 피게', 'オーデマ ピゲ'],
+  TAGHeuer: ['TAG Heuer', 'TAG HEUER', '태그호이어', '태그 호이어', 'タグ・ホイヤー'],
+  Casio: ['Casio', 'CASIO', '카시오', 'カシオ'],
+  Patek: ['Patek Philippe', 'PATEK PHILIPPE', '파텍필립', '파텍 필립', 'パテック フィリップ'],
+  Cartier: ['Cartier', 'CARTIER', '까르띠에', 'カルティエ'],
+  IWC: ['IWC'],
+  Breitling: ['Breitling', 'BREITLING', '브라이틀링', 'ブライトリング'],
+  Citizen: ['Citizen', 'CITIZEN', '시티즌', 'シチズン'],
+};
+const OWN_KEY = { f950: 'Citizen', seiko: 'Seiko', sub: 'Rolex', moon: 'Omega', royal: 'AP', carrera: 'TAGHeuer', dw5600: 'Casio', pepsi: 'Rolex', snowflake: 'GrandSeiko', nautilus: 'Patek', tankmust: 'Cartier', markxx: 'IWC', navitimer: 'Breitling', bb58: 'Tudor', smp300: 'Omega' };
+/* 공식 매뉴얼·칼리버 문맥 단어(제조사가 틀리면 즉시 오기) */
+const MANUAL_CTX = /(공식\s*매뉴얼|공식\s*안내서|공식\s*설명서|official\s+[A-Za-z]*\s*manual|official\s+[A-Za-z]*\s*guide|公式マニュアル|公式説明書|説明書|매뉴얼|manual|칼리버|calibre|caliber)/i;
+/* 알려진 정당한 비교·설명 예외(타 브랜드 언급이 오기가 아닌 문맥) */
+const BRAND_EXCEPTIONS = [
+  /Submariner\s*[·・]\s*Seiko/,
+  /サブマリーナーやセイコー/,
+  /Seamaster\s*[·・]\s*Submariner/,
+];
+
+function gate29() {
+  const G = 'Gate29';
+  for (const spec of WATCH_SPECS) {
+    const raw = fs.readFileSync(path.join(JS_DIR, spec.file), 'utf8');
+    const src = stripComments(raw);
+    const own = OWN_KEY[spec.wid];
+    const ownTokens = FOREIGN_BRAND[own] || [];
+    /* 1) 타 브랜드 토큰이 공식 매뉴얼·칼리버 문맥 ±60자 안에 등장하면 오기 */
+    const hits = [];
+    for (const [brand, toks] of Object.entries(FOREIGN_BRAND)) {
+      if (brand === own) continue;
+      for (const tok of toks) {
+        let pos = 0;
+        while (true) {
+          const at = src.indexOf(tok, pos);
+          if (at < 0) break;
+          pos = at + tok.length;
+          const win = src.slice(Math.max(0, at - 60), Math.min(src.length, at + tok.length + 60));
+          if (brand === 'Seiko' && /Grand Seiko/i.test(win)) continue;          // Grand Seiko 안의 Seiko
+          if (brand === 'Citizen' && own !== 'Citizen' && !MANUAL_CTX.test(win)) continue;
+          if (!MANUAL_CTX.test(win)) continue;
+          if (BRAND_EXCEPTIONS.some((r) => r.test(win))) continue;
+          hits.push(`${tok}: …${win.replace(/\s+/g, ' ').slice(0, 80)}…`);
+        }
+      }
+    }
+    check(G, `${spec.wid}.foreign_brand_in_manual`, hits.length === 0,
+      hits.length ? hits.slice(0, 3).join(' | ') : `타 브랜드 매뉴얼·칼리버 문맥 0건 (제조사 ${own})`);
+  }
+
+  /* 2) 과거 실제 오기 회귀: navitimer 에 태그호이어/카레라/カレラ 금지 + 브라이틀링 공식 매뉴얼 존재 */
+  const nav = stripComments(fs.readFileSync(path.join(WATCH_DIR, 'navitimer.js'), 'utf8'));
+  const navBad = ['태그호이어', '태그 호이어', 'TAG Heuer', 'TAG HEUER', 'タグ・ホイヤー', '카레라', '까레라', 'カレラ', 'Carrera'].filter((t) => nav.includes(t));
+  check(G, 'navitimer.brand_regression', navBad.length === 0, navBad.length ? `금지 문구 잔존: ${navBad.join(',')}` : '태그호이어·카레라·カレラ 0건');
+  check(G, 'navitimer.own_manual', nav.includes('브라이틀링 공식 매뉴얼') && nav.includes('official Breitling manual') && nav.includes('ブライトリングの公式マニュアル'),
+    'ko/en/ja 공식 매뉴얼 문구가 모두 Breitling');
+
+  /* 3) dateDanger 경고문에 공식 매뉴얼을 인용하는 시계는 자기 제조사 이름을 써야 한다 */
+  for (const spec of WATCH_SPECS) {
+    if (spec.driver === 'f950') continue;
+    const mod = loadModuleQuiet(spec);
+    if (!mod) continue;
+    const I = vm.runInContext(spec.obj + '_I18N', mod.ctx);
+    const own = OWN_KEY[spec.wid];
+    const bad = [];
+    for (const lang of ['ko', 'en', 'ja']) {
+      const txtAll = collectStrings(I[lang]).filter((s) => MANUAL_CTX.test(s));
+      for (const s of txtAll) {
+        const ownHere = (FOREIGN_BRAND[own] || []).some((t) => s.includes(t));
+        if (!ownHere) continue;   // 다른 모델 예외 문맥 등은 위 1) 검사에서 처리
+        for (const [brand, toks] of Object.entries(FOREIGN_BRAND)) {
+          if (brand === own) continue;
+          if (brand === 'Seiko' && /Grand Seiko/i.test(s)) continue;
+          for (const t of toks) if (s.includes(t) && !BRAND_EXCEPTIONS.some((r) => r.test(s))) bad.push(`${lang}:${t}`);
+        }
+      }
+    }
+    check(G, `${spec.wid}.manual_brand_match`, bad.length === 0, bad.length ? bad.slice(0, 3).join(', ') : '공식 매뉴얼·설명서 인용 제조사 일치');
+  }
+}
+function collectStrings(o, out = []) {
+  if (typeof o === 'string') out.push(o);
+  else if (Array.isArray(o)) o.forEach((v) => collectStrings(v, out));
+  else if (o && typeof o === 'object') for (const k of Object.keys(o)) collectStrings(o[k], out);
+  return out;
+}
+const modCache = new Map();
+function loadModuleQuiet(spec) {
+  if (modCache.has(spec.wid)) return modCache.get(spec.wid);
+  try { const m = loadModule(spec); modCache.set(spec.wid, m); return m; } catch (e) { return null; }
+}
+
+/* ───────────────────────── Gate 30: 다국어 키 완전성 ───────────────────────── */
+function gate30() {
+  const G = 'Gate30';
+  const I18N_OBJ = { bb58: 'BB_I18N', carrera: 'CAR_I18N', moonwatch: 'MOON_I18N', gmtpepsi: 'PEPSI_I18N', markxx: 'MARK_I18N', nautilus: 'NAUT_I18N', navitimer: 'NAV_I18N', royaloak: 'RO_I18N', smp300: 'SMP_I18N', snowflake: 'SNOW_I18N', spb143: 'SPB_I18N', submariner: 'SUB_I18N', tankmust: 'TANK_I18N', dw5600: 'DW_I18N' };
+  const specByFile = Object.fromEntries(WATCH_SPECS.filter((s) => s.obj).map((s) => [path.basename(s.file, '.js'), s]));
+  const EMPTY_ALLOW = new Set(['dateDanger']);   // bb58(노데이트)는 dateDanger:'' 가 정상
+  const EMPTY_ALLOW_SPECIFIC = new Set(['moonwatch/en/posUnit']);
+  for (const [w, objName] of Object.entries(I18N_OBJ)) {
+    const spec = specByFile[w];
+    const mod = loadModuleQuiet(spec);
+    if (!mod) { record(G, `${w}.load`, 'FAIL', `${w}.js 로드 실패`); continue; }
+    const I = vm.runInContext(objName, mod.ctx);
+    if (!I || !I.ko || !I.en || !I.ja) { record(G, `${w}.langs`, 'FAIL', 'ko/en/ja 언어 블록 누락'); continue; }
+    const diffs = [];
+    const badStr = [];
+    const placeholders = [];
+    function walk(k, a, b, c) {
+      const kinds = [a, b, c].map((v) => Array.isArray(v) ? 'array' : (v && typeof v === 'object' ? 'object' : (typeof v === 'function' ? 'fn' : typeof v)));
+      if (kinds[0] !== kinds[1] || kinds[0] !== kinds[2]) { diffs.push(`${k}: 종류 불일치 ${kinds.join('/')}`); return; }
+      if (kinds[0] === 'object') {
+        const ka = Object.keys(a), kb = Object.keys(b), kc = Object.keys(c);
+        for (const key of ka) if (!(key in b) || !(key in c)) diffs.push(`${k ? k + '.' : ''}${key} 누락(${! (key in b) ? 'en' : 'ja'})`);
+        for (const key of kb) if (!(key in a)) diffs.push(`${k ? k + '.' : ''}${key} ko 누락`);
+        for (const key of kc) if (!(key in a)) diffs.push(`${k ? k + '.' : ''}${key} ko 누락`);
+        for (const key of ka) if (key in b && key in c) walk(k ? k + '.' + key : key, a[key], b[key], c[key]);
+      } else if (kinds[0] === 'array') {
+        if (a.length !== b.length || a.length !== c.length) diffs.push(`${k}: 배열 길이 ${a.length}/${b.length}/${c.length}`);
+        const n = Math.min(a.length, b.length, c.length);
+        for (let i = 0; i < n; i++) walk(`${k}[${i}]`, a[i], b[i], c[i]);
+      } else if (kinds[0] === 'string') {
+        for (const [lang, v] of [['ko', a], ['en', b], ['ja', c]]) {
+          if (v === '' && !EMPTY_ALLOW.has(k) && !EMPTY_ALLOW_SPECIFIC.has(`${w}/${lang}/${k}`)) badStr.push(`${lang}:${k} 빈 문자열`);
+          if (/undefined|NaN/.test(v)) badStr.push(`${lang}:${k} '${v.slice(0, 24)}'`);
+        }
+        const ph = (s) => { const m = s.match(/\{[A-Za-z0-9_]+\}/g) || []; return [...new Set(m)].sort().join(','); };
+        const p = [ph(a), ph(b), ph(c)];
+        if (p[0] !== p[1] || p[0] !== p[2]) placeholders.push(`${k}: ${p.join(' | ')}`);
+      } else if (kinds[0] === 'fn') {
+        /* monthFmt 등 함수형 포맷터는 존재 여부만 확인 */
+      } else if (a !== b || a !== c) {
+        diffs.push(`${k}: 값 ${a}/${b}/${c}`);
+      }
+    }
+    walk('', I.ko, I.en, I.ja);
+    check(G, `${w}.key_parity`, diffs.length === 0, diffs.length ? diffs.slice(0, 5).join('; ') : 'ko/en/ja 키 집합·구조 일치');
+    check(G, `${w}.values_valid`, badStr.length === 0 && placeholders.length === 0,
+      badStr.length || placeholders.length ? [...badStr, ...placeholders].slice(0, 5).join('; ') : '빈 문자열·undefined·NaN·플레이스홀더 불일치 0건');
+    /* T('리터럴키') 호출이 ko/en/ja 모두에 존재 */
+    const src = fs.readFileSync(path.join(JS_DIR, spec.file), 'utf8');
+    const keysKo = new Set(); const p = new Set();
+    (function keys(o, pre) { if (o && typeof o === 'object' && !Array.isArray(o)) for (const k of Object.keys(o)) keys(o[k], pre ? pre + '.' + k : k); else p.add(pre); })(I.ko, '');
+    const missing = new Set(); let m; const re = /\bT\(\s*'([A-Za-z0-9_]+)'\s*\)/g;
+    while ((m = re.exec(src))) if (!p.has(m[1])) missing.add(m[1]);
+    check(G, `${w}.T_keys`, missing.size === 0, missing.size ? `T() 리터럴 키 누락: ${[...missing].slice(0, 5).join(',')}` : 'T() 리터럴 키 전부 존재');
+  }
+  /* core.js I18N ko/en/ja 키 집합 일치 (index.html 인라인 I18N 도 동일 규칙) */
+  const core = fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8');
+  const iIdx = core.indexOf('const I18N = {');
+  if (iIdx >= 0) {
+    const bal = sliceBalanced(core, core.indexOf('{', iIdx));
+    try {
+      const I18N = vm.runInContext('(' + bal.text + ')', vm.createContext({ console }));
+      const p = (o, pre = '', out = new Set()) => { if (o && typeof o === 'object' && !Array.isArray(o)) { for (const k of Object.keys(o)) p(o[k], pre ? pre + '.' + k : k, out); } else out.add(pre); return out; };
+      const kk = p(I18N.ko), ke = p(I18N.en), kj = p(I18N.ja);
+      const diff = [];
+      for (const k of kk) if (!ke.has(k) || !kj.has(k)) diff.push(`누락 ${k}`);
+      for (const k of ke) if (!kk.has(k)) diff.push(`ko 누락 ${k}`);
+      for (const k of kj) if (!kk.has(k)) diff.push(`ko 누락 ${k}`);
+      check(G, 'core_i18n.key_parity', diff.length === 0, diff.length ? diff.slice(0, 5).join('; ') : `core I18N ko/en/ja ${kk.size}키 일치`);
+    } catch (e) {
+      record(G, 'core_i18n.key_parity', 'FAIL', 'core I18N 추출 실패: ' + e.message);
+    }
+  }
+}
+
+/* ───────────────────────── 실행 ───────────────────────── */
+function jsonArg() {
+  const i = process.argv.indexOf('--json');
+  return i >= 0 && process.argv[i + 1] ? path.resolve(process.argv[i + 1]) : null;
+}
+
+function main() {
+  process.stdout.write('Watch Box — formula & rule audit (actual app code in Node vm sandbox)\n');
+  process.stdout.write(`f950 dir: ${F950_DIR}\n`);
+  process.stdout.write(`TZ=${process.env.TZ} node=${process.version}\n`);
+
+  /* Gate 27 */
+  for (const spec of WATCH_SPECS) {
+    let mod;
+    try { mod = loadModule(spec); } catch (e) {
+      record('Gate27', `${spec.wid}.load`, 'FAIL', `모듈 로드 실패: ${e.message}`);
+      continue;
+    }
+    modCache.set(spec.wid, mod);
+    try { gate27ForWatch(mod); } catch (e) {
+      record('Gate27', `${spec.wid}.exception`, 'FAIL', `검사 예외: ${e.message}`);
+    }
+  }
+
+  /* Gate 28 */
+  try { gate28(fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8')); }
+  catch (e) { record('Gate28', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
+  /* Gate 29 */
+  try { gate29(); }
+  catch (e) { record('Gate29', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
+  /* Gate 30 */
+  try { gate30(); }
+  catch (e) { record('Gate30', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
+  const executed = counts.PASS + counts.FAIL;
+  process.stdout.write('-' .repeat(66) + '\n');
+  process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
+  const out = jsonArg();
+  if (out) {
+    const summary = {
+      generated_at: new RealDate().toISOString(),
+      commit_sha: process.env.GITHUB_SHA || null,
+      app_version: 'v103',
+      runtime: { node: process.version, tz: process.env.TZ },
+      counts: { ...counts },
+      executed_checks: executed,
+      total_checks: results.length,
+      results,
+    };
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(summary, null, 2) + '\n');
+    process.stdout.write(`report: ${out}\n`);
+  }
+  process.exit(counts.FAIL > 0 || counts.BLOCKED > 0 ? 1 : 0);
+}
+
+main();
