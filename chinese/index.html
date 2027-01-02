@@ -28,7 +28,7 @@ try{
     --fg:#1a1a1a;
     --fg2:#5b5b5b;
     --fg3:#9a9a9a;
-    --line-ko:#3d3d3d;
+    --line-ko:#7a7f87;   /* 해석만 단독으로 펼쳤을 때의 흐린 톤 — 프랑스어 앱 --muted와 같은 값 */
     --line:#e7e4dd;
     --accent:#b23a2e;
     --chip:#f1efe9;
@@ -71,7 +71,7 @@ try{
       --fg:#efeeea;
       --fg2:#b6b3ac;
       --fg3:#85827b;
-      --line-ko:#e0ddd6;
+      --line-ko:#9aa0a8;
       --line:#2e2d2a;
       --accent:#e0897a;
       --chip:#232220;
@@ -931,7 +931,7 @@ try{
     });
     applyLineKoColor();
   }
-  /* 해석만 단독으로 펼쳤을 때는 흐린 톤(var(--line-ko)), 병음과 함께 펼치면 원문과 같은 밝기(var(--fg)) */
+  /* 병음은 늘 흐린 톤(var(--fg3)). 해석은 병음과 함께 펼치면 원문과 같은 밝기(var(--fg)), 해석만 단독으로 펼치면 흐린 톤(var(--line-ko)) */
   function applyLineKoColor(){
     var dlg = $('dialogue');
     if (dlg) dlg.classList.toggle('ko-bright', !!(showPinyin && showKoDlg));
