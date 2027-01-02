@@ -116,7 +116,8 @@
       navitimer: '브라이틀링 내비타이머 B01',
       bb58: '튜더 블랙 베이 58',
       smp300: '오메가 씨마스터 다이버 300M',
-      overseas: '바쉐론 콘스탄틴 오버시즈 4500V'
+      overseas: '바쉐론 콘스탄틴 오버시즈 4500V',
+      reverso: '예거 르쿨트르 리베르소 트리뷰트'
     };
     function tapCollection(id) {
       if (id === 'sub') { startSubPreview(); return; } /* v36: 서브마리너 = 5초 실동작 미리보기 → Pro 잠금 */
@@ -132,6 +133,7 @@
       if (id === 'bb58') { if (DEV_UNLOCK_ALL) openShowcaseModel('bb58'); else startProPreview('bb58'); return; }
       if (id === 'smp300') { if (DEV_UNLOCK_ALL) openShowcaseModel('smp300'); else startProPreview('smp300'); return; }
       if (id === 'overseas') { if (DEV_UNLOCK_ALL) openShowcaseModel('overseas'); else startProPreview('overseas'); return; }
+      if (id === 'reverso') { if (DEV_UNLOCK_ALL) openShowcaseModel('reverso'); else startProPreview('reverso'); return; }
       if (id === 'f950' || id === 'seiko' || id === 'dw5600') {
         if (activeWatchId === id) { toast(t(id === 'seiko' ? 'toastSeiko' : (id === 'dw5600' ? 'toastDw' : 'toastF950'))); return; }
         setActiveWatch(id);
@@ -141,7 +143,7 @@
     }
     /* v30: 시계 전환 — F950 상태(16기능·48단계·설정)는 그대로 보존하고 화면만 바꾼다 */
     function setActiveWatch(id) {
-      if (id !== 'f950' && id !== 'seiko' && id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer' && id !== 'bb58' && id !== 'smp300' && id !== 'overseas') return;
+      if (id !== 'f950' && id !== 'seiko' && id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'dw5600' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer' && id !== 'bb58' && id !== 'smp300' && id !== 'overseas' && id !== 'reverso') return;
       wbConfirmCancelPending(); /* v68 #08: 시계가 바뀌면 대기 중인 날짜 경고 취소 */
       /* v36: 다른 시계로 전환하면 진행 중인 실동작 미리보기는 정리 */
       if (id !== 'sub' && typeof subPreview !== 'undefined' && subPreview) {
@@ -166,13 +168,14 @@
       if (typeof BB !== 'undefined') BB.stopDemo();
       if (typeof SMP !== 'undefined') SMP.stopDemo();
       if (typeof OVS !== 'undefined') OVS.stopDemo();
+      if (typeof REV !== 'undefined') REV.stopDemo();
       cancelSheetMotion(); isClosing = false;
       VIEW_CLASSES.forEach(c => document.body.classList.remove(c));
       document.body.classList.remove('tab-aux');
       document.body.classList.add('view-hero');
       activeWatchId = id;
       activeCat = 'sat'; /* v59: 시계를 바꾸면 GUIDE 첫 탭부터 (탭 수가 다른 로얄 오크 등) */
-      if ((id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer' && id !== 'bb58' && id !== 'smp300' && id !== 'overseas') || DEV_UNLOCK_ALL) { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 저장 안 함 · v37 DEV_UNLOCK_ALL이면 서브마리너도 착용 시계로 저장 */
+      if ((id !== 'sub' && id !== 'moon' && id !== 'royal' && id !== 'carrera' && id !== 'pepsi' && id !== 'snowflake' && id !== 'nautilus' && id !== 'tankmust' && id !== 'markxx' && id !== 'navitimer' && id !== 'bb58' && id !== 'smp300' && id !== 'overseas' && id !== 'reverso') || DEV_UNLOCK_ALL) { saveState(); if (typeof logWatchEvent === 'function') logWatchEvent(id, 'wear'); } /* v36: Pro 미리보기(sub)는 저장 안 함 · v37 DEV_UNLOCK_ALL이면 서브마리너도 착용 시계로 저장 */
       applyWatchUI();
     }
     function applyWatchUI() {
@@ -192,6 +195,7 @@
       const bb = activeWatchId === 'bb58';
       const smp = activeWatchId === 'smp300';
       const ovs = activeWatchId === 'overseas';
+      const rev = activeWatchId === 'reverso';
       document.body.classList.toggle('watch-pepsi', pepsi);
       document.body.classList.toggle('watch-nautilus', naut);
       document.body.classList.toggle('watch-tankmust', tank);
@@ -200,6 +204,7 @@
       document.body.classList.toggle('watch-bb', bb);
       document.body.classList.toggle('watch-smp', smp);
       document.body.classList.toggle('watch-ovs', ovs);
+      document.body.classList.toggle('watch-rev', rev);
       document.body.classList.toggle('watch-snow', snow);
       document.body.classList.toggle('watch-spb', spb);
       document.body.classList.toggle('watch-sub', sub);
@@ -207,23 +212,23 @@
       document.body.classList.toggle('watch-ro', ro);
       document.body.classList.toggle('watch-car', car);
       document.body.classList.toggle('watch-dw', dw);
-      document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark && !nav && !bb && !smp && !ovs);
+      document.body.classList.toggle('watch-f950', !spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark && !nav && !bb && !smp && !ovs && !rev);
       document.querySelectorAll('.col-item').forEach(el => el.classList.toggle('active', el.dataset.id === activeWatchId));
       const w = WATCHES.find(x => x.id === activeWatchId) || WATCHES[0];
       const b1 = document.querySelector('.hdr-brand .b1'), b2 = document.querySelector('.hdr-brand .b2');
       if (b1) b1.textContent = w.brand;
       if (b2) b2.textContent = w.model;
       const hsT1 = document.querySelector('.hdr-sheet .t1');
-      if (hsT1) hsT1.textContent = ({ seiko: 'Seiko Prospex SPB143', sub: 'Rolex Submariner Date', moon: 'Omega Speedmaster', royal: 'Audemars Piguet', carrera: 'TAG Heuer Carrera', dw5600: 'G-SHOCK DW-5600', pepsi: 'Rolex GMT-Master II', snowflake: 'Grand Seiko Snowflake', nautilus: 'Patek Philippe Nautilus', tankmust: 'Cartier Tank Must', navitimer: 'Breitling Navitimer', bb58: 'Tudor Black Bay 58', smp300: 'Omega Seamaster Diver 300M', overseas: 'Vacheron Constantin Overseas 4500V', markxx: 'IWC Mark XX' }[activeWatchId] || 'Citizen Attesa F950');
+      if (hsT1) hsT1.textContent = ({ seiko: 'Seiko Prospex SPB143', sub: 'Rolex Submariner Date', moon: 'Omega Speedmaster', royal: 'Audemars Piguet', carrera: 'TAG Heuer Carrera', dw5600: 'G-SHOCK DW-5600', pepsi: 'Rolex GMT-Master II', snowflake: 'Grand Seiko Snowflake', nautilus: 'Patek Philippe Nautilus', tankmust: 'Cartier Tank Must', navitimer: 'Breitling Navitimer', bb58: 'Tudor Black Bay 58', smp300: 'Omega Seamaster Diver 300M', overseas: 'Vacheron Constantin Overseas 4500V', reverso: 'Jaeger-LeCoultre Reverso Tribute', markxx: 'IWC Mark XX' }[activeWatchId] || 'Citizen Attesa F950');
       const hm = document.getElementById('heroModel');
       if (hm) hm.textContent = w.hero || w.short;
       /* v77: hero 상태 알약 아이콘 — F950(전파·GPS)만 위성 아이콘, 기계식·디지털 시계는 중립 시계 아이콘 */
       const hsSvg = document.querySelector('#heroStatus svg');
-      if (hsSvg) hsSvg.innerHTML = (!spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark && !nav && !bb && !smp && !ovs)
+      if (hsSvg) hsSvg.innerHTML = (!spb && !sub && !moon && !ro && !car && !dw && !pepsi && !snow && !naut && !tank && !mark && !nav && !bb && !smp && !ovs && !rev)
         ? '<circle cx="12" cy="12" r="2.2"/><path d="M12 6.4a5.6 5.6 0 0 1 5.6 5.6M12 3.4a8.6 8.6 0 0 1 8.6 8.6"/><path d="M5.5 13.5 10.2 18.2M8.1 10.9l7.4-7.4M4.2 14.8l5 5"/>'
         : '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.4 2"/>';
-      try { document.title = ({ seiko: 'Watch Box — SEIKO PROSPEX SPB143', sub: 'Watch Box — ROLEX SUBMARINER 126610LN', moon: 'Watch Box — OMEGA SPEEDMASTER MOONWATCH', royal: 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST', carrera: 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210', dw5600: 'Watch Box — CASIO G-SHOCK DW-5600E-1', pepsi: 'Watch Box — ROLEX GMT-MASTER II 126710BLRO', snowflake: 'Watch Box — GRAND SEIKO SNOWFLAKE SBGA211', nautilus: 'Watch Box — PATEK PHILIPPE NAUTILUS 5711/1A-010', tankmust: 'Watch Box — CARTIER TANK MUST LARGE WSTA0041', navitimer: 'Watch Box — BREITLING NAVITIMER B01 CHRONOGRAPH 43', bb58: 'Watch Box — TUDOR BLACK BAY FIFTY-EIGHT M79030N-0001', smp300: 'Watch Box — OMEGA SEAMASTER DIVER 300M 210.30.42.20.01.001', overseas: 'Watch Box — VACHERON CONSTANTIN OVERSEAS 4500V/110A-B128', markxx: 'Watch Box — IWC PILOT’S WATCH MARK XX IW328201' }[activeWatchId] || 'Watch Box — CITIZEN ATTESA F950'); } catch (e) {}
-      const catKeys = ({ seiko: ['spbCatBezel', 'spbCatTime', 'spbCatLume'], sub: ['subCatBezel', 'subCatTime', 'subCatLume'], moon: ['moonCatChrono', 'moonCatSet', 'moonCatLume'], royal: ['roCatCrown', 'roCatLume'], carrera: ['carCatChrono', 'carCatCrown', 'carCatLume'], dw5600: ['catDwTime', 'catDwAlarm', 'catDwTimer'], pepsi: ['pepsiCatBezel', 'pepsiCatSet', 'pepsiCatLume'], snowflake: ['snowCatCrown', 'snowCatPower', 'snowCatLume'], nautilus: ['nautCatCrown', 'nautCatPower', 'nautCatLume'], tankmust: ['tankCatTime', 'tankCatMove', 'tankCatLume'], navitimer: ['navCatChrono', 'navCatCrown', 'navCatLume'], bb58: ['bbCatBezel', 'bbCatTime', 'bbCatLume'], smp300: ['smpCatBezel', 'smpCatTime', 'smpCatLume'], overseas: ['ovsCatCrown', 'ovsCatSet', 'ovsCatLume'], markxx: ['markCatCrown', 'markCatPower', 'markCatLume'] }[activeWatchId] || ['catSat', 'catSet', 'catMeasure', 'catStatus']);
+      try { document.title = ({ seiko: 'Watch Box — SEIKO PROSPEX SPB143', sub: 'Watch Box — ROLEX SUBMARINER 126610LN', moon: 'Watch Box — OMEGA SPEEDMASTER MOONWATCH', royal: 'Watch Box — AUDEMARS PIGUET ROYAL OAK 15510ST', carrera: 'Watch Box — TAG HEUER CARRERA CHRONOGRAPH CBS2210', dw5600: 'Watch Box — CASIO G-SHOCK DW-5600E-1', pepsi: 'Watch Box — ROLEX GMT-MASTER II 126710BLRO', snowflake: 'Watch Box — GRAND SEIKO SNOWFLAKE SBGA211', nautilus: 'Watch Box — PATEK PHILIPPE NAUTILUS 5711/1A-010', tankmust: 'Watch Box — CARTIER TANK MUST LARGE WSTA0041', navitimer: 'Watch Box — BREITLING NAVITIMER B01 CHRONOGRAPH 43', bb58: 'Watch Box — TUDOR BLACK BAY FIFTY-EIGHT M79030N-0001', smp300: 'Watch Box — OMEGA SEAMASTER DIVER 300M 210.30.42.20.01.001', overseas: 'Watch Box — VACHERON CONSTANTIN OVERSEAS 4500V/110A-B128', reverso: 'Watch Box — JAEGER-LECOULTRE REVERSO TRIBUTE SMALL SECONDS Q3978480', markxx: 'Watch Box — IWC PILOT’S WATCH MARK XX IW328201' }[activeWatchId] || 'Watch Box — CITIZEN ATTESA F950'); } catch (e) {}
+      const catKeys = ({ seiko: ['spbCatBezel', 'spbCatTime', 'spbCatLume'], sub: ['subCatBezel', 'subCatTime', 'subCatLume'], moon: ['moonCatChrono', 'moonCatSet', 'moonCatLume'], royal: ['roCatCrown', 'roCatLume'], carrera: ['carCatChrono', 'carCatCrown', 'carCatLume'], dw5600: ['catDwTime', 'catDwAlarm', 'catDwTimer'], pepsi: ['pepsiCatBezel', 'pepsiCatSet', 'pepsiCatLume'], snowflake: ['snowCatCrown', 'snowCatPower', 'snowCatLume'], nautilus: ['nautCatCrown', 'nautCatPower', 'nautCatLume'], tankmust: ['tankCatTime', 'tankCatMove', 'tankCatLume'], navitimer: ['navCatChrono', 'navCatCrown', 'navCatLume'], bb58: ['bbCatBezel', 'bbCatTime', 'bbCatLume'], smp300: ['smpCatBezel', 'smpCatTime', 'smpCatLume'], overseas: ['ovsCatCrown', 'ovsCatSet', 'ovsCatLume'], reverso: ['revCatTime', 'revCatCase', 'revCatLume'], markxx: ['markCatCrown', 'markCatPower', 'markCatLume'] }[activeWatchId] || ['catSat', 'catSet', 'catMeasure', 'catStatus']);
       document.querySelectorAll('.cat-chip').forEach((c, i) => {
         const sp = c.querySelector('span');
         if (i < catKeys.length) {
@@ -234,17 +239,17 @@
         }
       });
       /* v59: 시계별 탭 수가 달라져도 없는 카테고리(status 등)가 남지 않게 첫 탭으로 보정 */
-      let availCats = (['seiko','sub','moon','carrera','dw5600','pepsi','snowflake','nautilus','tankmust','markxx','navitimer','bb58','smp300','overseas'].indexOf(activeWatchId) !== -1) ? ['sat', 'set', 'measure'] : (activeWatchId === 'royal' ? ['sat', 'set'] : ['sat', 'set', 'measure', 'status']);
+      let availCats = (['seiko','sub','moon','carrera','dw5600','pepsi','snowflake','nautilus','tankmust','markxx','navitimer','bb58','smp300','overseas','reverso'].indexOf(activeWatchId) !== -1) ? ['sat', 'set', 'measure'] : (activeWatchId === 'royal' ? ['sat', 'set'] : ['sat', 'set', 'measure', 'status']);
       if (availCats.indexOf(activeCat) === -1) activeCat = 'sat';
       document.querySelectorAll('.cat-chip').forEach((c, i) => c.classList.toggle('active', i < catKeys.length && c.dataset.cat === activeCat));
       const msHintEl = document.querySelector('.ms-hint');
-      if (msHintEl) { const mk = ({ carrera: 'msHintCar', royal: 'msHintRoyal', moon: 'msHintMoon', dw5600: 'msHintDw', pepsi: 'msHintPepsi', snowflake: 'msHintSnow', nautilus: 'msHintNaut', tankmust: 'msHintTank', navitimer: 'msHintNav', bb58: 'msHintBb', smp300: 'msHintSmp', overseas: 'msHintOvs', markxx: 'msHintMark' }[activeWatchId] || 'msHint'); msHintEl.dataset.i18n = mk; msHintEl.textContent = t(mk); }
+      if (msHintEl) { const mk = ({ carrera: 'msHintCar', royal: 'msHintRoyal', moon: 'msHintMoon', dw5600: 'msHintDw', pepsi: 'msHintPepsi', snowflake: 'msHintSnow', nautilus: 'msHintNaut', tankmust: 'msHintTank', navitimer: 'msHintNav', bb58: 'msHintBb', smp300: 'msHintSmp', overseas: 'msHintOvs', reverso: 'msHintRev', markxx: 'msHintMark' }[activeWatchId] || 'msHint'); msHintEl.dataset.i18n = mk; msHintEl.textContent = t(mk); }
       document.querySelectorAll('.sheet-tabs .st-btn').forEach(b => {
         if (!/tabCare/.test(b.dataset.i18n || '')) return;
         b.dataset.i18n = 'tabCareGuide';
         b.textContent = t('tabCareGuide');
       });
-      if (spb || sub || moon || ro || car || dw || pepsi || snow || naut || tank || mark || nav || bb || smp || ovs) {
+      if (spb || sub || moon || ro || car || dw || pepsi || snow || naut || tank || mark || nav || bb || smp || ovs || rev) {
         handsFrozen = false; overrideHands = false;
         lightHardware(null);
         if (interactMode === 'manual') setInteractMode('auto');
@@ -263,6 +268,7 @@
         if (typeof BB !== 'undefined' && BB.deactivate && !bb) BB.deactivate();
         if (typeof SMP !== 'undefined' && SMP.deactivate && !smp) SMP.deactivate();
         if (typeof OVS !== 'undefined' && OVS.deactivate && !ovs) OVS.deactivate();
+        if (typeof REV !== 'undefined' && REV.deactivate && !rev) REV.deactivate();
         if (spb) { SPB.activate(); }
         else if (sub) { if (typeof SUB !== 'undefined') SUB.activate(); }
         else if (moon) { if (typeof MOON !== 'undefined') MOON.activate(); }
@@ -277,6 +283,7 @@
         else if (bb) { if (typeof BB !== 'undefined') BB.activate(); }
         else if (smp) { if (typeof SMP !== 'undefined') SMP.activate(); }
         else if (ovs) { if (typeof OVS !== 'undefined') OVS.activate(); }
+        else if (rev) { if (typeof REV !== 'undefined') REV.activate(); }
         else { if (typeof DW !== 'undefined') DW.activate(); }
         renderWatchSlots();
       } else {
@@ -295,6 +302,7 @@
         if (typeof BB !== 'undefined') BB.deactivate();
         if (typeof SMP !== 'undefined') SMP.deactivate();
         if (typeof OVS !== 'undefined') OVS.deactivate();
+        if (typeof REV !== 'undefined') REV.deactivate();
         if (interactMode === 'manual') setInteractMode('auto');
         document.querySelectorAll('.cat-chip span').forEach((sp, i) => { if (catKeys[i]) { sp.dataset.i18n = catKeys[i]; sp.textContent = t(catKeys[i]); } });
         resetToLive();

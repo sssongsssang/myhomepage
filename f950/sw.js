@@ -1,28 +1,29 @@
-const CACHE_NAME = 'attesa-f950-v108';
-const SW_VERSION = '108';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
+const CACHE_NAME = 'attesa-f950-v109';
+const SW_VERSION = '109';   /* v81: HTML 버전 확인·버전 자산 불변 캐시 판정 기준 */
 const ASSETS = [
   './',
   './index.html',
-  './css/watchbox.css?v=108',
-  './js/core.js?v=108',
-  './js/catalog.js?v=108',
-  './js/watches/f950.js?v=108',
-  './js/watches/spb143.js?v=108',
-  './js/watches/submariner.js?v=108',
-  './js/watches/moonwatch.js?v=108',
-  './js/watches/royaloak.js?v=108',
-  './js/watches/carrera.js?v=108',
-  './js/watches/dw5600.js?v=108',
-  './js/watches/gmtpepsi.js?v=108',
-  './js/watches/snowflake.js?v=108',
-  './js/watches/nautilus.js?v=108',
-  './js/watches/tankmust.js?v=108',
-  './js/watches/markxx.js?v=108',
-  './js/watches/navitimer.js?v=108',
-  './js/watches/bb58.js?v=108',
-  './js/watches/smp300.js?v=108',
-  './js/watches/overseas.js?v=108',
-  './js/app.js?v=108',
+  './css/watchbox.css?v=109',
+  './js/core.js?v=109',
+  './js/catalog.js?v=109',
+  './js/watches/f950.js?v=109',
+  './js/watches/spb143.js?v=109',
+  './js/watches/submariner.js?v=109',
+  './js/watches/moonwatch.js?v=109',
+  './js/watches/royaloak.js?v=109',
+  './js/watches/carrera.js?v=109',
+  './js/watches/dw5600.js?v=109',
+  './js/watches/gmtpepsi.js?v=109',
+  './js/watches/snowflake.js?v=109',
+  './js/watches/nautilus.js?v=109',
+  './js/watches/tankmust.js?v=109',
+  './js/watches/markxx.js?v=109',
+  './js/watches/navitimer.js?v=109',
+  './js/watches/bb58.js?v=109',
+  './js/watches/smp300.js?v=109',
+  './js/watches/overseas.js?v=109',
+  './js/watches/reverso.js?v=109',
+  './js/app.js?v=109',
   './hero-watch.webp',
   './hero-clean.webp',
   './hero-clean.png',
@@ -163,6 +164,14 @@ const ASSETS = [
   './thumbs/bb58.webp',
   './thumbs/smp300.webp',
   './thumbs/overseas.webp',
+  './thumbs/reverso.webp',
+  './rev-body.webp',
+  './rev-back.webp',
+  './rev-hand-hour.webp',
+  './rev-hand-minute.webp',
+  './rev-hand-second.webp',
+  './rev-hub.webp',
+  './rev-subhub.webp',
   './ovs-body.webp',
   './ovs-lume-dial.webp',
   './ovs-hand-hour.webp',
@@ -182,7 +191,7 @@ const ASSETS = [
   './smp-lume-hand-minute.webp',
   './smp-lume-hand-second.webp',
   './smp-hub.webp',
-  './manifest.webmanifest?v=108'
+  './manifest.webmanifest?v=109'
 ];
 
 /* v66 #06: 설치/업데이트 안전화
@@ -192,24 +201,24 @@ const ASSETS = [
    · 선택 이미지·아이콘은 allSettled로 실패해도 계속 진행 */
 const REQUIRED_SHELL = ['./', './index.html'];
 const REQUIRED_MODULES = [
-  './css/watchbox.css?v=108',
-  './js/core.js?v=108',
-  './js/catalog.js?v=108',
-  './js/watches/f950.js?v=108',
-  './js/watches/spb143.js?v=108',
-  './js/watches/submariner.js?v=108',
-  './js/watches/moonwatch.js?v=108',
-  './js/watches/royaloak.js?v=108',
-  './js/watches/carrera.js?v=108',
-  './js/watches/dw5600.js?v=108',
-  './js/watches/gmtpepsi.js?v=108',
-  './js/watches/snowflake.js?v=108',
-  './js/watches/nautilus.js?v=108',
-  './js/watches/tankmust.js?v=108',
-  './js/watches/markxx.js?v=108',
-  './js/watches/navitimer.js?v=108',
-  './js/watches/bb58.js?v=108',
-  './js/app.js?v=108'
+  './css/watchbox.css?v=109',
+  './js/core.js?v=109',
+  './js/catalog.js?v=109',
+  './js/watches/f950.js?v=109',
+  './js/watches/spb143.js?v=109',
+  './js/watches/submariner.js?v=109',
+  './js/watches/moonwatch.js?v=109',
+  './js/watches/royaloak.js?v=109',
+  './js/watches/carrera.js?v=109',
+  './js/watches/dw5600.js?v=109',
+  './js/watches/gmtpepsi.js?v=109',
+  './js/watches/snowflake.js?v=109',
+  './js/watches/nautilus.js?v=109',
+  './js/watches/tankmust.js?v=109',
+  './js/watches/markxx.js?v=109',
+  './js/watches/navitimer.js?v=109',
+  './js/watches/bb58.js?v=109',
+  './js/app.js?v=109'
 ];
 /* v77 H03: 12종 실동작에 필요한 모든 본체·바늘·베젤·허브·야광 레이어 이미지(94개)를 필수 프리캐시로 승격 —
    하나라도 404/실패하면 install을 거부해 반쪽 설치를 막는다. v76: 12종 본체만(12개) */
@@ -350,6 +359,13 @@ const REQUIRED_IMAGES = [
   './ovs-lume-hand-hour.webp',
   './ovs-lume-hand-minute.webp',
   './ovs-hub.webp',
+  './rev-body.webp',
+  './rev-back.webp',
+  './rev-hand-hour.webp',
+  './rev-hand-minute.webp',
+  './rev-hand-second.webp',
+  './rev-hub.webp',
+  './rev-subhub.webp',
 ];
 /* v83 H82-02 · M82-02 · M82-03: 자산 응답 진위 검증 공통 헬퍼 — install 검증과 런타임 fetch 백그라운드 캐시 갱신 양쪽에 동일 적용.
    · HTTP 200~299 & type === 'basic'
@@ -501,7 +517,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isHtml) {
     /* Network-First: HTML은 항상 네트워크 우선 — 실패(오프라인)·5xx·타임아웃이면 저장된 정상본(캐시) 폴백
-       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=108)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
+       v81 H80-01: 네트워크 HTML 이 현재 SW_VERSION(?v=109)을 담고 있을 때만 ./index.html 캐시를 갱신한다.
        다른 버전 HTML 은 화면에만 응답하고 캐시는 건드리지 않아 구·신 버전 자산 혼합을 막는다 */
     e.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -511,8 +527,8 @@ self.addEventListener('fetch', (e) => {
         if (res && res.ok && res.status < 500 && res.type === 'basic') {
           let sameVersion = false;
           try {
-            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=108 과 ?v=1080 을 구분하는 정확한 정규식 판정
-               (단순 indexOf('?v=108') 는 ?v=1080 도 통과시켰다) */
+            /* v83 H82-01: HTML content-type 이 text/html 일 때만 + ?v=109 과 ?v=1090 을 구분하는 정확한 정규식 판정
+               (단순 indexOf('?v=109') 는 ?v=1090 도 통과시켰다) */
             const pageType = (res.headers.get('content-type') || '').toLowerCase();
             if (pageType.indexOf('text/html') !== -1) {
               const body = await res.clone().text();

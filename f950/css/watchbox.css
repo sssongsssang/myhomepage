@@ -1693,6 +1693,7 @@
     .hw-leader { transition: opacity 0.18s ease; }
     body.view-hero .hw-leader-group, body.watch-spb .hw-leader-group, body.watch-sub .hw-leader-group, body.watch-bb .hw-leader-group, body.watch-smp .hw-leader-group { display: none !important; }
     body.watch-ovs .hw-leader-group { display: none !important; }
+    body.watch-rev .hw-leader-group { display: none !important; }
     .hero-section.is-zoomed .hw-leader-group { opacity: 0; }
     /* 배지: B=샴페인-골드 원, A=실버-슬레이트 원, Crown=테두리 없는 텍스트 */
     .hw-tag {
@@ -1931,10 +1932,13 @@
     /* v103: BB58·Seamaster 300M 지시선 그룹은 전용 클래스(bb-leader-group·smp-leader-group)라 공통 숨김 규칙에서 빠져 있었다 → hero(라벨 숨김 상태)에 빈 실버 지시선 2줄이 보이던 버그. SPB와 동일하게 hero 숨김·확대 시 페이드아웃 */
     body.view-hero .bb-leader-group, body.view-hero .smp-leader-group { display: none !important; }
     body.view-hero .ovs-leader-group { display: none !important; }
+    body.view-hero .rev-leader-group { display: none !important; }
     .bb-leader-group, .smp-leader-group { transition: opacity 0.18s ease; }
     .ovs-leader-group { transition: opacity 0.18s ease; }
+    .rev-leader-group { transition: opacity 0.18s ease; }
     .hero-section.is-zoomed .bb-leader-group, .hero-section.is-zoomed .smp-leader-group { opacity: 0; }
     .hero-section.is-zoomed .ovs-leader-group { opacity: 0; }
+    .hero-section.is-zoomed .rev-leader-group { opacity: 0; }
     #spbGlowCrown { fill: rgba(226, 233, 240, 0.20); }
 
     /* ══════════════════════════════════════════════════════════════
@@ -3285,6 +3289,50 @@
     .nav-stage { display: none; }
     body.watch-nav .nav-stage { display: block; }
 
+    /* ══ v109: 17번째 LIVE — 예거 르쿨트르 리베르소 트리뷰트 스몰 세컨드 Q3978480 (Cal. 822/2 · 선레이 블루) ══ */
+    .rev-stage { display: none; }
+    body.watch-rev .rev-stage { display: block; }
+    body:not(.watch-rev) .rev-stage, body:not(.watch-rev) .rev-only { display: none !important; }
+    body.watch-rev .watch-hotspots, body.watch-rev .f950-only { display: none !important; }
+    body.watch-rev .spb-stage, body.watch-rev .sub-stage, body.watch-rev .moon-stage, body.watch-rev .ro-stage, body.watch-rev .car-stage, body.watch-rev .dw-stage, body.watch-rev .pepsi-stage, body.watch-rev .snow-stage, body.watch-rev .naut-stage, body.watch-rev .tank-stage, body.watch-rev .nav-stage, body.watch-rev .mark-stage, body.watch-rev .bb-stage, body.watch-rev .smp-stage, body.watch-rev .ovs-stage { display: none !important; }
+    body.watch-rev .spb-only, body.watch-rev .spb143-only, body.watch-rev .sub-only, body.watch-rev .moon-only, body.watch-rev .ro-only, body.watch-rev .car-only, body.watch-rev .dw-only, body.watch-rev .pepsi-only, body.watch-rev .snow-only, body.watch-rev .nautilus-only, body.watch-rev .tank-only, body.watch-rev .nav-only, body.watch-rev .markxx-only, body.watch-rev .bb-only, body.watch-rev .bb58-only, body.watch-rev .smp-only, body.watch-rev .ovs-only { display: none !important; }
+    body.watch-rev #lumeBtn, body.watch-rev #lumeFab { display: none !important; }
+    #revStage { perspective: 1100px; -webkit-perspective: 1100px; }
+    #revStage .rev-flip { position: absolute; inset: 0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(.45,.05,.25,1); will-change: transform; }
+    #revStage.flipped .rev-flip { transform: rotateY(180deg); }
+    #revStage .rev-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    #revStage .rev-face-back { transform: rotateY(180deg); }
+    #revStage .rev-face img.rev-base, #revStage .rev-face img.rev-back { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    #revStage .rev-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    #revStage .rev-svg .rev-photo { transition: filter 0.35s ease, opacity 0.35s ease; }
+    #revStage .rev-back-svg .rev-engrave { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    #revStage #revGlowCrown { fill: rgba(226, 233, 240, 0.20); }
+    #revStage.flipped .spb-hotspots, #revStage.flipped .rev-wind-glow { opacity: 0 !important; pointer-events: none !important; }
+    #revStage.flipped #revHwLeaders { opacity: 0; }
+    #revStage #revBeatRing { transition: opacity 0.28s ease; filter: drop-shadow(0 0 6px rgba(246, 216, 152, 0.95)) drop-shadow(0 0 14px rgba(240, 196, 120, 0.55)); }
+    #revStage.beat #revBeatRing { opacity: 1 !important; animation: dialRingPulse 1.05s ease-in-out infinite alternate; }
+    .rev-wind-glow {
+      position: absolute; left: 80.5%; top: 45.3%; width: 13%; aspect-ratio: 1; margin: -6.5% 0 0 -6.5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(236, 240, 246, 0.32) 0%, rgba(210, 222, 236, 0.12) 48%, rgba(200, 214, 230, 0) 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    body.watch-rev #revStage.winding .rev-wind-glow { opacity: 1; animation: spbWindPulse 0.9s ease-in-out infinite alternate; }
+    .rev-flip-btn {
+      position: absolute; left: 50%; bottom: 2.2%; transform: translateX(-50%);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 16px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+      color: #e8ecf2; background: rgba(18, 22, 30, 0.72);
+      border: 1px solid rgba(190, 202, 218, 0.42);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 4; -webkit-tap-highlight-color: transparent;
+    }
+    .rev-flip-btn:active { transform: translateX(-50%) scale(0.96); background: rgba(32, 40, 54, 0.85); }
+    body.view-guide .rev-flip-btn { display: none !important; }
+    #sheetAdjust .rev-dc-row { grid-template-columns: repeat(4, 1fr); }
+
     /* ══ v108: 16번째 LIVE — 바쉐론 콘스탄틴 오버시즈 4500V/110A-B128 (Cal. 5100 · 래커 블루 선버스트) ══ */
     .ovs-stage { display: none; }
     body.watch-ovs .ovs-stage { display: block; }
@@ -3455,6 +3503,7 @@
     body.view-guide .hero-section:not(.lume) #bbSecHand,
     body.view-guide .hero-section:not(.lume) #smpSecHand,
     body.view-guide .hero-section:not(.lume) #ovsSecHand,
+    body.view-guide .hero-section:not(.lume) #revSecHand,
     body.view-guide .hero-section:not(.lume) #subSecHand,
     body.view-guide .hero-section:not(.lume) #moonChronoHand,
     body.view-guide .hero-section:not(.lume) #roSecHand,
@@ -3464,6 +3513,7 @@
     body.view-adjust .hero-section:not(.lume) #bbSecHand,
     body.view-adjust .hero-section:not(.lume) #smpSecHand,
     body.view-adjust .hero-section:not(.lume) #ovsSecHand,
+    body.view-adjust .hero-section:not(.lume) #revSecHand,
     body.view-adjust .hero-section:not(.lume) #subSecHand,
     body.view-adjust .hero-section:not(.lume) #moonChronoHand,
     body.view-adjust .hero-section:not(.lume) #roSecHand,
@@ -3651,9 +3701,9 @@
     @media (orientation: landscape) and (max-height: 520px) {
       body.view-guide .hw-tag, body.view-adjust .hw-tag { display: none !important; }
       body.view-guide .hw-leader-group, body.view-guide .spb-leader-group,
-      body.view-guide .bb-leader-group, body.view-guide .smp-leader-group, body.view-guide .ovs-leader-group,
+      body.view-guide .bb-leader-group, body.view-guide .smp-leader-group, body.view-guide .ovs-leader-group, body.view-guide .rev-leader-group,
       body.view-adjust .hw-leader-group, body.view-adjust .spb-leader-group,
-      body.view-adjust .bb-leader-group, body.view-adjust .smp-leader-group, body.view-adjust .ovs-leader-group { display: none !important; }
+      body.view-adjust .bb-leader-group, body.view-adjust .smp-leader-group, body.view-adjust .ovs-leader-group, body.view-adjust .rev-leader-group { display: none !important; }
     }
 
     /* ══════════════════════════════════════════════════════════════
