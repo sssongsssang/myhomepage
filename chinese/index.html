@@ -572,6 +572,14 @@ try{
   var queue = [], queueBtn = null, playing = null, slowTimer = null;
   var toastT = null, fallbackTried = false;
 
+  /* ── 화면 상태 유지 (앱을 닫지 않고 다른 앱을 다녀와도 마지막 화면 그대로) ── */
+  var VIEW_KEY = 'cb.view.v1';    // sessionStorage: {date, scrollY, t:{py,ko}}
+  var viewReady = false;          // 첫 화면이 그려지기 전에는 refreshLatest 가 화면을 바꾸지 않는다
+  var restoringView = false;      // 복원 중에는 스크롤 위치를 저장하지 않는다
+  var bootView = null;            // 시작할 때 읽어 둔 저장 화면
+  var saveScrollT = null;
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
   /* ── 글씨 크기 ── */
   var FS_KEY = 'zh_brief_font_size';
   var FS_VALS = ['sm', 'md', 'lg', 'xl'];
@@ -1149,6 +1157,62 @@ try{
     playText(queue.shift(), null, next);
   }
 
+  /* ── 화면 상태 저장·복원 ── */
+  function viewSnapshot(){
+    var sy = 0;
+    try { sy = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); } catch (e) { sy = 0; }
+    return { date: cur || '', scrollY: sy, t: { py: !!showPinyin, ko: !!showKoDlg } };
+  }
+  function writeViewStorage(v){
+    try { sessionStorage.setItem(VIEW_KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function writeViewHash(v){
+    var h = (v.date && v.date !== latest) ? '#date=' + v.date : '';
+    try {
+      if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+    } catch (e) {}
+  }
+  function saveView(){
+    if (restoringView) return;
+    var v = viewSnapshot();
+    writeViewStorage(v);
+    writeViewHash(v);
+  }
+  function saveScrollOnly(){
+    if (!viewReady || restoringView) return;
+    var v = null;
+    try { v = JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null'); } catch (e) { v = null; }
+    if (!v || typeof v !== 'object') v = viewSnapshot();
+    v.scrollY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+    writeViewStorage(v);
+  }
+  function readSavedView(){
+    var v = null;
+    try { v = JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null'); } catch (e) { v = null; }
+    if (!v || typeof v !== 'object') v = {};
+    var m = /^#date=(\d{4}-\d{2}-\d{2})$/.exec(String(location.hash || ''));
+    if (m) v.date = m[1];
+    if (typeof v.date !== 'string') v.date = '';
+    if (typeof v.scrollY !== 'number' || !isFinite(v.scrollY) || v.scrollY < 0) v.scrollY = 0;
+    return v;
+  }
+  function restoreScroll(y){
+    y = Math.round(Number(y) || 0);
+    if (y <= 0) return;
+    restoringView = true;
+    var apply = function(){
+      var max = Math.max(0, (document.documentElement.scrollHeight || document.body.scrollHeight || 0) - window.innerHeight);
+      try { window.scrollTo(0, Math.min(y, max)); } catch (e) {}
+    };
+    /* 렌더 직후 한 번, 레이아웃이 자리 잡은 뒤 한 번 더 맞춘다. */
+    apply();
+    setTimeout(apply, 60);
+    setTimeout(function(){
+      apply();
+      setTimeout(function(){ restoringView = false; saveScrollOnly(); }, 80);
+    }, 240);
+  }
+
   /* ── 데이터 ── */
   function use(data){
     if (!data || !data.latest) {
@@ -1158,12 +1222,33 @@ try{
     D = data;
     latest = data.today || data.latest.date;
     mergeSaved(data.saved);
-    var saved = '';
-    try { saved = sessionStorage.getItem('cb.date') || ''; } catch (e) {}
-    var has = (data.dates || []).some(function(d){ return d.date === saved; });
-    var start = !has ? data.latest : null;
-    if (start){ draw(start); }
-    else { pick(saved); }
+    bootView = readSavedView();
+    if (bootView.t){
+      showPinyin = !!bootView.t.py;
+      showKoDlg = !!bootView.t.ko;
+    }
+    var date = bootView.date || '';
+    var has = !!date && (data.dates || []).some(function(d){ return d.date === date; });
+    if (has && date !== data.latest.date){
+      /* 저장된 날짜가 지난 날짜면 최신 날짜를 거치지 않고 그 날짜를 바로 불러와 그린다. */
+      fetch('data/issues/' + encodeURIComponent(date) + '.json')
+        .then(function(r){ if (!r.ok) throw new Error('issue'); return r.json(); })
+        .then(function(j){
+          if (!j || !j.issue) throw new Error('issue');
+          draw(j.issue);
+          highlightChip(cur, false);
+          viewReady = true;
+          restoreScroll(bootView.scrollY);
+        })
+        .catch(function(){
+          draw(data.latest);
+          viewReady = true;
+        });
+    } else {
+      draw(data.latest);
+      viewReady = true;
+      if (has && date === data.latest.date) restoreScroll(bootView.scrollY);
+    }
     setTimeout(function(){ drawDates(data.dates); }, 0);
   }
   function clearBodyAnim(){
@@ -1205,7 +1290,6 @@ try{
   }
   function pick(date, noSmooth, noAnim){
     if (!date) return;
-    try { sessionStorage.setItem('cb.date', date); } catch (e) {}
     /* 클릭 즉시: 날짜 칩 하이라이트·왼쪽 정렬을 먼저 반영하고, 본문은 그 방향을 따라 미끄러지듯 뒤따른다. */
     if (date === cur && issue){
       if (pendingPick){ pendingPick = null; clearBodyAnim(); highlightChip(cur, true); }
@@ -1224,6 +1308,7 @@ try{
         pendingPick = null;
         draw(cachedIssue, dir);
         scrollTopNow();
+        saveView();
       };
       if (dir) playBodyOut(dir, swap);
       else { if (bodySwapT){ clearTimeout(bodySwapT); bodySwapT = null; } swap(); }
@@ -1241,6 +1326,7 @@ try{
             pendingPick = null;
             draw(j.issue, dir);
             scrollTopNow();
+            saveView();
           }, left);
         } else {
           if (pendingPick === date){ pendingPick = null; highlightChip(cur, true); }
@@ -1280,8 +1366,8 @@ try{
   }
 
   function initExtras(){
-    if ($('togglePy')) $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); };
-    if ($('toggleKoDlg')) $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); };
+    if ($('togglePy')) $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); saveView(); };
+    if ($('toggleKoDlg')) $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); saveView(); };
     if ($('calBtn')) $('calBtn').onclick = openCal;
     if ($('todayBtn')) $('todayBtn').onclick = function(){
       var target = (D && D.dates && D.dates[0] && D.dates[0].date) || latest;
@@ -2209,15 +2295,19 @@ try{
   function refreshLatest(){
     fetch('data/index.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
       if (!j || !j.latest) return;
-      if (pendingPick) return;
-      var wasLatest = (cur === latest);
+      if (pendingPick || !viewReady) return;
+      var prevLatest = latest;
+      var onLatest = !cur || cur === prevLatest;
       D = j;
       latest = j.today || j.latest.date;
       mergeSaved(j.saved);
       drawDates(j.dates);
-      if ((wasLatest || cur !== latest) && j.latest.date === latest && cur !== latest){
+      /* 지난 날짜를 보고 있으면 날짜·화면·스크롤을 건드리지 않는다. */
+      if (onLatest && cur !== latest){
+        /* 최신 날짜를 보고 있던 중 새 리포트가 도착했을 때만 새 최신으로 넘어간다. */
         draw(j.latest);
-        try { sessionStorage.setItem('cb.date', latest); } catch (e) {}
+        highlightChip(cur, false);
+        saveView();
       }
     }).catch(function(){});
   }
@@ -2232,9 +2322,16 @@ try{
 
   document.addEventListener('visibilitychange', function(){
     if (document.visibilityState === 'visible'){ refreshLatest(); syAuto(); }
-    else if (swipeReset) swipeReset();
+    else { saveScrollOnly(); if (swipeReset) swipeReset(); }
   });
   window.addEventListener('pageshow', function(){ refreshLatest(); syAuto(); });
+  window.addEventListener('scroll', function(){
+    if (!viewReady || restoringView) return;
+    if (saveScrollT) return;
+    saveScrollT = setTimeout(function(){ saveScrollT = null; saveScrollOnly(); }, 120);
+  }, { passive: true });
+  window.addEventListener('pagehide', function(){ saveScrollOnly(); });
+  window.addEventListener('beforeunload', function(){ saveScrollOnly(); });
 })();
 </script>
 <script>window.__LANG_STATIC__ = true;if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
