@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=106">
+  <link rel="manifest" href="manifest.webmanifest?v=107">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=106">
+  <link rel="stylesheet" href="./css/watchbox.css?v=107">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -36,7 +36,7 @@
         <div class="t1"><svg class="hdr-watch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/><path d="M12 10.2v2.1l1.4.8"/></svg><span>Watch Box</span></div>
         <div class="t2"><span class="hdr-brand" id="listHdrSub">브랜드 컬렉션</span></div>
       </div>
-      <span class="hdr-live-pill"><i></i>12 LIVE</span>
+      <span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">15 LIVE</span></span>
     </div>
     <div class="hdr-show">
       <button class="icon-btn" id="showBackBtn" onclick="showcaseBack()" aria-label="뒤로 가기" data-i18n-aria="ariaBack"><svg class="ico16" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></svg></button>
@@ -2650,23 +2650,23 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=106"></script>
-  <script src="./js/catalog.js?v=106"></script>
-  <script src="./js/watches/f950.js?v=106"></script>
-  <script src="./js/watches/spb143.js?v=106"></script>
-  <script src="./js/watches/submariner.js?v=106"></script>
-  <script src="./js/watches/moonwatch.js?v=106"></script>
-  <script src="./js/watches/royaloak.js?v=106"></script>
-  <script src="./js/watches/carrera.js?v=106"></script>
-  <script src="./js/watches/dw5600.js?v=106"></script>
-  <script src="./js/watches/gmtpepsi.js?v=106"></script>
-  <script src="./js/watches/snowflake.js?v=106"></script>
-  <script src="./js/watches/nautilus.js?v=106"></script>
-  <script src="./js/watches/tankmust.js?v=106"></script>
-  <script src="./js/watches/markxx.js?v=106"></script>
-  <script src="./js/watches/navitimer.js?v=106"></script>
-  <script src="./js/watches/bb58.js?v=106"></script>
-  <script src="./js/watches/smp300.js?v=106"></script>
-  <script src="./js/app.js?v=106"></script>
+  <script src="./js/core.js?v=107"></script>
+  <script src="./js/catalog.js?v=107"></script>
+  <script src="./js/watches/f950.js?v=107"></script>
+  <script src="./js/watches/spb143.js?v=107"></script>
+  <script src="./js/watches/submariner.js?v=107"></script>
+  <script src="./js/watches/moonwatch.js?v=107"></script>
+  <script src="./js/watches/royaloak.js?v=107"></script>
+  <script src="./js/watches/carrera.js?v=107"></script>
+  <script src="./js/watches/dw5600.js?v=107"></script>
+  <script src="./js/watches/gmtpepsi.js?v=107"></script>
+  <script src="./js/watches/snowflake.js?v=107"></script>
+  <script src="./js/watches/nautilus.js?v=107"></script>
+  <script src="./js/watches/tankmust.js?v=107"></script>
+  <script src="./js/watches/markxx.js?v=107"></script>
+  <script src="./js/watches/navitimer.js?v=107"></script>
+  <script src="./js/watches/bb58.js?v=107"></script>
+  <script src="./js/watches/smp300.js?v=107"></script>
+  <script src="./js/app.js?v=107"></script>
 </body>
 </html>

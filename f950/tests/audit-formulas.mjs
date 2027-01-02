@@ -12,6 +12,7 @@
  *   · Gate 27 수식 불변조건 · Gate 28 dateDanger 규칙 완전성 · Gate 29 제조사 복붙 오류 ·
  *     Gate 30 다국어(ko/en/ja) 키 완전성 · Gate 31 매뉴얼 수치 회귀 방지(v105) ·
  *     Gate 32 중복 DOM id·중복 블록 전수 0(v106 — ADJUST 15종·CARE 15종·url(#…) 참조).
+ *     Gate 33 홈 브랜드 실물 썸네일·헤더 LIVE 카운트 동적 일치(v107 — 실동작 13개 브랜드 thumb 파일, 'N LIVE' 하드코딩 0).
  *   · PASS/FAIL/SKIP/BLOCKED/UNVERIFIED 를 분리 집계하며 SKIP 을 PASS 로 합산하지 않는다.
  *   · 하나라도 FAIL 이면 exit code 1.
  */
@@ -1231,6 +1232,169 @@ function gate32() {
       : `시계 매핑에 없는 panel-card ${orphanPanels.length}개 (L${orphanPanels.map((p) => p.line).join(',L')})`);
 }
 
+/* ───────────────────────── Gate 33: 홈 브랜드 실물 썸네일 · 헤더 LIVE 카운트 동적 일치 (v107) ─────────────────────────
+ * v106 라이브 홈에서 확인된 결함 2건을 재발 방지한다:
+ *  ① 실동작 시계가 있는데도 CAT_BRANDS 에 thumb 가 없어 브랜드 카드 오른쪽이 빈 엠블럼으로 표시됨
+ *     (파텍필립·까르띠에·IWC·브라이틀링·그랜드 세이코·튜더 6곳)
+ *  ② 실동작 15종인데 헤더 배지가 '12 LIVE' 로 하드코딩돼 있었음
+ * 실제 f950/js/catalog.js 를 Node vm 샌드박스에서 통째로 실행해 검사한다(테스트 쪽 사본 수치가 아니라
+ * 앱 코드의 CAT_BRANDS · CATALOG · syncHdrLivePill · renderBrandHome 을 그대로 읽는다).
+ *  · 실동작(live) 모델이 있는 브랜드는 모두 thumb 보유 · thumbs/*.webp 파일 존재(3KB 이상) ·
+ *    그 브랜드 실동작 모델의 썸네일과 동일 · sw.js 프리캐시 등록
+ *  · 실동작 모델이 없는 브랜드(vc·jlc·longines)는 thumb 없음(엠블럼 유지)
+ *  · 렌더된 홈 카드(.bc-visual)에 실동작 브랜드 전부 실물 <img src="thumbs/…"> 가 뜬다
+ *  · index.html 정적 헤더 배지 텍스트 == 실제 live 수 + ' LIVE' · index.html 안 다른 'N LIVE' 하드코딩 0건
+ *  · 렌더 후 헤더 배지 == 실제 live 수 · CATALOG 에 실동작 모델을 1개 추가하면 '16 LIVE' 로 따라오고
+ *    되돌리면 원래 수로 복귀(동적 계산 증명 — 하드코딩이면 실패) · catalog.js 안 'NN LIVE' 숫자 리터럴 0건
+ */
+function gate33() {
+  const G = 'Gate33';
+  const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
+  const html = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(F950_DIR, 'sw.js'), 'utf8');
+
+  /* catalog.js 전체를 실제 앱 코드 그대로 vm 샌드박스에서 실행 */
+  const els = new Map();
+  const mk33 = (id) => ({
+    id, style: {}, dataset: {}, textContent: '', innerHTML: '',
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    getBoundingClientRect() { return { top: 0, left: 0, width: 0, height: 0, right: 0, bottom: 0 }; },
+    addEventListener() {}, removeEventListener() {}, setAttribute() {}, getAttribute() { return null; },
+    scrollTo() {}, scrollLeft: 0, offsetWidth: 100, clientWidth: 100, offsetParent: null,
+  });
+  const doc33 = {
+    getElementById(id) { if (!els.has(id)) els.set(id, mk33(id)); return els.get(id); },
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    body: mk33('body'), documentElement: mk33('html'),
+    addEventListener() {}, removeEventListener() {}, createElement() { return mk33('new'); },
+  };
+  const sb33 = {
+    console, Math, JSON, Object, Array, String, Number, Boolean, Error, Date, WeakMap, Set, Map, RegExp, parseInt, parseFloat, isNaN,
+    document: doc33, navigator: { vibrate() {} },
+    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
+    getComputedStyle: () => ({ fontSize: '10px' }),
+    lang: 'ko', activeWatchId: 'f950', DEV_UNLOCK_ALL: true,
+    t: (k) => k, hapticTap() {}, toast() {}, logWatchEvent() {}, syncFavBtn() {}, addEventListener() {}, fitBrandWords() {},
+  };
+  sb33.window = sb33; sb33.globalThis = sb33;
+
+  let ctx33 = null, CAT_BRANDS33 = null, CATALOG33 = null, loadErr = '';
+  try {
+    ctx33 = vm.createContext(sb33);
+    vm.runInContext(catSrc, ctx33, { filename: 'catalog.js#Gate33' });
+    CAT_BRANDS33 = vm.runInContext('CAT_BRANDS', ctx33);
+    CATALOG33 = vm.runInContext('CATALOG', ctx33);
+  } catch (e) { loadErr = e.message; }
+  check(G, 'catalog.load', Array.isArray(CAT_BRANDS33) && Array.isArray(CATALOG33),
+    Array.isArray(CAT_BRANDS33) && Array.isArray(CATALOG33) ? `catalog.js 실행: 브랜드 ${CAT_BRANDS33.length} · 모델 ${CATALOG33.length}` : `catalog.js 로드 실패: ${loadErr}`);
+  if (!Array.isArray(CAT_BRANDS33) || !Array.isArray(CATALOG33)) return;
+
+  const liveModels = CATALOG33.filter((m) => !!m.live);
+  const liveN = liveModels.length;
+  const expected = liveN + ' LIVE';
+  check(G, 'live_total', liveN > 0, `실동작(live) 모델 ${liveN}종`);
+
+  /* ① 브랜드 카드 썸네일 — 실동작 브랜드는 thumb 필수 + 실제 파일 + 그 브랜드 실동작 모델 썸네일과 동일 + 프리캐시 */
+  const liveBrandKeys = [...new Set(liveModels.map((m) => m.brand))];
+  const badBrands = [];
+  for (const key of liveBrandKeys) {
+    const b = CAT_BRANDS33.find((x) => x.key === key);
+    if (!b) { badBrands.push(`${key}: CAT_BRANDS에 없음`); continue; }
+    const th = b.thumb || '';
+    if (!th) { badBrands.push(`${key}: thumb 없음`); continue; }
+    if (!/^thumbs\/[a-z0-9_-]+\.webp$/.test(th)) { badBrands.push(`${key}: thumb 경로 형식 이상(${th})`); continue; }
+    const fp = path.join(F950_DIR, th);
+    if (!fs.existsSync(fp)) { badBrands.push(`${key}: 파일 없음(${th})`); continue; }
+    const sz = fs.statSync(fp).size;
+    if (sz < 3000) { badBrands.push(`${key}: 파일 너무 작음(${th} ${sz}B)`); continue; }
+    const mine = liveModels.filter((m) => m.brand === key && m.thumb);
+    if (!mine.some((m) => m.thumb === th)) { badBrands.push(`${key}: ${th} 가 이 브랜드 실동작 모델 썸네일(${mine.map((m) => m.thumb).join(',') || '없음'})과 다름`); continue; }
+    if (!swSrc.includes("'./" + th + "'")) badBrands.push(`${key}: sw.js 프리캐시에 ./${th} 없음`);
+  }
+  check(G, 'brand.thumb_all_live_brands', badBrands.length === 0,
+    badBrands.length ? `썸네일 누락/불일치 ${badBrands.length}곳: ${badBrands.join('; ')}`
+      : `실동작 브랜드 ${liveBrandKeys.length}곳 모두 thumb 파일·모델 썸네일 일치·sw 프리캐시 등록`);
+
+  /* 실동작 모델이 없는 브랜드는 엠블럼 유지(thumb 없음) */
+  const deadBrands = CAT_BRANDS33.filter((b) => !liveModels.some((m) => m.brand === b.key));
+  const deadWithThumb = deadBrands.filter((b) => b.thumb);
+  check(G, 'brand.no_live_keeps_emblem', deadWithThumb.length === 0,
+    deadWithThumb.length ? `실동작 없는 브랜드에 thumb: ${deadWithThumb.map((b) => b.key + '=' + b.thumb).join(', ')}`
+      : `실동작 없는 브랜드 ${deadBrands.length}곳(${deadBrands.map((b) => b.key).join('·')}) 모두 엠블럼 유지`);
+
+  /* ② 렌더된 홈 카드에 실동작 브랜드 전부 실물 썸네일 img (엠블럼 bc-plate 아님) */
+  let rendOk = false, rendDetail = '';
+  const noImg = [];
+  try {
+    vm.runInContext('renderBrandHome()', ctx33);
+    const listHtml = String(els.get('brandList').innerHTML || '');
+    const cards = listHtml.split('<article class="bcard').slice(1);
+    for (const key of liveBrandKeys) {
+      const card = cards.find((c) => c.includes('data-brand="' + key + '"'));
+      if (!card) { noImg.push(`${key}: 카드 없음`); continue; }
+      const mm = /<span class="bc-visual"><img src="([^"]+)"/.exec(card);
+      const b = CAT_BRANDS33.find((x) => x.key === key);
+      if (!mm) { noImg.push(`${key}: 실물 썸네일 img 없음` + (/bc-plate/.test(card) ? ' (엠블럼 bc-plate)' : '')); continue; }
+      if (mm[1] !== (b && b.thumb)) noImg.push(`${key}: 렌더 src(${mm[1]}) != CAT_BRANDS.thumb(${b && b.thumb})`);
+    }
+    rendOk = noImg.length === 0 && cards.length === CAT_BRANDS33.length;
+    rendDetail = rendOk ? `홈 카드 ${cards.length}개 · 실동작 브랜드 ${liveBrandKeys.length}곳 모두 bc-visual 실물 img`
+      : `홈 카드 ${cards.length}개/${CAT_BRANDS33.length} · 문제: ${noImg.join('; ')}`;
+  } catch (e) { rendDetail = `renderBrandHome 예외: ${e.message}`; }
+  check(G, 'home.render_thumb_img', rendOk, rendDetail);
+
+  /* ③ index.html 정적 헤더 배지 — 실제 live 수와 일치, 다른 'N LIVE' 하드코딩 0건 */
+  const tokens33 = htmlTokenize(html);
+  const pillIdx = tokens33.findIndex((t) => !t.close && t.attrs.id === 'hdrLivePill');
+  let pillStatic = '';
+  if (pillIdx >= 0) {
+    const pillClose = htmlFindClose(tokens33, pillIdx);
+    if (pillClose > pillIdx) pillStatic = htmlNormText(html.slice(tokens33[pillIdx].end, tokens33[pillClose].start));
+  }
+  check(G, 'pill.static_text', pillIdx >= 0 && pillStatic === expected,
+    pillIdx >= 0 ? `index.html 헤더 배지 "${pillStatic}" (실동작 ${liveN}종 → 기대 "${expected}")` : 'index.html #hdrLivePill 없음');
+  const liveTexts = html.match(/\b\d+\s*LIVE\b/g) || [];
+  const staleStatic = liveTexts.filter((s) => s.replace(/\s+/g, ' ') !== expected);
+  check(G, 'pill.no_stale_static', liveTexts.length === 1 && staleStatic.length === 0,
+    liveTexts.length === 1 && staleStatic.length === 0 ? `index.html 'N LIVE' 하드코딩 1곳 = "${expected}" 뿐`
+      : `index.html 'N LIVE' 텍스트 ${liveTexts.length}곳: ${liveTexts.join(', ')} (기대 1곳 "${expected}")`);
+
+  /* catalog.js 안에 'NN LIVE' 숫자 리터럴 금지(동적 계산만 허용) + renderBrandHome 이 syncHdrLivePill 을 부르는지 */
+  const litMatch = /(['"`])\s*\d+\s+LIVE\s*\1/.exec(catSrc);
+  check(G, 'pill.no_hardcoded_literal', !litMatch, litMatch ? `catalog.js 에 숫자 리터럴 ${litMatch[0]}` : "catalog.js 'NN LIVE' 숫자 리터럴 0건");
+  let callsSync = false, body33 = '';
+  const rbhIdx = catSrc.indexOf('function renderBrandHome(');
+  if (rbhIdx >= 0) {
+    const bo = catSrc.indexOf('{', rbhIdx);
+    const bl = bo >= 0 ? sliceBalanced(catSrc, bo) : null;
+    body33 = bl ? bl.text : '';
+    callsSync = /syncHdrLivePill\s*\(\s*\)\s*;/.test(body33);
+  }
+  check(G, 'pill.render_calls_sync', callsSync, callsSync ? 'renderBrandHome → syncHdrLivePill() 호출' : 'renderBrandHome 이 syncHdrLivePill() 을 부르지 않음');
+
+  /* ④ 동적 계산 증명 — 렌더 직후 == 실제 수, CATALOG 에 실동작 1개 추가 → (liveN+1) LIVE, 되돌림 → expected */
+  const txtEl = els.get('hdrLiveText');
+  const before = txtEl ? String(txtEl.textContent) : '';
+  let plus = '', after = '', dynErr = '';
+  try {
+    const extra = { id: '__gate33_extra_live__', brand: liveBrandKeys[0], line: 'Gate33', cat: 'dive', name: 'Gate33 Extra Live' };
+    CATALOG33.push(extra);
+    extra.live = 'gate33extra';
+    vm.runInContext('renderBrandHome()', ctx33);
+    plus = txtEl ? String(txtEl.textContent) : '';
+    CATALOG33.pop();
+    vm.runInContext('renderBrandHome()', ctx33);
+    after = txtEl ? String(txtEl.textContent) : '';
+  } catch (e) { dynErr = e.message; }
+  check(G, 'pill.dynamic_after_render', before === expected,
+    dynErr ? `예외: ${dynErr}` : `렌더 후 헤더 배지 "${before}" (기대 "${expected}")`);
+  check(G, 'pill.dynamic_follows_catalog', plus === (liveN + 1) + ' LIVE' && after === expected,
+    dynErr ? `예외: ${dynErr}` : `실동작 +1 → "${plus}" (기대 "${liveN + 1} LIVE") · 되돌림 → "${after}" (기대 "${expected}")`);
+}
+
 /* ───────────────────────── 실행 ───────────────────────── */
 function jsonArg() {
   const i = process.argv.indexOf('--json');
@@ -1275,6 +1439,10 @@ function main() {
   try { gate32(); }
   catch (e) { record('Gate32', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 33 */
+  try { gate33(); }
+  catch (e) { record('Gate33', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -1283,7 +1451,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v106',
+      app_version: 'v107',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,
