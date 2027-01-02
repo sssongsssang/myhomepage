@@ -156,8 +156,20 @@ def _write_summary(audit=None, exit_code=None, error=None):
         },
         'gate26_ledger': g26.get('ledger', []),
     }
+    raw = json.dumps(summary, ensure_ascii=False, indent=2) + '\n'
     try:
-        (ARTIFACT_DIR / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        (ARTIFACT_DIR / 'summary.json').write_text(raw, encoding='utf-8')
+    except Exception:
+        pass
+    # v104: 실패 케이스 폴더에도 같은 summary.json 사본을 남긴다(GPT 예시: <case>/angles.json · summary.json).
+    try:
+        for cd in (g26.get('failed_cases') or []):
+            try:
+                d = Path(cd)
+                d.mkdir(parents=True, exist_ok=True)
+                (d / 'summary.json').write_text(raw, encoding='utf-8')
+            except Exception:
+                pass
     except Exception:
         pass
     return summary
@@ -2872,6 +2884,7 @@ def run_gate26_runtime(base_dir):
     problems = []
     _G26_LEDGER = []
     angles_all = []
+    failed_cases = []
     try:
         import os as _os, threading as _threading, functools as _functools
         for _lib in ('/workspace/.local/chromium-root/usr/lib/x86_64-linux-gnu', '/workspace/.local/chromelibs/usr/lib/x86_64-linux-gnu'):
@@ -3118,6 +3131,7 @@ def run_gate26_runtime(base_dir):
             'skipped': gc['SKIP'], 'blocked': gc['BLOCKED'], 'unverified': gc['UNVERIFIED'],
             'ledger': list(_G26_LEDGER),
             'angles_models': [m.get('model_id') for m in angles_all],
+            'failed_cases': [str(x) for x in failed_cases],
         }
 
     def _angles_entry(wid, prof, sub, label):
@@ -3319,6 +3333,8 @@ def run_gate26_runtime(base_dir):
                     case_probs.append('v104 %s 런타임 예외: %s' % (wid, str(_e)[:160]))
                 finally:
                     failed = bool(case_probs)
+                    if failed:
+                        failed_cases.append(str(case_dir))
                     _capture_case(case_dir, page, ctx, ev_start, angles_entry, failed)
                     if angles_entry is not None:
                         angles_all.append(angles_entry)
@@ -3346,6 +3362,8 @@ def run_gate26_runtime(base_dir):
                 _g26_log('pepsi', 'date.exception', 'FAIL', str(_e)[:160])
                 case_probs.append('v104 pepsi 날짜 예외: %s' % str(_e)[:150])
             finally:
+                if case_probs:
+                    failed_cases.append(str(case_dir))
                 _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
                 problems.extend(case_probs)
 
@@ -3386,6 +3404,8 @@ def run_gate26_runtime(base_dir):
                 _g26_log('dw5600', 'case.exception', 'FAIL', str(_e)[:160])
                 case_probs.append('v104 dw5600 예외: %s' % str(_e)[:150])
             finally:
+                if case_probs:
+                    failed_cases.append(str(case_dir))
                 _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
                 angles_all.append(angles_entry)
                 problems.extend(case_probs)
@@ -3440,6 +3460,8 @@ def run_gate26_runtime(base_dir):
                 _g26_log('f950', 'case.exception', 'FAIL', str(_e)[:160])
                 case_probs.append('v104 f950 예외: %s' % str(_e)[:150])
             finally:
+                if case_probs:
+                    failed_cases.append(str(case_dir))
                 _capture_case(case_dir, page, ctx, ev_start, angles_entry, bool(case_probs))
                 if angles_entry is not None:
                     angles_all.append(angles_entry)
