@@ -217,6 +217,17 @@ try{
   .line-ko{margin:var(--py-gap) 0 0;font-family:var(--sans);font-size:calc(14px * var(--fs));line-height:var(--lh-py);color:var(--line-ko);word-break:keep-all;overflow-wrap:anywhere}
   #dialogue.ko-bright .line-ko{color:var(--fg)}
   .line-ko[hidden]{display:none}
+  /* 대화 단어 탭: 평소엔 원문 그대로, 탭한 단어만 은은하게 하이라이트 */
+  .zh-w{color:inherit}
+  .zh-w.on{background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:4px;box-shadow:0 1px 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+  .wbox{margin-top:6px;padding:6px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+  .wbox table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .wbox td{padding:1px 0;border-bottom:0;vertical-align:top;line-height:var(--lh-py)}
+  .wbox td:first-child{width:30%;padding-right:9px}
+  .wbox .w{font-size:calc(15px * var(--fs));font-weight:600;line-height:var(--lh)}
+  .wbox .p{margin-top:1px}
+  .wbox .m{display:block;color:var(--fg);font-size:calc(13.5px * var(--fs));line-height:var(--lh-py)}
+  .wbox .n{display:block;margin-top:2px;font-size:calc(11.5px * var(--fs));line-height:1.45;color:var(--fg3);word-break:keep-all;overflow-wrap:anywhere}
   .pb{
     flex:none;width:30px;height:30px;align-self:flex-start;margin-top:1px;border-radius:50%;
     border:1px solid var(--line);background:var(--card);color:var(--fg2);
@@ -654,6 +665,7 @@ try{
   var TR_KEY = 'zhb.tr.v1';
   var showTranslation = false;   /* 2번 해석 섹션 펼침 (기본 접힘) */
   try { showTranslation = localStorage.getItem(TR_KEY) === '1'; } catch (e) {}
+  var openWord = null;           /* 지금 펼쳐 둔 대화 단어 설명칸 {line, key} */
   var issueCache = {};
   var calYM = null;
   var swipeReset = null;   /* initExtras 가 채운다 */
@@ -953,8 +965,101 @@ try{
     if ($('translation')) $('translation').hidden = !showTranslation;
   }
 
+  /* ── 대화 단어 탭: 문장 속 모든 단어(토큰)를 탭해 설명칸을 연다 ── */
+  function zhWordsHtml(l, lineIdx, vocab){
+    var raw = String(l.text == null ? '' : l.text);
+    var toks = (l.tokens && l.tokens.length) ? l.tokens : null;
+    if (toks){
+      var html = '', pos = 0, ok = true;
+      for (var k = 0; k < toks.length; k++){
+        var w = String((toks[k] && toks[k].w) || '');
+        if (!w){ ok = false; break; }
+        var at = raw.indexOf(w, pos);
+        if (at < 0){ ok = false; break; }
+        if (at > pos) html += esc(raw.slice(pos, at));
+        html += '<span class="zh-w" data-l="' + lineIdx + '" data-k="' + k + '">' + esc(w) + '</span>';
+        pos = at + w.length;
+      }
+      if (ok){
+        if (pos < raw.length) html += esc(raw.slice(pos));
+        return html;
+      }
+    }
+    /* 토큰 데이터가 없는 예전 날짜는 주요 어휘(vocab)에 있는 단어만 탭 가능하게 폴백 */
+    var list = [];
+    (vocab || []).forEach(function(v, vi){
+      var word = String((v && v.word) || '');
+      if (word) list.push({ word: word, vi: vi });
+    });
+    if (!list.length) return esc(raw);
+    list.sort(function(a, b){ return b.word.length - a.word.length; });
+    var marks = [], cur = 0;
+    while (cur < raw.length){
+      var hit = null;
+      for (var j = 0; j < list.length; j++){
+        if (raw.substr(cur, list[j].word.length) === list[j].word){ hit = list[j]; break; }
+      }
+      if (hit){ marks.push({ at: cur, len: hit.word.length, vi: hit.vi }); cur += hit.word.length; }
+      else cur++;
+    }
+    if (!marks.length) return esc(raw);
+    var h2 = '', cp = 0;
+    marks.forEach(function(m){
+      if (m.at > cp) h2 += esc(raw.slice(cp, m.at));
+      h2 += '<span class="zh-w" data-l="' + lineIdx + '" data-v="' + m.vi + '">' + esc(raw.substr(m.at, m.len)) + '</span>';
+      cp = m.at + m.len;
+    });
+    if (cp < raw.length) h2 += esc(raw.slice(cp));
+    return h2;
+  }
+  function closeWordBox(){
+    openWord = null;
+    var host = $('dialogue');
+    if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('.zh-w.on'), function(el){ el.classList.remove('on'); });
+    Array.prototype.forEach.call(host.querySelectorAll('.wbox'), function(el){ el.remove(); });
+  }
+  function zhWordAt(el){
+    var lineIdx = parseInt(el.getAttribute('data-l'), 10);
+    var line = (issue && issue.dialogue || [])[lineIdx];
+    if (!line) return null;
+    var k = el.getAttribute('data-k');
+    if (k != null){
+      var t = line.tokens && line.tokens[parseInt(k, 10)];
+      if (t) return { line: lineIdx, key: 'k' + k, w: t.w, p: t.p, m: t.m, n: t.n };
+      return null;
+    }
+    var v = el.getAttribute('data-v');
+    if (v != null){
+      var vc = (issue && issue.vocab || [])[parseInt(v, 10)];
+      if (vc) return { line: lineIdx, key: 'v' + v, w: vc.word, p: vc.pinyin, m: vc.meaning, n: '' };
+    }
+    return null;
+  }
+  function toggleWord(el){
+    var info = zhWordAt(el);
+    if (!info) return;
+    var same = !!(openWord && openWord.line === info.line && openWord.key === info.key);
+    closeWordBox();
+    if (same) return;
+    openWord = { line: info.line, key: info.key };
+    el.classList.add('on');
+    var txt = $('dialogue').querySelector('.line[data-line="' + info.line + '"] .line-txt');
+    if (!txt) return;
+    var box = document.createElement('div');
+    box.className = 'wbox';
+    box.innerHTML = '<table><colgroup><col class="wc"><col></colgroup><tbody><tr>'
+      + '<td class="term"><span class="w">' + esc(info.w) + '</span>'
+      + (info.p ? '<span class="p">' + esc(info.p) + '</span>' : '')
+      + '</td><td class="desc"><span class="m">' + esc(info.m) + '</span>'
+      + (info.n ? '<span class="n">' + esc(info.n) + '</span>' : '')
+      + '</td></tr></tbody></table>';
+    txt.appendChild(box);
+  }
+
   function draw(iss, dir){
     if (swipeReset) swipeReset();
+    openWord = null;
     issue = iss;
     cur = iss.date || cur;
     if (cur) issueCache[cur] = iss;
@@ -975,10 +1080,10 @@ try{
     dlg.forEach(function(l, i){
       var pyText = (ph[i] && ph[i].text) || l.pinyin || '';
       var koText = (tr[i] && tr[i].text) || '';
-      h += '<div class="line">'
+      h += '<div class="line" data-line="' + i + '">'
          + '<span class="sp">' + esc(l.speaker || '') + '</span>'
          + '<div class="line-txt">'
-         + '<p class="zh">' + esc(l.text) + '</p>'
+         + '<p class="zh">' + zhWordsHtml(l, i, vb) + '</p>'
          + (pyText ? '<p class="line-py"' + (showPinyin ? '' : ' hidden') + '>' + esc(pyText) + '</p>' : '')
          + (koText ? '<p class="line-ko"' + (showKoDlg ? '' : ' hidden') + '>' + esc(koText) + '</p>' : '')
          + '</div>'
@@ -1366,6 +1471,15 @@ try{
   }
 
   function initExtras(){
+    /* 대화 단어 탭: 같은 단어를 다시 누르거나 바깥을 누르면 닫고, 다른 단어를 누르면 그 설명으로 바꿔 연다. */
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      var host = $('dialogue');
+      var w = t && t.closest && t.closest('.zh-w');
+      if (w && host && host.contains(w)){ toggleWord(w); return; }
+      if (t && t.closest && t.closest('.wbox')) return;
+      if (openWord) closeWordBox();
+    });
     if ($('togglePy')) $('togglePy').onclick = function(){ showPinyin = !showPinyin; applyPinyinVis(); saveView(); };
     if ($('toggleKoDlg')) $('toggleKoDlg').onclick = function(){ showKoDlg = !showKoDlg; applyKoVis(); saveView(); };
     if ($('calBtn')) $('calBtn').onclick = openCal;
