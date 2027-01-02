@@ -276,6 +276,34 @@ const MUTATIONS = [
     edits: [{ find: "specWRLGlass:'방수 · 유리', specWRLMag:'방수 · 항자성',", replace: "specWRLMag:'방수 · 항자성'," }],
     expectFailIds: ['spec.label_value_all17'],
   },
+  {
+    id: 'M36-v111-sw-cache-name-regress',
+    title: 'Gate 35 · v111 sw.js 캐시 이름을 구버전 v110 으로 되돌림 회귀 (sw.js)',
+    file: 'sw.js',
+    edits: [{ find: "const CACHE_NAME = 'attesa-f950-v111';", replace: "const CACHE_NAME = 'attesa-f950-v110';" }],
+    expectFailIds: ['v111.version_markers'],
+  },
+  {
+    id: 'M37-v111-tank-thumb-path-broken',
+    title: 'Gate 35 · v111 카탈로그 tank 썸네일 경로 깨짐 회귀 (catalog.js)',
+    file: 'js/catalog.js',
+    edits: [{ find: '"thumb": "thumbs/tank.webp", "since": 1847', replace: '"thumb": "thumbs/tank_old.webp", "since": 1847' }],
+    expectFailIds: ['v111.thumbs17_list'],
+  },
+  {
+    id: 'M38-v111-index-script-version-stale',
+    title: 'Gate 35 · v111 index.html core.js 버전 표기 v110 잔존 회귀 (index.html)',
+    file: 'index.html',
+    edits: [{ find: '<script src="./js/core.js?v=111"></script>', replace: '<script src="./js/core.js?v=110"></script>' }],
+    expectFailIds: ['v111.version_markers'],
+  },
+  {
+    id: 'M39-v111-tank-thumb-precache-missing',
+    title: 'Gate 35 · v111 sw.js tank 썸네일 프리캐시 누락 회귀 (sw.js)',
+    file: 'sw.js',
+    edits: [{ find: "  './thumbs/tank.webp',\n", replace: '' }],
+    expectFailIds: ['v111.thumbs17_webp_rgba320'],
+  },
 ];
 
 function copyTree(dst) {

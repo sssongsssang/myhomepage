@@ -14,6 +14,7 @@
  *     Gate 32 중복 DOM id·중복 블록 전수 0(v106 — ADJUST 15종·CARE 15종·url(#…) 참조).
  *     Gate 33 홈 브랜드 실물 썸네일·헤더 LIVE 카운트 동적 일치(v107 — 실동작 13개 브랜드 thumb 파일, 'N LIVE' 하드코딩 0).
  *     Gate 34 GPT @Browser 검수 5건 전수(v110 — SPB143 단방향 날짜 · DW ALM B 길게 라벨 · 모델 전환 토스트 초기화 · 17종 스펙 라벨/값 정합 · BB58·SMP300·Navitimer careMeta 누락 0 · 홈 썸네일 파일/프리캐시).
+ *     Gate 35 홈 브랜드 썸네일 17종 전수 재제작·버전 v111(v111 — 320×320 RGBA WebP alpha 플래그·17종 파일/프리캐시·v111 버전 표기 일치).
  *   · PASS/FAIL/SKIP/BLOCKED/UNVERIFIED 를 분리 집계하며 SKIP 을 PASS 로 합산하지 않는다.
  *   · 하나라도 FAIL 이면 exit code 1.
  */
@@ -22,6 +23,7 @@ process.env.TZ = process.env.TZ || 'Asia/Seoul';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -1584,6 +1586,60 @@ function gate34() {
       : `카탈로그 thumb ${thumbPaths.length}개 파일·sw 프리캐시 등록 확인(alpha 투명 검사는 audit-watchbox.py)`);
 }
 
+/* ───────────────────────── Gate 35: 홈 브랜드 썸네일 17종 전수 재제작·버전 v111 (v111) ─────────────────────────
+ * 상훈 님 지적(#72980·#72983·#72984) — v110 썸네일은 구형 thumbs_before 배경 재사용(tank 구형 이미지) + 전체 bbox(용두 포함) 중심 정렬로
+ * 다이얼 중심이 원형 판 중심에서 왼쪽으로 쏠렸다. v111 은 17종 전부를 라이브 스테이지 RGBA 렌더에서 새로 만들어
+ * 다이얼 중심을 (160,160)에 두고 케이스(용두 제외) 지름을 균일화했다 — 정적 검사:
+ *  ① 버전 v111 일치(index ?v=111 · ?v=110 잔존 0 · sw CACHE_NAME attesa-f950-v111 · SW_VERSION '111' · manifest ?v=111)
+ *  ② 카탈로그 thumb 경로 정확히 17종 · 파일 존재(>=8KB) · WebP VP8X 320×320 + alpha 플래그(0x10) · sw 프리캐시
+ *  ③ 17종 전부 서로 다른 파일(중복 0) · 구형 thumbs_before 참조 0
+ *  (픽셀 다이얼 중심·케이스 지름 실측은 audit-watchbox.py 항목 28)
+ */
+function gate35() {
+  const G = 'Gate35';
+  const html = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(F950_DIR, 'sw.js'), 'utf8');
+  const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
+  const appSrc = [html, swSrc, catSrc, fs.readFileSync(path.join(JS_DIR, 'app.js'), 'utf8'), fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8')].join('\n');
+
+  const v111ok = html.includes('?v=111') && !html.includes('?v=110') && swSrc.includes("attesa-f950-v111") && swSrc.includes("SW_VERSION = '111'") && swSrc.includes('manifest.webmanifest?v=111') && !swSrc.includes('attesa-f950-v110') && !swSrc.includes('?v=110');
+  check(G, 'v111.version_markers', v111ok,
+    v111ok ? 'index ?v=111 · sw attesa-f950-v111/SW_VERSION 111 · manifest ?v=111 · 구버전 v110 표기 0'
+      : `버전 표기 불일치(?v=111 ${html.includes('?v=111')} / ?v=110 ${html.includes('?v=110')} / sw v111 ${swSrc.includes('attesa-f950-v111')})`);
+
+  const EXPECT = ['bb58', 'carrera', 'dw5600', 'f950', 'markxx', 'moon', 'nautilus', 'navi', 'overseas', 'pepsi', 'reverso', 'royal', 'seiko', 'smp300', 'snowflake', 'sub', 'tank'];
+  const thumbPaths = [...new Set([...catSrc.matchAll(/thumbs\/[a-z0-9_-]+\.webp/g)].map((m) => m[0]))].sort();
+  const expectPaths = EXPECT.map((t) => `thumbs/${t}.webp`).sort();
+  const listOk = thumbPaths.length === 17 && thumbPaths.every((p, i) => p === expectPaths[i]);
+  check(G, 'v111.thumbs17_list', listOk,
+    listOk ? '카탈로그 thumb 경로 정확히 17종 일치' : `카탈로그 thumb 경로 불일치: ${thumbPaths.join(',')}`);
+
+  const bad = [];
+  const hashes = new Map();
+  for (const t of EXPECT) {
+    const rel = `thumbs/${t}.webp`;
+    const fp = path.join(F950_DIR, rel);
+    if (!fs.existsSync(fp)) { bad.push(`${rel} 없음`); continue; }
+    const buf = fs.readFileSync(fp);
+    if (buf.length < 8000) bad.push(`${rel} 너무 작음(${buf.length}B)`);
+    if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP' || buf.toString('ascii', 12, 16) !== 'VP8X') {
+      bad.push(`${rel} WebP VP8X 아님`); continue;
+    }
+    const flags = buf[20]; const w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16)); const h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+    if (!(flags & 0x10)) bad.push(`${rel} alpha 플래그 없음(flags=0x${flags.toString(16)})`);
+    if (w !== 320 || h !== 320) bad.push(`${rel} 캔버스 ${w}×${h} (기대 320×320)`);
+    if (!swSrc.includes(`'./${rel}'`)) bad.push(`${rel} sw 프리캐시 누락`);
+    const hx = crypto.createHash('md5').update(buf).digest('hex');
+    if (hashes.has(hx)) bad.push(`${rel} == ${hashes.get(hx)} (중복)`); else hashes.set(hx, rel);
+  }
+  check(G, 'v111.thumbs17_webp_rgba320', bad.length === 0,
+    bad.length ? bad.join('; ') : '17종 존재·8KB↑·VP8X alpha·320×320·sw 프리캐시·중복 0');
+
+  const legacyRe = /thumbs_before|thumbs_pre|thumbs_old/;
+  check(G, 'v111.no_legacy_thumbs_ref', !legacyRe.test(appSrc),
+    legacyRe.test(appSrc) ? '구형 thumbs_before 계열 참조 재등장' : '구형 thumbs_before 계열 참조 0건(앱 코드·catalog·sw·index)');
+}
+
 /* ───────────────────────── 실행 ───────────────────────── */
 function jsonArg() {
   const i = process.argv.indexOf('--json');
@@ -1636,6 +1692,10 @@ function main() {
   try { gate34(); }
   catch (e) { record('Gate34', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 35 */
+  try { gate35(); }
+  catch (e) { record('Gate35', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -1644,7 +1704,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v110',
+      app_version: 'v111',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,
