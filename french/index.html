@@ -373,7 +373,7 @@
   /* 대화 단어 탭: 평소엔 원문 그대로, 탭한 단어만 살짝 하이라이트 */
   .fr-w{color:inherit}
   .fr-w.on{background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:4px;box-shadow:0 1px 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
-  .wbox{margin-top:8px;padding:7px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft)}
+  .wbox{margin:8px 0 6px;padding:7px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft)}
   .wbox table{width:100%;border-collapse:collapse;table-layout:fixed}
   .wbox td{border-bottom:0;padding:1px 0;font-size:calc(14.5px * var(--fs));line-height:var(--lh-td)}
   .wbox td+td{padding-left:9px}
@@ -1177,7 +1177,9 @@
       + (w.base ? '<span class="base">원형 ' + esc(w.base) + '</span>' : '')
       + '</td><td class="desc"><span class="meaning">' + esc(w.meaning) + '</span>'
       + descMetaHtml(w) + '</td></tr></tbody></table>';
-    txt.appendChild(box);
+    /* 설명칸은 원문 문장 바로 아래, 발음·영문·해석 위에 붙인다. */
+    var frEl = txt.querySelector(".fr");
+    if (frEl) txt.insertBefore(box, frEl.nextSibling); else txt.appendChild(box);
   }
   function parseLevel(lv){
     var s = String(lv || "");

@@ -220,7 +220,7 @@ try{
   /* 대화 단어 탭: 평소엔 원문 그대로, 탭한 단어만 은은하게 하이라이트 */
   .zh-w{color:inherit}
   .zh-w.on{background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:4px;box-shadow:0 1px 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
-  .wbox{margin-top:6px;padding:6px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+  .wbox{margin:6px 0 5px;padding:6px 10px 5px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
   .wbox table{width:100%;border-collapse:collapse;table-layout:fixed}
   .wbox td{padding:1px 0;border-bottom:0;vertical-align:top;line-height:var(--lh-py)}
   .wbox td:first-child{width:30%;padding-right:9px}
@@ -1054,7 +1054,9 @@ try{
       + '</td><td class="desc"><span class="m">' + esc(info.m) + '</span>'
       + (info.n ? '<span class="n">' + esc(info.n) + '</span>' : '')
       + '</td></tr></tbody></table>';
-    txt.appendChild(box);
+    /* 설명칸은 원문 문장 바로 아래, 병음·해석 위에 붙인다. */
+    var zhEl = txt.querySelector('.zh');
+    if (zhEl) txt.insertBefore(box, zhEl.nextSibling); else txt.appendChild(box);
   }
 
   function draw(iss, dir){
