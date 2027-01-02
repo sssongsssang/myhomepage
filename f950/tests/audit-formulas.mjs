@@ -206,6 +206,9 @@ const WATCH_SPECS = [
   { wid: 'reverso', label: 'Reverso Tribute Small Seconds Q3978480', file: 'watches/reverso.js', obj: 'REV',
     el: { sec: 'revSecHand', min: 'revMinHand', hr: 'revHourHand' },
     second: { mode: 'stepped', hz: 6, note: 'Cal. 822/2 21,600vph 6Hz × 1° (스몰 세컨드)' } },
+  { wid: 'longines', label: 'Spirit Zulu Time 42 L3.812.4.63.6', file: 'watches/longines.js', obj: 'LNG',
+    el: { sec: 'lngSecHand', min: 'lngMinHand', hr: 'lngHourHand', gmt: 'lngGmtHand' },
+    second: { mode: 'stepped', hz: 7, note: 'Cal. L844.4 25,200vph 7Hz × 6/7°' }, gmt: true },
   { wid: 'dw5600', label: 'G-SHOCK DW-5600E-1', file: 'watches/dw5600.js', obj: 'DW',
     el: { sec: null, min: null, hr: null },
     second: { mode: 'digital', hz: null, note: '디지털 LCD — 아날로그 초침 없음' } },
@@ -529,7 +532,7 @@ function gate28(coreSrc) {
       while ((m = re.exec(b.text))) if (m[1] !== 'add') watchIds.push(m[1]);
     }
   }
-  check(G, 'watches.list', watchIds.length === 17, `WATCHES ${watchIds.length}종: ${watchIds.join(',')}`);
+  check(G, 'watches.list', watchIds.length === 18, `WATCHES ${watchIds.length}종: ${watchIds.join(',')}`);
 
   /* 4) 모든 시계가 ADJUST_RULES 에 등록 */
   const missingRule = watchIds.filter((id) => !ADJUST_RULES[id]);
@@ -606,7 +609,7 @@ function gate28(coreSrc) {
 }
 
 function specFileFor(id) {
-  const map = { f950: 'watches/f950.js', seiko: 'watches/spb143.js', sub: 'watches/submariner.js', moon: 'watches/moonwatch.js', royal: 'watches/royaloak.js', carrera: 'watches/carrera.js', dw5600: 'watches/dw5600.js', pepsi: 'watches/gmtpepsi.js', snowflake: 'watches/snowflake.js', nautilus: 'watches/nautilus.js', tankmust: 'watches/tankmust.js', markxx: 'watches/markxx.js', navitimer: 'watches/navitimer.js', bb58: 'watches/bb58.js', smp300: 'watches/smp300.js', overseas: 'watches/overseas.js', reverso: 'watches/reverso.js' };
+  const map = { f950: 'watches/f950.js', seiko: 'watches/spb143.js', sub: 'watches/submariner.js', moon: 'watches/moonwatch.js', royal: 'watches/royaloak.js', carrera: 'watches/carrera.js', dw5600: 'watches/dw5600.js', pepsi: 'watches/gmtpepsi.js', snowflake: 'watches/snowflake.js', nautilus: 'watches/nautilus.js', tankmust: 'watches/tankmust.js', markxx: 'watches/markxx.js', navitimer: 'watches/navitimer.js', bb58: 'watches/bb58.js', smp300: 'watches/smp300.js', overseas: 'watches/overseas.js', reverso: 'watches/reverso.js', longines: 'watches/longines.js' };
   return map[id] || '';
 }
 
@@ -629,6 +632,7 @@ const OWN_BRAND = {
   smp300: ['Omega', 'OMEGA', '오메가', 'オメガ'],
   overseas: ['Vacheron Constantin', 'VACHERON CONSTANTIN', 'Vacheron', '바쉐론 콘스탄틴', 'ヴァシュロン・コンスタンタン'],
   reverso: ['Jaeger-LeCoultre', 'JAEGER-LECOULTRE', 'Jaeger LeCoultre', '예거 르쿨트르', '예거르쿨트르', 'ジャガー・ルクルト'],
+  longines: ['Longines', 'LONGINES', '롱진', 'ロンジン'],
 };
 const FOREIGN_BRAND = {
   Rolex: ['Rolex', 'ROLEX', '롤렉스', 'ロレックス'],
@@ -646,8 +650,9 @@ const FOREIGN_BRAND = {
   Citizen: ['Citizen', 'CITIZEN', '시티즌', 'シチズン'],
   VacheronConstantin: ['Vacheron Constantin', 'VACHERON CONSTANTIN', 'Vacheron', '바쉐론 콘스탄틴', 'ヴァシュロン・コンスタンタン'],
   JaegerLeCoultre: ['Jaeger-LeCoultre', 'JAEGER-LECOULTRE', 'Jaeger LeCoultre', 'LeCoultre', '예거 르쿨트르', '예거르쿨트르', 'ジャガー・ルクルト'],
+  Longines: ['Longines', 'LONGINES', '롱진', 'ロンジン'],
 };
-const OWN_KEY = { f950: 'Citizen', seiko: 'Seiko', sub: 'Rolex', moon: 'Omega', royal: 'AP', carrera: 'TAGHeuer', dw5600: 'Casio', pepsi: 'Rolex', snowflake: 'GrandSeiko', nautilus: 'Patek', tankmust: 'Cartier', markxx: 'IWC', navitimer: 'Breitling', bb58: 'Tudor', smp300: 'Omega', overseas: 'VacheronConstantin', reverso: 'JaegerLeCoultre' };
+const OWN_KEY = { f950: 'Citizen', seiko: 'Seiko', sub: 'Rolex', moon: 'Omega', royal: 'AP', carrera: 'TAGHeuer', dw5600: 'Casio', pepsi: 'Rolex', snowflake: 'GrandSeiko', nautilus: 'Patek', tankmust: 'Cartier', markxx: 'IWC', navitimer: 'Breitling', bb58: 'Tudor', smp300: 'Omega', overseas: 'VacheronConstantin', reverso: 'JaegerLeCoultre', longines: 'Longines' };
 /* 공식 매뉴얼·칼리버 문맥 단어(제조사가 틀리면 즉시 오기) */
 const MANUAL_CTX = /(공식\s*매뉴얼|공식\s*안내서|공식\s*설명서|official\s+[A-Za-z]*\s*manual|official\s+[A-Za-z]*\s*guide|公式マニュアル|公式説明書|説明書|매뉴얼|manual|칼리버|calibre|caliber)/i;
 /* 알려진 정당한 비교·설명 예외(타 브랜드 언급이 오기가 아닌 문맥) */
@@ -732,7 +737,7 @@ function loadModuleQuiet(spec) {
 /* ───────────────────────── Gate 30: 다국어 키 완전성 ───────────────────────── */
 function gate30() {
   const G = 'Gate30';
-  const I18N_OBJ = { bb58: 'BB_I18N', carrera: 'CAR_I18N', moonwatch: 'MOON_I18N', gmtpepsi: 'PEPSI_I18N', markxx: 'MARK_I18N', nautilus: 'NAUT_I18N', navitimer: 'NAV_I18N', royaloak: 'RO_I18N', reverso: 'REV_I18N', smp300: 'SMP_I18N', overseas: 'OVS_I18N', snowflake: 'SNOW_I18N', spb143: 'SPB_I18N', submariner: 'SUB_I18N', tankmust: 'TANK_I18N', dw5600: 'DW_I18N' };
+  const I18N_OBJ = { bb58: 'BB_I18N', carrera: 'CAR_I18N', moonwatch: 'MOON_I18N', gmtpepsi: 'PEPSI_I18N', markxx: 'MARK_I18N', nautilus: 'NAUT_I18N', navitimer: 'NAV_I18N', royaloak: 'RO_I18N', reverso: 'REV_I18N', longines: 'LNG_I18N', smp300: 'SMP_I18N', overseas: 'OVS_I18N', snowflake: 'SNOW_I18N', spb143: 'SPB_I18N', submariner: 'SUB_I18N', tankmust: 'TANK_I18N', dw5600: 'DW_I18N' };
   const specByFile = Object.fromEntries(WATCH_SPECS.filter((s) => s.obj).map((s) => [path.basename(s.file, '.js'), s]));
   const EMPTY_ALLOW = new Set(['dateDanger']);   // bb58(노데이트)는 dateDanger:'' 가 정상
   const EMPTY_ALLOW_SPECIFIC = new Set(['moonwatch/en/posUnit']);
@@ -1136,6 +1141,7 @@ function gate32() {
     smp300: ['smp-only'],
     overseas: ['ovs-only'],
     reverso: ['rev-only'],
+    longines: ['lng-only'],
     dw5600: ['dw-only'],
   };
   const visibleFor = (classes, wid) => {
@@ -1549,7 +1555,7 @@ function gate34() {
   }
   // 핵심 행이 전용 키를 쓰는지
   const rowKey = (valKey) => (specRows.find((r) => r.valKey === valKey) || {}).labelKey;
-  for (const [vk, want] of [['snowSpecWRV', 'specWRLMag'], ['nautSpecWRV', 'specWRLGlass'], ['tankSpecWRV', 'specWRLGlass'], ['markSpecWRV', 'specWRLGlass'], ['ovsSpecWRV', 'specWRLGlass'], ['revSpecWRV', 'specWRLGlass']]) {
+  for (const [vk, want] of [['snowSpecWRV', 'specWRLMag'], ['nautSpecWRV', 'specWRLGlass'], ['tankSpecWRV', 'specWRLGlass'], ['markSpecWRV', 'specWRLGlass'], ['ovsSpecWRV', 'specWRLGlass'], ['revSpecWRV', 'specWRLGlass'], ['lngSpecWRV', 'specWRLGlass']]) {
     if (rowKey(vk) !== want) specProblems.push(`${vk}: 라벨 키 ${rowKey(vk) || '없음'} (기대 ${want})`);
   }
   const glassKo = dict.ko.specWRLGlass || '', magKo = dict.ko.specWRLMag || '';
@@ -1602,17 +1608,17 @@ function gate35() {
   const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
   const appSrc = [html, swSrc, catSrc, fs.readFileSync(path.join(JS_DIR, 'app.js'), 'utf8'), fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8')].join('\n');
 
-  const v111ok = html.includes('?v=111') && !html.includes('?v=110') && swSrc.includes("attesa-f950-v111") && swSrc.includes("SW_VERSION = '111'") && swSrc.includes('manifest.webmanifest?v=111') && !swSrc.includes('attesa-f950-v110') && !swSrc.includes('?v=110');
-  check(G, 'v111.version_markers', v111ok,
-    v111ok ? 'index ?v=111 · sw attesa-f950-v111/SW_VERSION 111 · manifest ?v=111 · 구버전 v110 표기 0'
-      : `버전 표기 불일치(?v=111 ${html.includes('?v=111')} / ?v=110 ${html.includes('?v=110')} / sw v111 ${swSrc.includes('attesa-f950-v111')})`);
+  const v112ok = html.includes('?v=112') && !html.includes('?v=111') && swSrc.includes("attesa-f950-v112") && swSrc.includes("SW_VERSION = '112'") && swSrc.includes('manifest.webmanifest?v=112') && !swSrc.includes('attesa-f950-v111') && !swSrc.includes('?v=111');
+  check(G, 'v112.version_markers', v112ok,
+    v112ok ? 'index ?v=112 · sw attesa-f950-v112/SW_VERSION 112 · manifest ?v=112 · 구버전 v111 표기 0'
+      : `버전 표기 불일치(?v=112 ${html.includes('?v=112')} / ?v=111 ${html.includes('?v=111')} / sw v112 ${swSrc.includes('attesa-f950-v112')})`);
 
-  const EXPECT = ['bb58', 'carrera', 'dw5600', 'f950', 'markxx', 'moon', 'nautilus', 'navi', 'overseas', 'pepsi', 'reverso', 'royal', 'seiko', 'smp300', 'snowflake', 'sub', 'tank'];
+  const EXPECT = ['bb58', 'carrera', 'dw5600', 'f950', 'markxx', 'moon', 'nautilus', 'navi', 'overseas', 'pepsi', 'reverso', 'royal', 'seiko', 'smp300', 'snowflake', 'sub', 'tank', 'zulu'];
   const thumbPaths = [...new Set([...catSrc.matchAll(/thumbs\/[a-z0-9_-]+\.webp/g)].map((m) => m[0]))].sort();
   const expectPaths = EXPECT.map((t) => `thumbs/${t}.webp`).sort();
-  const listOk = thumbPaths.length === 17 && thumbPaths.every((p, i) => p === expectPaths[i]);
-  check(G, 'v111.thumbs17_list', listOk,
-    listOk ? '카탈로그 thumb 경로 정확히 17종 일치' : `카탈로그 thumb 경로 불일치: ${thumbPaths.join(',')}`);
+  const listOk = thumbPaths.length === 18 && thumbPaths.every((p, i) => p === expectPaths[i]);
+  check(G, 'v112.thumbs18_list', listOk,
+    listOk ? '카탈로그 thumb 경로 정확히 18종 일치' : `카탈로그 thumb 경로 불일치: ${thumbPaths.join(',')}`);
 
   const bad = [];
   const hashes = new Map();
@@ -1632,12 +1638,170 @@ function gate35() {
     const hx = crypto.createHash('md5').update(buf).digest('hex');
     if (hashes.has(hx)) bad.push(`${rel} == ${hashes.get(hx)} (중복)`); else hashes.set(hx, rel);
   }
-  check(G, 'v111.thumbs17_webp_rgba320', bad.length === 0,
-    bad.length ? bad.join('; ') : '17종 존재·8KB↑·VP8X alpha·320×320·sw 프리캐시·중복 0');
+  check(G, 'v112.thumbs18_webp_rgba320', bad.length === 0,
+    bad.length ? bad.join('; ') : '18종 존재·8KB↑·VP8X alpha·320×320·sw 프리캐시·중복 0');
 
   const legacyRe = /thumbs_before|thumbs_pre|thumbs_old/;
-  check(G, 'v111.no_legacy_thumbs_ref', !legacyRe.test(appSrc),
+  check(G, 'v112.no_legacy_thumbs_ref', !legacyRe.test(appSrc),
     legacyRe.test(appSrc) ? '구형 thumbs_before 계열 참조 재등장' : '구형 thumbs_before 계열 참조 0건(앱 코드·catalog·sw·index)');
+}
+
+/* ───────────────────────── Gate 36 (v112): 18번째 LIVE — 롱진 스피릿 줄루 타임 42 L3.812.4.63.6 ─────────────────────────
+ *  · Cal. L844.4 25,200 vph = 3.5 Hz → 초침 초당 7틱 × 6/7° (6°/s)
+ *  · 24시간 GMT 침 15°/h (24시간 1회전)
+ *  · 트루 GMT 독립 시침: 1단 ±1시간 점핑(양방향) · 자정 통과 시 날짜 연동 · 분·초·24시간 침 불변
+ *  · 날짜 퀵셋 없음 → dateChangeGuard 호출 0 · ADJUST_RULES.longines.dateDanger 없음
+ *  · 2단 해킹(초침 정지) · 스크류인 0단(잠금 ↔ 풀림 · 시계 방향 수동 감기만) · 양방향 24클릭 베젤(1클릭 15°)
+ *  · 스펙 3언어(25,200 vph · COSC · 72시간 · 42mm × 13.9mm · 10 bar · 사파이어) · CARE careMeta 4항목 · CATALOG live 연결 · 썸네일
+ */
+function gate36() {
+  const G = 'Gate36';
+  const html = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const lngSrc = fs.readFileSync(path.join(WATCH_DIR, 'longines.js'), 'utf8');
+  const f950Src = fs.readFileSync(path.join(WATCH_DIR, 'f950.js'), 'utf8');
+  const coreSrc = fs.readFileSync(path.join(JS_DIR, 'core.js'), 'utf8');
+  const swSrc = fs.readFileSync(path.join(F950_DIR, 'sw.js'), 'utf8');
+  const catSrc = fs.readFileSync(path.join(JS_DIR, 'catalog.js'), 'utf8');
+  const spec = WATCH_SPECS.find((s) => s.wid === 'longines');
+  let mod = null;
+  try { mod = loadModule(spec); } catch (e) { record(G, 'zulu.load', 'FAIL', 'longines.js 로드 실패: ' + e.message); return; }
+  const M = mod.M, sb = mod.sb;
+  const T = (h, mi, sec, ms) => new RealDate(2027, 0, 2, h, mi, sec, ms || 0).getTime();
+  const rot = (id) => parseRotate(sb.__getEl(id).getAttribute('transform'));
+  const txt = (id) => sb.__getEl(id).textContent;
+
+  /* 1) 초침 3.5 Hz — 1초에 7틱, 틱당 6/7°, 누적 6° */
+  sb.__setNow(T(10, 8, 10)); M.paint();
+  let prev = rot('lngSecHand'), steps = 0, maxStep = 0, cum = 0, neg = false;
+  for (let dt = 10; dt <= 1010; dt += 10) {
+    sb.__setNow(T(10, 8, 10) + dt); M.paint();
+    const cur = rot('lngSecHand');
+    const d = cur - prev;
+    if (d < 0) neg = true;
+    if (d > 1e-6) { steps++; if (d > maxStep) maxStep = d; }
+    cum += d; prev = cur;
+  }
+  check(G, 'zulu.beat_3_5hz', steps === 7 && Math.abs(maxStep - 6 / 7) <= 0.006 && Math.abs(cum - 6) <= 0.02 && !neg,
+    `초침 1초 ${steps}틱 · 최대 스텝 ${fmt(maxStep)}° (기대 6/7=${fmt(6 / 7)}°) · 누적 ${fmt(cum)}° (기대 6°)`);
+
+  /* 2) 24시간 GMT 침 15°/h · 시침 30°/h */
+  sb.__setNow(T(10, 8, 10)); M.paint();
+  const g0 = rot('lngGmtHand'), hh0 = rot('lngHourHand');
+  sb.__setNow(T(11, 8, 10)); M.paint();
+  const g1 = rot('lngGmtHand'), hh1 = rot('lngHourHand');
+  sb.__setNow(T(22, 8, 10)); M.paint();
+  const g12 = rot('lngGmtHand');
+  const dg1 = signedDelta(g0, g1), dg12 = signedDelta(g0, g12), dh1 = signedDelta(hh0, hh1);
+  check(G, 'zulu.gmt_24h_15deg', Math.abs(dg1 - 15) <= 0.02 && Math.abs(dg12 - 180) <= 0.05 && Math.abs(dh1 - 30) <= 0.05,
+    `GMT침 1시간 ${fmt(dg1)}° 12시간 ${fmt(dg12)}° (기대 15/180° · 24시간 1회전) · 시침 1시간 ${fmt(dh1)}°`);
+
+  /* 3) 1단 독립 시침 +1시간 점핑: 자정 통과 시 날짜 +1 · 분·초·GMT 침 불변 */
+  M.resetLive();
+  sb.__setNow(T(23, 30, 0)); M.paint();
+  const h0 = rot('lngHourHand'), m0 = rot('lngMinHand'), s0 = rot('lngSecHand'), gg0 = rot('lngGmtHand'), dt0 = txt('lngDate');
+  M.crownPick(1); M.crownBy(1); M.paint();
+  const h1 = rot('lngHourHand'), dt1 = txt('lngDate'), j1 = M.getState().localJump;
+  const dH = signedDelta(h0, h1);
+  check(G, 'zulu.local_jump_plus1', j1 === 1 && Math.abs(dH - 30) <= 0.05 && dt0 === '2' && dt1 === '3'
+      && Math.abs(rot('lngMinHand') - m0) < 1e-6 && Math.abs(rot('lngSecHand') - s0) < 1e-6 && Math.abs(rot('lngGmtHand') - gg0) < 1e-6,
+    `23:30 → +1h: 시침 ${fmt(dH)}° (기대 +30°) · 날짜 ${dt0}→${dt1} (기대 2→3) · 분·초·GMT 침 불변`);
+
+  /* 4) 1단 독립 시침 -1시간: 자정 뒤로 넘어가면 날짜 -1 */
+  M.resetLive();
+  sb.__setNow(T(0, 30, 0)); M.paint();
+  M.crownPick(1); M.crownBy(-1); M.paint();
+  const dHm = signedDelta(0.5 * 30, rot('lngHourHand')), dt2 = txt('lngDate'), j2 = M.getState().localJump;
+  check(G, 'zulu.local_jump_minus1', j2 === -1 && Math.abs(dHm + 30) <= 0.05 && dt2 === '1',
+    `00:30 → -1h: 시침 ${fmt(dHm)}° (기대 −30° → 23:30으로 되돌아감) · 날짜 ${dt2} (기대 1)`);
+
+  /* 5) 2단 기준 시각: 해킹(초침 정지) · 0단 복귀 시 해제 · 스크류인 잠금 */
+  M.resetLive();
+  sb.__setNow(T(10, 8, 10)); M.paint();
+  M.crownPick(2); M.paint();
+  const hkOn = M.getState().hackBaseMs !== null, hkPos = M.getState().crownPos;
+  const mF = rot('lngMinHand'), sF = rot('lngSecHand');
+  sb.__setNow(T(10, 8, 20)); M.paint();
+  const frozen = Math.abs(rot('lngMinHand') - mF) < 1e-6 && Math.abs(rot('lngSecHand') - sF) < 1e-6;
+  M.crownPick(0); M.paint();
+  const hkOff = M.getState().hackBaseMs === null && M.getState().locked === true && M.getState().crownPos === 0;
+  check(G, 'zulu.hack_pos2', hkOn && hkPos === 2 && frozen && hkOff,
+    `2단 해킹=${hkOn}·pos=${hkPos}·정지=${frozen} · 0단 복귀 해제·잠금=${hkOff}`);
+
+  /* 6) 스크류인 용두: 0단 한 번 더 = 잠금↔풀림 · 0단 수동 감기는 시계 방향만 */
+  M.resetLive();
+  sb.__setNow(T(10, 8, 10)); M.paint();
+  const lock0 = M.getState().locked === true;
+  M.crownPick(0); const unl = M.getState().locked === false;
+  M.crownBy(1); M.crownBy(1); M.crownBy(-1);
+  const wt = M.getState().windTurns === 2;
+  check(G, 'zulu.screw_wind_cw_only', lock0 && unl && wt,
+    `초기 잠금=${lock0} · 0단 토글 풀림=${unl} · CW 2회−CCW 1회 감기횟수=${M.getState().windTurns} (기대 2 · CCW 무효)`);
+
+  /* 7) 양방향 24클릭 베젤 — 1클릭 15° · 24클릭 = 360°(0) */
+  M.resetLive();
+  sb.__setNow(T(10, 8, 10)); M.paint();
+  M.bezelBy(1); const b1 = rot('lngBezelG');
+  M.bezelBy(1); const b2 = rot('lngBezelG');
+  M.bezelBy(-2); const b0 = rot('lngBezelG');
+  M.bezelBy(24); const b24 = rot('lngBezelG');
+  check(G, 'zulu.bezel_24click_15deg', b1 === 15 && b2 === 30 && b0 === 0 && b24 === 0,
+    `베젤 1클릭 ${b1}° · 2클릭 ${b2}° · 역회전 복귀 ${b0}° · 24클릭 ${b24}° (기대 15/30/0/0)`);
+
+  /* 8) 날짜 퀵셋 없음 → dateChangeGuard 0 · ADJUST_RULES.longines.dateDanger 없음 */
+  const lngNoCmt = lngSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const ruleLine = (coreSrc.match(/^\s*longines:\s*\{.*$/m) || [''])[0];
+  check(G, 'zulu.no_quickset_no_danger', !/dateChangeGuard\s*\(/.test(lngNoCmt) && ruleLine.length > 0 && !/dateDanger/.test(ruleLine) && lngSrc.includes('날짜 퀵셋'),
+    `dateChangeGuard 호출 0 · ADJUST_RULES.longines dateDanger 없음 · '날짜 퀵셋 없음' 안내 문구 존재`);
+
+  /* 9) 스펙 3언어 — 25,200 vph(3.5 Hz) · COSC · 72시간 · 42mm × 13.9mm · 10 bar · 사파이어 · 방수/유리 라벨(specWRLGlass) */
+  const I = vm.runInContext('I18N', mod.ctx);
+  const koOk = /25,200/.test(I.ko.lngSpecMoveV || '') && /3\.5 Hz/.test(I.ko.lngSpecMoveV || '') && /COSC/.test(I.ko.lngSpecMoveV || '') && /L844\.4/.test(I.ko.lngSpecMoveV || '')
+    && /72시간/.test(I.ko.lngSpecPRV || '') && /42mm/.test(I.ko.lngSpecCaseV || '') && /13\.9mm/.test(I.ko.lngSpecCaseV || '') && /사파이어/.test(I.ko.lngSpecCaseV || '')
+    && /10 bar/.test(I.ko.lngSpecWRV || '') && /사파이어/.test(I.ko.lngSpecWRV || '');
+  const enOk = /25,200/.test(I.en.lngSpecMoveV || '') && /3\.5 Hz/.test(I.en.lngSpecMoveV || '') && /72 hours/.test(I.en.lngSpecPRV || '') && /10 bar/.test(I.en.lngSpecWRV || '');
+  const jaOk = /25,200/.test(I.ja.lngSpecMoveV || '') && /3\.5 Hz/.test(I.ja.lngSpecMoveV || '') && /72時間/.test(I.ja.lngSpecPRV || '') && /10 bar/.test(I.ja.lngSpecWRV || '');
+  const rowOk = html.includes('<td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="lngSpecWRV">');
+  check(G, 'zulu.spec_3lang', koOk && enOk && jaOk && rowOk, `ko=${koOk} en=${enOk} ja=${jaOk} · 방수/유리 라벨=specWRLGlass ${rowOk}`);
+
+  /* 10) CARE careMeta 4항목 — CARE_DEFS 등록 · careMeta_* · data-care-key 1:1 */
+  const careKeys = ['lng_crown', 'lng_bezel', 'lng_rinse', 'lng_service'];
+  const defMap = Object.fromEntries([...f950Src.matchAll(/\{\s*key:\s*'([a-z0-9_]+)'\s*,\s*interval:\s*(\d+)\s*\}/g)].map((m) => [m[1], Number(m[2])]));
+  const metaIds = [...html.matchAll(/id="careMeta_([a-z0-9_]+)"/g)].map((m) => m[1]);
+  const careRows = [...html.matchAll(/data-care-key="([a-z0-9_]+)"/g)].map((m) => m[1]);
+  const careOk = careKeys.every((k) => defMap[k] !== undefined && metaIds.includes(k) && careRows.includes(k)) && metaIds.length === careRows.length;
+  check(G, 'zulu.caremeta_4', careOk,
+    careOk ? `CARE_DEFS ${careKeys.map((k) => k + '=' + defMap[k] + '일').join(' · ')} · careMeta_/data-care-key ${metaIds.length}쌍` : `careMeta 누락: ${careKeys.filter((k) => defMap[k] === undefined || !metaIds.includes(k) || !careRows.includes(k)).join(',')}`);
+
+  /* 11) CATALOG 연결 · 브랜드 thumb · 18종 파일 존재 · zulu.webp RGBA320 VP8X · sw 프리캐시 */
+  const brandLine = (catSrc.match(/"key": "longines"[^}]*\}/) || [''])[0];
+  const modelLine = (catSrc.match(/\{[^{}]*"id": "lng-l38124636"[^{}]*\}/) || [''])[0];
+  const catOk = /"thumb": "thumbs\/zulu\.webp"/.test(brandLine) && /"live": "longines"/.test(modelLine) && /"free": false/.test(modelLine) && /"thumb": "thumbs\/zulu\.webp"/.test(modelLine);
+  check(G, 'zulu.catalog_live', catOk, catOk ? 'CAT_BRANDS.longines thumb=thumbs/zulu.webp · CATALOG lng-l38124636 live=longines · free=false' : `catalog 연결 불일치 brand=${brandLine.slice(0, 90)} model=${modelLine.slice(0, 120)}`);
+
+  const thumbBad = [];
+  const th18 = [...new Set([...catSrc.matchAll(/thumbs\/[a-z0-9_-]+\.webp/g)].map((m) => m[0]))].sort();
+  if (th18.length !== 18) thumbBad.push(`thumb 목록 ${th18.length}종`);
+  for (const rel of th18) {
+    const fp = path.join(F950_DIR, rel);
+    if (!fs.existsSync(fp)) { thumbBad.push(`${rel} 없음`); continue; }
+    const buf = fs.readFileSync(fp);
+    if (buf.length < 8000) thumbBad.push(`${rel} ${buf.length}B(<8KB)`);
+    if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP' || buf.toString('ascii', 12, 16) !== 'VP8X') { thumbBad.push(`${rel} VP8X 아님`); continue; }
+    const flags = buf[20]; const w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16)); const h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+    if (!(flags & 0x10)) thumbBad.push(`${rel} alpha 플래그 없음`);
+    if (w !== 320 || h !== 320) thumbBad.push(`${rel} ${w}×${h}`);
+    if (!swSrc.includes(`'./${rel}'`)) thumbBad.push(`${rel} sw 프리캐시 누락`);
+  }
+  check(G, 'zulu.thumbs_18_rgba320', thumbBad.length === 0, thumbBad.length ? thumbBad.slice(0, 6).join('; ') : `18종 320×320 RGBA(VP8X alpha) WebP · sw 프리캐시 · zulu.webp 포함`);
+
+  /* 12) 무대 배선 · f950.js 디스패치 · 헤더 18 LIVE */
+  const ids = ['lngStage', 'lngBezelG', 'lngBezelRing', 'lngSecHand', 'lngMinHand', 'lngHourHand', 'lngGmtHand', 'lngDate', 'lngHub',
+    'lngAdjGrid', 'lngCrownRow', 'lngCrownSeg', 'lngCrownDesc', 'lngHotBezel', 'lngHotCrown', 'lngTagBezel', 'lngTagCrown',
+    'lngLeaderBezel', 'lngLeaderCrown', 'lngGlowBezel', 'lngGlowCrown'];
+  const missingIds = ids.filter((id) => !html.includes('id="' + id + '"'));
+  const disp = (f950Src.match(/activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG\.ready\) \{ LNG\./g) || []).length;
+  check(G, 'zulu.stage_wiring', missingIds.length === 0 && disp >= 7 && html.includes('>18 LIVE<'),
+    `무대 id ${ids.length}종 ${missingIds.length ? '누락 ' + missingIds.join(',') : '확인'} · f950.js LNG 디스패치 ${disp}종(기대 7) · 헤더 '18 LIVE' ${html.includes('>18 LIVE<')}`);
 }
 
 /* ───────────────────────── 실행 ───────────────────────── */
@@ -1696,6 +1860,10 @@ function main() {
   try { gate35(); }
   catch (e) { record('Gate35', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 36 */
+  try { gate36(); }
+  catch (e) { record('Gate36', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -1704,7 +1872,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v111',
+      app_version: 'v112',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,

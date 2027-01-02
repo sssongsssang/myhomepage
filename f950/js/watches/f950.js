@@ -559,6 +559,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.onSecond(); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.onSecond(); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.onSecond(); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.onSecond(); return; }
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const hOff = homeOffset + (dstOn ? 1 : 0);
@@ -927,6 +928,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.renderFeatGrid(); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.renderFeatGrid(); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.renderFeatGrid(); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.renderFeatGrid(); return; }
       const list = FEATURES[activeCat] || [];
       const grid = document.getElementById('featGrid');
       const sw = t('stepsWord');
@@ -1085,6 +1087,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.startDemo(id); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.startDemo(id); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.startDemo(id); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.startDemo(id); return; }
       let found = null;
       Object.values(FEATURES).forEach(arr => {
         const hit = arr.find(x => x.id === id);
@@ -1123,6 +1126,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.togglePlayPause(); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.togglePlayPause(); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.togglePlayPause(); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.togglePlayPause(); return; }
       if (!activeDemoId) return;
       demoPaused = !demoPaused;
       setPlayIcon(demoPaused);
@@ -1151,6 +1155,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.stepDemo(delta); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.stepDemo(delta); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.stepDemo(delta); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.stepDemo(delta); return; }
       if (!activeDemoId || !demoSteps.length) return;
       clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
@@ -1180,6 +1185,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.setSpeed(mul); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.setSpeed(mul); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.setSpeed(mul); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.setSpeed(mul); return; }
       if (activeDemoId && !demoPaused) scheduleNextStep();
     }
     /* v32: 속도 1탭 순환 — 보통(1x) → 빠름(1.5x) → 느림(0.6x) → 보통 (드롭다운 팝업 없음) */
@@ -1220,6 +1226,7 @@
       if (activeWatchId === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) { SMP.resetLive(); return; }
       if (activeWatchId === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) { OVS.resetLive(); return; }
       if (activeWatchId === 'reverso' && typeof REV !== 'undefined' && REV.ready) { REV.resetLive(); return; }
+      if (activeWatchId === 'longines' && typeof LNG !== 'undefined' && LNG.ready) { LNG.resetLive(); return; }
       clearTimeout(demoTimer); clearTimeout(demoDoneT); demoGen += 1;
       clearInterval(chronoTimer);
       clearInterval(chgTimer);
@@ -1389,7 +1396,11 @@
       { key: 'rev_crown', interval: 30 },
       { key: 'rev_wr', interval: 730 },
       { key: 'rev_strap', interval: 30 },
-      { key: 'rev_service', interval: 1825 }
+      { key: 'rev_service', interval: 1825 },
+      { key: 'lng_crown', interval: 30 },
+      { key: 'lng_bezel', interval: 30 },
+      { key: 'lng_rinse', interval: 30 },
+      { key: 'lng_service', interval: 1825 }
     ];
     const CARE_STORE = 'f950_care_log_v1';
     function loadCareLog() {
@@ -2199,6 +2210,7 @@
       if (typeof SMP !== 'undefined' && activeWatchId === 'smp300') SMP.syncLume(lumeOn);
       if (typeof OVS !== 'undefined' && activeWatchId === 'overseas') OVS.syncLume(lumeOn);
       if (typeof REV !== 'undefined' && activeWatchId === 'reverso') REV.syncLume(lumeOn);
+      if (typeof LNG !== 'undefined' && activeWatchId === 'longines') LNG.syncLume(lumeOn);
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.syncLume(lumeOn);
       if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.syncLume(lumeOn);
       if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.syncLume(lumeOn);

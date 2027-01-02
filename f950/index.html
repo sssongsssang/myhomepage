@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=111">
+  <link rel="manifest" href="manifest.webmanifest?v=112">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=111">
+  <link rel="stylesheet" href="./css/watchbox.css?v=112">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -36,7 +36,7 @@
         <div class="t1"><svg class="hdr-watch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/><path d="M12 10.2v2.1l1.4.8"/></svg><span>Watch Box</span></div>
         <div class="t2"><span class="hdr-brand" id="listHdrSub">브랜드 컬렉션</span></div>
       </div>
-      <span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">17 LIVE</span></span>
+      <span class="hdr-live-pill" id="hdrLivePill"><i></i><span id="hdrLiveText">18 LIVE</span></span>
     </div>
     <div class="hdr-show">
       <button class="icon-btn" id="showBackBtn" onclick="showcaseBack()" aria-label="뒤로 가기" data-i18n-aria="ariaBack"><svg class="ico16" viewBox="0 0 24 24"><polyline points="14.5 5 7.5 12 14.5 19"/></svg></button>
@@ -689,6 +689,52 @@
             <span class="hw-tag silver crown-label rev-only" id="revTagCrown" data-hot="revHotCrown" style="left:96.5%; top:45.3%;">Crown</span>
           </div>
 
+          <!-- v112: 18번째 LIVE — 롱진 스피릿 줄루 타임 42 L3.812.4.63.6 (Cal. L844.4 · 트루 GMT · 그린 세라믹 베젤) -->
+          <div class="watch-stage lng-stage" id="lngStage">
+            <img class="lng-base" src="lng-body.webp" alt="Longines Spirit Zulu Time 42 L3.812.4.63.6" fetchpriority="high" decoding="sync">
+            <img class="lng-lume-dial lng-lume-el" src="lng-lume-dial.webp" alt="" aria-hidden="true" decoding="async">
+            <svg class="lng-svg watch-overlay-svg" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g id="lngBezelG">
+                <image class="lng-photo" href="lng-bezel.webp" x="170" y="330" width="720" height="720"/>
+                <image class="lng-lume-el lng-lume-bezel" href="lng-lume-bezel.webp" x="170" y="330" width="720" height="720"/>
+                <circle id="lngBezelRing" cx="530" cy="690" r="377" fill="none" stroke="transparent" stroke-width="80" pointer-events="stroke"/>
+              </g>
+              <g id="lngDateG" transform="translate(529.2 899.2) scale(0.6 1)">
+                <text id="lngDate" x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#c9cacb" font-size="54" font-weight="500" letter-spacing="0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">2</text>
+              </g>
+              <g id="lngGmtHand" transform="rotate(0 530 690)">
+                <image class="lng-photo" href="lng-hand-gmt.webp" x="170" y="330" width="720" height="720"/>
+                <image class="lng-lume-el lng-lume-hand" href="lng-lume-hand-gmt.webp" x="170" y="330" width="720" height="720"/>
+              </g>
+              <g id="lngHourHand" transform="rotate(0 530 690)">
+                <image class="lng-photo" href="lng-hand-hour.webp" x="170" y="330" width="720" height="720"/>
+                <image class="lng-lume-el lng-lume-hand" href="lng-lume-hand-hour.webp" x="170" y="330" width="720" height="720"/>
+              </g>
+              <g id="lngMinHand" transform="rotate(0 530 690)">
+                <image class="lng-photo" href="lng-hand-minute.webp" x="170" y="330" width="720" height="720"/>
+                <image class="lng-lume-el lng-lume-hand" href="lng-lume-hand-minute.webp" x="170" y="330" width="720" height="720"/>
+              </g>
+              <g id="lngSecHand" transform="rotate(0 530 690)">
+                <image class="lng-photo" href="lng-hand-second.webp" x="170" y="330" width="720" height="720"/>
+                <image class="lng-lume-el lng-lume-hand" href="lng-lume-hand-second.webp" x="170" y="330" width="720" height="720"/>
+              </g>
+              <image class="lng-photo" id="lngHub" href="lng-hub.webp" x="494" y="654" width="72" height="72"/>
+              <circle id="lngGlowBezel" class="hw-glow" cx="797" cy="423" r="32" fill="none" stroke="#edcf94" stroke-width="3.4"/>
+              <circle id="lngGlowCrown" class="hw-glow" cx="969" cy="703" r="36" fill="none" stroke="#eef3f8" stroke-width="3.4"/>
+              <g id="lngHwLeaders" class="hw-leader-group">
+                <line id="lngLeaderBezel" class="hw-leader silver" data-hot="lngHotBezel" data-tag="lngTagBezel" x1="838" y1="423" x2="968" y2="423" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+                <line id="lngLeaderCrown" class="hw-leader silver" data-hot="lngHotCrown" data-tag="lngTagCrown" x1="1008" y1="703" x2="1084" y2="703" stroke="#a6abb3" stroke-width="6.4" stroke-linecap="round" opacity="0.85"/>
+              </g>
+            </svg>
+            <div class="lng-wind-glow"></div>
+            <div class="spb-hotspots">
+              <button id="lngHotBezel" class="hw-btn" style="left:75.2%; top:28.5%;" aria-label="베젤 (2시 방향): 짧게=24시간 베젤 1클릭, 길게=반대 방향 1클릭" data-i18n-aria="ariaHotBezelLng"></button>
+              <button id="lngHotCrown" class="hw-btn crown" style="left:91.4%; top:47.4%;" aria-label="용두 (3시): 짧게=다음 단수, 길게=용두 반시계 회전" data-i18n-aria="ariaHotCrownLng"></button>
+            </div>
+            <span class="hw-tag silver wide lng-only" id="lngTagBezel" data-hot="lngHotBezel" style="left:96.5%; top:28.5%;">Bezel</span>
+            <span class="hw-tag silver crown-label lng-only" id="lngTagCrown" data-hot="lngHotCrown" style="left:115.0%; top:47.4%;">Crown</span>
+          </div>
+
           <div class="watch-stage dw-stage" id="dwStage">
             <img class="dw-base" src="dw5600-body.webp" alt="Casio G-SHOCK DW-5600E-1" fetchpriority="high" decoding="sync">
             <div class="dw-lcd" id="dwLcd" aria-hidden="true"><svg id="dwLcdSvg" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"></svg></div>
@@ -1026,6 +1072,24 @@
                 <div class="adj-val" id="revAdjFace">앞면 · 다이얼</div>
               </div>
             </div>
+            <div class="adj-grid lng-only" id="lngAdjGrid">
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="lngAdjBezel">세 번째 시간대</div>
+                <div class="adj-val" id="lngAdjBezel">12시 정렬 · 기준 시간대</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="lngAdjDate">날짜</div>
+                <div class="adj-val" id="lngAdjDate">—</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="lngAdjCrown">용두</div>
+                <div class="adj-val" id="lngAdjCrownV">0단 · 잠금</div>
+              </div>
+              <div class="adj-cell">
+                <div class="adj-label" data-i18n="lngAdjWaterL">방수 / 유리</div>
+                <div class="adj-val"><span data-i18n="lngAdjWaterV">100m · 사파이어</span></div>
+              </div>
+            </div>
             <div class="adj-grid moon-only" id="moonAdjGrid">
               <div class="adj-cell">
                 <div class="adj-label" data-i18n="moonAdjChrono">크로노그래프</div>
@@ -1304,6 +1368,24 @@
               <button class="dc-btn" id="revFlipAdjBtn" onclick="revCall('flipToggle')" aria-label="케이스 뒤집기" data-i18n-aria="revAdjFlipAria"><svg class="ico14" viewBox="0 0 24 24"><path d="M4 8.5A2 2 0 0 1 6 6.5h9.5l-2.4-2.4M20 15.5a2 2 0 0 1-2 2H8.5l2.4 2.4"/><path d="M15.5 4.1 13.1 6.5l2.4 2.4M8.5 19.9l2.4-2.4-2.4-2.4"/></svg><span data-i18n="revFlipShort">뒤집기</span></button>
               <button class="dc-btn reset-live" id="revResetBtn" onclick="revCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="revReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 8.06 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="revResetShort">현재 시각 복귀</span></button>
             </div>
+            <div class="dc-crown-row lng-only" id="lngCrownRow">
+              <span class="dc-crown-label" data-i18n="lngAdjCrown">용두</span>
+              <div class="dc-crown-seg" id="lngCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
+                <button type="button" data-dcrown="0" class="active" onclick="lngCall('crownPick',0)" data-i18n="crownSeg0">0단</button>
+                <button type="button" data-dcrown="1" onclick="lngCall('crownPick',1)" data-i18n="crownSeg1">1단</button>
+                <button type="button" data-dcrown="2" onclick="lngCall('crownPick',2)" data-i18n="crownSeg2">2단</button>
+              </div>
+            </div>
+            <div class="dc-crown-desc lng-only" id="lngCrownDesc">0단 · 잠금 — 한 번 더 탭하면 나사가 풀립니다 (수동 감기)</div>
+            <div class="dc-row lng-only">
+              <button class="dc-btn" id="lngBezelCCW" onclick="lngCall('bezelBy',-1)" aria-label="베젤 반시계" data-i18n-aria="lngBezelCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 0 2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="lngBezelCCW">베젤 반시계</span></button>
+              <button class="dc-btn" id="lngBezelCW" onclick="lngCall('bezelBy',1)" aria-label="베젤 시계" data-i18n-aria="lngBezelCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M18.5 12a6.5 6.5 0 1 1-2.3-4.95"/><polyline points="16.5 3.5 16.5 7.5 12.5 7.5"/></svg><span data-i18n="lngBezelCW">베젤 시계</span></button>
+            </div>
+            <div class="dc-row lng-only spb-dc-row">
+              <button class="dc-btn" id="lngCrownCCW" onclick="lngCall('crownBy',-1)" aria-label="용두 반시계" data-i18n-aria="lngCrownCCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M19.5 5.5v13L9.5 12z"/></svg><span data-i18n="lngCrownCCWShort">용두 반시계</span></button>
+              <button class="dc-btn" id="lngCrownCW" onclick="lngCall('crownBy',1)" aria-label="용두 시계" data-i18n-aria="lngCrownCW"><svg class="ico14" viewBox="0 0 24 24"><path d="M4.5 5.5v13l10-6.5z"/></svg><span data-i18n="lngCrownCWShort">용두 시계</span></button>
+              <button class="dc-btn reset-live" id="lngResetBtn" onclick="lngCall('resetOffsets')" aria-label="현재 시각 복귀" data-i18n-aria="lngReset"><svg class="ico14" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5a7 7 0 1 0 12.65-4.65z"/></svg><span data-i18n="lngResetShort">현재 시각 복귀</span></button>
+            </div>
             <div class="dc-crown-row moon-only" id="moonDcCrownRow">
               <span class="dc-crown-label" data-i18n="moonAdjCrownL">용두</span>
               <div class="dc-crown-seg" id="moonDcCrownSeg" role="group" aria-label="용두 단수" data-i18n-aria="crownSegAria">
@@ -1484,6 +1566,7 @@
             <div class="adj-note f950-only" data-i18n="adjNote">A·B는 짧게 누르면 짧게, 길게 누르면 길게 동작합니다. 용두는 위 0~2단 버튼으로 단수를 고르고, 용두 반시계·시계 버튼으로 돌립니다. 시계 위 B·용두·A를 직접 눌러도 되고, 시계 위 용두를 길게 누르면 시계 방향으로 회전합니다.</div>
             <div class="adj-note spb-only spb143-only" data-i18n="spbAdjNote">베젤은 반시계 방향으로만 120클릭 회전합니다(1클릭 = 3°, 1분 = 2클릭). 12시 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 위 0~2단 버튼으로 단수를 고르고(0단을 다시 누르면 잠금 ↔ 나사 풀림), 1·2단에서 회전 버튼으로 날짜·시각을 조정합니다.</div>
             <div class="adj-note smp-only" data-i18n="smpAdjNote">베젤은 반시계 방향으로만 60클릭 회전합니다(1클릭 = 6°, 1분 = 1클릭). 12시 삼각형 안의 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 스크류다운 방식으로 0단(잠금/수동 감기) · 1단(날짜) · 2단(시각) 세 단수입니다 — 0단을 다시 누르면 잠금 ↔ 나사 풀림이 바뀌고, 0단에서 시계 방향으로 돌리면 수동 태엽 감기, 1단에서 반시계로 날짜, 2단에서 회전 버튼으로 시각(초침 정지)을 조정합니다. 10시 방향의 원뿔형 헬륨 배출 밸브는 수동식(스크루인)이라 일반 잠수·수영 시에는 항상 잠가 두고, 포화잠수 감압(감압실) 과정에서만 풉니다.</div>
+            <div class="adj-note lng-only" data-i18n="lngAdjNote">베젤은 양방향 24시간 눈금입니다(1클릭 = 15° = 1시간 · 24클릭 = 한 바퀴). 반시계 방향으로 돌리면 12시 삼각형 기준 세 번째 시간대가 1시간씩 빨라지고, 시계 방향으로 돌리면 1시간씩 느려집니다. 용두는 스크류인 0~2단입니다 — 0단을 다시 누르면 잠금 ↔ 나사 풀림이 바뀌고 0단에서 시계 방향으로 수동 감기, 1단에서 현지 시침 ±1시간(양방향 · 날짜 연동), 2단에서 기준 시각(초침 정지 · GMT 침 함께)을 조정합니다. 날짜 퀵셋이 없어 금지 시간대가 없습니다.</div>
             <div class="adj-note rev-only" data-i18n="revAdjNote">리베르소 트리뷰트 스몰 세컨드(Q3978480)는 날짜창과 야광이 없는 수동 와인딩 시계입니다. 용두는 스크루다운이 아닌 푸시인 2단입니다 — 0단에서 시계 방향으로 돌리면 태엽이 감기고(약 30바퀴에 완충, 42시간), 1단으로 뽑아 시계 방향으로 돌리면 시각을 맞춥니다(Cal. 822/2는 정지 초침 기능이 없지만 앱에서는 시각 조정 동안 기준 시각을 고정해 시연합니다). 조작 후에는 용두를 0단까지 꼭 밀어 넣으세요(3 bar). 케이스 왼쪽을 밀어 180° 뒤집으면 스틸 케이스백이 나옵니다 — [뒤집기] 버튼으로 앞·뒷면을 전환해 보세요.</div>
             <div class="adj-note ovs-only" data-i18n="ovsAdjNote">용두는 스크류다운 방식으로 0단(잠금/수동 감기) · 1단(날짜) · 2단(시각) 세 단수입니다 — 0단을 다시 누르면 잠금 ↔ 나사 풀림이 바뀌고, 0단에서 시계 방향으로 돌리면 수동 태엽 감기, 1단에서 시계 방향(태엽 감는 방향)으로 날짜, 2단에서 회전 버튼으로 시각(초침 정지)을 조정합니다. 20:00~02:00에는 날짜를 바꾸지 마세요. 오버시즈는 트리거를 당겨 스틸·레더·러버 스트랩을 도구 없이 바꾸는 퀵체인지 시스템입니다.</div>
             <div class="adj-note bb-only" data-i18n="bbAdjNote">베젤은 반시계 방향으로만 60클릭 회전합니다(1클릭 = 6°, 1분 = 1클릭). 12시 삼각형 안의 야광 핍을 분침에 맞추면 그 뒤로 분침이 지난 만큼이 경과 시간입니다. 용두는 0단(잠금/수동 감기)과 1단(시각) 두 단수이며, 1단에서 회전 버튼으로 시각을 조정합니다.</div>
@@ -1746,6 +1829,10 @@
         <div class="warn-box rev-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="revWarnTitle">용두를 0단까지 꼭 밀어 넣으세요 (3 bar · 30m)</span></strong><br>
           <span data-i18n="revWarnBody">3 bar(약 30m) 방수는 용두가 0단에 완전히 눌러 들어간 상태에서만 보장되며, 설명서는 2년마다 방수 점검을 받으라고 권합니다. 물속이나 젖은 상태에서는 용두를 조작하지 마세요. 파글리아노 블루 카프스킨 스트랩은 물·땀·화장품·향수·알코올에 약하니 수영·샤워·사우나 때는 벗고, 젖으면 그늘에서 통풍 건조하며 직사광선과 열을 피하세요. 강한 자성(스마트폰·스피커 등)과 충격·급격한 온도 변화를 피하고, 정기 점검은 예거 르쿨트르 공식 서비스센터에서 받으세요.</span>
+        </div>
+        <div class="warn-box lng-only">
+          <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="lngWarnTitle">스크류인 용두를 0단까지 꼭 잠그세요 (10 bar · 100m)</span></strong><br>
+          <span data-i18n="lngWarnBody">10 bar(100m) 방수는 스크류인 용두가 1단(눌러 넣은 위치)으로 완전히 잠겼을 때만 보장됩니다. 젖은 상태나 물속에서는 용두를 풀지 마세요. 바닷물·수영 후에는 민물로 헹궈 소금·땀을 씻어내고, 청소 전에는 용두가 잠겨 있는지 먼저 확인합니다. 그린 세라믹 베젤 인서트는 충격에 약하니 단단한 곳에 부딪히지 않게 하고, 온천·사우나의 뜨거운 김과 강한 자성(스마트폰·스피커 등)은 피하세요.</span>
         </div>
         <div class="warn-box bb-only bb58-only">
           <strong><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><line x1="12" y1="10" x2="12" y2="14.2"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> <span data-i18n="bbWarnTitle">용두를 0단까지 꼭 잠그세요</span></strong><br>
@@ -2263,6 +2350,20 @@
           </table>
         </div>
 
+        <div class="panel-card lng-only">
+          <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="lngSpecTitle">Spirit Zulu Time 42 L3.812.4.63.6 (Cal. L844.4) 스펙</span></span></div>
+          <table class="spec-table">
+            <tr><td data-i18n="specMoveL">무브먼트</td><td data-i18n="lngSpecMoveV">Cal. L844.4 오토매틱 (ETA A31.L411 베이스) · 25,200 vph (3.5 Hz) · 21석 · 실리콘 밸런스 스프링 · COSC 크로노미터 인증</td></tr>
+            <tr><td data-i18n="specPRL">파워리저브</td><td data-i18n="lngSpecPRV">약 72시간</td></tr>
+            <tr><td data-i18n="specMatL">소재 / 유리</td><td data-i18n="lngSpecCaseV">스테인리스 스틸 42mm × 13.9mm · 돔형 사파이어 크리스털(양면 멀티 레이어 무반사 코팅) · 6스크류 케이스백 · 스크류인 용두</td></tr>
+            <tr><td data-i18n="specWRLGlass">방수 · 유리</td><td data-i18n="lngSpecWRV">10 bar (100m) / 사파이어 크리스털</td></tr>
+            <tr><td data-i18n="snowSpecDialL">다이얼</td><td data-i18n="lngSpecDialV">앤트러사이트 샌드블라스트 다이얼 · 아플리케 골드 아라비아 숫자 12개 · 6시 날짜창 · 24시간 GMT 침(블랙·길트 화살표) · 그린 Super-LumiNova®</td></tr>
+            <tr><td data-i18n="lngSpecBezelL">베젤 · 용두</td><td data-i18n="lngSpecBezelV">양방향 회전 24시간 베젤 · 그린 세라믹 인서트 · 래커드 24시간 숫자 · 12시 Super-LumiNova® 삼각형 · 스크류인 용두</td></tr>
+            <tr><td data-i18n="lngSpecBraceL">브레이슬릿</td><td data-i18n="lngSpecBraceV">스테인리스 스틸 3열 링크 · 안전 폴딩 클래스프 + 푸시피스 오프닝 · 인터체인지어블 시스템</td></tr>
+            <tr><td data-i18n="snowSpecOtherL">기능</td><td data-i18n="lngSpecFuncV">시·분·초(3.5 Hz · 초침 정지) · 6시 날짜 · 24시간 GMT 침 · 독립 시침 ±1시간 점프 · 10 bar</td></tr>
+          </table>
+        </div>
+
 <div class="panel-card rev-only">
           <div class="sec-title"><span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4"/><path d="M10 6.9 10.4 3.4h3.2l.4 3.5M10 17.1l.4 3.5h3.2l.4-3.5"/></svg> <span data-i18n="revSpecTitle">Reverso Tribute Small Seconds Q3978480 (Cal. 822/2) 스펙</span></span></div>
           <table class="spec-table">
@@ -2364,6 +2465,44 @@
               <div style="font-size:12px; font-weight:600;" data-i18n="dwChk4T">미네랄 글라스 · 수지 케이스 관리</div>
               <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="dwChk4D">강한 충격·고온·직사광선을 피하고, 오래 착용하면 밴드 통풍과 세척</div>
               <div class="care-meta" id="careMeta_dw_clean"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+        </div>
+        <div class="panel-card lng-only">
+          <div class="sec-title">
+            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
+            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
+          </div>
+          <div class="check-row" data-care-key="lng_crown" onclick="toggleCareCheck(this, 'lng_crown')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="lngChk1T">스크류인 용두 0단 잠금 확인 (100m)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="lngChk1D">입수·세척 전에 용두가 눌러 넣어져 시계 방향으로 끝까지 잠겼는지 확인</div>
+              <div class="care-meta" id="careMeta_lng_crown"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="lng_bezel" onclick="toggleCareCheck(this, 'lng_bezel')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="lngChk2T">세라믹 베젤 · 브레이슬릿 세척 (민물 · 부드러운 솔)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="lngChk2D">땀·먼지·소금기를 민물에 적신 부드러운 천과 솔로 씻어내고 마른 천으로 건조</div>
+              <div class="care-meta" id="careMeta_lng_bezel"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="lng_rinse" onclick="toggleCareCheck(this, 'lng_rinse')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="lngChk3T">바닷물 헹굼 (민물)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="lngChk3D">바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거 — 스틸 브레이슬릿 틈까지</div>
+              <div class="care-meta" id="careMeta_lng_rinse"></div>
+            </div>
+            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
+          </div>
+          <div class="check-row" data-care-key="lng_service" onclick="toggleCareCheck(this, 'lng_service')">
+            <div>
+              <div style="font-size:12px; font-weight:600;" data-i18n="lngChk4T">오버홀 · 정기 서비스 (롱진 공식 서비스센터)</div>
+              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="lngChk4D">Cal. L844.4 분해 청소·급유·조정, 방수·자성 점검 — COSC 크로노미터 인증</div>
+              <div class="care-meta" id="careMeta_lng_service"></div>
             </div>
             <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
           </div>
@@ -2902,25 +3041,26 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=111"></script>
-  <script src="./js/catalog.js?v=111"></script>
-  <script src="./js/watches/f950.js?v=111"></script>
-  <script src="./js/watches/spb143.js?v=111"></script>
-  <script src="./js/watches/submariner.js?v=111"></script>
-  <script src="./js/watches/moonwatch.js?v=111"></script>
-  <script src="./js/watches/royaloak.js?v=111"></script>
-  <script src="./js/watches/carrera.js?v=111"></script>
-  <script src="./js/watches/dw5600.js?v=111"></script>
-  <script src="./js/watches/gmtpepsi.js?v=111"></script>
-  <script src="./js/watches/snowflake.js?v=111"></script>
-  <script src="./js/watches/nautilus.js?v=111"></script>
-  <script src="./js/watches/tankmust.js?v=111"></script>
-  <script src="./js/watches/markxx.js?v=111"></script>
-  <script src="./js/watches/navitimer.js?v=111"></script>
-  <script src="./js/watches/bb58.js?v=111"></script>
-  <script src="./js/watches/smp300.js?v=111"></script>
-  <script src="./js/watches/overseas.js?v=111"></script>
-  <script src="./js/watches/reverso.js?v=111"></script>
-  <script src="./js/app.js?v=111"></script>
+  <script src="./js/core.js?v=112"></script>
+  <script src="./js/catalog.js?v=112"></script>
+  <script src="./js/watches/f950.js?v=112"></script>
+  <script src="./js/watches/spb143.js?v=112"></script>
+  <script src="./js/watches/submariner.js?v=112"></script>
+  <script src="./js/watches/moonwatch.js?v=112"></script>
+  <script src="./js/watches/royaloak.js?v=112"></script>
+  <script src="./js/watches/carrera.js?v=112"></script>
+  <script src="./js/watches/dw5600.js?v=112"></script>
+  <script src="./js/watches/gmtpepsi.js?v=112"></script>
+  <script src="./js/watches/snowflake.js?v=112"></script>
+  <script src="./js/watches/nautilus.js?v=112"></script>
+  <script src="./js/watches/tankmust.js?v=112"></script>
+  <script src="./js/watches/markxx.js?v=112"></script>
+  <script src="./js/watches/navitimer.js?v=112"></script>
+  <script src="./js/watches/bb58.js?v=112"></script>
+  <script src="./js/watches/smp300.js?v=112"></script>
+  <script src="./js/watches/overseas.js?v=112"></script>
+  <script src="./js/watches/reverso.js?v=112"></script>
+  <script src="./js/watches/longines.js?v=112"></script>
+  <script src="./js/app.js?v=112"></script>
 </body>
 </html>

@@ -199,9 +199,9 @@
       }
     };
     const COL_NAMES = {
-      ko: { f950:'F950', seiko:'SPB143', sub:'서브마리너', moon:'문워치', royal:'로열 오크', carrera:'까레라', dw5600:'G-SHOCK', pepsi:'GMT 펩시', snowflake:'스노우플레이크', nautilus:'노틸러스', tankmust:'탱크 머스트', markxx:'마크 XX', navitimer:'내비타이머', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso' },
-      en: { f950:'F950', seiko:'SPB143', sub:'Submariner', moon:'Moonwatch', royal:'Royal Oak', carrera:'Carrera', dw5600:'G-SHOCK', pepsi:'GMT Pepsi', snowflake:'Snowflake', nautilus:'Nautilus', tankmust:'Tank Must', markxx:'Mark XX', navitimer:'Navitimer', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso' },
-      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カレラ', dw5600:'G-SHOCK', pepsi:'GMT ペプシ', snowflake:'スノーフレーク', nautilus:'ノーチラス', tankmust:'タンク マスト', markxx:'マーク XX', navitimer:'ナビタイマー', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso' }
+      ko: { f950:'F950', seiko:'SPB143', sub:'서브마리너', moon:'문워치', royal:'로열 오크', carrera:'까레라', dw5600:'G-SHOCK', pepsi:'GMT 펩시', snowflake:'스노우플레이크', nautilus:'노틸러스', tankmust:'탱크 머스트', markxx:'마크 XX', navitimer:'내비타이머', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso', longines:'줄루 타임' },
+      en: { f950:'F950', seiko:'SPB143', sub:'Submariner', moon:'Moonwatch', royal:'Royal Oak', carrera:'Carrera', dw5600:'G-SHOCK', pepsi:'GMT Pepsi', snowflake:'Snowflake', nautilus:'Nautilus', tankmust:'Tank Must', markxx:'Mark XX', navitimer:'Navitimer', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso', longines:'Zulu Time' },
+      ja: { f950:'F950', seiko:'SPB143', sub:'サブマリーナー', moon:'ムーンウォッチ', royal:'ロイヤル オーク', carrera:'カレラ', dw5600:'G-SHOCK', pepsi:'GMT ペプシ', snowflake:'スノーフレーク', nautilus:'ノーチラス', tankmust:'タンク マスト', markxx:'マーク XX', navitimer:'ナビタイマー', bb58:'BB58', smp300:'SMP300', overseas:'Overseas', reverso:'Reverso', longines:'ズールー タイム' }
     };
     const PRO_NAME = { ko:{sub:'서브마리너',moon:'문워치',royal:'로열 오크 15510ST',carrera:'까레라',pepsi:'GMT-Master II 펩시',snowflake:'스노우플레이크 SBGA211',nautilus:'노틸러스 5711/1A-010',tankmust:'탱크 머스트 라지 WSTA0041',markxx:'파일럿 워치 마크 XX IW328201',navitimer:'내비타이머 B01 크로노그래프 43'}, en:{sub:'Submariner 126610LN',moon:'Speedmaster Moonwatch',royal:'Royal Oak 15510ST',carrera:'Carrera Chronograph',pepsi:'GMT-Master II Pepsi',snowflake:'Snowflake SBGA211',nautilus:'Nautilus 5711/1A-010',tankmust:'Tank Must Large WSTA0041',markxx:'Pilot’s Watch Mark XX IW328201',navitimer:'Navitimer B01 Chronograph 43'}, ja:{sub:'サブマリーナー 126610LN',moon:'スピードマスター ムーンウォッチ',royal:'ロイヤル オーク 15510ST',carrera:'カレラ クロノグラフ',pepsi:'GMTマスターII ペプシ',snowflake:'スノーフレーク SBGA211',nautilus:'ノーチラス 5711/1A-010',tankmust:'タンク マスト ラージ WSTA0041',markxx:'パイロット・ウォッチ マーク XX IW328201',navitimer:'ナビタイマー B01 クロノグラフ 43'} };
     const STEP_FMT = {
@@ -243,6 +243,7 @@
       if (typeof SMP !== 'undefined' && SMP && typeof SMP.setSound === 'function') SMP.setSound(soundOn);
       if (typeof OVS !== 'undefined' && OVS && typeof OVS.setSound === 'function') OVS.setSound(soundOn);
       if (typeof REV !== 'undefined' && REV && typeof REV.setSound === 'function') REV.setSound(soundOn);
+      if (typeof LNG !== 'undefined' && LNG && typeof LNG.setSound === 'function') LNG.setSound(soundOn);
       if (typeof DW !== 'undefined' && DW && typeof DW.setSound === 'function') DW.setSound(soundOn);
       if (typeof PEPSI !== 'undefined' && PEPSI && typeof PEPSI.setSound === 'function') PEPSI.setSound(soundOn);
       if (typeof SNOW !== 'undefined' && SNOW && typeof SNOW.setSound === 'function') SNOW.setSound(soundOn);
@@ -334,6 +335,7 @@
       if (typeof SMP !== 'undefined' && activeWatchId === 'smp300') SMP.onLang();
       if (typeof OVS !== 'undefined' && activeWatchId === 'overseas') OVS.onLang();
       if (typeof REV !== 'undefined' && activeWatchId === 'reverso') REV.onLang();
+      if (typeof LNG !== 'undefined' && activeWatchId === 'longines') LNG.onLang();
       if (typeof DW !== 'undefined' && activeWatchId === 'dw5600') DW.onLang();
       if (typeof PEPSI !== 'undefined' && activeWatchId === 'pepsi') PEPSI.onLang();
       if (typeof SNOW !== 'undefined' && activeWatchId === 'snowflake') SNOW.onLang();
@@ -394,6 +396,7 @@
       smp300:   { hotspotInAdjust: (kind, long) => { if (kind === 'bezel') SMP.bezelBy(1); else if (kind === 'crown') { if (long) SMP.crownBy(-1); else SMP.crownNext(); } }, demoOnlyInGuide: true, dateDanger: [20, 2] },
       overseas: { hotspotInAdjust: (kind, long) => { if (long) OVS.crownBy(-1); else OVS.crownNext(); }, demoOnlyInGuide: true, dateDanger: [20, 2] },
       reverso:  { hotspotInAdjust: (kind, long) => { if (long) REV.crownBy(1); else REV.crownNext(); }, demoOnlyInGuide: true },
+      longines: { hotspotInAdjust: (kind, long) => { if (kind === 'bezel') LNG.bezelBy(long ? -1 : 1); else if (kind === 'crown') { if (long) LNG.crownBy(-1); else LNG.crownNext(); } }, demoOnlyInGuide: true },
       bb58:     { hotspotInAdjust: (kind, long) => { if (kind === 'bezel') BB.bezelBy(1); else if (kind === 'crown') { if (long) BB.crownBy(-1); else BB.crownNext(); } }, demoOnlyInGuide: true },
       navitimer: { hotspotInAdjust: (kind, long, adjustOpen) => { if (kind === 'A') NAV.manualTap('A'); else if (kind === 'B') NAV.manualTap('B'); else if (kind === 'Crown') { if (long && adjustOpen) NAV.manualRot(1); else NAV.manualSetCrown((NAV.getState().crownPos + 1) % 3); } }, demoOnlyInGuide: true, dateDanger: [21, 3] }
     };
@@ -448,6 +451,7 @@
       if (id === 'smp300' && typeof SMP !== 'undefined' && SMP.ready) return SMP;
       if (id === 'overseas' && typeof OVS !== 'undefined' && OVS.ready) return OVS;
       if (id === 'reverso' && typeof REV !== 'undefined' && REV.ready) return REV;
+      if (id === 'longines' && typeof LNG !== 'undefined' && LNG.ready) return LNG;
       return null;
     }
     function resetWatchToLive(watchId) {
@@ -483,6 +487,7 @@
       { id: 'smp300', short: 'Seamaster 300M', brand: 'OMEGA', model: 'Seamaster Diver 300M · 210.30.42.20.01.001 · Cal. 8800', hero: 'SEAMASTER DIVER 300M · 210.30.42.20.01.001', ready: true },
       { id: 'overseas', short: 'Overseas 4500V', brand: 'VACHERON CONSTANTIN', model: 'Overseas · 4500V/110A-B128 · Cal. 5100', hero: 'OVERSEAS 4500V/110A-B128 · CAL. 5100', ready: true },
       { id: 'reverso', short: 'Reverso Tribute', brand: 'JAEGER-LECOULTRE', model: 'Reverso Tribute Small Seconds · Q3978480 · Cal. 822/2', hero: 'REVERSO TRIBUTE SMALL SECONDS · Q3978480', ready: true },
+      { id: 'longines', short: 'Spirit Zulu Time', brand: 'LONGINES', model: 'Spirit Zulu Time 42 · L3.812.4.63.6 · Cal. L844.4', hero: 'SPIRIT ZULU TIME 42 · L3.812.4.63.6', ready: true },
       { id: 'add', short: '+ 시계 추가', brand: '', model: '', ready: false }
     ];
 
@@ -583,7 +588,7 @@
       const vis = clockIsVisible();
       if (!force && vis === !clockPausedHidden) return;
       clockPausedHidden = !vis;
-      const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK, NAV, BB, SMP, OVS, REV];
+      const engines = [SPB, SUB, MOON, RO, CAR, DW, PEPSI, SNOW, NAUT, TANK, MARK, NAV, BB, SMP, OVS, REV, LNG];
       if (!vis) {
         engines.forEach((e) => { if (e && typeof e.pause === 'function') e.pause(); });
         return;
@@ -668,8 +673,8 @@
        - 쇼케이스(view-hero): 실물 케이스 mm 비율 그대로 (F950 44.0mm = 1.000, 문워치 42.0 = 0.955, 로얄오크·서브 41.0 = 0.932, SPB143 40.5 = 0.920, 까레라 39.0 = 0.886)
        - GUIDE · ADJUST: 6종 모두 같은 작업 크기(케이스 지름 1.0 통일) — 작은 시계도 1.25x 없이 큼직하게 조작·감상
        기준(이미지 좌표계, 1060px 캔버스) 실측 케이스 지름: F950 956 · SPB143 846 · Submariner 668 · Moonwatch 674 · Royal Oak 882 · Carrera 716 */
-    const WATCH_CASE_D = { f950: 956, seiko: 846, sub: 668, moon: 674, royal: 882, carrera: 716, dw5600: 828, pepsi: 652, snowflake: 770, nautilus: 900, tankmust: 527, markxx: 810, navitimer: 700, bb58: 670, smp300: 842, overseas: 800, reverso: 603 };
-    const WATCH_CASE_MM = { f950: 44.0, seiko: 40.5, sub: 41.0, moon: 42.0, royal: 41.0, carrera: 39.0, dw5600: 42.8, pepsi: 40.0, snowflake: 41.0, nautilus: 40.0, tankmust: 25.5, markxx: 40.0, navitimer: 43.0, bb58: 39.0, smp300: 42.0, overseas: 41.0, reverso: 27.4 };
+    const WATCH_CASE_D = { f950: 956, seiko: 846, sub: 668, moon: 674, royal: 882, carrera: 716, dw5600: 828, pepsi: 652, snowflake: 770, nautilus: 900, tankmust: 527, markxx: 810, navitimer: 700, bb58: 670, smp300: 842, overseas: 800, reverso: 603, longines: 830 };
+    const WATCH_CASE_MM = { f950: 44.0, seiko: 40.5, sub: 41.0, moon: 42.0, royal: 41.0, carrera: 39.0, dw5600: 42.8, pepsi: 40.0, snowflake: 41.0, nautilus: 40.0, tankmust: 25.5, markxx: 40.0, navitimer: 43.0, bb58: 39.0, smp300: 42.0, overseas: 41.0, reverso: 27.4, longines: 42.0 };
     const WORK_CASE_TARGET = 850; /* GUIDE·ADJUST 공통 작업 크기(케이스 지름, 이미지 좌표계) */
     const WATCH_HERO_SCALE = {};
     const WATCH_WORK_SCALE = {};
@@ -2000,7 +2005,7 @@
       } catch (e) { return null; }
     }
     function ptrApplyRestoreVars(st) {
-      if (st.watch && (st.watch === 'f950' || st.watch === 'seiko' || st.watch === 'sub' || st.watch === 'moon' || st.watch === 'royal' || st.watch === 'carrera' || st.watch === 'dw5600' || st.watch === 'pepsi' || st.watch === 'snowflake' || st.watch === 'nautilus' || st.watch === 'tankmust' || st.watch === 'markxx' || st.watch === 'navitimer' || st.watch === 'bb58' || st.watch === 'smp300' || st.watch === 'overseas' || st.watch === 'reverso') && st.watch !== activeWatchId) {
+      if (st.watch && (st.watch === 'f950' || st.watch === 'seiko' || st.watch === 'sub' || st.watch === 'moon' || st.watch === 'royal' || st.watch === 'carrera' || st.watch === 'dw5600' || st.watch === 'pepsi' || st.watch === 'snowflake' || st.watch === 'nautilus' || st.watch === 'tankmust' || st.watch === 'markxx' || st.watch === 'navitimer' || st.watch === 'bb58' || st.watch === 'smp300' || st.watch === 'overseas' || st.watch === 'reverso' || st.watch === 'longines') && st.watch !== activeWatchId) {
         activeWatchId = st.watch;
         if (typeof applyWatchUI === 'function') applyWatchUI();
       }
