@@ -10,7 +10,8 @@
  *   · 수식 오라클(정상 물리값)은 테스트 쪽에 독립적으로 둔다: 초침 6°/s, 분침 0.1°/s,
  *     시침 1/120°/s, GMT 24h 침 1/240°/s, 초당 n스텝은 6/n° · floor(초*n).
  *   · Gate 27 수식 불변조건 · Gate 28 dateDanger 규칙 완전성 · Gate 29 제조사 복붙 오류 ·
- *     Gate 30 다국어(ko/en/ja) 키 완전성.
+ *     Gate 30 다국어(ko/en/ja) 키 완전성 · Gate 31 매뉴얼 수치 회귀 방지(v105) ·
+ *     Gate 32 중복 DOM id·중복 블록 전수 0(v106 — ADJUST 15종·CARE 15종·url(#…) 참조).
  *   · PASS/FAIL/SKIP/BLOCKED/UNVERIFIED 를 분리 집계하며 SKIP 을 PASS 로 합산하지 않는다.
  *   · 하나라도 FAIL 이면 exit code 1.
  */
@@ -971,6 +972,265 @@ function gate31() {
   }
 }
 
+/* ───────────────────────── Gate 32: 중복 DOM id · 중복 블록 전수 0 (v106) ─────────────────────────
+ * v105에서 발견된 중복을 재발 방지한다:
+ *  ① BB58 ADJUST 화면에 회전 베젤·용두·방수 그리드가 두 번 표시됨(bbAdjGrid 블록 2중 · id 3종 2중)
+ *  ② sub·moon·ro·car·nav CARE 체크리스트 패널이 두 번 표시됨(careMeta_* id 21종 2중)
+ *  ③ SVG 그라디언트 subHub 와 허브 이미지 subHub 의 id 충돌
+ * 실제 f950/index.html 원문을 태그 단위로 훑어(id 속성 · url(#…) 참조) 검사한다.
+ *  · index.html 전체 DOM id 중복 0건 + url(#id) 참조가 정확히 1개 id로 해석
+ *  · 15종 ADJUST(#adjFixed) — 시계별로 보이는 .adj-grid 정확히 1개, 그리드 안 라벨/값 셀 중복 0건
+ *  · .adj-grid 블록끼리 클래스 조합·내용 서명 중복 0건
+ *  · 15종 CARE(#sheetCare) — 시계별 체크리스트 패널 1개 · 스펙 표 1개
+ */
+const HTML_VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+
+function htmlTokenize(html) {
+  const tokens = [];
+  const n = html.length;
+  const lc = html.toLowerCase();
+  let i = 0;
+  while (i < n) {
+    const lt = html.indexOf('<', i);
+    if (lt < 0) break;
+    if (html.startsWith('<!--', lt)) { const e = html.indexOf('-->', lt + 4); i = e < 0 ? n : e + 3; continue; }
+    if (html.startsWith('<![CDATA[', lt)) { const e = html.indexOf(']]>', lt + 9); i = e < 0 ? n : e + 3; continue; }
+    if (html[lt + 1] === '!' || html[lt + 1] === '?') { const e = html.indexOf('>', lt + 2); i = e < 0 ? n : e + 1; continue; }
+    let j = lt + 1, q = null;
+    while (j < n) {
+      const ch = html[j];
+      if (q) { if (ch === q) q = null; }
+      else if (ch === '"' || ch === "'") q = ch;
+      else if (ch === '>') break;
+      j++;
+    }
+    const raw = html.slice(lt + 1, j);
+    const closeM = /^\/\s*([a-zA-Z][\w:-]*)/.exec(raw);
+    if (closeM) {
+      tokens.push({ tag: closeM[1].toLowerCase(), close: true, selfClose: false, start: lt, end: j + 1, attrs: {} });
+      i = j + 1; continue;
+    }
+    const openM = /^([a-zA-Z][\w:-]*)/.exec(raw);
+    if (openM) {
+      const tag = openM[1].toLowerCase();
+      const attrText = raw.slice(openM[0].length);
+      const attrs = {};
+      const attrRe = /([^\s=\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+      let am;
+      while ((am = attrRe.exec(attrText))) {
+        const k = am[1].toLowerCase();
+        if (!(k in attrs)) attrs[k] = am[2] !== undefined ? am[2] : (am[3] !== undefined ? am[3] : (am[4] !== undefined ? am[4] : ''));
+      }
+      const selfClose = /\/\s*$/.test(raw) || HTML_VOID_TAGS.has(tag);
+      tokens.push({ tag, close: false, selfClose, start: lt, end: j + 1, attrs });
+      i = j + 1;
+      if (!selfClose && (tag === 'script' || tag === 'style')) {
+        const c = lc.indexOf('</' + tag, i);
+        i = c < 0 ? n : c;
+      }
+      continue;
+    }
+    i = lt + 1;
+  }
+  return tokens;
+}
+
+function htmlFindClose(tokens, idx) {
+  const tag = tokens[idx].tag;
+  let depth = 0;
+  for (let k = idx; k < tokens.length; k++) {
+    const t = tokens[k];
+    if (t.tag !== tag) continue;
+    if (t.close) { depth--; if (depth === 0) return k; }
+    else if (!t.selfClose) depth++;
+  }
+  return -1;
+}
+
+function htmlLineIndex(html) {
+  const starts = [0];
+  for (let i = 0; i < html.length; i++) if (html.charCodeAt(i) === 10) starts.push(i + 1);
+  return (pos) => {
+    let lo = 0, hi = starts.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (starts[mid] <= pos) lo = mid; else hi = mid - 1; }
+    return lo + 1;
+  };
+}
+
+function htmlNormText(s) {
+  return String(s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function gate32() {
+  const G = 'Gate32';
+  const html = fs.readFileSync(path.join(F950_DIR, 'index.html'), 'utf8');
+  const tokens = htmlTokenize(html);
+  const lineAt = htmlLineIndex(html);
+  const classOf = (t) => (t.attrs.class || '').split(/\s+/).filter(Boolean);
+
+  /* 요소 id → 등장 목록 */
+  const idHits = new Map();
+  for (const t of tokens) {
+    if (t.close) continue;
+    const id = t.attrs.id;
+    if (!id) continue;
+    if (!idHits.has(id)) idHits.set(id, []);
+    idHits.get(id).push({ line: lineAt(t.start), tag: t.tag });
+  }
+  const dupIds = [...idHits.entries()].filter(([, v]) => v.length > 1);
+  check(G, 'id_unique', dupIds.length === 0,
+    dupIds.length
+      ? `중복 id ${dupIds.length}종: ${dupIds.slice(0, 8).map(([k, v]) => `${k}×${v.length}(L${v.map((x) => x.line).join(',L')})`).join('; ')}`
+      : `DOM id ${idHits.size}종 모두 1회씩`);
+
+  /* url(#id) 참조가 정확히 1개 요소로 해석되는지 (SVG 그라디언트·필터 포함) */
+  const refs = new Set();
+  const refRe = /url\(\s*#([^)\s]+)\s*\)/g;
+  let rm;
+  while ((rm = refRe.exec(html))) refs.add(rm[1]);
+  const badRefs = [...refs].filter((r) => (idHits.get(r) || []).length !== 1);
+  check(G, 'svg_ref_unique', badRefs.length === 0,
+    badRefs.length ? `url(#…) 대상이 0개/2개 이상: ${badRefs.slice(0, 8).join(', ')}` : `url(#…) 참조 ${refs.size}종 모두 id 1회로 해석`);
+
+  /* v105에서 깨졌던 핵심 id 가 정확히 1회씩 존재 */
+  const keyIds = ['bbAdjGrid', 'bbAdjBezel', 'bbAdjCrownV', 'subHub', 'subHubGrad',
+    'careMeta_sub_crown', 'careMeta_moon_water', 'careMeta_ro_crown', 'careMeta_car_crown', 'careMeta_nav_crown',
+    'careMeta_sub_overhaul', 'careMeta_moon_service', 'careMeta_ro_overhaul', 'careMeta_car_service', 'careMeta_nav_service'];
+  const missingKey = keyIds.filter((k) => (idHits.get(k) || []).length !== 1);
+  check(G, 'key_ids_once', missingKey.length === 0,
+    missingKey.length ? `1회가 아닌 핵심 id: ${missingKey.join(', ')}` : `핵심 id ${keyIds.length}종 각 1회`);
+
+  /* 시계별로 보이는 *-only 클래스 (CSS 표시 규칙과 동일: 허용 목록에 없는 only 토큰이 하나라도 있으면 숨김) */
+  const WATCH_ONLY = {
+    f950: ['f950-only'],
+    seiko: ['spb-only', 'spb143-only'],
+    sub: ['spb-only', 'sub-only'],
+    moon: ['moon-only'],
+    royal: ['ro-only'],
+    carrera: ['car-only'],
+    pepsi: ['pepsi-only'],
+    snowflake: ['snow-only'],
+    nautilus: ['nautilus-only'],
+    tankmust: ['tank-only'],
+    markxx: ['markxx-only'],
+    navitimer: ['nav-only'],
+    bb58: ['bb-only', 'bb58-only'],
+    smp300: ['smp-only'],
+    dw5600: ['dw-only'],
+  };
+  const visibleFor = (classes, wid) => {
+    const allow = WATCH_ONLY[wid] || [];
+    return classes.filter((c) => c.endsWith('-only')).every((c) => allow.includes(c));
+  };
+  const findByIdx = (id) => tokens.findIndex((t) => !t.close && t.attrs.id === id);
+  const wids = WATCH_SPECS.map((s) => s.wid);
+
+  /* ── ADJUST(#adjFixed): 시계별 보이는 .adj-grid 1개 · 라벨/값 셀 중복 0 · 블록 서명 중복 0 ── */
+  const adjIdx = findByIdx('adjFixed');
+  const adjClose = adjIdx >= 0 ? htmlFindClose(tokens, adjIdx) : -1;
+  check(G, 'adjust.present', adjIdx >= 0 && adjClose > adjIdx, adjIdx >= 0 && adjClose > adjIdx ? `#adjFixed L${lineAt(tokens[adjIdx].start)}` : '#adjFixed 없음');
+  const adjGrids = [];
+  if (adjIdx >= 0 && adjClose > adjIdx) {
+    for (let k = adjIdx + 1; k < adjClose; k++) {
+      const t = tokens[k];
+      if (t.close || !classOf(t).includes('adj-grid')) continue;
+      const c = htmlFindClose(tokens, k);
+      if (c < 0) continue;
+      const cells = [];
+      for (let m = k + 1; m < c; m++) {
+        const ct = tokens[m];
+        if (ct.close || !classOf(ct).includes('adj-cell')) continue;
+        const cc = htmlFindClose(tokens, m);
+        if (cc < 0) continue;
+        const ch = html.slice(ct.end, tokens[cc].start);
+        const labTag = /<div[^>]*class="[^"]*\badj-label\b[^"]*"[^>]*>/.exec(ch);
+        const labM = /<div[^>]*class="[^"]*\badj-label\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(ch);
+        const valM = /<div[^>]*class="[^"]*\badj-val\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(ch);
+        const keyM = labTag ? /data-i18n="([^"]*)"/.exec(labTag[0]) : null;
+        cells.push({
+          line: lineAt(ct.start),
+          key: keyM ? keyM[1] : '',
+          label: htmlNormText(labM ? labM[1] : ''),
+          value: htmlNormText(valM ? valM[1] : ''),
+        });
+        m = cc;
+      }
+      const sig = cells.map((c) => `${c.key}|${c.label}|${c.value}`).join(' ~ ');
+      adjGrids.push({ line: lineAt(t.start), id: t.attrs.id || '', classes: classOf(t), cells, sig });
+      k = c;
+    }
+  }
+  const gridClassSig = adjGrids.map((g) => g.classes.filter((c) => c.endsWith('-only')).sort().join('+') + '#' + g.cells.map((c) => c.key).join(','));
+  const dupGridClass = [...new Set(gridClassSig.filter((s, i) => gridClassSig.indexOf(s) !== i))];
+  const dupGridSig = adjGrids.filter((g, i) => adjGrids.findIndex((x) => x.sig === g.sig) !== i).map((g) => `L${g.line}`);
+  check(G, 'adj_grid_blocks_unique', adjGrids.length > 0 && dupGridClass.length === 0 && dupGridSig.length === 0,
+    dupGridClass.length || dupGridSig.length
+      ? `같은 시계·같은 내용의 .adj-grid 중복: ${dupGridClass.join(', ')} ${dupGridSig.join(',')}`
+      : `.adj-grid ${adjGrids.length}개 블록 모두 시계·내용이 서로 다름`);
+
+  for (const wid of wids) {
+    const vis = adjGrids.filter((g) => visibleFor(g.classes, wid));
+    check(G, `adj.${wid}.single_grid`, vis.length === 1,
+      vis.length === 1
+        ? `${wid}: .adj-grid 1개 (${vis[0].cells.length}셀 · L${vis[0].line})`
+        : `${wid}: 보이는 .adj-grid ${vis.length}개 (기대 1개) L${vis.map((g) => g.line).join(',L')}`);
+    const cells = vis.flatMap((g) => g.cells);
+    const sigs = cells.map((c) => `${c.label}=${c.value}`);
+    const dupSig = [...new Set(sigs.filter((s, i) => sigs.indexOf(s) !== i))];
+    const labels = cells.map((c) => c.label);
+    const dupLab = [...new Set(labels.filter((s, i) => labels.indexOf(s) !== i))];
+    const keys = cells.map((c) => c.key).filter(Boolean);
+    const dupKey = [...new Set(keys.filter((s, i) => keys.indexOf(s) !== i))];
+    check(G, `adj.${wid}.no_dup_cells`, vis.length === 1 && cells.length > 0 && dupSig.length === 0 && dupLab.length === 0 && dupKey.length === 0,
+      dupSig.length || dupLab.length || dupKey.length
+        ? `${wid}: 중복 셀 ${dupSig.slice(0, 3).join(' / ')}${dupLab.length ? ' · 중복 라벨 ' + dupLab.join(', ') : ''}${dupKey.length ? ' · 중복 키 ' + dupKey.join(', ') : ''}`
+        : `${wid}: 라벨 ${labels.length}개·값 중복 0`);
+  }
+  const unclaimedAdj = adjGrids.filter((g) => !wids.some((w) => visibleFor(g.classes, w)));
+  check(G, 'adj.all_grids_claimed', adjGrids.length > 0 && unclaimedAdj.length === 0,
+    unclaimedAdj.length === 0
+      ? `.adj-grid ${adjGrids.length}개 모두 시계 매핑에 포함`
+      : `시계 매핑에 없는 .adj-grid ${unclaimedAdj.length}개 (L${unclaimedAdj.map((g) => g.line).join(',L')})`);
+
+  /* ── CARE(#sheetCare): 시계별 체크리스트 패널 1개 · 스펙 표 1개 ── */
+  const careIdx = findByIdx('sheetCare');
+  const careClose = careIdx >= 0 ? htmlFindClose(tokens, careIdx) : -1;
+  check(G, 'care.present', careIdx >= 0 && careClose > careIdx, careIdx >= 0 && careClose > careIdx ? `#sheetCare L${lineAt(tokens[careIdx].start)}` : '#sheetCare 없음');
+  const carePanels = [];
+  if (careIdx >= 0 && careClose > careIdx) {
+    for (let k = careIdx + 1; k < careClose; k++) {
+      const t = tokens[k];
+      if (t.close || !classOf(t).includes('panel-card')) continue;
+      const c = htmlFindClose(tokens, k);
+      if (c < 0) continue;
+      const inner = html.slice(t.end, tokens[c].start);
+      carePanels.push({
+        line: lineAt(t.start),
+        classes: classOf(t),
+        rows: (inner.match(/class="[^"]*\bcheck-row\b/g) || []).length,
+        spec: /class="[^"]*\bspec-table\b/.test(inner),
+      });
+      k = c;
+    }
+  }
+  for (const wid of wids) {
+    const vis = carePanels.filter((p) => visibleFor(p.classes, wid));
+    const lists = vis.filter((p) => p.rows > 0);
+    const specs = vis.filter((p) => p.spec);
+    check(G, `care.${wid}.single_checklist`, lists.length === 1,
+      lists.length === 1
+        ? `${wid}: CARE 체크리스트 1개 (${lists[0].rows}항목 · L${lists[0].line})`
+        : `${wid}: CARE 체크리스트 패널 ${lists.length}개 (기대 1개) L${lists.map((p) => p.line).join(',L')}`);
+    check(G, `care.${wid}.single_spec`, specs.length === 1,
+      specs.length === 1 ? `${wid}: 스펙 표 1개 (L${specs[0].line})` : `${wid}: 스펙 표 ${specs.length}개 (기대 1개) L${specs.map((p) => p.line).join(',L')}`);
+  }
+  const orphanPanels = carePanels.filter((p) => !wids.some((w) => visibleFor(p.classes, w)));
+  check(G, 'care.all_panels_claimed', orphanPanels.length === 0,
+    orphanPanels.length === 0
+      ? `panel-card ${carePanels.length}개 모두 시계 매핑에 포함`
+      : `시계 매핑에 없는 panel-card ${orphanPanels.length}개 (L${orphanPanels.map((p) => p.line).join(',L')})`);
+}
+
 /* ───────────────────────── 실행 ───────────────────────── */
 function jsonArg() {
   const i = process.argv.indexOf('--json');
@@ -1011,6 +1271,10 @@ function main() {
   try { gate31(); }
   catch (e) { record('Gate31', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
 
+  /* Gate 32 */
+  try { gate32(); }
+  catch (e) { record('Gate32', 'exception', 'FAIL', `검사 예외: ${e.message}`); }
+
   const executed = counts.PASS + counts.FAIL;
   process.stdout.write('-' .repeat(66) + '\n');
   process.stdout.write(`RESULT: PASS=${counts.PASS} FAIL=${counts.FAIL} SKIP=${counts.SKIP} BLOCKED=${counts.BLOCKED} UNVERIFIED=${counts.UNVERIFIED} (실제 실행 ${executed}건 · SKIP 은 PASS 에 합산하지 않음)\n`);
@@ -1019,7 +1283,7 @@ function main() {
     const summary = {
       generated_at: new RealDate().toISOString(),
       commit_sha: process.env.GITHUB_SHA || null,
-      app_version: 'v105',
+      app_version: 'v106',
       runtime: { node: process.version, tz: process.env.TZ },
       counts: { ...counts },
       executed_checks: executed,

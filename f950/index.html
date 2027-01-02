@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Watch Box">
-  <link rel="manifest" href="manifest.webmanifest?v=105">
+  <link rel="manifest" href="manifest.webmanifest?v=106">
   <!-- v40: PTR 새로고침 직후 상태 복원이 끝날 때까지 첫 프레임 선노출(브랜드 홈 깜빡임) 방지 -->
   <script>try{if(sessionStorage.getItem('wb_ptr_restore_v1')){document.documentElement.classList.add('wb-ptr-restoring');setTimeout(function(){document.documentElement.classList.remove('wb-ptr-restoring');},5000);}}catch(e){}</script>
   <link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-rolex-v7-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="icon-rolex-v7-192.png">
-  <link rel="stylesheet" href="./css/watchbox.css?v=105">
+  <link rel="stylesheet" href="./css/watchbox.css?v=106">
 </head>
 <body class="view-list">
   <!-- v26: Solid 실버 아이콘용 공용 그라데이션 -->
@@ -132,7 +132,7 @@
                 <stop offset="52%" stop-color="#cfd6df"/>
                 <stop offset="100%" stop-color="#767e89"/>
               </radialGradient>
-              <radialGradient id="subHub" cx="36%" cy="30%" r="82%">
+              <radialGradient id="subHubGrad" cx="36%" cy="30%" r="82%">
                 <stop offset="0%" stop-color="#ffffff"/>
                 <stop offset="58%" stop-color="#dfe5ec"/>
                 <stop offset="100%" stop-color="#98a0ab"/>
@@ -185,18 +185,18 @@
 
             <!-- v80: 실사(CC4000-59E) 비례의 각진 바톤 시침·분침 — 평평하게 깎인 뭉툭한 팁 + 중앙 직사각 야광 띠 + 두툼한 은색 카운터웨이트 -->
             <!-- 9시 서브다이얼 (296,690): 도톰한 입체 실버 바늘 + 둥근 실버 피벗 캡 -->
-            <circle cx="296" cy="690" r="9.6" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
+            <circle cx="296" cy="690" r="9.6" fill="url(#subHubGrad)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
             <g id="sub9Hand" class="hand-fast" transform="rotate(-30 296 690)" filter="url(#subHandShadow)">
               <path d="M296 612 L301.0 630 L301.4 692 L299.4 701 L292.6 701 L290.6 692 L291.0 630 Z"
                     fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
               <path d="M296 617 L298.5 631 L298.7 690 L296 690 Z" fill="#ffffff" opacity="0.42"/>
               <path d="M296 612 L301.0 630 L301.4 692" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
-              <circle cx="296" cy="690" r="7.0" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+              <circle cx="296" cy="690" r="7.0" fill="url(#subHubGrad)" stroke="#11141a" stroke-width="1.2"/>
               <circle cx="296" cy="690" r="2.3" fill="#2a3038" opacity="0.85"/>
             </g>
 
             <!-- 6시 서브다이얼 (485,876): 도톰한 입체 실버 시·분 바늘 + 둥근 실버 피벗 캡 -->
-            <circle cx="485" cy="876" r="20" fill="url(#subHub)" stroke="#12151a" stroke-width="1.6" opacity="0.95"/>
+            <circle cx="485" cy="876" r="20" fill="url(#subHubGrad)" stroke="#12151a" stroke-width="1.6" opacity="0.95"/>
             <circle cx="485" cy="876" r="7" fill="#2b313a" opacity="0.5"/>
             <g id="sub6HourHand" class="hand-anim" transform="rotate(0 485 876)" filter="url(#subHandShadow)">
               <path d="M485 809 L490.4 829 L490.8 878 L488.6 890 L481.4 890 L479.2 878 L479.6 829 Z"
@@ -210,17 +210,17 @@
               <path d="M485 785 L487.4 805 L487.6 878 L485 878 Z" fill="#ffffff" opacity="0.42"/>
               <path d="M485 780 L490.2 804 L490.6 879" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
             </g>
-            <circle cx="485" cy="876" r="7.4" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+            <circle cx="485" cy="876" r="7.4" fill="url(#subHubGrad)" stroke="#11141a" stroke-width="1.2"/>
             <circle cx="485" cy="876" r="2.4" fill="#2a3038" opacity="0.85"/>
 
             <!-- 3시 서브다이얼 (676,683): 도톰한 입체 실버 바늘 + 둥근 실버 피벗 캡 -->
-            <circle cx="676" cy="683" r="9.6" fill="url(#subHub)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
+            <circle cx="676" cy="683" r="9.6" fill="url(#subHubGrad)" stroke="#12151a" stroke-width="1.4" opacity="0.95"/>
             <g id="sub3Hand" class="hand-fast" transform="rotate(0 676 683)" filter="url(#subHandShadow)">
               <path d="M676 609 L681.4 630 L681.4 684 L679.6 695 L672.4 695 L670.6 684 L670.6 630 Z"
                     fill="url(#subHandGrad)" stroke="#0d1015" stroke-width="1.3" stroke-linejoin="round"/>
               <path d="M676 614 L678.6 631 L678.6 683 L676 683 Z" fill="#ffffff" opacity="0.42"/>
               <path d="M676 609 L681.4 630 L681.4 684" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
-              <circle cx="676" cy="683" r="7.0" fill="url(#subHub)" stroke="#11141a" stroke-width="1.2"/>
+              <circle cx="676" cy="683" r="7.0" fill="url(#subHubGrad)" stroke="#11141a" stroke-width="1.2"/>
               <circle cx="676" cy="683" r="2.3" fill="#2a3038" opacity="0.85"/>
             </g>
 
@@ -914,20 +914,6 @@
               <div class="adj-cell">
                 <div class="adj-label" data-i18n="smpAdjWater">방수</div>
                 <div class="adj-val"><span data-i18n="smpAdjWaterV">300m (1000ft) 다이버</span></div>
-              </div>
-            </div>
-            <div class="adj-grid bb-only" id="bbAdjGrid">
-              <div class="adj-cell">
-                <div class="adj-label" data-i18n="bbAdjBezel">회전 베젤</div>
-                <div class="adj-val" id="bbAdjBezel">0분 · 12시 핍 정렬</div>
-              </div>
-              <div class="adj-cell">
-                <div class="adj-label" data-i18n="bbAdjCrown">용두</div>
-                <div class="adj-val" id="bbAdjCrownV">0단 · 잠금</div>
-              </div>
-              <div class="adj-cell">
-                <div class="adj-label" data-i18n="bbAdjWater">방수</div>
-                <div class="adj-val"><span data-i18n="bbAdjWaterV">200m (660ft) 다이버</span></div>
               </div>
             </div>
             <div class="adj-grid moon-only" id="moonAdjGrid">
@@ -2010,209 +1996,6 @@
           </div>
         </div>
 
-        <div class="panel-card sub-only">
-          <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
-            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
-          </div>
-          <div class="check-row" data-care-key="sub_crown" onclick="toggleCareCheck(this, 'sub_crown')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="subChk1T">용두 잠금 확인 (트리플록)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk1D">세척·입수 전에 용두가 0단으로 잠겨 있는지 확인</div>
-              <div class="care-meta" id="careMeta_sub_crown"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="sub_rinse" onclick="toggleCareCheck(this, 'sub_rinse')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="subChk2T">바닷물 헹굼 (민물)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk2D">바닷물에 닿은 뒤 민물로 헹궈 소금·모래 제거</div>
-              <div class="care-meta" id="careMeta_sub_rinse"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="sub_clean" onclick="toggleCareCheck(this, 'sub_clean')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="subChk3T">비눗물·부드러운 브러시 세척</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk3D">케이스·브레이슬릿을 비눗물과 부드러운 솔로 가끔 청소, 극세사 천으로 닦기</div>
-              <div class="care-meta" id="careMeta_sub_clean"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="sub_service" onclick="toggleCareCheck(this, 'sub_service')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="subChk4T">자가 점검 (권장 6개월)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk4D">방수·용두 잠금·브레이슬릿 세척 상태 스스로 확인 (권장 6개월)</div>
-              <div class="care-meta" id="careMeta_sub_service"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="sub_overhaul" onclick="toggleCareCheck(this, 'sub_overhaul')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="subChk5T">제조사 정기 오버홀 (약 10년)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="subChk5D">롤렉스 FAQ 안내: 모델·사용량에 따라 약 10년 — 공식 리테일러·서비스센터 점검</div>
-              <div class="care-meta" id="careMeta_sub_overhaul"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-        </div>
-
-        <div class="panel-card moon-only">
-          <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
-            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
-          </div>
-          <div class="check-row" data-care-key="moon_water" onclick="toggleCareCheck(this, 'moon_water')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="moonChk1T">방수 점검 (연 1회 공식 서비스센터)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk1D">용두가 0단에 눌려 있는지 확인 · 개스킷 노후·충격 점검</div>
-              <div class="care-meta" id="careMeta_moon_water"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="moon_rinse" onclick="toggleCareCheck(this, 'moon_rinse')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="moonChk2T">바닷물 헹굼 (민물)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk2D">바닷물·수영 후 민물로 헹구고 마른 천으로 닦기</div>
-              <div class="care-meta" id="careMeta_moon_rinse"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="moon_clean" onclick="toggleCareCheck(this, 'moon_clean')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="moonChk3T">브레이슬릿 세척 (비눗물 · 칫솔)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk3D">비눗물과 부드러운 칫솔로 케이스·브레이슬릿을 닦고 마른 천으로 건조</div>
-              <div class="care-meta" id="careMeta_moon_clean"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="moon_service" onclick="toggleCareCheck(this, 'moon_service')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="moonChk4T">정기 서비스 (오버홀 5~8년)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="moonChk4D">공식 서비스센터에서 정기 점검 — 사용 환경에 따라 5~8년마다</div>
-              <div class="care-meta" id="careMeta_moon_service"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-        </div>
-
-        <div class="panel-card ro-only">
-          <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
-            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
-          </div>
-          <div class="check-row" data-care-key="ro_crown" onclick="toggleCareCheck(this, 'ro_crown')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="roChk1T">나사 잠금식 용두 0단 잠금 확인 (50m)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk1D">입수·세척 전에 용두를 케이스 쪽으로 누르며 시계 방향으로 끝까지 잠갔는지 확인</div>
-              <div class="care-meta" id="careMeta_ro_crown"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="ro_rinse" onclick="toggleCareCheck(this, 'ro_rinse')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="roChk2T">사용 후 헹굼 · 세척 (민물)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk2D">땀·먼지·바닷물을 민물에 적신 부드러운 천으로 닦고, 브레이슬릿은 부드러운 솔로 세척 후 마른 천으로 건조</div>
-              <div class="care-meta" id="careMeta_ro_rinse"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="ro_water" onclick="toggleCareCheck(this, 'ro_water')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="roChk3T">방수 점검 (연 1회 · 공식 서비스센터)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk3D">개스킷·용두 나사·케이스백 상태 점검 — 오드마피게 공식 서비스센터</div>
-              <div class="care-meta" id="careMeta_ro_water"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="ro_overhaul" onclick="toggleCareCheck(this, 'ro_overhaul')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="roChk4T">오버홀 · 정기 서비스 (5~7년 주기)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="roChk4D">무브먼트 분해 청소·급유·조정, 케이스 연마·방수 성능 확인 — 사용 환경에 따라 주기 단축</div>
-              <div class="care-meta" id="careMeta_ro_overhaul"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-        </div>
-
-        <div class="panel-card car-only">
-          <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
-            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
-          </div>
-          <div class="check-row" data-care-key="car_crown" onclick="toggleCareCheck(this, 'car_crown')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="carChk1T">용두 0단 완전히 눌림 확인 (100m)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk1D">입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효</div>
-              <div class="care-meta" id="careMeta_car_crown"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="car_rinse" onclick="toggleCareCheck(this, 'car_rinse')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="carChk2T">가죽 스트랩 관리 (물·땀·화장품)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk2D">퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제</div>
-              <div class="care-meta" id="careMeta_car_rinse"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="car_water" onclick="toggleCareCheck(this, 'car_water')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="carChk3T">방수 점검 (2년마다 · 공식 서비스센터)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk3D">개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)</div>
-              <div class="care-meta" id="careMeta_car_water"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="car_service" onclick="toggleCareCheck(this, 'car_service')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="carChk4T">오버홀 · 정기 서비스 (5~6년 주기)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="carChk4D">분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검</div>
-              <div class="care-meta" id="careMeta_car_service"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-        </div>
-
-        <div class="panel-card nav-only">
-          <div class="sec-title">
-            <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
-            <span style="font-size:10.5px; color:var(--text-dim);" data-i18n="careChkHint">자동 저장</span>
-          </div>
-          <div class="check-row" data-care-key="nav_crown" onclick="toggleCareCheck(this, 'nav_crown')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="navChk1T">용두 0단 완전히 눌림 확인 (100m)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk1D">입수·세척 전에 용두가 케이스에 완전히 눌려 0단인지 확인 — 방수는 눌린 상태에서만 유효</div>
-              <div class="care-meta" id="careMeta_nav_crown"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="nav_rinse" onclick="toggleCareCheck(this, 'nav_rinse')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="navChk2T">가죽 스트랩 관리 (물·땀·화장품)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk2D">퍼포레이티드 송아지 가죽 — 젖으면 통풍시켜 말리고 열·직사광선 금지, 수영·사우나는 착용 해제</div>
-              <div class="care-meta" id="careMeta_nav_rinse"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="nav_water" onclick="toggleCareCheck(this, 'nav_water')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="navChk3T">방수 점검 (2년마다 · 공식 서비스센터)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk3D">개스킷은 노후·부식 — 물에 쓰는 시계는 2년마다 방수 점검 (공식 안내서)</div>
-              <div class="care-meta" id="careMeta_nav_water"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-          <div class="check-row" data-care-key="nav_service" onclick="toggleCareCheck(this, 'nav_service')">
-            <div>
-              <div style="font-size:12px; font-weight:600;" data-i18n="navChk4T">오버홀 · 정기 서비스 (5~6년 주기)</div>
-              <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;" data-i18n="navChk4D">분해 청소·급유·조정, 방수 개스킷 교체 — 정확도 저하·이상이 느껴지면 즉시 점검</div>
-              <div class="care-meta" id="careMeta_nav_service"></div>
-            </div>
-            <div class="check-box"><svg class="ico14" viewBox="0 0 24 24"><polyline points="5.5 12.5 10 17 18.5 7.5"/></svg></div>
-          </div>
-        </div>
-
         <div class="panel-card f950-only">
           <div class="sec-title">
             <span class="s-ico"><svg class="ico14" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.6c0 4.2-2.8 7.4-7 9.2-4.2-1.8-7-5-7-9.2V6z"/><polyline points="9 12.2 11.2 14.4 15.2 10.2"/></svg> <span data-i18n="careChkTitle">관리 체크리스트</span></span>
@@ -2867,23 +2650,23 @@
     </div>
   </div>
 
-  <script src="./js/core.js?v=105"></script>
-  <script src="./js/catalog.js?v=105"></script>
-  <script src="./js/watches/f950.js?v=105"></script>
-  <script src="./js/watches/spb143.js?v=105"></script>
-  <script src="./js/watches/submariner.js?v=105"></script>
-  <script src="./js/watches/moonwatch.js?v=105"></script>
-  <script src="./js/watches/royaloak.js?v=105"></script>
-  <script src="./js/watches/carrera.js?v=105"></script>
-  <script src="./js/watches/dw5600.js?v=105"></script>
-  <script src="./js/watches/gmtpepsi.js?v=105"></script>
-  <script src="./js/watches/snowflake.js?v=105"></script>
-  <script src="./js/watches/nautilus.js?v=105"></script>
-  <script src="./js/watches/tankmust.js?v=105"></script>
-  <script src="./js/watches/markxx.js?v=105"></script>
-  <script src="./js/watches/navitimer.js?v=105"></script>
-  <script src="./js/watches/bb58.js?v=105"></script>
-  <script src="./js/watches/smp300.js?v=105"></script>
-  <script src="./js/app.js?v=105"></script>
+  <script src="./js/core.js?v=106"></script>
+  <script src="./js/catalog.js?v=106"></script>
+  <script src="./js/watches/f950.js?v=106"></script>
+  <script src="./js/watches/spb143.js?v=106"></script>
+  <script src="./js/watches/submariner.js?v=106"></script>
+  <script src="./js/watches/moonwatch.js?v=106"></script>
+  <script src="./js/watches/royaloak.js?v=106"></script>
+  <script src="./js/watches/carrera.js?v=106"></script>
+  <script src="./js/watches/dw5600.js?v=106"></script>
+  <script src="./js/watches/gmtpepsi.js?v=106"></script>
+  <script src="./js/watches/snowflake.js?v=106"></script>
+  <script src="./js/watches/nautilus.js?v=106"></script>
+  <script src="./js/watches/tankmust.js?v=106"></script>
+  <script src="./js/watches/markxx.js?v=106"></script>
+  <script src="./js/watches/navitimer.js?v=106"></script>
+  <script src="./js/watches/bb58.js?v=106"></script>
+  <script src="./js/watches/smp300.js?v=106"></script>
+  <script src="./js/app.js?v=106"></script>
 </body>
 </html>
