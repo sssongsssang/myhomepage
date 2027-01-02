@@ -49,6 +49,16 @@ try{
     --chip-done-on-fg:#666560;
     --cal-done-bg:#e3e1db;
     --cal-done-fg:#6d6a63;
+    /* 단어장 3단계 상태: 모름(골드) · 애매(블루) · 익힘(그린) */
+    --st-unk-bg:#fef6e4;
+    --st-unk-bd:#c9972c;
+    --st-unk-fg:#8a610c;
+    --st-vag-bg:#edf4ff;
+    --st-vag-bd:#4c7ec7;
+    --st-vag-fg:#1e4f96;
+    --st-knw-bg:#e6f5ee;
+    --st-knw-bd:#2d8a64;
+    --st-knw-fg:#166544;
     --sans:system-ui,-apple-system,'Roboto','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
     --han:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
     --mono:system-ui,-apple-system,'Roboto','Noto Sans KR',sans-serif;
@@ -93,6 +103,15 @@ try{
       --chip-done-on-fg:#b5b3ad;
       --cal-done-bg:#4a4946;
       --cal-done-fg:#d5d1c9;
+      --st-unk-bg:#3b2d14;
+      --st-unk-bd:#b88a2e;
+      --st-unk-fg:#f1cb6a;
+      --st-vag-bg:#1d2f4a;
+      --st-vag-bd:#3b6fb6;
+      --st-vag-fg:#8cb8f5;
+      --st-knw-bg:#163a2c;
+      --st-knw-bd:#2d8a64;
+      --st-knw-fg:#7be2b6;
     }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -403,19 +422,38 @@ try{
   }
   .star:active{transform:scale(.9)}
   .star.on{color:var(--accent)}
-  /* 단어장 모아보기 */
-  .wb-box{max-height:78vh;display:flex;flex-direction:column}
-  .wb-list{overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+  /* 단어장 모아보기 — 복습 중(모름→애매) / 익힌 단어(접힘) 2구역 */
+  .wb-box{max-height:86vh;display:flex;flex-direction:column}
+  .wb-list{overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch;min-width:0}
   .wb-empty{margin:18px 0;text-align:center;font-size:calc(13px * var(--fs));line-height:1.7;color:var(--fg3)}
-  .wb-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
-  .wb-item:first-child{border-top:0}
+  .wb-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 2px 8px}
+  .wb-sec-title{font-size:calc(13px * var(--fs));font-weight:700;color:var(--fg);letter-spacing:-.01em}
+  .wb-sec-hint{font-size:calc(11px * var(--fs));font-weight:500;color:var(--fg3);white-space:nowrap}
+  .wb-item{display:flex;flex-direction:column;gap:8px;padding:11px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+  .wb-item:last-child{margin-bottom:0}
+  .wb-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
   .wb-main{flex:1 1 auto;min-width:0}
   .wb-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .wb-word{font-family:var(--han);font-size:calc(16px * var(--fs));font-weight:600;color:var(--fg);overflow-wrap:anywhere}
   .wb-date{font-size:calc(11px * var(--fs));font-weight:600;color:var(--fg3)}
-  .wb-py{margin-top:1px;font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--fg3);overflow-wrap:anywhere}
+  .wb-py{margin-top:0;font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--fg3);overflow-wrap:anywhere}
   .wb-mean{margin-top:2px;font-size:calc(13px * var(--fs));line-height:1.5;color:var(--fg2);word-break:keep-all;overflow-wrap:anywhere}
-  .wb-remove{flex:none;margin-top:2px;font-size:calc(16px * var(--fs))}
+  .wb-remove{flex:none;margin-top:0;font-size:calc(16px * var(--fs))}
+  .wb-actions{display:flex;justify-content:flex-end;min-width:0}
+  .wb-seg{display:inline-flex;gap:6px}
+  .wb-st{min-width:50px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg3);font:inherit;font-size:calc(12px * var(--fs));font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
+  .wb-st:active{transform:scale(.97)}
+  .wb-st.on[data-st="unknown"]{background:var(--st-unk-bg);border-color:var(--st-unk-bd);color:var(--st-unk-fg)}
+  .wb-st.on[data-st="vague"]{background:var(--st-vag-bg);border-color:var(--st-vag-bd);color:var(--st-vag-fg)}
+  .wb-st.on[data-st="known"]{background:var(--st-knw-bg);border-color:var(--st-knw-bd);color:var(--st-knw-fg)}
+  .wb-none{margin:2px 0 4px;padding:0 2px;font-size:calc(12px * var(--fs));color:var(--fg3)}
+  .wb-known-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:14px 0 0;padding:11px 12px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--fg2);font:inherit;font-size:calc(12.5px * var(--fs));font-weight:700;cursor:pointer;text-align:left}
+  .wb-known-toggle:active{transform:scale(.99)}
+  .wb-known-toggle .wb-arrow{display:inline-block;width:1.2em;font-size:calc(10px * var(--fs));color:var(--fg3)}
+  .wb-known-toggle .wb-sec-hint{font-weight:500}
+  .wb-known{margin-top:8px}
+  .wb-known[hidden]{display:none}
+  .wb-item.is-known .wb-main,.wb-item.is-known .wb-remove{opacity:.58}
 
   /* 부연 */
   .note + .note{margin-top:18px}
@@ -692,9 +730,29 @@ try{
   var WB_TS_KEY = 'zhb.wordbook.ts.v1';   /* date|word 별 마지막 추가/삭제 시각 — last-write-wins 병합 */
   var SAVE_URL = '';
   var wbList = [];
+  /* 단어 암기 상태: unknown(모름, 기본값) · vague(애매) · known(익힘) */
+  var WB_STATUSES = ['unknown', 'vague', 'known'];
+  var WB_STATUS_LABEL = { unknown: '모름', vague: '애매', known: '익힘' };
+  function wbNormStatus(s){ return (s === 'vague' || s === 'known') ? s : 'unknown'; }
+  function wbStatusOf(x){ return wbNormStatus(x && x.status); }
+  function wbCleanItem(x){
+    if (!x || typeof x !== 'object') return null;
+    var w = String(x.word == null ? '' : x.word).trim();
+    if (!w) return null;
+    return {
+      date: String(x.date == null ? '' : x.date),
+      word: w,
+      pinyin: String(x.pinyin == null ? '' : x.pinyin),
+      meaning: String(x.meaning == null ? '' : x.meaning),
+      status: wbNormStatus(x.status)
+    };
+  }
   try {
     var _wb = JSON.parse(localStorage.getItem(WB_KEY) || '[]');
-    if (Array.isArray(_wb)) wbList = _wb.filter(function(x){ return x && x.word; });
+    if (Array.isArray(_wb)) wbList = _wb.filter(function(x){ return x && x.word; }).map(function(x){
+      x.status = wbNormStatus(x.status);   /* 상태가 없던 기존 단어는 자동으로 '모름' */
+      return x;
+    });
   } catch (e) { wbList = []; }
   var wbTs = {};
   try {
@@ -758,7 +816,7 @@ try{
       wbList.splice(idx, 1);
       wbTs[k] = { deleted: true, ts: nextTs(wbTs[k] && wbTs[k].ts) };
     } else {
-      wbList.unshift({ date: date, word: word, pinyin: pinyin || '', meaning: meaning || '' });
+      wbList.unshift({ date: date, word: word, pinyin: pinyin || '', meaning: meaning || '', status: 'unknown' });
       wbTs[k] = { deleted: false, ts: nextTs(wbTs[k] && wbTs[k].ts) };
     }
     saveWordbook();
@@ -771,28 +829,79 @@ try{
     if (p.length !== 3) return s || '';
     return (+p[1]) + '/' + (+p[2]);
   }
+  var wbKnownOpen = false;   /* '익힌 단어' 섹션 펼침 상태 (기본 접힘) */
+  function wbStatusBtns(k, st){
+    return '<div class="wb-seg" role="group" aria-label="암기 상태">'
+      + WB_STATUSES.map(function(s){
+          var on = s === st;
+          return '<button class="wb-st' + (on ? ' on' : '') + '" type="button" data-wkey="' + esc(k) + '" data-st="' + s + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + WB_STATUS_LABEL[s] + '</button>';
+        }).join('')
+      + '</div>';
+  }
+  function wbItemHtml(x, known){
+    var k = wbKeyOf(x.date, x.word);
+    var st = wbStatusOf(x);
+    return '<div class="wb-item' + (known ? ' is-known' : '') + '" data-wkey="' + esc(k) + '" data-st="' + st + '">'
+      + '<div class="wb-row">'
+      + '<div class="wb-main">'
+      + '<div class="wb-top"><span class="wb-word">' + esc(x.word) + '</span>'
+      + (x.pinyin ? '<span class="wb-py">' + esc(x.pinyin) + '</span>' : '')
+      + '<span class="wb-date">' + esc(fmtShortDate(x.date)) + '</span></div>'
+      + '<div class="wb-mean">' + esc(x.meaning) + '</div>'
+      + '</div>'
+      + '<button class="star on wb-remove" type="button" data-wkey="' + esc(k) + '" aria-label="단어장에서 빼기">★</button>'
+      + '</div>'
+      + '<div class="wb-actions">' + wbStatusBtns(k, st) + '</div>'
+      + '</div>';
+  }
   function renderWb(){
     var host = $('wbList');
     var title = $('wbTitle');
     if (title) title.textContent = '★ 단어장 (' + wbList.length + ')';
     if (!host) return;
+    var prevScroll = host.scrollTop;
     if (!wbList.length){
       host.innerHTML = '<p class="wb-empty">아직 저장한 단어가 없어요.<br>주요 어휘 오른쪽 ☆를 누르면 여기에 모여요.</p>';
       return;
     }
-    host.innerHTML = wbList.map(function(x){
-      var k = wbKeyOf(x.date, x.word);
-      return '<div class="wb-item">'
-        + '<div class="wb-main">'
-        + '<div class="wb-top"><span class="wb-word">' + esc(x.word) + '</span><span class="wb-date">' + esc(fmtShortDate(x.date)) + '</span></div>'
-        + (x.pinyin ? '<div class="wb-py">' + esc(x.pinyin) + '</div>' : '')
-        + '<div class="wb-mean">' + esc(x.meaning) + '</div>'
-        + '</div>'
-        + '<button class="star on wb-remove" type="button" data-wkey="' + esc(k) + '" aria-label="단어장에서 빼기">★</button>'
+    var review = [], known = [];
+    wbList.forEach(function(x){
+      if (wbStatusOf(x) === 'known') known.push(x); else review.push(x);
+    });
+    /* 복습 중: 모름 먼저 → 애매 다음, 같은 단계끼리는 기존 저장 순서 그대로 */
+    review = review.filter(function(x){ return wbStatusOf(x) === 'unknown'; })
+                   .concat(review.filter(function(x){ return wbStatusOf(x) === 'vague'; }));
+    var h = '<div class="wb-sec-head"><span class="wb-sec-title">복습 중 · ' + review.length + '</span><span class="wb-sec-hint">모름 → 애매 → 익힘</span></div>';
+    if (review.length){
+      h += review.map(function(x){ return wbItemHtml(x, false); }).join('');
+    } else {
+      h += '<p class="wb-none">복습 중인 단어가 없어요.</p>';
+    }
+    if (known.length){
+      h += '<button class="wb-known-toggle" type="button" aria-expanded="' + (wbKnownOpen ? 'true' : 'false') + '" aria-controls="wbKnownList">'
+        + '<span class="wb-known-t"><span class="wb-arrow" aria-hidden="true">' + (wbKnownOpen ? '▼' : '▶') + '</span>익힌 단어 (' + known.length + ')</span>'
+        + '<span class="wb-sec-hint">익힘 누른 단어만 아래</span></button>'
+        + '<div class="wb-known" id="wbKnownList"' + (wbKnownOpen ? '' : ' hidden') + '>'
+        + known.map(function(x){ return wbItemHtml(x, true); }).join('')
         + '</div>';
-    }).join('');
+    }
+    host.innerHTML = h;
+    host.scrollTop = prevScroll;
   }
-  function openWb(){ renderWb(); $('wbModal').hidden = false; }
+  function setWbStatus(k, st){
+    st = wbNormStatus(st);
+    for (var i = 0; i < wbList.length; i++){
+      if (wbKeyOf(wbList[i].date, wbList[i].word) === k){
+        if (wbStatusOf(wbList[i]) === st) return;
+        wbList[i].status = st;
+        wbTs[k] = { deleted: false, ts: nextTs(wbTs[k] && wbTs[k].ts) };
+        saveWordbook();
+        renderWb();
+        return;
+      }
+    }
+  }
+  function openWb(){ wbKnownOpen = false; renderWb(); $('wbModal').hidden = false; }
   function mergeSaved(sv){
     if (!sv || typeof sv !== 'object') return;
     if (sv.done && typeof sv.done === 'object'){
@@ -805,7 +914,7 @@ try{
     var hasLocal = false;
     try { hasLocal = localStorage.getItem(WB_KEY) !== null; } catch (e) { hasLocal = true; }
     if (!hasLocal && Array.isArray(sv.bookmarks)){
-      wbList = sv.bookmarks.filter(function(x){ return x && x.word; });
+      wbList = sv.bookmarks.map(wbCleanItem).filter(function(x){ return !!x; });
       try { localStorage.setItem(WB_KEY, JSON.stringify(wbList)); } catch (e) {}
     }
     updateWbBtn();
@@ -1534,6 +1643,10 @@ try{
       toggleBookmark(cur, b.getAttribute('data-word'), b.getAttribute('data-py'), b.getAttribute('data-m'));
     });
     if ($('wbList')) $('wbList').addEventListener('click', function(ev){
+      var sb = ev.target.closest && ev.target.closest('.wb-st');
+      if (sb){ setWbStatus(sb.getAttribute('data-wkey'), sb.getAttribute('data-st')); return; }
+      var kb = ev.target.closest && ev.target.closest('.wb-known-toggle');
+      if (kb){ wbKnownOpen = !wbKnownOpen; renderWb(); return; }
       var b = ev.target.closest && ev.target.closest('.wb-remove');
       if (!b) return;
       var k = b.getAttribute('data-wkey');
@@ -1763,7 +1876,7 @@ try{
       exportedAt: new Date().toISOString(),
       done: bkCleanDone(),
       wordbook: wbList.map(function(x){
-        return { date: x.date || '', word: x.word, pinyin: x.pinyin || '', meaning: x.meaning || '' };
+        return { date: x.date || '', word: x.word, pinyin: x.pinyin || '', meaning: x.meaning || '', status: wbStatusOf(x) };
       }),
       settings: settings
     };
@@ -1878,7 +1991,8 @@ try{
           date: String(x.date == null ? '' : x.date),
           word: w,
           pinyin: String(x.pinyin == null ? '' : x.pinyin),
-          meaning: String(x.meaning == null ? '' : x.meaning)
+          meaning: String(x.meaning == null ? '' : x.meaning),
+          status: wbNormStatus(x.status)
         });
       });
       res.wordbook = list;
@@ -2105,7 +2219,8 @@ try{
       date: String(x.date == null ? '' : x.date),
       word: w,
       pinyin: String(x.pinyin == null ? '' : x.pinyin),
-      meaning: String(x.meaning == null ? '' : x.meaning)
+      meaning: String(x.meaning == null ? '' : x.meaning),
+      status: wbNormStatus(x.status)
     };
   }
   function syNormalize(obj){
@@ -2142,7 +2257,7 @@ try{
       done: bkCleanDone(),
       doneMeta: syLocalDoneMeta(),
       wordbook: wbList.map(function(x){
-        return { date: x.date || '', word: x.word, pinyin: x.pinyin || '', meaning: x.meaning || '' };
+        return { date: x.date || '', word: x.word, pinyin: x.pinyin || '', meaning: x.meaning || '', status: wbStatusOf(x) };
       }),
       wordbookMeta: syLocalWordbookMeta(),
       settings: syLocalSettings()
@@ -2153,7 +2268,7 @@ try{
     var dm = p.doneMeta || {};
     var dmeta = Object.keys(dm).sort().map(function(k){ return [k, !!dm[k].done, Number(dm[k].ts) || 0]; });
     var w = (p.wordbook || []).map(function(x){
-      return [String(x.date || ''), String(x.word || ''), String(x.pinyin || ''), String(x.meaning || '')];
+      return [String(x.date || ''), String(x.word || ''), String(x.pinyin || ''), String(x.meaning || ''), wbStatusOf(x)];
     }).sort(function(a, b){ return (a[0] + '|' + a[1]).localeCompare(b[0] + '|' + b[1]); });
     var wm = p.wordbookMeta || {};
     var wmeta = Object.keys(wm).sort().map(function(k){ return [k, !!wm[k].deleted, Number(wm[k].ts) || 0]; });
@@ -2272,8 +2387,15 @@ try{
       if (!adoptRemote) return;
       if (rPresent){
         if (!lPresent){
-          wbList.push({ date: rItem.date || '', word: rItem.word, pinyin: rItem.pinyin || '', meaning: rItem.meaning || '' });
+          wbList.push({ date: rItem.date || '', word: rItem.word, pinyin: rItem.pinyin || '', meaning: rItem.meaning || '', status: wbNormStatus(rItem.status) });
           wbChanged = true;
+        } else {
+          /* 원격이 더 최신이면 바뀜 상태(status)를 따라간다 */
+          var lItem = wbList[lIdx];
+          var rSt = wbNormStatus(rItem.status);
+          if (wbStatusOf(lItem) !== rSt){ lItem.status = rSt; wbChanged = true; }
+          if (rItem.pinyin && lItem.pinyin !== rItem.pinyin){ lItem.pinyin = rItem.pinyin; wbChanged = true; }
+          if (rItem.meaning && lItem.meaning !== rItem.meaning){ lItem.meaning = rItem.meaning; wbChanged = true; }
         }
         if (rTs > 0 && (!wbTs[k] || wbTs[k].deleted || wbTs[k].ts !== rTs)){
           wbTs[k] = { deleted: false, ts: rTs };
